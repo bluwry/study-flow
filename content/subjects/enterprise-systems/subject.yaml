@@ -22,4 +22,18 @@ sources:
   - title: TP 2, systèmes ERP
     url: https://drive.google.com/file/d/1zb6ErR40ZB8rweq6VnPEFhcw5p7Y0FI3/view
 background_from: erp-basics   # topics from here on come from last year's course
+exam_scope:
+  en:
+    - "This year's four chapters: chapter 1 (project management), chapter 2 (the enterprise and its information system), chapter 3 (ERP and Odoo) and chapter 4 (implementing an ERP, the ASAP method)."
+    - "The teacher's question-and-answer summary of the four chapters: learn its answers, they are what the teacher expects. Its questions are on the Past exams list."
+    - "The Odoo TPs: TP 1 (clients, suppliers, products, purchases) and TP 2 (quotation, sales order, delivery, invoice, payment)."
+    - "The past exams are from last year's course. Their flow diagram exercise and their questions on ERP basics are still good practice."
+  fr:
+    - "Les quatre chapitres de cette année : chapitre 1 (gestion de projet), chapitre 2 (l'entreprise et son système d'information), chapitre 3 (ERP et Odoo) et chapitre 4 (implémentation d'un ERP, la méthode ASAP)."
+    - "Le résumé du cours sous forme de questions-réponses écrit par le prof : apprends ses réponses, c'est ce que le prof attend. Ses questions sont dans la liste des examens passés."
+    - "Les TP Odoo : TP 1 (clients, fournisseurs, articles, achats) et TP 2 (devis, bon de commande, livraison, facture, paiement)."
+    - "Les examens passés viennent du cours de l'an dernier. Leur exercice de diagramme de flux et leurs questions sur les bases de l'ERP restent un bon entraînement."
+  note_en: "The lessons under Also useful come from last year's course, taught by another teacher. Read them as background and for the past exams: they add the history of ERP, architecture types, choosing an ERP and other implementation methods."
+  note_fr: "Les leçons sous Utile aussi viennent du cours de l'an dernier, fait par un autre prof. Lis-les comme fond et pour les examens passés : elles ajoutent l'histoire de l'ERP, les types d'architecture, le choix d'un ERP et d'autres méthodes d'implémentation."
+exam_focus: [project-management, enterprise-and-is, erp-odoo, erp-implementation-asap]
 topics: [project-management, enterprise-and-is, erp-odoo, erp-implementation-asap, erp-basics, erp-architecture, choosing-erp, erp-project]
