@@ -28,6 +28,48 @@ The result `X` follows exactly the law F, with no bias. That is why this method 
 
 For rate `lambda`, `F(x) = 1 - e^(-lambda x)`. Solving gives `X = -ln(1 - U)/lambda`. Since `1 - U` is also uniform, we can write `X = -ln(U)/lambda`.
 
+<figure class="fig">
+<svg viewBox="0 0 340 212" role="img" aria-label="Exponential CDF with mean 4, u gives x">
+<path class="f-tree" d="M40,93 H322" stroke-dasharray="2 4"/>
+<path class="f-tree" d="M40,14 H322" stroke-dasharray="2 4"/>
+<text class="f-xs f-e" x="34" y="176.5">0</text>
+<text class="f-xs f-e" x="34" y="97.5">0.5</text>
+<text class="f-xs f-e" x="34" y="18.5">1</text>
+<path class="f-a" style="fill:none;stroke-width:3" d="M40,172 L42.4,168.1 L44.7,164.3 L47,160.6 L49.4,157 L51.8,153.4 L54.1,150 L56.5,146.6 L58.8,143.4 L61.2,140.2 L63.5,137.1 L65.9,134 L68.2,131 L70.5,128.2 L72.9,125.3 L75.2,122.6 L77.6,119.9 L79.9,117.3 L82.3,114.7 L84.7,112.3 L87,109.8 L89.3,107.5 L91.7,105.2 L94,102.9 L96.4,100.7 L98.8,98.6 L101.1,96.5 L103.5,94.4 L105.8,92.5 L108.1,90.5 L110.5,88.6 L112.9,86.8 L115.2,85 L117.5,83.2 L119.9,81.5 L122.2,79.9 L124.6,78.2 L127,76.7 L129.3,75.1 L131.6,73.6 L134,72.1 L136.3,70.7 L138.7,69.3 L141.1,67.9 L143.4,66.6 L145.8,65.3 L148.1,64 L150.4,62.8 L152.8,61.6 L155.2,60.4 L157.5,59.3 L159.8,58.2 L162.2,57.1 L164.6,56 L166.9,55 L169.2,53.9 L171.6,53 L174,52 L176.3,51.1 L178.7,50.1 L181,49.3 L183.3,48.4 L185.7,47.5 L188,46.7 L190.4,45.9 L192.8,45.1 L195.1,44.3 L197.5,43.6 L199.8,42.9 L202.2,42.2 L204.5,41.5 L206.8,40.8 L209.2,40.1 L211.5,39.5 L213.9,38.8 L216.2,38.2 L218.6,37.6 L221,37 L223.3,36.5 L225.7,35.9 L228,35.4 L230.3,34.9 L232.7,34.3 L235.1,33.8 L237.4,33.3 L239.8,32.9 L242.1,32.4 L244.4,32 L246.8,31.5 L249.2,31.1 L251.5,30.7 L253.8,30.2 L256.2,29.8 L258.6,29.4 L260.9,29.1 L263.2,28.7 L265.6,28.3 L267.9,28 L270.3,27.6 L272.6,27.3 L275,27 L277.4,26.6 L279.7,26.3 L282.1,26 L284.4,25.7 L286.8,25.4 L289.1,25.2 L291.4,24.9 L293.8,24.6 L296.2,24.4 L298.5,24.1 L300.8,23.9 L303.2,23.6 L305.6,23.4 L307.9,23.1 L310.2,22.9 L312.6,22.7 L314.9,22.5 L317.3,22.3 L319.7,22.1 L322,21.9"/>
+<path class="f-line-r f-dash" d="M40,93 H105.1 V172"/>
+<polygon class="f-head-r" points="105.1,172 100.1,163 110.1,163"/>
+<text class="f-xs f-l f-bad" x="44" y="88">u = 0.5</text>
+<text class="f-xs f-bad" x="105.1" y="206">x = 2.77</text>
+<path class="f-line-r f-dash" d="M40,29.8 H256.4 V172"/>
+<polygon class="f-head-r" points="256.4,172 251.4,163 261.4,163"/>
+<text class="f-xs f-l f-bad" x="44" y="24.8">u = 0.9</text>
+<text class="f-xs f-bad" x="256.4" y="206">x = 9.21</text>
+<path class="f-rule" d="M40,172 H322 M40,172 V8"/>
+<path class="f-rule" d="M40,172 v5"/>
+<text class="f-xs" x="40" y="190">0</text>
+<path class="f-rule" d="M63.5,172 v3"/>
+<path class="f-rule" d="M87,172 v5"/>
+<text class="f-xs" x="87" y="190">2</text>
+<path class="f-rule" d="M110.5,172 v3"/>
+<path class="f-rule" d="M134,172 v5"/>
+<text class="f-xs" x="134" y="190">4</text>
+<path class="f-rule" d="M157.5,172 v3"/>
+<path class="f-rule" d="M181,172 v5"/>
+<text class="f-xs" x="181" y="190">6</text>
+<path class="f-rule" d="M204.5,172 v3"/>
+<path class="f-rule" d="M228,172 v5"/>
+<text class="f-xs" x="228" y="190">8</text>
+<path class="f-rule" d="M251.5,172 v3"/>
+<path class="f-rule" d="M275,172 v5"/>
+<text class="f-xs" x="275" y="190">10</text>
+<path class="f-rule" d="M298.5,172 v3"/>
+<path class="f-rule" d="M322,172 v5"/>
+<text class="f-xs" x="322" y="190">12</text>
+<text class="f-xs f-l" x="44" y="12">F(x)</text>
+</svg>
+</figure>
+<p class="caption">The exponential CDF for a mean of 4 min (lambda = 0.25), x in minutes. Each u is read across, then down. Big u values are rare, so long durations are rare.</p>
+
 ### Example: geometric law
 
 The geometric law counts the number of trials up to the first success, with probability `p`. Its mean is `1/p`. The inverse transform gives:
@@ -68,6 +110,46 @@ where `a` are the interval borders. To generate a value, draw `U`, find the inte
 `X = a_(i-1) + (U - c_(i-1)) / alpha_i`
 
 For U = 0.8 we are in the interval 9 - 12 (c from 0.533 to 0.867). The slope is `0.333/3 = 0.1111`, so `X = 9 + (0.8 - 0.533)/0.1111 = 11.4`.
+
+<figure class="fig">
+<svg viewBox="0 0 340 212" role="img" aria-label="Empirical CDF of the taxi table, u = 0.8 gives x = 11.4">
+<path class="f-tree" d="M40,93 H322" stroke-dasharray="2 4"/>
+<path class="f-tree" d="M40,14 H322" stroke-dasharray="2 4"/>
+<text class="f-xs f-e" x="34" y="176.5">0</text>
+<text class="f-xs f-e" x="34" y="97.5">0.5</text>
+<text class="f-xs f-e" x="34" y="18.5">1</text>
+<path class="f-a" style="fill:none;stroke-width:3" d="M40,172 L96.4,161.5 L152.8,129.9 L209.2,87.7 L265.6,35.1 L322,14"/>
+<path class="f-line-r f-dash" d="M40,45.6 H254.3 V172"/>
+<polygon class="f-head-r" points="254.3,172 249.3,163 259.3,163"/>
+<text class="f-xs f-l f-bad" x="44" y="40.6">u = 0.8</text>
+<text class="f-xs f-bad" x="254.3" y="206">x = 11.4</text>
+<path class="f-rule" d="M40,172 H322 M40,172 V8"/>
+<path class="f-rule" d="M40,172 v5"/>
+<text class="f-xs" x="40" y="190">0</text>
+<path class="f-rule" d="M58.8,172 v3"/>
+<path class="f-rule" d="M77.6,172 v3"/>
+<path class="f-rule" d="M96.4,172 v5"/>
+<text class="f-xs" x="96.4" y="190">3</text>
+<path class="f-rule" d="M115.2,172 v3"/>
+<path class="f-rule" d="M134,172 v3"/>
+<path class="f-rule" d="M152.8,172 v5"/>
+<text class="f-xs" x="152.8" y="190">6</text>
+<path class="f-rule" d="M171.6,172 v3"/>
+<path class="f-rule" d="M190.4,172 v3"/>
+<path class="f-rule" d="M209.2,172 v5"/>
+<text class="f-xs" x="209.2" y="190">9</text>
+<path class="f-rule" d="M228,172 v3"/>
+<path class="f-rule" d="M246.8,172 v3"/>
+<path class="f-rule" d="M265.6,172 v5"/>
+<text class="f-xs" x="265.6" y="190">12</text>
+<path class="f-rule" d="M284.4,172 v3"/>
+<path class="f-rule" d="M303.2,172 v3"/>
+<path class="f-rule" d="M322,172 v5"/>
+<text class="f-xs" x="322" y="190">15</text>
+<text class="f-xs f-l" x="44" y="12">F(x)</text>
+</svg>
+</figure>
+<p class="caption">The cumulative column drawn as straight lines (x in minutes). Read u = 0.8 on the vertical axis, go across to the line, then down: x = 11.4, inside 9 - 12.</p>
 
 The slope is just the relative frequency divided by the width of the interval. In the taxi table every interval is 3 wide, so 0.333/3 = 0.1111.
 
@@ -203,6 +285,46 @@ Relative frequency 20/50 = 0.4. Slope 0.4/2 = 0.2.
 ### Step 6: reading a value from the table
 
 Draw u. Find the interval where c(i-1) < u <= c(i). Then X = a(i-1) + (u - c(i-1))/alpha_i, where a(i-1) is the lower border.
+
+<figure class="fig">
+<svg viewBox="0 0 340 212" role="img" aria-label="Empirical CDF of the taxi table, u = 0.8 gives x = 11.4">
+<path class="f-tree" d="M40,93 H322" stroke-dasharray="2 4"/>
+<path class="f-tree" d="M40,14 H322" stroke-dasharray="2 4"/>
+<text class="f-xs f-e" x="34" y="176.5">0</text>
+<text class="f-xs f-e" x="34" y="97.5">0.5</text>
+<text class="f-xs f-e" x="34" y="18.5">1</text>
+<path class="f-a" style="fill:none;stroke-width:3" d="M40,172 L96.4,161.5 L152.8,129.9 L209.2,87.7 L265.6,35.1 L322,14"/>
+<path class="f-line-r f-dash" d="M40,45.6 H254.3 V172"/>
+<polygon class="f-head-r" points="254.3,172 249.3,163 259.3,163"/>
+<text class="f-xs f-l f-bad" x="44" y="40.6">u = 0.8</text>
+<text class="f-xs f-bad" x="254.3" y="206">x = 11.4</text>
+<path class="f-rule" d="M40,172 H322 M40,172 V8"/>
+<path class="f-rule" d="M40,172 v5"/>
+<text class="f-xs" x="40" y="190">0</text>
+<path class="f-rule" d="M58.8,172 v3"/>
+<path class="f-rule" d="M77.6,172 v3"/>
+<path class="f-rule" d="M96.4,172 v5"/>
+<text class="f-xs" x="96.4" y="190">3</text>
+<path class="f-rule" d="M115.2,172 v3"/>
+<path class="f-rule" d="M134,172 v3"/>
+<path class="f-rule" d="M152.8,172 v5"/>
+<text class="f-xs" x="152.8" y="190">6</text>
+<path class="f-rule" d="M171.6,172 v3"/>
+<path class="f-rule" d="M190.4,172 v3"/>
+<path class="f-rule" d="M209.2,172 v5"/>
+<text class="f-xs" x="209.2" y="190">9</text>
+<path class="f-rule" d="M228,172 v3"/>
+<path class="f-rule" d="M246.8,172 v3"/>
+<path class="f-rule" d="M265.6,172 v5"/>
+<text class="f-xs" x="265.6" y="190">12</text>
+<path class="f-rule" d="M284.4,172 v3"/>
+<path class="f-rule" d="M303.2,172 v3"/>
+<path class="f-rule" d="M322,172 v5"/>
+<text class="f-xs" x="322" y="190">15</text>
+<text class="f-xs f-l" x="44" y="12">F(x)</text>
+</svg>
+</figure>
+<p class="caption">The same rule as a picture: across from u, down to x.</p>
 
 Think of a bag of balls lined up on a ruler from 0 to 1. Each interval owns a piece of the ruler as long as its relative frequency. U falls on one piece, and we read where inside it.
 
