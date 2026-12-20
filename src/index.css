@@ -1274,6 +1274,9 @@ a.today-subject { display: block; color: var(--ink); }
 /* Big text on a small phone: long code names, links and titles break instead of pushing the page sideways,
    and a line of maths that still can't fit scrolls inside its own paragraph. */
 .lesson :not(pre) > code, .lesson a { overflow-wrap: anywhere; }
+/* A long word with no spaces, like expenses.push(newExpense) or discarding/learning/forwarding, breaks
+   at the edge instead of pushing the page sideways, in lesson text and in the key points under it. */
+.lesson, .key-points { overflow-wrap: break-word; }
 .topic-title { overflow-wrap: break-word; hyphens: auto; }
 .lesson p:has(.katex), .lesson li:has(.katex) { overflow-x: auto; overflow-y: hidden; }
 
