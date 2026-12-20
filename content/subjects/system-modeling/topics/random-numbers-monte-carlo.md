@@ -9,6 +9,8 @@ prereqs: [modeling-basics]
 
 ## Learn
 
+This lesson comes from last year's course. This year's chapter 3 uses Python's own generator with a seed, and chapter 4 uses Monte Carlo to repeat a simulation. The LCG and the chi-square and KS tests are not in this year's chapters, but the 2025 and 2026 exams ask about them.
+
 ### Why random numbers
 
 A stochastic simulation needs randomness: arrival times, service times, failures. A computer cannot throw dice. It uses a formula that produces numbers that **look random**. They are called **pseudo-random** numbers.

@@ -6,6 +6,8 @@ lang: fr
 
 ## Learn
 
+Cette leçon vient du cours de l'an dernier. Cette année, la méthode de l'inverse n'apparaît que dans un encadré optionnel du chapitre 4, pour expliquer pourquoi `expovariate` fonctionne. La loi géométrique et le tableau des taxis vont avec les examens passés.
+
 ### De l'uniforme à n'importe quelle loi
 
 Les générateurs donnent des nombres `U` uniformes sur [0, 1). Mais une simulation a besoin de temps de service exponentiels, ou de comptages géométriques. Il faut **transformer** U pour obtenir la loi voulue. Le résultat s'appelle une **variable aléatoire générée** (réalisation).

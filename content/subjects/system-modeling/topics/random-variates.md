@@ -9,6 +9,8 @@ prereqs: [random-numbers-monte-carlo]
 
 ## Learn
 
+This lesson comes from last year's course. This year, the inverse method appears only in an optional box of chapter 4, to explain why `expovariate` works. The geometric law and the taxi table go with the past exams.
+
 ### From uniform to any distribution
 
 Generators give numbers `U` uniform on [0, 1). But a simulation needs service times that are exponential, or counts that are geometric. We must **transform** U into the law we want. The result is called a **random variate**.

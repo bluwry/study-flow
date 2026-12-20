@@ -9,6 +9,8 @@ prereqs: [modeling-basics]
 
 ## Learn
 
+This lesson comes from last year's course. This year's chapter 2 teaches the same event loop on a FIFO desk. The repair shop and SimPy parts go with the 2025 and 2026 exams.
+
 ### Two ways to move time
 
 A dynamic simulation must make time pass. There are two main ways.

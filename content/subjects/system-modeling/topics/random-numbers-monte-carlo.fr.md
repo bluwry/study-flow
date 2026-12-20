@@ -6,6 +6,8 @@ lang: fr
 
 ## Learn
 
+Cette leçon vient du cours de l'an dernier. Cette année, le chapitre 3 utilise le générateur de Python avec une graine, et le chapitre 4 utilise Monte Carlo pour répéter une simulation. Le GCL et les tests du khi-deux et de KS ne sont pas dans les chapitres de cette année, mais les examens 2025 et 2026 les demandent.
+
 ### Pourquoi des nombres aléatoires
 
 Une simulation stochastique a besoin de hasard : temps d'arrivée, temps de service, pannes. Un ordinateur ne peut pas lancer de dés. Il utilise une formule qui produit des nombres qui **ont l'air aléatoires**. On les appelle nombres **pseudo-aléatoires**.
