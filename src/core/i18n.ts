@@ -158,6 +158,9 @@ const fr: Record<string, string> = {
   Dark: 'Sombre',
   'Mono Ice': 'Mono Ice',
   Cahier: 'Cahier',
+  Focus: 'Focus',
+  'Focus lights up what to do next and what is on the exam. Finished lessons and topics left out of the exam fade back.':
+    "Focus éclaire ce qu'il faut faire ensuite et ce qui tombe à l'examen. Les leçons finies et les sujets hors examen passent au second plan.",
   special: 'spécial',
   Font: 'Police',
   'Default, easy to read': 'Par défaut, facile à lire',

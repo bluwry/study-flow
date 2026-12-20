@@ -101,12 +101,15 @@ function useItems(): Item[] {
   ];
 }
 
-function Card({ it, showKind, hideExam }: { it: Item; showKind: boolean; hideExam?: boolean }) {
+/** How much a card asks for your attention: the course with the nearest exam still to read, or one you have finished. */
+type Focus = 'next' | 'done' | undefined;
+
+function Card({ it, showKind, hideExam, focus }: { it: Item; showKind: boolean; hideExam?: boolean; focus?: Focus }) {
   const t = useT();
   const started = it.read > 0;
   return (
     <li>
-      <Link to={it.to} className={it.comingSoon ? 'notebook notebook-soon' : 'notebook'} style={spine(it.kind)}>
+      <Link to={it.to} className={it.comingSoon ? 'notebook notebook-soon' : 'notebook'} style={spine(it.kind)} data-focus={focus}>
         {showKind && <span className="notebook-kind">{t(kindOf(it.kind).label)}</span>}
         {it.course ? (
           <span className="notebook-top"><SubjectIcon name={it.course.icon} /><span className="notebook-title">{it.title}</span></span>
@@ -129,8 +132,9 @@ function Card({ it, showKind, hideExam }: { it: Item; showKind: boolean; hideExa
   );
 }
 
-function Shelf({ items, showKind = false, hideExam = false }: { items: Item[]; showKind?: boolean; hideExam?: boolean }) {
-  return <ul className="shelf">{items.map((it) => <Card key={it.key} it={it} showKind={showKind} hideExam={hideExam} />)}</ul>;
+function Shelf({ items, showKind = false, hideExam = false, nextExam }: { items: Item[]; showKind?: boolean; hideExam?: boolean; nextExam?: string }) {
+  const focus = (it: Item): Focus => (it.total > 0 && it.read === it.total ? 'done' : nextExam && it.examDate === nextExam ? 'next' : undefined);
+  return <ul className="shelf">{items.map((it) => <Card key={it.key} it={it} showKind={showKind} hideExam={hideExam} focus={focus(it)} />)}</ul>;
 }
 
 /** "4 to 8 Jan", or one date when the first and last exams fall on the same day. */
@@ -349,6 +353,10 @@ export function CoursesScreen() {
             // The semester with exams still to come is the one you're in; the one after it is next.
             const upcoming = (sec: (typeof secs)[number]) => sec.items.some((it) => it.examDate && daysUntil(it.examDate) >= 0);
             const now = year.id === 'l2' ? secs.findIndex(upcoming) : -1;
+            // The nearest exam among courses you still have lessons to read in: the Focus theme lights these cards up.
+            const nextExam = secs.flatMap((sec) => sec.items)
+              .filter((it) => it.examDate && daysUntil(it.examDate) >= 0 && it.read < it.total)
+              .map((it) => it.examDate!).sort()[0];
             return secs.map((sec, i) => {
               // When every course in a section has the same exam date, say it once by the heading.
               const date = sec.items[0]?.examDate;
@@ -357,9 +365,9 @@ export function CoursesScreen() {
               const items = upcoming(sec) ? [...sec.items].sort((a, b) => (a.examDate ?? '9').localeCompare(b.examDate ?? '9')) : sec.items;
               const status = now < 0 ? undefined : i === now ? 'now' : i === now + 1 && !upcoming(sec) ? 'next' : undefined;
               return (
-                <section key={sec.id} className="shelf-section">
+                <section key={sec.id} className="shelf-section" data-status={status}>
                   {sec.label && <SemesterHead id={sec.id} label={sec.label} items={items} status={status} shared={shared} />}
-                  <Shelf items={items} hideExam={!!shared && !!sec.label} />
+                  <Shelf items={items} hideExam={!!shared && !!sec.label} nextExam={nextExam} />
                 </section>
               );
             });

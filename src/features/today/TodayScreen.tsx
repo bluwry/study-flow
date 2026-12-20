@@ -204,7 +204,8 @@ export function TodayScreen() {
               <ul className="today-subjects">
                 {soon.map(({ sub, unread, read, examDate }) => (
                   <li key={sub.id}>
-                    <Link to={`/subject/${sub.id}`} className="today-subject" style={{ '--spine': kindOf(sub.kind).color } as CSSProperties}>
+                    <Link to={`/subject/${sub.id}`} className="today-subject" style={{ '--spine': kindOf(sub.kind).color } as CSSProperties}
+                      data-focus={examDate === soon[0].examDate ? 'next' : undefined}>
                       <span className="today-subject-head">
                         <span className="today-subject-title">{sub.title}</span>
                         <span className="today-subject-count" aria-label={t('{read} of {total} lessons read', { read, total: sub.topics.length })}>{read}/{sub.topics.length}</span>

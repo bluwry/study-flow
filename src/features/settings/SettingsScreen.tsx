@@ -84,6 +84,7 @@ export function SettingsScreen() {
             <span className="mini" style={{ background: o.paper, borderColor: o.accent }}>
               {'split' in o && <span className="mini-split" style={{ background: o.split }} />}
               {'notebook' in o && <><span className="mini-lines" /><span className="mini-margin" style={{ background: o.accent }} /></>}
+              {'lamp' in o && <span className="mini-lamp" />}
               <i style={{ background: o.ink }} />
               <i style={{ background: o.ink, width: '55%' }} />
               <b style={{ background: o.accent }} />
@@ -92,6 +93,7 @@ export function SettingsScreen() {
           </button>
         ))}
       </div>
+      {prefs.theme === 'focus' && <p className="settings-help theme-help">{t('Focus lights up what to do next and what is on the exam. Finished lessons and topics left out of the exam fade back.')}</p>}
       <h2 className="section-title">{t('Font')}</h2>
       <div className="pick-list">
         {prefOptions.font.map((o) => (

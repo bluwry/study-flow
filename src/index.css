@@ -59,7 +59,7 @@
   --spine-stack: #BF5AF2;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']):not([data-theme='cahier']):not([data-theme='mono']) {
+  :root:not([data-theme='light']):not([data-theme='cahier']):not([data-theme='mono']):not([data-theme='focus']) {
     --paper: #1C1C1E;
     --surface: #2C2C2E;
     --ink: #E5E5E7;
@@ -182,7 +182,7 @@ h1, h2 { font-family: var(--font-display); line-height: 1.15; }
   color: var(--highlight-ink); background: linear-gradient(transparent 58%, var(--highlight) 58%, var(--highlight) 92%, transparent 92%);
   -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 4px;
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme='light']):not([data-theme='cahier']) .topic-title mark { color: var(--ink); background: linear-gradient(transparent 62%, rgb(233 210 90 / 0.3) 62%, rgb(233 210 90 / 0.3) 92%, transparent 92%); } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']):not([data-theme='cahier']):not([data-theme='focus']) .topic-title mark { color: var(--ink); background: linear-gradient(transparent 62%, rgb(233 210 90 / 0.3) 62%, rgb(233 210 90 / 0.3) 92%, transparent 92%); } }
 .facts { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 0; margin: 0 0 28px; color: var(--muted); font-size: 0.95rem; }
 .lesson { font-size: 1.125rem; line-height: var(--leading, 1.75); max-width: var(--measure, 62ch); text-wrap: pretty; }
 .lesson h3 { line-height: 1.3; }
@@ -1511,3 +1511,101 @@ a.today-subject { display: block; color: var(--ink); }
   .segment { padding: 6px 9px; font-size: 0.85rem; }
   .sem-head { gap: 10px; }
 }
+
+/* "On the exam" or "Not on this exam" next to "Lesson 2 of 11" on a lesson page. */
+.topic-place-exam { color: var(--ink); }
+
+/* Focus: a calm grey desk under one warm lamp. The lamp colour goes only on what to do next and what
+   is on the exam. Finished lessons, later semesters and topics left out of the exam lose their colour
+   but keep readable text (every text colour here passes WCAG AA on the paper and cards). */
+:root[data-theme='focus'] {
+  color-scheme: light;
+  --paper: #E9ECF1; --surface: #FBFCFD; --ink: #1A2030; --muted: #596174; --rule: #D3D8E1;
+  --blue: #2F45A8; --on-accent: #FFFFFF;
+  --highlight: #F5B83D; --highlight-ink: #2A1C00;
+  --lamp: #F5B83D; --lamp-ink: #2A1C00; --lamp-text: #8F5A00; --lamp-wash: #FFF1CF;
+  --lamp-glow: 0 14px 34px -16px rgb(196 128 0 / 0.55), 0 0 0 1px rgb(245 184 61 / 0.55);
+  --done: #3F6B57;
+  --spine-course: #5D6679; --spine-language: #4F6E62; --spine-stack: #6A6390;
+  --success: #2F7A5A; --danger: #B4323C;
+}
+:root[data-contrast='high'][data-theme='focus'] { --lamp-glow: 0 0 0 2px var(--lamp-text); }
+
+/* Settings preview: a lit bar on the grey card. */
+.theme-help { margin-top: 10px; }
+.mini-lamp { position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: #F5B83D; }
+
+/* Everywhere: where you are in the app, and the one big action, are lit. */
+:root[data-theme='focus'] .nav-link.active { background: var(--lamp-wash); color: var(--ink); }
+:root[data-theme='focus'] .nav-link.active svg { color: var(--lamp-text); background: transparent; }
+:root[data-theme='focus'] .chip-on, :root[data-theme='focus'] .segment[aria-selected='true'] { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+:root[data-theme='focus'] .pick-on { border-color: var(--lamp-text); box-shadow: 0 0 0 2px var(--lamp); }
+:root[data-theme='focus'] .plan-main,
+:root[data-theme='focus'] .continue-button { background: var(--lamp); color: var(--lamp-ink); box-shadow: var(--lamp-glow); }
+:root[data-theme='focus'] .plan-main small, :root[data-theme='focus'] .continue-button small { opacity: 1; font-weight: 700; color: color-mix(in srgb, var(--lamp-ink) 82%, var(--lamp)); }
+:root[data-theme='focus'] .plan-main:hover, :root[data-theme='focus'] .continue-button:hover { filter: brightness(1.04); }
+:root[data-theme='focus'] .badge-soon { background: var(--lamp-wash); color: var(--lamp-text); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lamp) 70%, transparent); }
+
+/* Today: the countdown is warm but soft, so the lit "Up next" button stays the brightest thing. */
+:root[data-theme='focus'] .countdown { background: var(--lamp-wash); color: var(--ink); border-left: 6px solid var(--lamp); border-radius: 6px 14px 14px 6px; }
+:root[data-theme='focus'] .countdown-number { color: var(--lamp-text); }
+:root[data-theme='focus'] .plan { border: 1px solid var(--rule); }
+:root[data-theme='focus'] .today-subject { border-left-color: var(--rule); }
+:root[data-theme='focus'] .today-subject[data-focus='next'] { border-color: color-mix(in srgb, var(--lamp) 70%, var(--rule)); border-left: 6px solid var(--lamp); background: linear-gradient(100deg, var(--lamp-wash), var(--surface) 62%); }
+:root[data-theme='focus'] .today-subject[data-focus='next'] .meter span { background: var(--lamp-text); }
+
+/* Courses: the semester you are in is lit; the next one waits in grey. */
+:root[data-theme='focus'] .shelf-section[data-status='now'] .sem-mark { background: var(--lamp); color: var(--lamp-ink); border-color: var(--lamp); }
+:root[data-theme='focus'] .sem-now { background: var(--lamp); color: var(--lamp-ink); }
+:root[data-theme='focus'] .shelf-section[data-status='now'] .sem-meter span { background: var(--lamp-text); }
+:root[data-theme='focus'] .shelf-section[data-status='next'] .sem-mark { background: transparent; color: var(--muted); border: 1.5px dashed var(--rule); }
+:root[data-theme='focus'] .shelf-section[data-status='next'] .notebook { background: transparent; border-left: 2px solid var(--rule); }
+:root[data-theme='focus'] .shelf-section[data-status='next'] .subject-icon { background: transparent; color: var(--muted); }
+:root[data-theme='focus'] .shelf-section[data-status='next'] .notebook-title { font-weight: 600; }
+
+/* Course cards: the nearest exam you still have to read for glows; finished courses turn quiet green. */
+:root[data-theme='focus'] .notebook[data-focus='next'] {
+  border-color: color-mix(in srgb, var(--lamp) 65%, var(--rule)); border-left: 8px solid var(--lamp);
+  background: radial-gradient(140% 120% at 0% 0%, var(--lamp-wash), var(--surface) 65%); box-shadow: var(--lamp-glow);
+}
+:root[data-theme='focus'] .notebook[data-focus='next'] .subject-icon { background: var(--lamp); color: var(--lamp-ink); }
+:root[data-theme='focus'] .notebook[data-focus='next'] .meter span { background: var(--lamp-text); }
+:root[data-theme='focus'] .notebook[data-focus='next'] .badge { background: var(--lamp); color: var(--lamp-ink); padding: 1px 8px; border-radius: 4px; box-shadow: none; }
+:root[data-theme='focus'] .notebook[data-focus='done'] { --spine: var(--done); background: transparent; }
+:root[data-theme='focus'] .notebook[data-focus='done'] .notebook-title { color: var(--muted); }
+:root[data-theme='focus'] .notebook[data-focus='done'] .subject-icon { background: transparent; }
+
+/* Course page: the exam lessons sit in a lit panel, the next one to read is marked, the rest steps back. */
+:root[data-theme='focus'] .subject-head { border-left-color: var(--rule); }
+:root[data-theme='focus'] .exam-scope { --part: var(--lamp); background: var(--surface); border-color: color-mix(in srgb, var(--lamp) 55%, var(--rule)); }
+:root[data-theme='focus'] .course-group-exam {
+  margin: 30px -14px 0; padding: 2px 14px 6px; border-radius: 14px;
+  background: linear-gradient(180deg, var(--lamp-wash), color-mix(in srgb, var(--lamp-wash) 45%, var(--paper)));
+  box-shadow: inset 4px 0 0 var(--lamp);
+}
+:root[data-theme='focus'] .course-group-exam .course-group-title { margin-top: 18px; }
+:root[data-theme='focus'] .course-group-exam .course-group-count { color: var(--lamp-text); }
+:root[data-theme='focus'] .course-group-exam .topic-row { border-bottom-color: color-mix(in srgb, var(--lamp) 35%, var(--rule)); }
+:root[data-theme='focus'] .course-group-exam .topic-row:not(.topic-row-read) .topic-row-num { border-color: var(--lamp); color: var(--lamp-text); }
+:root[data-theme='focus'] .topic-row-next { background: var(--surface); border-radius: 10px; box-shadow: var(--lamp-glow); padding-left: 10px; padding-right: 10px; margin: 4px -6px; }
+:root[data-theme='focus'] .topic-row-next .topic-row-num { background: var(--lamp); border-color: var(--lamp) !important; color: var(--lamp-ink) !important; }
+:root[data-theme='focus'] .topic-row-read .topic-row-mark { background: var(--done); border-color: var(--done); }
+:root[data-theme='focus'] .course-group-off .course-group-title { color: var(--muted); font-weight: 650; }
+:root[data-theme='focus'] .course-group-off .topic-row { color: var(--muted); font-weight: 500; }
+:root[data-theme='focus'] .course-group-off .topic-row-num { border-style: dashed; }
+
+/* Lesson page: an exam lesson keeps the warm highlight and says so; a lesson left out of the exam is grey. */
+:root[data-theme='focus'] .topic-place-scope { padding: 0 8px; border-radius: 4px; }
+:root[data-theme='focus'] .topic-place-exam { background: var(--lamp); color: var(--lamp-ink); }
+:root[data-theme='focus'] .topic-place-off { border: 1px dashed var(--muted); }
+:root[data-theme='focus'] [data-scope='off'] .topic-title mark { background: linear-gradient(transparent 58%, var(--rule) 58%, var(--rule) 92%, transparent 92%); }
+:root[data-theme='focus'] .next-lesson { border-color: var(--rule); }
+
+/* Exams: the next exam day is lit, and lessons an exercise needs that you haven't read yet get a warm dot. */
+:root[data-theme='focus'] .exam-day-next .date-badge { background: var(--lamp); border-color: var(--lamp); color: var(--lamp-ink); }
+:root[data-theme='focus'] .exam-day-next .date-badge small { color: var(--lamp-ink); }
+:root[data-theme='focus'] .exam-day-next .exam-subject { border-left: 5px solid var(--lamp); }
+:root[data-theme='focus'] .exercise-title { border-bottom-color: var(--lamp); }
+:root[data-theme='focus'] .revise-unread::before { content: ''; display: inline-block; width: 0.5em; height: 0.5em; margin-right: 0.3em; border-radius: 50%; background: var(--lamp); box-shadow: 0 0 0 1.5px var(--lamp-text); vertical-align: 0.1em; }
+:root[data-contrast='high'][data-theme='focus'] .course-group-exam .topic-row:not(.topic-row-read) .topic-row-num { border-color: var(--lamp-text); }
+:root[data-contrast='high'][data-theme='focus'] .notebook[data-focus='next'] { border-left-color: var(--lamp-text); }

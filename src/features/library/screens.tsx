@@ -73,7 +73,7 @@ export function CourseTrail({ s }: { s: { kind: string; semester?: string } }) {
   );
 }
 
-function TopicRows({ ids, plain, order }: { ids: string[]; plain?: boolean; order?: string[] }) {
+function TopicRows({ ids, plain, order, next }: { ids: string[]; plain?: boolean; order?: string[]; next?: string }) {
   const { quiz, opened } = useProgress();
   const tr = useT();
   return (
@@ -82,7 +82,7 @@ function TopicRows({ ids, plain, order }: { ids: string[]; plain?: boolean; orde
         const t = content.topics[id];
         return (
           <li key={id}>
-            <Link to={`/topic/${id}`} className={opened[id] ? 'topic-row topic-row-read' : 'topic-row'}>
+            <Link to={`/topic/${id}`} className={opened[id] ? 'topic-row topic-row-read' : id === next ? 'topic-row topic-row-next' : 'topic-row'}>
               {/* Unread lessons show their place in the course, so the chapter order stays visible in every group. */}
               <span className={order ? 'topic-row-mark topic-row-num' : 'topic-row-mark'} aria-label={opened[id] ? tr('Read') : tr('Not read yet')}>
                 {opened[id] ? '✓' : order && order.includes(id) ? order.indexOf(id) + 1 : ''}
@@ -112,7 +112,9 @@ export function SubjectScreen() {
   const read = s.topics.filter((t) => progress.opened[t]).length;
   const course = s.kind === 'course';
   const { semester } = placeOf(s);
-  const rows = (ids: string[]) => <TopicRows ids={ids} order={course ? s.topics : undefined} />;
+  // The lesson the Continue button opens, so the list can point at it too.
+  const next = (scopeGroups(s)?.flatMap((g) => g.ids) ?? s.topics).find((t) => !progress.opened[t] && content.topics[t]);
+  const rows = (ids: string[]) => <TopicRows ids={ids} order={course ? s.topics : undefined} next={next} />;
   const groupTitle = (title: string, n: number) => (
     <h2 className="section-title course-group-title">{title}<span className="course-group-count">{tr.n(n, 'lesson')}</span></h2>
   );
@@ -148,7 +150,7 @@ export function SubjectScreen() {
       {s.topics.length > 0 && (() => {
         const groups = scopeGroups(s);
         if (groups) return groups.map((g) => (
-          <div key={g.title}>
+          <div key={g.title} className={`course-group course-group-${g.key}`}>
             {groupTitle(tr(g.title), g.ids.length)}
             {g.note && <p className="group-note">{tr(g.note)}</p>}
             {rows(g.ids)}
@@ -228,9 +230,9 @@ function scopeGroups(s: { topics: string[]; meta: Record<string, unknown> }) {
   const off = textList(s.meta.not_on_exam);
   if (focus.length === 0 && off.length === 0) return null;
   const groups = [
-    { title: 'On the exam', note: '', ids: s.topics.filter((t) => focus.includes(t)) },
-    { title: 'Also useful', note: "Not in the announced list, but the exam problems build on these.", ids: s.topics.filter((t) => !focus.includes(t) && !off.includes(t)) },
-    { title: 'Not on this exam', note: 'Left out of this exam. Keep them for later.', ids: s.topics.filter((t) => off.includes(t)) },
+    { key: 'exam', title: 'On the exam', note: '', ids: s.topics.filter((t) => focus.includes(t)) },
+    { key: 'useful', title: 'Also useful', note: "Not in the announced list, but the exam problems build on these.", ids: s.topics.filter((t) => !focus.includes(t) && !off.includes(t)) },
+    { key: 'off', title: 'Not on this exam', note: 'Left out of this exam. Keep them for later.', ids: s.topics.filter((t) => off.includes(t)) },
   ];
   return groups.filter((g) => g.ids.length > 0);
 }
@@ -518,8 +520,10 @@ export function TopicScreen() {
   const nextId = order[order.indexOf(t.id) + 1];
   const next = nextId ? content.topics[nextId] : undefined;
   const up = owner ? { to: `/subject/${owner.id}`, label: owner.title } : road ? { to: `/roadmap/${road.id}`, label: road.title } : { to: '/courses', label: tr('Courses') };
+  // Whether the teacher's exam list covers this lesson, for courses that have one.
+  const scope = owner && (textList(owner.meta.exam_focus).includes(t.id) ? 'exam' : textList(owner.meta.not_on_exam).includes(t.id) ? 'off' : undefined);
   return (
-    <main className="page reading" ref={page}>
+    <main className="page reading" ref={page} data-scope={scope}>
       <Link to={up.to} className="back">{up.label}</Link>
       {owner?.kind === 'course' && (() => {
         const sem = placeOf(owner).semester;
@@ -528,6 +532,7 @@ export function TopicScreen() {
           <p className="topic-place">
             {tr('Lesson {n} of {total}', { n, total: owner.topics.length })}
             {sem && <span>{tr(sem.label)}</span>}
+            {scope && <span className={`topic-place-scope topic-place-${scope}`}>{tr(scope === 'exam' ? 'On the exam' : 'Not on this exam')}</span>}
           </p>
         );
       })()}
