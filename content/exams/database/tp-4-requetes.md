@@ -27,6 +27,48 @@ topics: [joins-subqueries, select-queries]
 - AVION (idavion, type, capacite, marque)
 - VOL (idvol, #idavion, #idpilote, villedepart, villearrive, heuredepart, heurearrive)
 
+<figure class="fig">
+<svg viewBox="0 0 340 408" role="img" aria-label="VOL points to PILOTE and to AVION">
+<rect class="f-box" x="18" y="4" width="140" height="116" rx="6"/>
+<path class="f-tree" d="M18,36 H158"/>
+<text class="f-c f-b" x="88.0" y="25">PILOTE</text>
+<text class="f-c f-b" x="88.0" y="55">idpilote</text>
+<path class="f-rule" d="M52.0,59 H124.0"/>
+<text class="f-c" x="88.0" y="83">nom</text>
+<text class="f-c" x="88.0" y="111">ville</text>
+<rect class="f-box" x="182" y="4" width="140" height="144" rx="6"/>
+<path class="f-tree" d="M182,36 H322"/>
+<text class="f-c f-b" x="252.0" y="25">AVION</text>
+<text class="f-c f-b" x="252.0" y="55">idavion</text>
+<path class="f-rule" d="M220.5,59 H283.5"/>
+<text class="f-c" x="252.0" y="83">type</text>
+<text class="f-c" x="252.0" y="111">capacite</text>
+<text class="f-c" x="252.0" y="139">marque</text>
+<rect class="f-box" x="85" y="176" width="170" height="228" rx="6"/>
+<path class="f-tree" d="M85,208 H255"/>
+<text class="f-c f-b" x="170.0" y="197">VOL</text>
+<text class="f-c f-b" x="170.0" y="227">idvol</text>
+<path class="f-rule" d="M147.5,231 H192.5"/>
+<rect class="f-a" x="86" y="236" width="168" height="28" rx="0"/>
+<text class="f-c" x="170.0" y="255">idavion#</text>
+<rect class="f-a" x="86" y="264" width="168" height="28" rx="0"/>
+<text class="f-c" x="170.0" y="283">idpilote#</text>
+<text class="f-c" x="170.0" y="311">villedepart</text>
+<text class="f-c" x="170.0" y="339">villearrive</text>
+<text class="f-c" x="170.0" y="367">heuredepart</text>
+<text class="f-c" x="170.0" y="395">heurearrive</text>
+<path class="f-line" d="M85,278.0 H6 V50.0 H6"/>
+<polygon class="f-head" points="17,50.0 6,44.0 6,56.0"/>
+<circle class="f-ink" cx="85" cy="278.0" r="3"/>
+<path class="f-line" d="M255,250.0 H334 V50.0 H334"/>
+<polygon class="f-head" points="323,50.0 334,44.0 334,56.0"/>
+<circle class="f-ink" cx="255" cy="250.0" r="3"/>
+</svg>
+</figure>
+
+<p class="caption">VOL sits in the middle: it holds both foreign keys. To go from a pilot to a plane, a query always passes through VOL, so three tables need two join conditions.</p>
+
+
 | idpilote | nom | ville |
 | --- | --- | --- |
 | 1 | Ben Ali | Tunis |

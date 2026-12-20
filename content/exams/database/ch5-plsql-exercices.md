@@ -215,6 +215,39 @@ Test data for the runs: four employees in Ventes, (1, Karim, 1200), (2, Sana, 18
          4 Nadia           2000
 ```
 
+**Why every second employee is skipped.** Follow the cursor row by row with the posted loop (two `FETCH` per turn):
+
+```steps
+step: Before the loop, the first `FETCH` reads Karim into `v_id` and `v_salaire`.
+
+| Ventes row | Read by | Raised? |
+| --- | --- | --- |
+| <mark>1 Karim 1200</mark> | first `FETCH` | |
+| 2 Sana 1800 | | |
+| 3 Ali 1400 | | |
+| 4 Nadia 2000 | | |
+
+step: Turn 1 raises Karim (1200 × 1.20 = 1440). Then the first `FETCH` reads Sana, and the second one reads Ali straight away. Sana's values are overwritten before anyone uses them.
+
+| Ventes row | Read by | Raised? |
+| --- | --- | --- |
+| 1 Karim 1200 | first `FETCH` | yes, 1440 |
+| 2 Sana 1800 | `FETCH` 1 of turn 1 | <mark>no, overwritten</mark> |
+| <mark>3 Ali 1400</mark> | `FETCH` 2 of turn 1 | |
+| 4 Nadia 2000 | | |
+
+step: Turn 2 raises Ali (1400 × 1.20 = 1680). The first `FETCH` reads Nadia, the second finds no row: `%NOTFOUND` is true and the loop stops. Nadia is never treated.
+
+| Ventes row | Read by | Raised? |
+| --- | --- | --- |
+| 1 Karim 1200 | first `FETCH` | yes, 1440 |
+| 2 Sana 1800 | `FETCH` 1 of turn 1 | no, overwritten |
+| 3 Ali 1400 | `FETCH` 2 of turn 1 | yes, 1680 |
+| 4 Nadia 2000 | `FETCH` 1 of turn 2 | <mark>no, loop ends</mark> |
+```
+
+The rule: one `FETCH` per turn of the loop, as the last instruction, right before the test that ends the loop.
+
 Below is the correction with both fixes: `--` before heading 7, and one `FETCH` per turn.
 
 **Step 1: the cursor and the variables.** A `BOOLEAN` flag controls the `WHILE` loop.

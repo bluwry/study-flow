@@ -86,6 +86,15 @@ REVOKE INSERT ON SYSTEM.avion FROM user1;
 Revoke succeeded.
 ```
 
+**Who holds what after question 9** (as SYSTEM gave it):
+
+| User | On AVION | On PILOTE | On VOL |
+| --- | --- | --- | --- |
+| user1 | every right except `INSERT` | `SELECT` | nothing |
+| user2 | nothing | nothing | nothing |
+
+Read each later question against this table. The right is in the cell: the command works. No right at all on the table (user2): ORA-00942. Some rights on the table, but not this one (user1 and `INSERT` on AVION): ORA-01031.
+
 **Question 10, as user1 again.**
 
 ```text
@@ -187,5 +196,47 @@ ORA-01031: insufficient privileges
 ```
 
 Justification: voir_base holds only `SELECT`. `DELETE` is in modif_supp_base, which was never given to user3. Trying `SET ROLE modif_supp_base IDENTIFIED BY pass2` as user3 gives `ORA-01924: role 'MODIF_SUPP_BASE' not granted or does not exist`.
+
+<figure class="fig">
+<svg viewBox="0 0 340 306" role="img" aria-label="voir_base reaches user3, modif_supp_base does not">
+<rect class="f-box" x="14" y="4" width="96" height="34" rx="6"/>
+<text class="f-c f-b" x="62" y="27">PILOTE</text>
+<path class="f-line" d="M62,38 V54"/>
+<rect class="f-box" x="122" y="4" width="96" height="34" rx="6"/>
+<text class="f-c f-b" x="170" y="27">AVION</text>
+<path class="f-line" d="M170,38 V54"/>
+<rect class="f-box" x="230" y="4" width="96" height="34" rx="6"/>
+<text class="f-c f-b" x="278" y="27">VOL</text>
+<path class="f-line" d="M278,38 V54"/>
+<path class="f-line" d="M62,54 H278"/>
+<path class="f-line" d="M89,54 V93"/>
+<polygon class="f-head" points="89,104 83,93 95,93"/>
+<path class="f-line" d="M250,54 V93"/>
+<polygon class="f-head" points="250,104 244,93 256,93"/>
+<text class="f-xs f-l" x="97" y="84">SELECT</text>
+<text class="f-xs f-l" x="258" y="78">UPDATE,</text>
+<text class="f-xs f-l" x="258" y="96">DELETE</text>
+<rect class="f-a" x="14" y="104" width="150" height="48" rx="10"/>
+<text class="f-c f-b" x="89.0" y="124">voir_base</text>
+<text class="f-xs" x="89.0" y="143">password pass1</text>
+<rect class="f-p" x="170" y="104" width="160" height="48" rx="10"/>
+<text class="f-c f-b" x="250.0" y="124">modif_supp_base</text>
+<text class="f-xs" x="250.0" y="143">password pass2</text>
+<path class="f-line" d="M89,152 V203"/>
+<polygon class="f-head" points="89,214 83,203 95,203"/>
+<text class="f-xs f-l" x="97" y="178">GRANT voir_base</text>
+<text class="f-xs f-l" x="97" y="196">TO user3</text>
+<rect class="f-box" x="14" y="214" width="150" height="48" rx="10"/>
+<text class="f-c f-b" x="89" y="234">user3</text>
+<text class="f-xs" x="89" y="253">after SET ROLE</text>
+<path class="f-line-r f-dash" d="M250,152 V238 H176"/>
+<polygon class="f-head-r" points="165,238 176,232 176,244"/>
+<text class="f-xs f-bad f-l" x="184" y="262">never granted</text>
+<text class="f-s" x="170" y="296">Q8 DELETE as user3: ORA-01031</text>
+</svg>
+</figure>
+
+<p class="caption">The rights go from the tables into the two roles, and only voir_base goes on to user3. modif_supp_base holds DELETE but never reaches user3, so question 8 is refused with ORA-01031: user3 sees PILOTE through voir_base, but lacks the right to delete.</p>
+
 
 </details>

@@ -140,6 +140,56 @@ GRANT ALL PRIVILEGES ON Etudiant TO admin WITH GRANT OPTION;
 
 In Oracle, revoking an object privilege that was given `WITH GRANT OPTION` also takes it back from everyone that user passed it on to.
 
+<figure class="fig">
+<svg viewBox="0 0 340 538" role="img" aria-label="Revoking from admin also removes what admin passed on">
+<rect class="f-a" x="90" y="4" width="160" height="46" rx="10"/>
+<text class="f-c f-b" x="170.0" y="24">owner</text>
+<text class="f-xs" x="170.0" y="42">owner of Etudiant</text>
+<path class="f-line" d="M170,50 L170,66 L84,66 L84,89"/>
+<polygon class="f-head" points="84,100 78,89 90,89"/>
+<path class="f-line" d="M170,66 L256,66 L256,89"/>
+<polygon class="f-head" points="256,100 250,89 262,89"/>
+<rect class="f-box" x="8" y="100" width="152" height="46" rx="10"/>
+<text class="f-c f-b" x="84.0" y="120">admin</text>
+<text class="f-xs" x="84.0" y="138">WITH GRANT OPTION</text>
+<rect class="f-box" x="186" y="100" width="140" height="46" rx="10"/>
+<text class="f-c f-b" x="256.0" y="120">profB</text>
+<text class="f-xs" x="256.0" y="138">from owner</text>
+<path class="f-line" d="M84,146 L84,177"/>
+<polygon class="f-head" points="84,188 78,177 90,177"/>
+<text class="f-xs f-l" x="94" y="172">passed on by admin</text>
+<rect class="f-box" x="8" y="188" width="152" height="46" rx="10"/>
+<text class="f-c f-b" x="84.0" y="208">profA</text>
+<text class="f-xs" x="84.0" y="226">from admin</text>
+<path class="f-tree" d="M10,250 H330"/>
+<rect class="f-y" x="20" y="262" width="300" height="28" rx="14"/>
+<text class="f-c f-s f-yt" x="170" y="281">REVOKE ... FROM admin</text>
+<rect class="f-a" x="90" y="304" width="160" height="46" rx="10"/>
+<text class="f-c f-b" x="170.0" y="324">owner</text>
+<text class="f-xs" x="170.0" y="342">owner of Etudiant</text>
+<path class="f-line-r f-dash" d="M170,350 L170,366 L84,366 L84,389"/>
+<polygon class="f-head-r" points="84,400 78,389 90,389"/>
+<path class="f-line" d="M170,366 L256,366 L256,389"/>
+<polygon class="f-head" points="256,400 250,389 262,389"/>
+<rect class="f-r" x="8" y="400" width="152" height="46" rx="10"/>
+<text class="f-c f-b" x="84.0" y="420">admin</text>
+<text class="f-xs" x="84.0" y="438">lost it</text>
+<rect class="f-g" x="186" y="400" width="140" height="46" rx="10"/>
+<text class="f-c f-b" x="256.0" y="420">profB</text>
+<text class="f-xs" x="256.0" y="438">keeps it</text>
+<path class="f-line-r f-dash" d="M84,446 L84,477"/>
+<polygon class="f-head-r" points="84,488 78,477 90,477"/>
+<text class="f-xs f-l" x="94" y="472">passed on by admin</text>
+<rect class="f-r" x="8" y="488" width="152" height="46" rx="10"/>
+<text class="f-c f-b" x="84.0" y="508">profA</text>
+<text class="f-xs" x="84.0" y="526">lost it too</text>
+</svg>
+</figure>
+
+<p class="caption">Top: admin got the right with the option and passed it to profA; profB got it straight from the owner. Bottom: after REVOKE ... FROM admin, admin and profA lose it, and profB keeps it.</p>
+
+Only the user who granted a right can revoke it. The owner cannot take profA's right back directly: Oracle answers `ORA-01927: cannot REVOKE privileges you did not grant`. Revoking from admin is the way, and it removes the whole branch.
+
 ### Roles: one bundle, many users
 
 With 30 users, granting the same five rights 30 times is long and easy to get wrong. A **role** is a named bundle of rights. You fill it once, then give it to each user in one line.
@@ -179,6 +229,48 @@ SELECT * FROM SYSTEM.avion;     -- works: voir_base gives SELECT
 **Step 2: what does the command need?** `DELETE FROM SYSTEM.pilote WHERE UPPER(nom) = 'MARTIN';` needs `DELETE` on `PILOTE`.
 
 **Step 3: compare.** `DELETE` is in `modif_supp_base`, and that role was never given to user3.
+
+<figure class="fig">
+<svg viewBox="0 0 340 306" role="img" aria-label="voir_base reaches user3, modif_supp_base does not">
+<rect class="f-box" x="14" y="4" width="96" height="34" rx="6"/>
+<text class="f-c f-b" x="62" y="27">PILOTE</text>
+<path class="f-line" d="M62,38 V54"/>
+<rect class="f-box" x="122" y="4" width="96" height="34" rx="6"/>
+<text class="f-c f-b" x="170" y="27">AVION</text>
+<path class="f-line" d="M170,38 V54"/>
+<rect class="f-box" x="230" y="4" width="96" height="34" rx="6"/>
+<text class="f-c f-b" x="278" y="27">VOL</text>
+<path class="f-line" d="M278,38 V54"/>
+<path class="f-line" d="M62,54 H278"/>
+<path class="f-line" d="M89,54 V93"/>
+<polygon class="f-head" points="89,104 83,93 95,93"/>
+<path class="f-line" d="M250,54 V93"/>
+<polygon class="f-head" points="250,104 244,93 256,93"/>
+<text class="f-xs f-l" x="97" y="84">SELECT</text>
+<text class="f-xs f-l" x="258" y="78">UPDATE,</text>
+<text class="f-xs f-l" x="258" y="96">DELETE</text>
+<rect class="f-a" x="14" y="104" width="150" height="48" rx="10"/>
+<text class="f-c f-b" x="89.0" y="124">voir_base</text>
+<text class="f-xs" x="89.0" y="143">password pass1</text>
+<rect class="f-p" x="170" y="104" width="160" height="48" rx="10"/>
+<text class="f-c f-b" x="250.0" y="124">modif_supp_base</text>
+<text class="f-xs" x="250.0" y="143">password pass2</text>
+<path class="f-line" d="M89,152 V203"/>
+<polygon class="f-head" points="89,214 83,203 95,203"/>
+<text class="f-xs f-l" x="97" y="178">GRANT voir_base</text>
+<text class="f-xs f-l" x="97" y="196">TO user3</text>
+<rect class="f-box" x="14" y="214" width="150" height="48" rx="10"/>
+<text class="f-c f-b" x="89" y="234">user3</text>
+<text class="f-xs" x="89" y="253">after SET ROLE</text>
+<path class="f-line-r f-dash" d="M250,152 V238 H176"/>
+<polygon class="f-head-r" points="165,238 176,232 176,244"/>
+<text class="f-xs f-bad f-l" x="184" y="262">never granted</text>
+<text class="f-s" x="170" y="296">Q8 DELETE as user3: ORA-01031</text>
+</svg>
+</figure>
+
+<p class="caption">The rights flow from the tables into the roles, then from voir_base to user3. modif_supp_base holds DELETE but never reaches user3.</p>
+
 
 **Step 4: which error?** user3 can see `PILOTE` (through `SELECT`), so it is not ORA-00942. It is **ORA-01031: insufficient privileges**.
 
@@ -291,6 +383,57 @@ Read it as: "take this right, on this table, from this user". Note the word **FR
 user1 had `ALL`. Now user1 has `SELECT`, `UPDATE` and `DELETE`, but no more `INSERT`.
 
 Only the one who gave the key can take it back. Here that is `SYSTEM`. So in TP 5, you connect as `SYSTEM` to run this `REVOKE`, then as user1 again for the next question.
+
+**A key that can be copied.** `GRANT ... WITH GRANT OPTION` gives the right and the permission to pass it on, as admin gets in the chapter 4 exercise. If the owner later takes the key back from admin, every copy admin made disappears too. The owner cannot take a copy back directly: only the user who gave it can.
+
+<figure class="fig">
+<svg viewBox="0 0 340 538" role="img" aria-label="Revoking from admin also removes what admin passed on">
+<rect class="f-a" x="90" y="4" width="160" height="46" rx="10"/>
+<text class="f-c f-b" x="170.0" y="24">owner</text>
+<text class="f-xs" x="170.0" y="42">owner of Etudiant</text>
+<path class="f-line" d="M170,50 L170,66 L84,66 L84,89"/>
+<polygon class="f-head" points="84,100 78,89 90,89"/>
+<path class="f-line" d="M170,66 L256,66 L256,89"/>
+<polygon class="f-head" points="256,100 250,89 262,89"/>
+<rect class="f-box" x="8" y="100" width="152" height="46" rx="10"/>
+<text class="f-c f-b" x="84.0" y="120">admin</text>
+<text class="f-xs" x="84.0" y="138">WITH GRANT OPTION</text>
+<rect class="f-box" x="186" y="100" width="140" height="46" rx="10"/>
+<text class="f-c f-b" x="256.0" y="120">profB</text>
+<text class="f-xs" x="256.0" y="138">from owner</text>
+<path class="f-line" d="M84,146 L84,177"/>
+<polygon class="f-head" points="84,188 78,177 90,177"/>
+<text class="f-xs f-l" x="94" y="172">passed on by admin</text>
+<rect class="f-box" x="8" y="188" width="152" height="46" rx="10"/>
+<text class="f-c f-b" x="84.0" y="208">profA</text>
+<text class="f-xs" x="84.0" y="226">from admin</text>
+<path class="f-tree" d="M10,250 H330"/>
+<rect class="f-y" x="20" y="262" width="300" height="28" rx="14"/>
+<text class="f-c f-s f-yt" x="170" y="281">REVOKE ... FROM admin</text>
+<rect class="f-a" x="90" y="304" width="160" height="46" rx="10"/>
+<text class="f-c f-b" x="170.0" y="324">owner</text>
+<text class="f-xs" x="170.0" y="342">owner of Etudiant</text>
+<path class="f-line-r f-dash" d="M170,350 L170,366 L84,366 L84,389"/>
+<polygon class="f-head-r" points="84,400 78,389 90,389"/>
+<path class="f-line" d="M170,366 L256,366 L256,389"/>
+<polygon class="f-head" points="256,400 250,389 262,389"/>
+<rect class="f-r" x="8" y="400" width="152" height="46" rx="10"/>
+<text class="f-c f-b" x="84.0" y="420">admin</text>
+<text class="f-xs" x="84.0" y="438">lost it</text>
+<rect class="f-g" x="186" y="400" width="140" height="46" rx="10"/>
+<text class="f-c f-b" x="256.0" y="420">profB</text>
+<text class="f-xs" x="256.0" y="438">keeps it</text>
+<path class="f-line-r f-dash" d="M84,446 L84,477"/>
+<polygon class="f-head-r" points="84,488 78,477 90,477"/>
+<text class="f-xs f-l" x="94" y="472">passed on by admin</text>
+<rect class="f-r" x="8" y="488" width="152" height="46" rx="10"/>
+<text class="f-c f-b" x="84.0" y="508">profA</text>
+<text class="f-xs" x="84.0" y="526">lost it too</text>
+</svg>
+</figure>
+
+<p class="caption">Top: admin passed the right on to profA; profB got it from the owner. Bottom: one REVOKE from admin also removes profA's copy. profB keeps it.</p>
+
 
 <details><summary>Try it: write the command that takes DELETE on SYSTEM.pilote back from user2.</summary>
 

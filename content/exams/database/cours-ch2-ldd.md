@@ -60,6 +60,34 @@ CREATE Table Pilote
  Constraint FK_Pil_Compa FOREIGN KEY (Compa) REFERENCES Compagnie (NComp));
 ```
 
+<figure class="fig">
+<svg viewBox="0 0 340 152" role="img" aria-label="Pilote points to Compagnie">
+<rect class="f-box" x="6" y="4" width="146" height="144" rx="6"/>
+<path class="f-tree" d="M6,36 H152"/>
+<text class="f-c f-b" x="79.0" y="25">Compagnie</text>
+<text class="f-c f-b" x="79.0" y="55">NComp</text>
+<path class="f-rule" d="M56.5,59 H101.5"/>
+<text class="f-c" x="79.0" y="83">NomComp</text>
+<text class="f-c" x="79.0" y="111">AdrComp</text>
+<text class="f-c" x="79.0" y="139">Ville</text>
+<rect class="f-box" x="188" y="4" width="146" height="144" rx="6"/>
+<path class="f-tree" d="M188,36 H334"/>
+<text class="f-c f-b" x="261.0" y="25">Pilote</text>
+<text class="f-c f-b" x="261.0" y="55">NPil</text>
+<path class="f-rule" d="M243.0,59 H279.0"/>
+<text class="f-c" x="261.0" y="83">Nom</text>
+<text class="f-c" x="261.0" y="111">NbHvol</text>
+<rect class="f-a" x="189" y="120" width="144" height="28" rx="0"/>
+<text class="f-c" x="261.0" y="139">Compa#</text>
+<path class="f-line" d="M188,134.0 H170 V50.0 H164"/>
+<polygon class="f-head" points="153,50.0 164,44.0 164,56.0"/>
+<circle class="f-ink" cx="188" cy="134.0" r="3"/>
+</svg>
+</figure>
+
+<p class="caption">#Compa in the statement becomes the column Compa of Pilote, and its arrow lands on NComp, the key of Compagnie. The arrow is why Compagnie is created first.</p>
+
+
 **Check the result.** Both tables are created. Then each rule refuses a bad row, and the error names the constraint, which is why naming them helps:
 
 ```sql
@@ -114,6 +142,34 @@ CREATE TABLE Professeur (
   CodeU      NUMBER(4)    REFERENCES Universite(CodeU)
 );
 ```
+
+<figure class="fig">
+<svg viewBox="0 0 340 152" role="img" aria-label="Professeur points to Universite">
+<rect class="f-box" x="6" y="4" width="146" height="144" rx="6"/>
+<path class="f-tree" d="M6,36 H152"/>
+<text class="f-c f-b" x="79.0" y="25">Universite</text>
+<text class="f-c f-b" x="79.0" y="55">CodeU</text>
+<path class="f-rule" d="M56.5,59 H101.5"/>
+<text class="f-c" x="79.0" y="83">NomU</text>
+<text class="f-c" x="79.0" y="111">AdresseU</text>
+<text class="f-c" x="79.0" y="139">VilleU</text>
+<rect class="f-box" x="188" y="4" width="146" height="144" rx="6"/>
+<path class="f-tree" d="M188,36 H334"/>
+<text class="f-c f-b" x="261.0" y="25">Professeur</text>
+<text class="f-c f-b" x="261.0" y="55">CodeP</text>
+<path class="f-rule" d="M238.5,59 H283.5"/>
+<text class="f-c" x="261.0" y="83">NomP</text>
+<text class="f-c" x="261.0" y="111">Specialite</text>
+<rect class="f-a" x="189" y="120" width="144" height="28" rx="0"/>
+<text class="f-c" x="261.0" y="139">CodeU#</text>
+<path class="f-line" d="M188,134.0 H170 V50.0 H164"/>
+<polygon class="f-head" points="153,50.0 164,44.0 164,56.0"/>
+<circle class="f-ink" cx="188" cy="134.0" r="3"/>
+</svg>
+</figure>
+
+<p class="caption">The same shape as Exercise 1: the foreign key CodeU of Professeur points to the key CodeU of Universite. Here both columns have the same name, which is allowed and common.</p>
+
 
 **Check the result.** Both tables are created. A professor of a university that does not exist is refused:
 
@@ -214,6 +270,30 @@ So give `clients` its key first, then the slides' two commands both run (`Table 
 ```sql
 ALTER TABLE clients ADD CONSTRAINT pk_clients PRIMARY KEY (id_client);
 ```
+
+<figure class="fig">
+<svg viewBox="0 0 340 124" role="img" aria-label="commandes points to clients">
+<rect class="f-box" x="6" y="4" width="146" height="116" rx="6"/>
+<path class="f-tree" d="M6,36 H152"/>
+<text class="f-c f-b" x="79.0" y="25">clients</text>
+<text class="f-c f-b" x="79.0" y="55">id_client</text>
+<path class="f-rule" d="M38.5,59 H119.5"/>
+<text class="f-c" x="79.0" y="83">nom</text>
+<text class="f-c" x="79.0" y="111">email</text>
+<rect class="f-box" x="188" y="4" width="146" height="88" rx="6"/>
+<path class="f-tree" d="M188,36 H334"/>
+<text class="f-c f-b" x="261.0" y="25">commandes</text>
+<text class="f-c" x="261.0" y="55">id_commande</text>
+<rect class="f-a" x="189" y="64" width="144" height="28" rx="0"/>
+<text class="f-c" x="261.0" y="83">id_client#</text>
+<path class="f-line" d="M188,78.0 H170 V50.0 H164"/>
+<polygon class="f-head" points="153,50.0 164,44.0 164,56.0"/>
+<circle class="f-ink" cx="188" cy="78.0" r="3"/>
+</svg>
+</figure>
+
+<p class="caption">An arrow needs a key to land on. Once id_client is the primary key of clients, fk_commandes_clients can point to it.</p>
+
 
 </details>
 

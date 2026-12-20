@@ -93,6 +93,46 @@ ALTER TABLE commandes ADD (statut VARCHAR2(20) DEFAULT 'EN ATTENTE');
 
 All five give `Table altered.`. The second line changes two columns in one `MODIFY`: put both inside the brackets, separated by a comma. After the rename, the column is called `nb_exemplaires`, so Step 3 must use that name.
 
+<figure class="fig">
+<svg viewBox="0 0 340 352" role="img" aria-label="COMMANDES points to LIVRES, which points to AUTEURS">
+<rect class="f-box" x="6" y="4" width="146" height="116" rx="6"/>
+<path class="f-tree" d="M6,36 H152"/>
+<text class="f-c f-b" x="79.0" y="25">AUTEURS</text>
+<text class="f-c f-b" x="79.0" y="55">id_auteur</text>
+<path class="f-rule" d="M38.5,59 H119.5"/>
+<text class="f-c" x="79.0" y="83">nom</text>
+<text class="f-c" x="79.0" y="111">email</text>
+<rect class="f-box" x="188" y="4" width="146" height="144" rx="6"/>
+<path class="f-tree" d="M188,36 H334"/>
+<text class="f-c f-b" x="261.0" y="25">LIVRES</text>
+<text class="f-c f-b" x="261.0" y="55">id_livre</text>
+<path class="f-rule" d="M225.0,59 H297.0"/>
+<text class="f-c" x="261.0" y="83">titre</text>
+<text class="f-c" x="261.0" y="111">prix</text>
+<rect class="f-a" x="189" y="120" width="144" height="28" rx="0"/>
+<text class="f-c" x="261.0" y="139">id_auteur#</text>
+<rect class="f-box" x="6" y="176" width="146" height="172" rx="6"/>
+<path class="f-tree" d="M6,208 H152"/>
+<text class="f-c f-b" x="79.0" y="197">COMMANDES</text>
+<text class="f-c f-b" x="79.0" y="227">id_commande</text>
+<path class="f-rule" d="M29.5,231 H128.5"/>
+<text class="f-c" x="79.0" y="255">date_commande</text>
+<rect class="f-a" x="7" y="264" width="144" height="28" rx="0"/>
+<text class="f-c" x="79.0" y="283">id_livre#</text>
+<text class="f-c" x="79.0" y="311">nb_exemplaires</text>
+<text class="f-c" x="79.0" y="339">statut</text>
+<path class="f-line" d="M188,134.0 H166 V50.0 H164"/>
+<polygon class="f-head" points="153,50.0 164,44.0 164,56.0"/>
+<circle class="f-ink" cx="188" cy="134.0" r="3"/>
+<path class="f-line" d="M152,278.0 H176 V50.0 H176"/>
+<polygon class="f-head" points="187,50.0 176,44.0 176,56.0"/>
+<circle class="f-ink" cx="152" cy="278.0" r="3"/>
+</svg>
+</figure>
+
+<p class="caption">The tables after Step 2, with the two foreign keys of Step 3 (fk_livres_auteurs and fk_cmd_livres). The arrows run from child to parent: create AUTEURS, then LIVRES, then COMMANDES, and drop them in the opposite order.</p>
+
+
 **Step 3: constraints (teacher's correction).**
 
 ```sql
