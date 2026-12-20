@@ -164,6 +164,8 @@ classDiagram
   Escale .. Aeroport
 ```
 
+<p class="caption">In UML the dashed line of an association class touches the middle of the association. Mermaid cannot draw that, so here it touches both classes. On paper, draw it from the middle of the line.</p>
+
 Points to mention:
 
 - The two airports of a flight are two associations with roles `depart` and `arrivee`, each with multiplicity 1.

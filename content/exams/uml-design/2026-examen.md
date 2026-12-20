@@ -180,6 +180,8 @@ classDiagram
   Affectation .. Projet
 ```
 
+<p class="caption">In UML the dashed line of an association class touches the middle of the association. Mermaid cannot draw that, so here it touches both classes. On paper, draw it from the middle of the line.</p>
+
 The binary version loses information: it no longer says which company assigned an employee to which project. The ternary version keeps it.
 
 **Q6 (a).** Object diagram: before 1922 Palestine includes Transjordan, so Palestine touches Syria, Iraq, Saudi Arabia and Egypt. Each border is an object (a link with its own identity).
@@ -206,6 +208,8 @@ classDiagram
   Pays "0..*" -- "0..*" Pays : voisin de
   Frontiere .. Pays
 ```
+
+<p class="caption">In UML the dashed line of an association class touches the middle of the association. Mermaid cannot draw that, so here it touches the class. On paper, draw it from the middle of the reflexive loop.</p>
 
 **Q7 (c).** `Amphibie` is both a marine and a land vehicle, so it uses multiple inheritance. The two subsets overlap, which we can note as `{overlapping}`.
 
@@ -242,6 +246,8 @@ classDiagram
   Emploi .. Personne
   Emploi .. Entreprise
 ```
+
+<p class="caption">In UML the dashed line of an association class touches the middle of the association. Mermaid cannot draw that, so here it touches both classes. On paper, draw it from the middle of the line.</p>
 
 The role names are `employé` on the person side and `employeur` on the company side.
 
