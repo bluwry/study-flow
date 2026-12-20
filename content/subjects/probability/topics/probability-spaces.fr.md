@@ -63,6 +63,21 @@ Elles viennent toutes des deux règles.
 
 La propriété 5 retire $A \cap B$ une fois, parce que $P(A) + P(B)$ le compte deux fois.
 
+<figure class="fig">
+<svg viewBox="0 0 340 190" role="img" aria-label="Deux cercles A et B qui se chevauchent dans Oméga ; la partie commune A inter B est surlignée">
+<rect class="f-box" x="10" y="10" width="320" height="170" rx="8"/>
+<circle class="f-a" cx="135" cy="95" r="65"/>
+<circle class="f-g" cx="205" cy="95" r="65"/>
+<path class="f-y" d="M170,40.3 A65,65 0 0,1 170,149.7 A65,65 0 0,1 170,40.3 Z"/>
+<circle class="f-ring" cx="135" cy="95" r="65"/><circle class="f-ring" cx="205" cy="95" r="65"/>
+<text class="f-m f-b" x="100" y="100">A</text><text class="f-m f-b" x="240" y="100">B</text>
+<text class="f-xs" x="170" y="100">A ∩ B</text>
+<text class="f-s f-l" x="20" y="32">Ω</text>
+</svg>
+</figure>
+
+<p class="caption">P(A) + P(B) couvre deux fois la partie jaune, donc la formule retire P(A ∩ B) une fois.</p>
+
 **Preuve de 2.** $A$ et $\bar{A}$ sont disjoints et $A \cup \bar{A} = \Omega$. Donc $P(A) + P(\bar{A}) = P(\Omega) = 1$.
 
 ### Résultats équiprobables
@@ -158,6 +173,22 @@ P(A \cup B) = P(A) + P(B) - P(A \cap B) = \frac{3}{6} + \frac{3}{6} - \frac{2}{6
 $$
 
 Vérifie avec la liste : $A \cup B = \{2, 4, 5, 6\}$, soit 4 résultats sur 6. Ça correspond.
+
+<figure class="fig">
+<svg viewBox="0 0 340 190" role="img" aria-label="Deux cercles A et B qui se chevauchent dans Oméga ; la partie commune A inter B est surlignée">
+<rect class="f-box" x="10" y="10" width="320" height="170" rx="8"/>
+<circle class="f-a" cx="135" cy="95" r="65"/>
+<circle class="f-g" cx="205" cy="95" r="65"/>
+<path class="f-y" d="M170,40.3 A65,65 0 0,1 170,149.7 A65,65 0 0,1 170,40.3 Z"/>
+<circle class="f-ring" cx="135" cy="95" r="65"/><circle class="f-ring" cx="205" cy="95" r="65"/>
+<text class="f-m f-b" x="105" y="80">A</text><text class="f-m f-b" x="235" y="80">B</text>
+<text class="f-m" x="125" y="125">2</text><text class="f-m" x="170" y="125">4  6</text><text class="f-m" x="215" y="125">5</text><text class="f-m" x="300" y="160">1  3</text>
+<text class="f-xs" x="170" y="80">A ∩ B</text>
+<text class="f-s f-l" x="20" y="32">Ω</text>
+</svg>
+</figure>
+
+<p class="caption">L’exemple du dé : A = pair, B = plus que 3. Les faces 4 et 6 sont dans les deux cercles, donc additionner P(A) et P(B) les compte deux fois. Les faces 1 et 3 ne sont dans aucun.</p>
 
 ### Erreurs des étudiants
 
