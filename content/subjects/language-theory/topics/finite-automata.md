@@ -719,6 +719,22 @@ A: A state the automaton can never leave: all its arrows loop back to it. A sink
    | 2 (final) | sink | 2 | ACCEPTE |
    | sink | sink | sink | ERREUR |
 
+   ```graph
+   Q0 as "0" at 0 0
+   Q1 as "1" at 1.8 0
+   Q2 as "2" at 3.6 0
+   S as "sink" at 1.8 1.6
+   start Q0
+   final Q2
+   Q0 -> Q1 a
+   Q1 -> Q1 a
+   Q1 -> Q2 b
+   Q2 -> Q2 b
+   Q0 -> S b
+   Q2 -> S a
+   S -> S a,b
+   ```
+
    </details>
 5. Build one DFA for $b^*a^*b + ab^*$, the union of the worked example.
    <details><summary>Solution</summary>

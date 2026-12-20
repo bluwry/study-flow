@@ -713,6 +713,22 @@ A: Un état dont l'automate ne peut plus sortir : toutes ses flèches reviennent
    | 2 (final) | poubelle | 2 | ACCEPTE |
    | poubelle | poubelle | poubelle | ERREUR |
 
+   ```graph
+   Q0 as "0" at 0 0
+   Q1 as "1" at 1.8 0
+   Q2 as "2" at 3.6 0
+   S as "poubelle" at 1.8 1.6
+   start Q0
+   final Q2
+   Q0 -> Q1 a
+   Q1 -> Q1 a
+   Q1 -> Q2 b
+   Q2 -> Q2 b
+   Q0 -> S b
+   Q2 -> S a
+   S -> S a,b
+   ```
+
    </details>
 5. Construis un seul AFD pour $b^*a^*b + ab^*$, l'union de l'exemple résolu.
    <details><summary>Solution</summary>
