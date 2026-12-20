@@ -900,7 +900,7 @@ A: Une décision après l'étape, avec la flèche `[erreurs]` qui remonte vers l
 Q: Quelles sont les deux façons de dessiner une itération dans le chapitre 5 ?
 A: Une flèche qui remonte à travers une décision (`[il reste des articles]` / `[plus d'article]`), ou deux barres épaisses autour des actions répétées avec `* pour chaque article`.
 
-Q: Lequel des diagrammes de ce chapitre est à l'examen ?
+Q: Lequel des deux diagrammes de cette leçon est à l'examen ?
 A: Le diagramme d'activités. Le diagramme d'états-transitions n'est pas dans la liste des chapitres d'examen du prof.
 
 ## Quiz

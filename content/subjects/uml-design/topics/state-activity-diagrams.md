@@ -908,7 +908,7 @@ A: A decision after the step, with the `[errors]` arrow going back up to the edi
 Q: Which two ways does chapter 5 give to draw an iteration?
 A: An arrow back up through a decision (`[items left]` / `[no more items]`), or two thick bars around the repeated actions with `* for each item`.
 
-Q: Which of the four diagram types of this chapter is on the exam?
+Q: Which of the two diagrams in this lesson is on the exam?
 A: The activity diagram. State diagrams are not in the teacher's list of exam chapters.
 
 ## Quiz
