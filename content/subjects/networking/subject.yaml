@@ -54,8 +54,8 @@ exam_scope:
     - "Entraîne-toi avec le TD 1, le TD 2, les exercices STP corrigés, le TD 3 et le DS de novembre."
     - "Exercices et QCM de révision postés le 16 décembre : exercices.pdf, qcm.pdf, l'examen CCNA 2 et l'examen des modules 1 à 4. Ils portent aussi sur le DHCP, l'adressage IPv4, le NAT, le DNS et les ACL."
     - "Pour le DS, le prof a dit : pas de questions de cours, et toutes les réponses et démarches doivent être justifiées."
-  note_en: "The lessons under Also useful come from last year's course, taught by another teacher. The revision exercises use them for addressing, NAT, DHCP and DNS. ACLs are not covered by any lesson yet."
-  note_fr: "Les leçons sous Utile aussi viennent du cours de l'an dernier, fait par un autre prof. Les exercices de révision s'en servent pour l'adressage, le NAT, le DHCP et le DNS. Aucune leçon ne couvre encore les ACL."
+  note_en: "The lessons under Also useful come from last year's course, taught by another teacher. The revision exercises use them for addressing, NAT, DHCP and DNS. ACLs, also in the revision exercises, are in the Routing, NAT, PAT and ACLs lesson."
+  note_fr: "Les leçons sous Utile aussi viennent du cours de l'an dernier, fait par un autre prof. Les exercices de révision s'en servent pour l'adressage, le NAT, le DHCP et le DNS. Les ACL, aussi dans les exercices de révision, sont dans la leçon Routage, NAT, PAT et ACL."
 exam_focus: [network-recap, switched-networks, stp, vlan-trunking, dhcp-config]
 not_on_exam: [rip]
 topics: [network-recap, switched-networks, stp, vlan-trunking, dhcp-config, lan-ethernet, arp, ipv4-subnetting, routing-nat, rip, transport-dhcp, dns-mail]
