@@ -150,6 +150,8 @@ sequenceDiagram
 ### Partie 3 : Diagramme d'état-transition (4 points)
 topics: [state-activity-diagrams]
 
+*State diagrams are not one of this year's exam chapters (teacher's list of 10 December). Practise this one after the rest.*
+
 Modélisez l'état d'une réservation de cours dans le système. Créez un diagramme d'état-transition décrivant les différents états d'une réservation (En attente, Confirmée, Suivie, Annulée, Terminée) et les transitions entre ces états.
 
 - La transition de l'état « En attente » à « Confirmée » se produit lorsque le responsable pédagogique valide la demande ou que le système confirme automatiquement (place disponible).

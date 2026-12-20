@@ -196,6 +196,8 @@ How to read the multiplicities:
 ### Partie 3 : Diagramme d'objets (4 points)
 topics: [object-diagram]
 
+*Object diagrams are not one of this year's exam chapters (teacher's list of 10 December). Practise this one after the rest.*
+
 Le collaborateur Mohamed Ben Said (identifiant : medsaid, email : mohamed.bensaid@entreprise.com, mot de passe : \*\*\*, fonction : Ingénieur, numéro de bureau : 101) travaille dans le service R&D (code : SRD, libellé : Recherche et Développement).
 
 Il a effectué une demande d'emprunt pour un ordinateur portable Dell XPS 13 (numéro de série : DELL-XPS-001, état : neuf), catégorie "Laptop" (ID : CAT1, désignation : Ordinateur portable).

@@ -52,6 +52,8 @@ couteau, boîte de thon, pain, olive, œuf :: knife, tuna can, bread, olive, egg
 ### Exercice 1 : Diagramme de classes et objets
 topics: [class-diagram]
 
+*Class diagrams are on this year's exam. Question 6 (a), the object diagram, is not (teacher's list of 10 December).*
+
 Donner un diagramme de classes pour chaque énoncé, en se limitant aux informations de l'énoncé : classes, associations, propriétés, multiplicité, opérations, contraintes. Le diagramme d'objets ou le schéma relationnel ne sont demandés que lorsque la question les nomme.
 
 **Question 1** : Un cercle a un centre, qui est un point, et un rayon. Un point est caractérisé par ses coordonnées. On construit un cercle à partir de son centre et de son rayon. Il est possible de calculer sa surface et son périmètre, ou encore de le translater. Pour translater un cercle, il faut translater son centre.
@@ -263,6 +265,8 @@ Constraint: `{unique (personne, entreprise)}`.
 
 ### Exercice 2 : Diagramme d'états-transitions
 topics: [state-activity-diagrams]
+
+*State diagrams are not one of this year's exam chapters (teacher's list of 10 December). Practise this one after the rest.*
 
 Représenter le diagramme d'états-transitions d'un objet personnel suivant les événements de gestion depuis le recrutement. Après le recrutement, une personne est en activité dès sa prise de fonction. Au cours de sa carrière, on retient seulement les événements congé de maladie et prise de congé annuel. En cas de maladie, elle est en situation d'arrêt de travail. En cas de congé, elle est en situation de congé. On retient quatre situations de fin de carrière : la démission, la retraite, le décès et l'incapacité de travail. La fin de carrière peut avoir lieu alors que la personne est active, en congé ou en arrêt.
 

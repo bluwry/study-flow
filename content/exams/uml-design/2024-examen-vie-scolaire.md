@@ -321,6 +321,8 @@ The statement's last sentence adds a case: if saving fails, an error message is 
 ### Exercice 5 : Diagramme d'état-transition
 topics: [state-activity-diagrams]
 
+*State diagrams are not one of this year's exam chapters (teacher's list of 10 December). Practise this one after the rest.*
+
 Modélisez le diagramme d'état-transition des états d'un rendez-vous (Créé, En attente, Validé, En cours, Terminé, Annulé).
 
 - De « Créé » à « En attente » : le parent choisit une date.

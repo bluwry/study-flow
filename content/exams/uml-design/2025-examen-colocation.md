@@ -302,6 +302,8 @@ This follows the teacher's correction. Two details from it are worth copying: th
 ### Exercice 5 : Diagramme d'état-transition
 topics: [state-activity-diagrams]
 
+*State diagrams are not one of this year's exam chapters (teacher's list of 10 December). Practise this one after the rest.*
+
 Modélisez le diagramme d'état-transition du cycle de vie d'un « Incident » (ex : fuite d'eau). États : Signalé, En cours d'analyse, Validé par Propriétaire, Travaux planifiés, Résolu, Rejeté.
 
 - L'incident est créé par un colocataire dans l'état Signalé.

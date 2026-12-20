@@ -7,7 +7,7 @@ year: 2025
 session: January
 duration_min: 90
 lang: fr
-source: ISIMM L2 Info, exam of 10/01/2025 (read from a scan, solutions written for this app)
+source: ISIMM L2 Info, exam of 10/01/2025 (read from a scan, solutions written for this app; exercise 4 follows the solution in the chapter 5 slides)
 ---
 
 ## Terms
@@ -84,6 +84,8 @@ Notes:
 
 ### Exercice 2 : Diagramme états/transitions
 topics: [state-activity-diagrams]
+
+*State diagrams are not one of this year's exam chapters (teacher's list of 10 December). Practise this one after the rest.*
 
 Considérons une classe **Partie** dont la responsabilité est de gérer le déroulement d'une partie de jeu d'échecs. Cette classe peut être dans deux états : le tour des blancs, le tour des noirs. Les événements à prendre en considération sont :
 
@@ -179,30 +181,45 @@ Pour créer une fiche de réparation, le chef d'atelier saisit les critères de 
 
 <details><summary>Solution</summary>
 
-*No teacher's correction was found for this exercise, so this answer follows only what the course slides teach.*
+*This exact exercise is solved in the chapter 5 slides ("Créer une fiche de réparation", solution possible). The answer below follows that solution.*
 
-Follow the text from top to bottom. Each "if" becomes a decision diamond. "In all cases" means the branches meet again before the next step.
+The slide uses two swimlanes: the **chef d'atelier**, who enters and selects, and the **logiciel**, which lists, shows and saves. Follow the text from top to bottom. Each "si" becomes a decision with a guard on each way out. "Dans tous les cas" means the branches meet again before "Saisir dates de réception et restitution".
 
 ```mermaid
 flowchart TD
-  S((Début)) --> A[Saisir les critères de recherche]
-  A --> B[Afficher la liste des voitures]
-  B --> D1{La voiture existe ?}
-  D1 -- oui --> C[Sélectionner la voiture]
-  C --> E[Afficher les informations du véhicule]
-  E --> D2{Sous garantie ?}
-  D2 -- oui --> F[Saisir la date de demande de réparation]
-  D2 -- non --> G[Saisir les dates de réception et de restitution]
-  F --> G
-  D1 -- non --> H[Saisir les informations du nouveau véhicule]
-  H --> G
-  G --> D3{Dommage payé par l'assurance ?}
-  D3 -- oui --> I[Afficher la liste des assurances]
-  I --> J[Sélectionner l'assurance]
-  J --> K[Enregistrer la fiche de réparation]
+  subgraph CA["Chef d'atelier"]
+    S((début)) --> A[Saisir critères de recherche]
+    D1{Voiture existe ?}
+    C[Sélectionner la voiture]
+    N[Saisir une nouvelle voiture]
+    D2{Garantie ?}
+    G[Saisir date demande]
+    R[Saisir dates de réception et restitution]
+    D3{Paiement par assurance ?}
+    J[Sélectionner une assurance]
+  end
+  subgraph LO["Logiciel"]
+    B[Fournir la liste des voitures]
+    E[Fournir informations sur la voiture]
+    I[Fournir la liste des assurances]
+    K[Enregistrer la fiche]
+    K --> Z((fin))
+  end
+  A --> B --> D1
+  D1 -- oui --> C --> E --> D2
+  D1 -- non --> N --> R
+  D2 -- oui --> G --> R
+  D2 -- non --> R
+  R --> D3
+  D3 -- oui --> I --> J --> K
   D3 -- non --> K
-  K --> Z((Fin))
 ```
+
+<p class="caption">Each action sits in the lane of who does it. Three arrows enter "Saisir dates de réception et restitution": that is the "dans tous les cas".</p>
+
+- The slide lets the three branches enter the action directly. A merge diamond just before it is the stricter UML form, and is accepted too.
+- The `[non]` branch of "Garantie ?" has no action: it goes straight to the dates.
+- Only the decisions carry guards (`[oui]`, `[non]`). Plain arrows between actions need none.
 
 </details>
 

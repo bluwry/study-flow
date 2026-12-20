@@ -120,6 +120,8 @@ The correction file holds two versions of this diagram. This is the second one. 
 ### Partie 2 : Diagramme de classes et diagramme d'objets (12 points)
 topics: [class-diagram, object-diagram]
 
+*The class diagram here is on this year's exam; the object diagram question is not (teacher's list of 10 December).*
+
 Chaque utilisateur de l'application, qui peut être un Responsable RH et un Employé, est caractérisé par des attributs communs tels qu'une matricule, un nom, une date d'embauche, un numéro de téléphone, un solde de congé et un salaire. Pour le Responsable RH, il est caractérisé par un email professionnel et pour l'Employé, il est caractérisé par un poste et un type de contrat (CDI, CDD, stage, ...).
 
 Chaque Employé est associé à un Département, qui est caractérisé par un identifiant de département et un nom (IT, Finance, Recherche, …). Un Département peut contenir plusieurs Employés. Chaque Employé peut être affecté à un ou plusieurs Projets, sachant que chaque Projet est caractérisé par un identifiant du projet et un nom du projet.

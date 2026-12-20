@@ -87,6 +87,8 @@ What the correction leaves out:
 ### Partie 2 : Diagramme de classes et diagramme d'objets (8 points : 4+4)
 topics: [class-diagram, object-diagram]
 
+*The class diagram here is on this year's exam; the object diagram question is not (teacher's list of 10 December).*
+
 Chaque utilisateur de l'application, qui peut être un Comptable, un Administrateur et un Employé, est caractérisé par des attributs communs tels qu'un identificateur, un nom, un prénom, un CIN, un numéro de téléphone. Pour le comptable, il est caractérisé par un email professionnel et pour l'Employé, il est caractérisé par une heure d'entrée, une heure de sortie, son avance, ses crédits, ses primes. Chaque Employé est associé à un Département, qui est caractérisé par un identifiant de département et un nom (IT, Finance, Recherche, …). Un Département peut contenir plusieurs Employés.
 
 Le comptable et l'administrateur peuvent calculer plusieurs salaires, et chaque salaire est défini par un identifiant, une date de début et une date de fin et une valeur Brute. Chaque utilisateur reçoit un seul salaire. L'administrateur gère les employés. Le comptable saisit les données de chaque employé (heure d'entrée, heure de sortie, son avance, ses crédits, ses primes).
