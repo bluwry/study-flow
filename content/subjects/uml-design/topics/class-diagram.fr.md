@@ -165,20 +165,29 @@ Une classe-association n'autorise qu'**un seul lien par couple** d'objets. Une p
 
 Quand le même couple peut être relié plusieurs fois, utilise une **classe ordinaire** avec deux associations. Un client peut louer la même voiture plusieurs fois, donc `Location` est une classe normale reliée à `Client` et à `Voiture`.
 
-```mermaid
-classDiagram
-  class Emploi {
-    poste
-    salaire
-    dateDebut
-    dateFin
-  }
-  Personne "0..*" -- "0..*" Entreprise : employe / employeur
-  Emploi .. Personne
-  Emploi .. Entreprise
-```
+<figure class="fig">
+<svg viewBox="0 0 340 228" role="img" aria-label="Classe-association Emploi sur le lien entre Personne et Entreprise">
+<rect class="f-box" x="6" y="20" width="112" height="52" rx="3"/>
+<text class="f-m f-b" x="62" y="41">Personne</text>
+<path class="f-rule" d="M6,50 H118"/>
+<rect class="f-box" x="222" y="20" width="112" height="52" rx="3"/>
+<text class="f-m f-b" x="278" y="41">Entreprise</text>
+<path class="f-rule" d="M222,50 H334"/>
+<path class="f-line" d="M118,46 H222"/>
+<text class="f-c f-l" x="122" y="64">0..*</text>
+<text class="f-c f-e" x="218" y="64">0..*</text>
+<path class="f-line f-dash" d="M170,46 V112"/>
+<rect class="f-box" x="100" y="112" width="140" height="112" rx="3"/>
+<text class="f-m f-b" x="170" y="133">Emploi</text>
+<path class="f-rule" d="M100,142 H240"/>
+<text class="f-s f-l" x="110" y="162">poste</text>
+<text class="f-s f-l" x="110" y="180">salaire</text>
+<text class="f-s f-l" x="110" y="198">dateDebut</text>
+<text class="f-s f-l" x="110" y="216">dateFin</text>
+</svg>
+</figure>
 
-<p class="caption">En UML, le trait pointillé d'une classe-association touche le milieu de l'association. Mermaid ne sait pas le dessiner, donc ici il touche les deux classes.</p>
+<p class="caption">Le trait pointillé part du milieu du trait d'association. Il y a un Emploi pour chaque lien (personne, entreprise).</p>
 
 On te demande le même modèle « sans classe-association » ? Fais de `Emploi` une classe ordinaire avec `Personne "1" -- "0..*" Emploi` et `Entreprise "1" -- "0..*" Emploi`. Ajoute ensuite la contrainte `{unique (personne, entreprise)}` pour garder un emploi par couple.
 
@@ -376,15 +385,24 @@ Certaines données n'appartiennent à aucune des deux classes seule. La note d'u
 
 La note appartient au couple. On dessine une **classe-association** : une classe reliée à l'association par un trait pointillé.
 
-```mermaid
-classDiagram
-  class Note {
-    valeur
-  }
-  Etudiant "0..*" -- "1..*" Matiere : suit
-  Note .. Etudiant
-  Note .. Matiere
-```
+<figure class="fig">
+<svg viewBox="0 0 340 174" role="img" aria-label="Classe-association Note sur le lien entre Etudiant et Matiere">
+<rect class="f-box" x="6" y="20" width="112" height="52" rx="3"/>
+<text class="f-m f-b" x="62" y="41">Etudiant</text>
+<path class="f-rule" d="M6,50 H118"/>
+<rect class="f-box" x="222" y="20" width="112" height="52" rx="3"/>
+<text class="f-m f-b" x="278" y="41">Matiere</text>
+<path class="f-rule" d="M222,50 H334"/>
+<path class="f-line" d="M118,46 H222"/>
+<text class="f-c f-l" x="122" y="64">0..*</text>
+<text class="f-c f-e" x="218" y="64">1..*</text>
+<path class="f-line f-dash" d="M170,46 V112"/>
+<rect class="f-box" x="100" y="112" width="140" height="58" rx="3"/>
+<text class="f-m f-b" x="170" y="133">Note</text>
+<path class="f-rule" d="M100,142 H240"/>
+<text class="f-s f-l" x="110" y="162">valeur</text>
+</svg>
+</figure>
 
 Ligne par ligne : les étudiants suivent des matières, plusieurs à plusieurs. `Note` est accrochée à ce lien et garde la valeur. Il y a une note par couple (étudiant, matière).
 
