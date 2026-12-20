@@ -190,7 +190,7 @@ good N3 N4
 done N1 N2
 seen N0
 ```
-<p class="caption">Each colour is one class: $P = \{0\}$, $Q = \{1, 2\}$ and $F = \{3, 4\}$. State 5 never counts.</p>
+<p class="caption">Each colour is one class: P = {0}, Q = {1, 2} and F = {3, 4}. State 5 never counts.</p>
 
 | State | a | b |
 | --- | --- | --- |
@@ -212,7 +212,7 @@ Q -> F b
 F -> Q a
 F -> F b
 ```
-<p class="caption">The minimal DFA. $P$ means "nothing read yet". $F$ means "at least 2 letters, and the last one is $b$". $Q$ holds every other non-empty word.</p>
+<p class="caption">The minimal DFA. P means "nothing read yet". F means "at least 2 letters, and the last one is b". Q holds every other non-empty word.</p>
 
 <details><summary>Check yourself: why can't P and Q be merged, even though neither is final?</summary>
 

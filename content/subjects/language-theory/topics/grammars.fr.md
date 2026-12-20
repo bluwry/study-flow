@@ -153,7 +153,7 @@ I4 - Z2
 I5 - B1
 good A1 M1 P1 A2 PL B1 Z2 Z1 P2
 ```
-<p class="caption">Les feuilles, en vert, se lisent $a * ( a + b 0 0 )$ de gauche à droite. La chaîne $I \to I0 \to I00 \to b00$ construit le nom $b00$.</p>
+<p class="caption">Les feuilles, en vert, se lisent a * ( a + b 0 0 ) de gauche à droite. La chaîne I → I0 → I00 → b00 construit le nom b00.</p>
 
 Le cours donne cette dérivation pour l'arbre :
 
@@ -212,7 +212,7 @@ I3 - Z1
 I4 - A2
 good A1 M1 P1 B1 PL A2 Z1 P2
 ```
-<p class="caption">L'unique arbre de $a*(b+a0)$. Les deux dérivations ci-dessus le construisent ; seul l'ordre des étapes change. La chaîne $I \to I0 \to a0$ construit le nom $a0$.</p>
+<p class="caption">L'unique arbre de a*(b+a0). Les deux dérivations ci-dessus le construisent ; seul l'ordre des étapes change. La chaîne I → I0 → a0 construit le nom a0.</p>
 
 <details><summary>Vérifie : dans la dérivation à droite ci-dessus, pourquoi E*E devient E*(E) et pas I*E ?</summary>
 
@@ -259,7 +259,7 @@ dim N1 N2 N3
 note R1 arbre 1
 note R2 arbre 2
 ```
-<p class="caption">Deux arbres différents pour le même mot $ab$, donc la grammaire est ambiguë. Les feuilles $\varepsilon$ n'ajoutent rien au mot.</p>
+<p class="caption">Deux arbres différents pour le même mot ab, donc la grammaire est ambiguë. Les feuilles ε n'ajoutent rien au mot.</p>
 
 Un seul mot avec deux arbres suffit. Pour prouver qu'une grammaire est ambiguë, donne le mot et dessine les deux arbres, ou écris les deux dérivations à gauche.
 
@@ -382,7 +382,7 @@ S1 - B2
 S2 - C1
 good A1 B1 C1 B2 A2
 ```
-<p class="caption">L'arbre de $abcba$. Chaque niveau ajoute la même lettre des deux côtés, et le $c$ est seul au milieu.</p>
+<p class="caption">L'arbre de abcba. Chaque niveau ajoute la même lettre des deux côtés, et le c est seul au milieu.</p>
 
 **Étape 2 : $acb$.** Chaque règle met la même lettre aux deux bouts, ou bien c'est le seul $c$. Donc tout mot de plus d'une lettre commence et finit par la même lettre. Le mot $acb$ commence par $a$ et finit par $b$, donc $acb \notin L(G)$.
 
@@ -636,7 +636,7 @@ step: Le dernier $S$ reçoit un seul fils, $\varepsilon$. Les feuilles se lisent
 plain A2 S2 B2
 focus N1
 ```
-<p class="caption">L'arbre de $aabb$, construit une règle à la fois. Les feuilles vertes écrivent le mot.</p>
+<p class="caption">L'arbre de aabb, construit une règle à la fois. Les feuilles vertes écrivent le mot.</p>
 
 <details><summary>Essaie : dans un arbre de dérivation, quels symboles peuvent être des feuilles, et lesquels sont à l'intérieur ?</summary>
 
@@ -700,7 +700,7 @@ dim N1 N2 N3
 note R1 arbre 1
 note R2 arbre 2
 ```
-<p class="caption">Même mot $ab$, deux arbres différents : la grammaire est ambiguë.</p>
+<p class="caption">Même mot ab, deux arbres différents : la grammaire est ambiguë.</p>
 
 Une dérivation à gauche et une dérivation à droite du même arbre ne sont **pas** deux arbres. Pour prouver l'ambiguïté, il faut que les arbres eux-mêmes diffèrent, ou deux dérivations à gauche différentes.
 
@@ -807,7 +807,7 @@ S5 - N2
 good A1 A2 B2 B1 A3 B3
 dim N1 N2
 ```
-<p class="caption">L'arbre de $aabbab$. Les feuilles vertes, lues de gauche à droite, écrivent $a\,a\,b\,b\,a\,b$.</p>
+<p class="caption">L'arbre de aabbab. Les feuilles vertes, lues de gauche à droite, écrivent a a b b a b.</p>
 
 **4. Trois mots.** Regarde ce que les règles conservent : $a$ et $b$ sont toujours ajoutés ensemble, le $a$ à gauche. Donc chaque mot a autant de $a$ que de $b$, et aucun **préfixe** (début du mot) n'a plus de $b$ que de $a$. Pense aux parenthèses : $a$ ouvre, $b$ ferme.
 
@@ -1021,7 +1021,7 @@ A: Oui. $S \to SS \mid a$ est de type 2 et engendre $a^+$, qui est régulier. (L
    B2 - C1
    good A1 A2 B3 B4 C1 C2
    ```
-   <p class="caption">L'arbre de $aabbcc$ avec $G_1$. $S$ accroche les $a$ à gauche ; $B$ emboîte les paires $b \dots c$.</p>
+   <p class="caption">L'arbre de aabbcc avec G₁. S accroche les a à gauche ; B emboîte les paires b … c.</p>
 
    Les deux grammaires sont de type 2 : un seul non-terminal à gauche, et $B$ au milieu de $bBc$.
 

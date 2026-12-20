@@ -271,7 +271,7 @@ step: $babb$ goes one step further, into the sink $p_4$. **Rejected**: nothing m
 done P3-P4
 bad P4
 ```
-<p class="caption">$L_1 = b^*a^*b$. Two final states: $p_1$ for the word $b$ alone, $p_3$ for a last $b$ after the $a$ block. $p_4$ is the sink.</p>
+<p class="caption">L₁ = b*a*b. Two final states: p₁ for the word b alone, p₃ for a last b after the a block. p₄ is the sink.</p>
 
 ```graph
 Q0 as "q0" at 0 0
@@ -285,7 +285,7 @@ Q0 -> S b
 Q1 -> S a
 S -> S a,b
 ```
-<p class="caption">$L_2 = ab^*$. The first letter must be $a$; after it, only $b$ may come.</p>
+<p class="caption">L₂ = ab*. The first letter must be a; after it, only b may come.</p>
 
 **Step 3: the union.** $L_3$ is the set of words $b^n a^m b$, together with the words $ab^n$. As an expression: $b^*a^*b + ab^*$. The word $ab$ is in both languages. $L_3$ is regular, because the union of two regular languages is regular.
 
@@ -398,7 +398,7 @@ AL -> DE a
 GA -> DE a
 DE -> DE a,b
 ```
-<p class="caption">The table drawn as a diagram: one arrow per cell. Every move that breaks the pattern ends in $\delta$, which never leaves.</p>
+<p class="caption">The table drawn as a diagram: one arrow per cell. Every move that breaks the pattern ends in δ, which never leaves.</p>
 
 <details><summary>Try it: using the table, where does ab end?</summary>
 
@@ -685,7 +685,7 @@ A: A state the automaton can never leave: all its arrows loop back to it. A sink
    O -> E b
    O -> O a
    ```
-   <p class="caption">E means "even number of b so far", O "odd". E is the start and the only final state, so $\varepsilon$ is accepted.</p>
+   <p class="caption">E means "even number of b so far", O "odd". E is the start and the only final state, so ε is accepted.</p>
 
    </details>
 
@@ -775,7 +775,7 @@ A: A state the automaton can never leave: all its arrows loop back to it. A sink
    P2 -> P2 a
    P2 -> P3 b
    ```
-   <p class="caption">The union DFA. Every missing arrow goes to the sink $\emptyset$, left out to keep the drawing light. Only $\{s\}$ and $\{p_2\}$ are not final.</p>
+   <p class="caption">The union DFA. Every missing arrow goes to the sink ∅, left out to keep the drawing light. Only {s} and {p₂ are not final.</p>
 
    </details>
 6. (Chapter 3 slides, example.) The DFA $M$ below reads numbers. Its alphabet is $\{0, 1, \dots, 9, .\}$, and the label C stands for any digit. Its final states are 1 and 3. Run $M$ on $123.45$ and on $88.0.$, and say which word it accepts. Then describe its language in words.

@@ -53,7 +53,7 @@ s5 -> s5 b
 s6 -> s6 a
 s6 -> s2 a
 ```
-<p class="caption">From $s_0$, the letter $a$ has two arrows, and $s_1$ has none at all. Both are allowed in an NFA.</p>
+<p class="caption">From s₀, the letter a has two arrows, and s₁ has none at all. Both are allowed in an NFA.</p>
 
 The first drawing of the chapter has no arrow from $s_6$ to $s_2$. The acceptance example uses $M$, with that arrow, so this lesson uses $M$ everywhere.
 
@@ -159,7 +159,7 @@ S2 -> S3 b
 S3 -> S3 c
 S3 -> S4 c
 ```
-<p class="caption">The course NFA. $S_1$ has two $a$ arrows, $S_2$ two $b$ arrows, $S_3$ two $c$ arrows.</p>
+<p class="caption">The course NFA. S₁ has two a arrows, S₂ two b arrows, S₃ two c arrows.</p>
 
 The definition allows one initial state, but this example has two. The method does not change: the DFA starts from the set of all initial states.
 
@@ -217,7 +217,7 @@ B -> D c
 C -> D c
 D -> D c
 ```
-<p class="caption">The DFA. Every missing arrow goes to the sink $\emptyset$, left out to keep the drawing light.</p>
+<p class="caption">The DFA. Every missing arrow goes to the sink ∅, left out to keep the drawing light.</p>
 
 **Check the result.** Test $aac$ on both machines. In the NFA, $S_1 \xrightarrow{a} S_1 \xrightarrow{a} S_3 \xrightarrow{c} S_4$ is an accepting path. In the DFA, $A \xrightarrow{a} B \xrightarrow{a} B \xrightarrow{c} D$, final. Both accept. The word $ab$ goes $A \to B \to \emptyset$, rejected in both.
 
@@ -285,7 +285,7 @@ s5 -> s5 b
 s6 -> s6 a
 s6 -> s2 a
 ```
-<p class="caption">The automaton $M$ of the course. Final states have a double circle: $s_1$, $s_4$ and $s_6$.</p>
+<p class="caption">The automaton M of the course. Final states have a double circle: s₁, s₄ and s₆.</p>
 
 The course writes each arrow as a **triplet** $(s, a, t)$: "from $s$, reading $a$, you can go to $t$". The set of all triplets is called $\rho$. So $(s_0, a, s_1)$ and $(s_0, a, s_2)$ are both in $\rho$.
 
@@ -447,7 +447,7 @@ q0 -> q0 a,b
 q0 -> q1 a
 q1 -> q2 b
 ```
-<p class="caption">The NFA of the exercise. From $q_0$, the letter $a$ has two arrows.</p>
+<p class="caption">The NFA of the exercise. From q₀, the letter a has two arrows.</p>
 
 **1. Not deterministic.** From $q_0$, $a$ leads to $q_0$ and to $q_1$: it is ambiguous. Also, $q_1$ has no $a$ arrow and $q_2$ has no arrow at all: it is not complete. One reason is enough, but give both.
 
@@ -676,7 +676,7 @@ A: $\{q_0\}$: $a \to \{q_0,q_1\}$, $b \to \{q_0\}$. $\{q_0,q_1\}$: $a \to$ itsel
    D -> C 0
    D -> D 1
    ```
-   <p class="caption">The DFA remembers the last two letters: $C$ means "the second last letter was 1, the last was 0", $D$ "the last two were 1".</p>
+   <p class="caption">The DFA remembers the last two letters: C means "the second last letter was 1, the last was 0", D "the last two were 1".</p>
 
    </details>
 4. An NFA over $\{a, b\}$ has $1$ initial, $3$ final, and the arrows $1 \xrightarrow{a} 2$, $1 \xrightarrow{a} 3$, $2 \xrightarrow{b} 1$. Determinise it, with the sink.

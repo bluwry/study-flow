@@ -265,7 +265,7 @@ step: $babb$ va un pas plus loin, dans la poubelle $p_4$. **Refusé** : rien ne 
 done P3-P4
 bad P4
 ```
-<p class="caption">$L_1 = b^*a^*b$. Deux états finaux : $p_1$ pour le mot $b$ seul, $p_3$ pour un dernier $b$ après le bloc de $a$. $p_4$ est la poubelle.</p>
+<p class="caption">L₁ = b*a*b. Deux états finaux : p₁ pour le mot b seul, p₃ pour un dernier b après le bloc de a. p₄ est la poubelle.</p>
 
 ```graph
 Q0 as "q0" at 0 0
@@ -279,7 +279,7 @@ Q0 -> S b
 Q1 -> S a
 S -> S a,b
 ```
-<p class="caption">$L_2 = ab^*$. La première lettre doit être $a$ ; après elle, seuls des $b$ peuvent venir.</p>
+<p class="caption">L₂ = ab*. La première lettre doit être a ; après elle, seuls des b peuvent venir.</p>
 
 **Étape 3 : l'union.** $L_3$ est l'ensemble des mots $b^n a^m b$, avec les mots $ab^n$. En expression : $b^*a^*b + ab^*$. Le mot $ab$ est dans les deux langages. $L_3$ est régulier, car l'union de deux langages réguliers est régulière.
 
@@ -392,7 +392,7 @@ AL -> DE a
 GA -> DE a
 DE -> DE a,b
 ```
-<p class="caption">La table dessinée en diagramme : une flèche par case. Chaque mouvement qui casse le modèle finit en $\delta$, qui ne se quitte jamais.</p>
+<p class="caption">La table dessinée en diagramme : une flèche par case. Chaque mouvement qui casse le modèle finit en δ, qui ne se quitte jamais.</p>
 
 <details><summary>Essaie : avec la table, où finit ab ?</summary>
 
@@ -679,7 +679,7 @@ A: Un état dont l'automate ne peut plus sortir : toutes ses flèches reviennent
    O -> E b
    O -> O a
    ```
-   <p class="caption">E veut dire « nombre pair de b jusqu'ici », O « impair ». E est le départ et le seul état final, donc $\varepsilon$ est accepté.</p>
+   <p class="caption">E veut dire « nombre pair de b jusqu'ici », O « impair ». E est le départ et le seul état final, donc ε est accepté.</p>
 
    </details>
 
@@ -769,7 +769,7 @@ A: Un état dont l'automate ne peut plus sortir : toutes ses flèches reviennent
    P2 -> P2 a
    P2 -> P3 b
    ```
-   <p class="caption">L'AFD de l'union. Chaque flèche manquante va vers la poubelle $\emptyset$, omise pour alléger le dessin. Seuls $\{s\}$ et $\{p_2\}$ ne sont pas finaux.</p>
+   <p class="caption">L'AFD de l'union. Chaque flèche manquante va vers la poubelle ∅, omise pour alléger le dessin. Seuls {s} et {p₂ ne sont pas finaux.</p>
 
    </details>
 6. (Diapos du chapitre 3, exemple.) L'AFD $M$ ci-dessous lit des nombres. Son alphabet est $\{0, 1, \dots, 9, .\}$, et l'étiquette C remplace n'importe quel chiffre. Ses états finaux sont 1 et 3. Fais tourner $M$ sur $123.45$ et sur $88.0.$, et dis quel mot il accepte. Puis décris son langage avec des mots.

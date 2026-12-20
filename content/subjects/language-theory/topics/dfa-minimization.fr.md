@@ -184,7 +184,7 @@ good N3 N4
 done N1 N2
 seen N0
 ```
-<p class="caption">Chaque couleur est une classe : $P = \{0\}$, $Q = \{1, 2\}$ et $F = \{3, 4\}$. L'état 5 ne compte jamais.</p>
+<p class="caption">Chaque couleur est une classe : P = {0}, Q = {1, 2} et F = {3, 4}. L'état 5 ne compte jamais.</p>
 
 | État | a | b |
 | --- | --- | --- |
@@ -206,7 +206,7 @@ Q -> F b
 F -> Q a
 F -> F b
 ```
-<p class="caption">L'AFD minimal. $P$ veut dire « rien lu ». $F$ veut dire « au moins 2 lettres, et la dernière est $b$ ». $Q$ regroupe tous les autres mots non vides.</p>
+<p class="caption">L'AFD minimal. P veut dire « rien lu ». F veut dire « au moins 2 lettres, et la dernière est b ». Q regroupe tous les autres mots non vides.</p>
 
 <details><summary>Vérifie-toi : pourquoi ne peut-on pas fusionner P et Q, alors qu'aucun n'est final ?</summary>
 

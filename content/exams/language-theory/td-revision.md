@@ -157,7 +157,7 @@ Details for each grammar:
   good A1 B1 A2 B2
   dim N1 N2 N3
   ```
-  <p class="caption">The tree of abab in $G_4$: each $aSbS$ is one pair of brackets $a \dots b$, followed by what comes after it.</p>
+  <p class="caption">The tree of abab in G₄: each aSbS is one pair of brackets a … b, followed by what comes after it.</p>
 
   Every word has as many a as b, and no prefix has more b than a. So $abba$ is refused: its prefix $abb$ has more b than a.
 - $G_5$ as printed: every left side is one non-terminal, and $S \to aRbc$ is not regular, so type 2. $R \to aRTb$ repeats, then $R \to aTb$ stops, so $R \Rightarrow^* a^n (Tb)^n$ with $n \ge 1$. $T \to bT \mid cc$ gives $T \Rightarrow^* b^j cc$. So

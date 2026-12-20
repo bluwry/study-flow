@@ -47,7 +47,7 @@ s5 -> s5 b
 s6 -> s6 a
 s6 -> s2 a
 ```
-<p class="caption">Depuis $s_0$, la lettre $a$ a deux flèches, et $s_1$ n'en a aucune. Les deux sont permis dans un AFN.</p>
+<p class="caption">Depuis s₀, la lettre a a deux flèches, et s₁ n'en a aucune. Les deux sont permis dans un AFN.</p>
 
 Le premier dessin du chapitre n'a pas de flèche de $s_6$ vers $s_2$. L'exemple d'acceptation utilise $M$, avec cette flèche, donc cette leçon utilise $M$ partout.
 
@@ -153,7 +153,7 @@ S2 -> S3 b
 S3 -> S3 c
 S3 -> S4 c
 ```
-<p class="caption">L'AFN du cours. $S_1$ a deux flèches $a$, $S_2$ deux flèches $b$, $S_3$ deux flèches $c$.</p>
+<p class="caption">L'AFN du cours. S₁ a deux flèches a, S₂ deux flèches b, S₃ deux flèches c.</p>
 
 La définition permet un seul état initial, mais cet exemple en a deux. La méthode ne change pas : l'AFD part de l'ensemble de tous les états initiaux.
 
@@ -211,7 +211,7 @@ B -> D c
 C -> D c
 D -> D c
 ```
-<p class="caption">L'AFD. Chaque flèche manquante va vers le puits $\emptyset$, omis pour alléger le dessin.</p>
+<p class="caption">L'AFD. Chaque flèche manquante va vers le puits ∅, omis pour alléger le dessin.</p>
 
 **Vérification.** Teste $aac$ sur les deux machines. Dans l'AFN, $S_1 \xrightarrow{a} S_1 \xrightarrow{a} S_3 \xrightarrow{c} S_4$ est un chemin acceptant. Dans l'AFD, $A \xrightarrow{a} B \xrightarrow{a} B \xrightarrow{c} D$, final. Les deux acceptent. Le mot $ab$ fait $A \to B \to \emptyset$, rejeté dans les deux.
 
@@ -279,7 +279,7 @@ s5 -> s5 b
 s6 -> s6 a
 s6 -> s2 a
 ```
-<p class="caption">L'automate $M$ du cours. Les états finaux ont un double cercle : $s_1$, $s_4$ et $s_6$.</p>
+<p class="caption">L'automate M du cours. Les états finaux ont un double cercle : s₁, s₄ et s₆.</p>
 
 Le cours écrit chaque flèche comme un **triplet** $(s, a, t)$ : « depuis $s$, en lisant $a$, tu peux aller en $t$ ». L'ensemble de tous les triplets s'appelle $\rho$. Donc $(s_0, a, s_1)$ et $(s_0, a, s_2)$ sont tous les deux dans $\rho$.
 
@@ -441,7 +441,7 @@ q0 -> q0 a,b
 q0 -> q1 a
 q1 -> q2 b
 ```
-<p class="caption">L'AFN de l'exercice. Depuis $q_0$, la lettre $a$ a deux flèches.</p>
+<p class="caption">L'AFN de l'exercice. Depuis q₀, la lettre a a deux flèches.</p>
 
 **1. Pas déterministe.** Depuis $q_0$, $a$ mène à $q_0$ et à $q_1$ : c'est ambigu. De plus, $q_1$ n'a pas de flèche $a$ et $q_2$ n'a aucune flèche : il n'est pas complet. Une raison suffit, mais donne les deux.
 
@@ -670,7 +670,7 @@ A: $\{q_0\}$ : $a \to \{q_0,q_1\}$, $b \to \{q_0\}$. $\{q_0,q_1\}$ : $a \to$ lui
    D -> C 0
    D -> D 1
    ```
-   <p class="caption">L'AFD retient les deux dernières lettres : $C$ veut dire « l'avant-dernière était 1, la dernière 0 », $D$ « les deux dernières étaient 1 ».</p>
+   <p class="caption">L'AFD retient les deux dernières lettres : C veut dire « l'avant-dernière était 1, la dernière 0 », D « les deux dernières étaient 1 ».</p>
 
    </details>
 4. Un AFN sur $\{a, b\}$ a $1$ initial, $3$ final, et les flèches $1 \xrightarrow{a} 2$, $1 \xrightarrow{a} 3$, $2 \xrightarrow{b} 1$. Déterminise-le, avec le puits.

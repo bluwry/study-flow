@@ -158,7 +158,7 @@ I4 - Z2
 I5 - B1
 good A1 M1 P1 A2 PL B1 Z2 Z1 P2
 ```
-<p class="caption">The leaves, in green, read $a * ( a + b 0 0 )$ from left to right. The chain $I \to I0 \to I00 \to b00$ builds the name $b00$.</p>
+<p class="caption">The leaves, in green, read a * ( a + b 0 0 ) from left to right. The chain I → I0 → I00 → b00 builds the name b00.</p>
 
 The course gives this derivation for the tree:
 
@@ -217,7 +217,7 @@ I3 - Z1
 I4 - A2
 good A1 M1 P1 B1 PL A2 Z1 P2
 ```
-<p class="caption">The one tree of $a*(b+a0)$. Both derivations above build it; only the order of the steps differs. The chain $I \to I0 \to a0$ builds the name $a0$.</p>
+<p class="caption">The one tree of a*(b+a0). Both derivations above build it; only the order of the steps differs. The chain I → I0 → a0 builds the name a0.</p>
 
 <details><summary>Check yourself: in the rightmost derivation above, why does E*E become E*(E) and not I*E?</summary>
 
@@ -264,7 +264,7 @@ dim N1 N2 N3
 note R1 tree 1
 note R2 tree 2
 ```
-<p class="caption">Two different trees for the same word $ab$, so the grammar is ambiguous. The $\varepsilon$ leaves add nothing to the word.</p>
+<p class="caption">Two different trees for the same word ab, so the grammar is ambiguous. The ε leaves add nothing to the word.</p>
 
 One word with two trees is enough. To prove a grammar is ambiguous, give the word and draw both trees, or write both leftmost derivations.
 
@@ -387,7 +387,7 @@ S1 - B2
 S2 - C1
 good A1 B1 C1 B2 A2
 ```
-<p class="caption">The tree of $abcba$. Each level adds the same letter on both sides, and the $c$ sits alone in the middle.</p>
+<p class="caption">The tree of abcba. Each level adds the same letter on both sides, and the c sits alone in the middle.</p>
 
 **Step 2: $acb$.** Each rule puts the same letter at both ends, or is the single $c$. So every word longer than one letter starts and ends with the same letter. The word $acb$ starts with $a$ and ends with $b$, so $acb \notin L(G)$.
 
@@ -641,7 +641,7 @@ step: The last $S$ gets one child, $\varepsilon$. The leaves read $a\,a\,b\,b$.
 plain A2 S2 B2
 focus N1
 ```
-<p class="caption">The tree of $aabb$, built one rule at a time. The green leaves spell the word.</p>
+<p class="caption">The tree of aabb, built one rule at a time. The green leaves spell the word.</p>
 
 <details><summary>Try it: in a derivation tree, which symbols can be leaves, and which are inside?</summary>
 
@@ -705,7 +705,7 @@ dim N1 N2 N3
 note R1 tree 1
 note R2 tree 2
 ```
-<p class="caption">Same word $ab$, two different trees: the grammar is ambiguous.</p>
+<p class="caption">Same word ab, two different trees: the grammar is ambiguous.</p>
 
 A leftmost and a rightmost derivation of the same tree are **not** two trees. To prove ambiguity, the trees themselves must differ, or you need two different leftmost derivations.
 
@@ -812,7 +812,7 @@ S5 - N2
 good A1 A2 B2 B1 A3 B3
 dim N1 N2
 ```
-<p class="caption">The tree of $aabbab$. The green leaves, read from left to right, spell $a\,a\,b\,b\,a\,b$.</p>
+<p class="caption">The tree of aabbab. The green leaves, read from left to right, spell a a b b a b.</p>
 
 **4. Three words.** Look at what the rules keep: $a$ and $b$ are always added together, with the $a$ on the left. So every word has as many $a$ as $b$, and no **prefix** (beginning of the word) has more $b$ than $a$. Think of brackets: $a$ opens, $b$ closes.
 
@@ -1026,7 +1026,7 @@ A: Yes. $S \to SS \mid a$ is type 2 and generates $a^+$, which is regular. (The 
    B2 - C1
    good A1 A2 B3 B4 C1 C2
    ```
-   <p class="caption">The tree of $aabbcc$ with $G_1$. $S$ hangs the $a$ on the left; $B$ nests the pairs $b \dots c$.</p>
+   <p class="caption">The tree of aabbcc with G₁. S hangs the a on the left; B nests the pairs b … c.</p>
 
    Both grammars are type 2: one non-terminal on the left, and $B$ in the middle of $bBc$.
 
