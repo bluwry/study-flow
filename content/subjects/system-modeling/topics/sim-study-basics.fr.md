@@ -81,6 +81,18 @@ Les diapositives évoquent aussi le Chaos Monkey de Netflix, un outil qui provoq
 
 Les trois questions sont indépendantes. « Discret » ne veut pas dire « aléatoire », ni « dates entières ». Un événement à 2,4 min reste un événement discret.
 
+```mermaid
+flowchart TD
+  Q1{Y a-t-il du hasard ?} -- non --> DET[Déterministe]
+  Q1 -- oui --> STO[Stochastique]
+  Q2{Le temps compte-t-il ?} -- non --> STA[Statique]
+  Q2 -- oui --> DYN[Dynamique]
+  DYN --> Q3{Comment change l'état ?}
+  Q3 -- à chaque instant --> CON[Continu]
+  Q3 -- à des instants précis --> DIS[Événements discrets]
+```
+<p class="caption">Pose les questions une par une et écris un mot pour chacune. Le guichet du chapitre 2 avec des arrivées au hasard : stochastique, dynamique, événements discrets.</p>
+
 Un serveur sous une charge imprévisible est **stochastique et dynamique**. On l'étudie souvent en exécutant le modèle 100 000 fois.
 
 ### Les quatre familles de modèles
@@ -140,6 +152,16 @@ La spécification fixe trois choses : la **frontière** du système (intérieur 
 4. **Justifier la décision** : l'amélioration du service vaut-elle le coût du deuxième guichet ?
 
 La démarche est progressive et itérative : si les résultats surprennent, on revient aux hypothèses, aux données et à la validation.
+
+```mermaid
+flowchart TD
+  S[1. Spécification : une question chiffrée, frontière, indicateurs] --> D[2. Conception : variables d'état, événements, lois du hasard]
+  D --> T[3. Test : vérifier, calibrer, valider]
+  T --> E[4. Expérimenter et décider : comparer des scénarios]
+  T -- modèle pas fidèle --> D
+  E -- résultats surprenants --> S
+```
+<p class="caption">Le cycle d'étude. Les flèches de retour sont l'essentiel : une surprise te renvoie aux hypothèses ou à la conception.</p>
 
 Avant de coder, décris le même guichet avec une précision croissante :
 
@@ -257,6 +279,18 @@ Entrées : les requêtes. Ressource : le serveur. Sorties : les réponses et leu
 
 Les trois réponses ne dépendent pas l'une de l'autre. Réponds à chacune séparément.
 
+```mermaid
+flowchart TD
+  Q1{Y a-t-il du hasard ?} -- non --> DET[Déterministe]
+  Q1 -- oui --> STO[Stochastique]
+  Q2{Le temps compte-t-il ?} -- non --> STA[Statique]
+  Q2 -- oui --> DYN[Dynamique]
+  DYN --> Q3{Comment change l'état ?}
+  Q3 -- à chaque instant --> CON[Continu]
+  Q3 -- à des instants précis --> DIS[Événements discrets]
+```
+<p class="caption">Pose les questions une par une et écris un mot pour chacune. Le guichet du chapitre 2 avec des arrivées au hasard : stochastique, dynamique, événements discrets.</p>
+
 <details><summary>Essaie : une baignoire se remplit par un robinet à débit fixe, suivie minute par minute.</summary>
 
 Dynamique (le temps compte), déterministe (pas de hasard), continu (le niveau change tout le temps).
@@ -296,6 +330,16 @@ Le premier est un paramètre : il est fixé avant l'exécution. Le second est un
 2. **Conception** : choisis les variables d'état, les événements et les lois du hasard. Construis le programme (Python avec SimPy, par exemple).
 3. **Test et validation** : vérifie que le modèle est correct et fidèle.
 4. **Expérimenter et décider** : compare des scénarios (un guichet ou deux) avec la même charge, plusieurs exécutions, puis pèse le gain contre le coût.
+
+```mermaid
+flowchart TD
+  S[1. Spécification : une question chiffrée, frontière, indicateurs] --> D[2. Conception : variables d'état, événements, lois du hasard]
+  D --> T[3. Test : vérifier, calibrer, valider]
+  T --> E[4. Expérimenter et décider : comparer des scénarios]
+  T -- modèle pas fidèle --> D
+  E -- résultats surprenants --> S
+```
+<p class="caption">Le cycle d'étude. Les flèches de retour sont l'essentiel : une surprise te renvoie aux hypothèses ou à la conception.</p>
 
 <details><summary>Essaie : « améliorer la bibliothèque » est-il une spécification exploitable ?</summary>
 
