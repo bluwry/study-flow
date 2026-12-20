@@ -61,7 +61,7 @@ export const groups: { id: string; label: string; short?: string; note: string; 
 ];
 
 /** Semester headings inside a year. Items with no semester go in one section with no heading. */
-const semesters = [
+export const semesters = [
   { id: 's1', label: 'Semester 1', test: (x: Groupable) => /S1/.test(x.semester ?? '') },
   { id: 's2', label: 'Semester 2', test: (x: Groupable) => /S2/.test(x.semester ?? '') },
 ];
@@ -77,6 +77,13 @@ export function groupItems<T extends Groupable>(items: T[]) {
       return { ...g, items: mine, sections: sections.length > 1 ? sections : [{ id: g.id, label: '', items: mine }] };
     })
     .filter((g) => g.items.length > 0);
+}
+
+/** Where an item sits in the Courses tree: its year (or Beyond class group) and its semester, if any. */
+export function placeOf(x: Groupable) {
+  const group = groups.find((h) => h.test(x));
+  const semester = semesters.find((h) => h.test(x));
+  return { group, semester };
 }
 
 export const kindOf = (kind: string) =>

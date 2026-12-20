@@ -1,16 +1,20 @@
-import { useLayoutEffect, useRef, type ReactElement } from 'react';
+import { useEffect, useLayoutEffect, useRef, type ReactElement } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { groupItems, kindOf } from '../../core/config';
 import { content } from '../../core/content';
 import { checkKey, examDateOf, useProgress } from '../../core/progress';
 import { useT } from '../../core/i18n';
+import { iconOf } from '../../core/subjectIcons';
+import { SubjectIcon } from '../../core/SubjectIcon';
 import { ExamBadge } from './screens';
-import { related, spine } from './util';
+import { daysUntil, related, spine } from './util';
 
 type Item = {
   key: string; to: string; kind: string; semester?: string; title: string;
   read: number; total: number; examDate?: string; papers: number; stages?: number;
   comingSoon?: boolean; after?: string;
+  /** Courses only: the line drawing on the card (undefined draws a plain book). */
+  course?: { icon?: string };
   /** Roadmaps only: hours for a first pass, skills ticked, and the moonshot stage's title if it has one. */
   hours?: number; skills?: { done: number; total: number }; moonshot?: string;
   /** Roadmaps only: where you are, the first stage with skills left to tick (none once every stage is done). */
@@ -91,6 +95,7 @@ function useItems(): Item[] {
       key: s.id, to: `/subject/${s.id}`, kind: s.kind, semester: s.semester, title: s.title,
       read: count(s.topics), total: s.topics.length,
       examDate: examDateOf(progress, s), papers: s.exams.length, comingSoon: s.comingSoon,
+      course: s.kind === 'course' ? { icon: iconOf(s) } : undefined,
     })),
     ...roadmapItems(progress),
   ];
@@ -103,7 +108,9 @@ function Card({ it, showKind, hideExam }: { it: Item; showKind: boolean; hideExa
     <li>
       <Link to={it.to} className={it.comingSoon ? 'notebook notebook-soon' : 'notebook'} style={spine(it.kind)}>
         {showKind && <span className="notebook-kind">{t(kindOf(it.kind).label)}</span>}
-        <span className="notebook-title">{it.title}</span>
+        {it.course ? (
+          <span className="notebook-top"><SubjectIcon name={it.course.icon} /><span className="notebook-title">{it.title}</span></span>
+        ) : <span className="notebook-title">{it.title}</span>}
         <span className="notebook-foot">
           {it.total > 0 && (
             <span className="notebook-progress">
@@ -124,6 +131,45 @@ function Card({ it, showKind, hideExam }: { it: Item; showKind: boolean; hideExa
 
 function Shelf({ items, showKind = false, hideExam = false }: { items: Item[]; showKind?: boolean; hideExam?: boolean }) {
   return <ul className="shelf">{items.map((it) => <Card key={it.key} it={it} showKind={showKind} hideExam={hideExam} />)}</ul>;
+}
+
+/** "4 to 8 Jan", or one date when the first and last exams fall on the same day. */
+function examWindow(t: ReturnType<typeof useT>, dates: string[]) {
+  const sorted = [...dates].sort();
+  const day = (d: string, withMonth: boolean) => new Date(`${d}T12:00:00`).toLocaleDateString(t.locale, withMonth ? { day: 'numeric', month: 'short' } : { day: 'numeric' });
+  const [a, b] = [sorted[0], sorted[sorted.length - 1]];
+  if (a === b) return t('Exam on {date}', { date: day(a, true) });
+  return t('Exams {from} to {to}', { from: day(a, a.slice(0, 7) !== b.slice(0, 7)), to: day(b, true) });
+}
+
+/**
+ * The heading of one semester in a year: a marker (S1, S2), whether it is the one with exams now,
+ * how many courses it holds, how much of it you have read, and when its exams fall.
+ */
+function SemesterHead({ id, label, items, status, shared }: { id: string; label: string; items: Item[]; status?: 'now' | 'next'; shared?: string }) {
+  const t = useT();
+  const read = items.reduce((n, it) => n + it.read, 0);
+  const total = items.reduce((n, it) => n + it.total, 0);
+  const dates = items.flatMap((it) => (it.examDate && daysUntil(it.examDate) >= 0 ? [it.examDate] : []));
+  const mark = /s(\d)$/.exec(id)?.[1];
+  return (
+    <div className="sem-head" id={`sem-${id}`}>
+      {mark && <span className="sem-mark" aria-hidden="true">S{mark}</span>}
+      <div className="sem-text">
+        <h2 className="section-title">
+          {t(label)}
+          {status && <span className={`sem-status sem-${status}`}>{t(status === 'now' ? 'Now' : 'Coming next')}</span>}
+        </h2>
+        <p className="sem-meta">
+          <span>{t.n(items.length, 'course')}</span>
+          {total > 0 && <span>{t('{read} of {total} lessons read', { read, total })}</span>}
+          {dates.length > 0 && <span>{examWindow(t, dates)}</span>}
+          {shared && <ExamBadge date={shared} many />}
+        </p>
+        {total > 0 && <span className="meter sem-meter" aria-hidden="true"><span style={{ width: `${(read / total) * 100}%` }} /></span>}
+      </div>
+    </div>
+  );
 }
 
 /** The current stage in words, like "Stage 2 of 8: React". */
@@ -269,6 +315,12 @@ export function CoursesScreen() {
   ];
   const [params, setParams] = useSearchParams();
   const pick = tabs.find((x) => x.id === params.get('shelf')) ?? tabs[0];
+  const year = years.find((y) => y.id === pick?.id);
+  const sem = params.get('sem');
+  // A breadcrumb like "Semester 1" on a course page lands on that semester's heading.
+  useEffect(() => {
+    if (sem) document.getElementById(`sem-${pick?.id}-${sem}`)?.scrollIntoView({ block: 'start' });
+  }, [sem, pick?.id]);
   if (!pick)
     return (
       <main className="page">
@@ -276,7 +328,6 @@ export function CoursesScreen() {
         <div className="empty"><p>{t('No courses yet. Add a folder under content/subjects/ to start one.')}</p></div>
       </main>
     );
-  const year = years.find((y) => y.id === pick.id);
   return (
     <main className="page page-wide">
       <h1 className="page-title">{t('Courses')}</h1>
@@ -293,22 +344,26 @@ export function CoursesScreen() {
       {year ? (
         <>
           <p className="group-note">{t(year.note)}</p>
-          {year.sections.map((sec) => ({ ...sec, items: sec.items.filter((it) => !it.comingSoon) })).filter((sec) => sec.items.length > 0).map((sec) => {
-            // When every course in a section has the same exam date, say it once by the heading.
-            const date = sec.items[0]?.examDate;
-            const shared = sec.items.length > 1 && date && sec.items.every((it) => it.examDate === date) ? date : undefined;
-            return (
-              <section key={sec.id} className="shelf-section">
-                {sec.label && (
-                  <div className="shelf-head">
-                    <h2 className="section-title">{t(sec.label)}</h2>
-                    {shared && <ExamBadge date={shared} many />}
-                  </div>
-                )}
-                <Shelf items={sec.items} hideExam={!!shared && !!sec.label} />
-              </section>
-            );
-          })}
+          {(() => {
+            const secs = year.sections.map((sec) => ({ ...sec, items: sec.items.filter((it) => !it.comingSoon) })).filter((sec) => sec.items.length > 0);
+            // The semester with exams still to come is the one you're in; the one after it is next.
+            const upcoming = (sec: (typeof secs)[number]) => sec.items.some((it) => it.examDate && daysUntil(it.examDate) >= 0);
+            const now = year.id === 'l2' ? secs.findIndex(upcoming) : -1;
+            return secs.map((sec, i) => {
+              // When every course in a section has the same exam date, say it once by the heading.
+              const date = sec.items[0]?.examDate;
+              const shared = sec.items.length > 1 && date && sec.items.every((it) => it.examDate === date) ? date : undefined;
+              // Courses with exams coming up go in exam order, soonest first.
+              const items = upcoming(sec) ? [...sec.items].sort((a, b) => (a.examDate ?? '9').localeCompare(b.examDate ?? '9')) : sec.items;
+              const status = now < 0 ? undefined : i === now ? 'now' : i === now + 1 && !upcoming(sec) ? 'next' : undefined;
+              return (
+                <section key={sec.id} className="shelf-section">
+                  {sec.label && <SemesterHead id={sec.id} label={sec.label} items={items} status={status} shared={shared} />}
+                  <Shelf items={items} hideExam={!!shared && !!sec.label} />
+                </section>
+              );
+            });
+          })()}
           {/* Courses with no lessons yet wait in one short line at the bottom, so they never push real ones down. */}
           {year.items.some((it) => it.comingSoon) && (
             <section className="shelf-section">

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router';
-import { kindOf } from '../../core/config';
+import { kindOf, placeOf } from '../../core/config';
 import { content, useLesson } from '../../core/content';
 import { Placeholder } from '../../core/Placeholder';
 import { checkKey, examDateOf, markOpened, toggleCheck, useProgress } from '../../core/progress';
@@ -13,6 +13,8 @@ import { examName } from '../exams/names';
 import { ExplainBack } from './ExplainBack';
 import { LessonView } from './LessonView';
 import { useT } from '../../core/i18n';
+import { iconOf } from '../../core/subjectIcons';
+import { SubjectIcon } from '../../core/SubjectIcon';
 import { daysUntil, related, shelfLink, spine } from './util';
 
 const NotFound = () => {
@@ -45,7 +47,33 @@ function ContinueButton({ ids }: { ids: string[] }) {
 }
 
 
-function TopicRows({ ids, plain }: { ids: string[]; plain?: boolean }) {
+/**
+ * The path from Courses down to a course, like "Courses › This year › Semester 1".
+ * Each step opens that level of the Courses screen.
+ */
+export function CourseTrail({ s }: { s: { kind: string; semester?: string } }) {
+  const tr = useT();
+  const { group, semester } = placeOf(s);
+  const year = group && (group.id === 'l1' || group.id === 'l2');
+  const shelf = shelfLink(s);
+  const steps = [
+    { to: '/courses', label: tr('Courses') },
+    ...(group ? [{ to: shelf, label: tr(year ? group.short ?? group.label : 'Beyond class') }] : []),
+    ...(year && semester ? [{ to: `${shelf}${shelf.includes('?') ? '&' : '?'}sem=${semester.id}`, label: tr(semester.label) }] : []),
+  ];
+  return (
+    <nav className="crumbs" aria-label={tr('Where you are')}>
+      {steps.map((x, i) => (
+        <span key={x.to + i} className="crumb">
+          {i > 0 && <span className="crumb-sep" aria-hidden="true">›</span>}
+          <Link to={x.to}>{x.label}</Link>
+        </span>
+      ))}
+    </nav>
+  );
+}
+
+function TopicRows({ ids, plain, order }: { ids: string[]; plain?: boolean; order?: string[] }) {
   const { quiz, opened } = useProgress();
   const tr = useT();
   return (
@@ -55,7 +83,10 @@ function TopicRows({ ids, plain }: { ids: string[]; plain?: boolean }) {
         return (
           <li key={id}>
             <Link to={`/topic/${id}`} className={opened[id] ? 'topic-row topic-row-read' : 'topic-row'}>
-              <span className="topic-row-mark" aria-label={opened[id] ? tr('Read') : tr('Not read yet')}>{opened[id] ? '✓' : ''}</span>
+              {/* Unread lessons show their place in the course, so the chapter order stays visible in every group. */}
+              <span className={order ? 'topic-row-mark topic-row-num' : 'topic-row-mark'} aria-label={opened[id] ? tr('Read') : tr('Not read yet')}>
+                {opened[id] ? '✓' : order && order.includes(id) ? order.indexOf(id) + 1 : ''}
+              </span>
               <span className="topic-row-title">{plain && t ? t.title.replace(/\s*\(chapter [^)]*\)$/i, '') : t?.title ?? id}</span>
               {quiz[id] && (
                 <span className={quiz[id].best === quiz[id].of ? 'quiz-chip quiz-chip-full' : 'quiz-chip'} title={tr('Best quiz score')}>
@@ -78,13 +109,34 @@ export function SubjectScreen() {
   const s = content.subjects.find((x) => x.id === id);
   if (!s) return <NotFound />;
   const examDate = examDateOf(progress, s);
+  const read = s.topics.filter((t) => progress.opened[t]).length;
+  const course = s.kind === 'course';
+  const { semester } = placeOf(s);
+  const rows = (ids: string[]) => <TopicRows ids={ids} order={course ? s.topics : undefined} />;
+  const groupTitle = (title: string, n: number) => (
+    <h2 className="section-title course-group-title">{title}<span className="course-group-count">{tr.n(n, 'lesson')}</span></h2>
+  );
   return (
     <main className="page" style={spine(s.kind)}>
-      <Link to={shelfLink(s)} className="back">{tr('Courses')}</Link>
+      <CourseTrail s={s} />
       <header className="subject-head">
-        <span className="notebook-kind">{tr(kindOf(s.kind).label)}{s.semester ? `, ${s.semester}` : ''}</span>
+        {course ? (
+          <span className="subject-eyebrow">
+            <SubjectIcon name={iconOf(s)} size="large" />
+            <span className="notebook-kind">{semester ? tr('{semester} course', { semester: tr(semester.label) }) : tr(kindOf(s.kind).label)}</span>
+          </span>
+        ) : (
+          <span className="notebook-kind">{tr(kindOf(s.kind).label)}{s.semester ? `, ${s.semester}` : ''}</span>
+        )}
         <h1 className="page-title">{s.title}</h1>
-        {examDate && <ExamBadge date={examDate} />}
+        {s.topics.length > 0 && (
+          <div className="subject-progress">
+            <span className="meter" aria-hidden="true"><span style={{ width: `${(read / s.topics.length) * 100}%` }} /></span>
+            <span>{read > 0 ? tr('{read} of {total} lessons read', { read, total: s.topics.length }) : tr.n(s.topics.length, 'lesson')}</span>
+            {examDate && <ExamBadge date={examDate} />}
+          </div>
+        )}
+        {s.topics.length === 0 && examDate && <ExamBadge date={examDate} />}
         <div className="head-actions">
           <ContinueButton ids={scopeGroups(s)?.flatMap((g) => g.ids) ?? s.topics} />
         </div>
@@ -97,20 +149,20 @@ export function SubjectScreen() {
         const groups = scopeGroups(s);
         if (groups) return groups.map((g) => (
           <div key={g.title}>
-            <h2 className="section-title">{tr(g.title)}</h2>
+            {groupTitle(tr(g.title), g.ids.length)}
             {g.note && <p className="group-note">{tr(g.note)}</p>}
-            <TopicRows ids={g.ids} />
+            {rows(g.ids)}
           </div>
         ));
         const cut = typeof s.meta.background_from === 'string' ? s.topics.indexOf(s.meta.background_from) : -1;
-        if (cut <= 0) return (<><h2 className="section-title">{tr('Topics')}</h2><TopicRows ids={s.topics} /></>);
+        if (cut <= 0) return (<>{groupTitle(tr(course ? 'Lessons' : 'Topics'), s.topics.length)}{rows(s.topics)}</>);
         return (
           <>
-            <h2 className="section-title">{tr("This year's course")}</h2>
-            <TopicRows ids={s.topics.slice(0, cut)} />
-            <h2 className="section-title">{tr("From last year's course")}</h2>
+            {groupTitle(tr("This year's course"), cut)}
+            {rows(s.topics.slice(0, cut))}
+            {groupTitle(tr("From last year's course"), s.topics.length - cut)}
             <p className="group-note">{tr('Another teacher taught these last year. Read them as background and for the past exams.')}</p>
-            <TopicRows ids={s.topics.slice(cut)} />
+            {rows(s.topics.slice(cut))}
           </>
         );
       })()}
@@ -469,6 +521,16 @@ export function TopicScreen() {
   return (
     <main className="page reading" ref={page}>
       <Link to={up.to} className="back">{up.label}</Link>
+      {owner?.kind === 'course' && (() => {
+        const sem = placeOf(owner).semester;
+        const n = owner.topics.indexOf(t.id) + 1;
+        return (
+          <p className="topic-place">
+            {tr('Lesson {n} of {total}', { n, total: owner.topics.length })}
+            {sem && <span>{tr(sem.label)}</span>}
+          </p>
+        );
+      })()}
       <h1 className="topic-title"><mark>{t.title}</mark></h1>
       <ul className="facts">
         {t.minutes && <li>{tr('{n} min read', { n: t.minutes })}</li>}
