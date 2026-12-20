@@ -410,7 +410,7 @@ Pour une machine qui n'hésite jamais, chaque état a besoin d'**exactement une*
 
 Pour remplir les flèches manquantes, ajoute un **état poubelle**. Il n'est pas final, et il boucle sur chaque lettre. Chaque flèche manquante y va, et une fois là, le mot est refusé.
 
-La prof appelle **absorbant** un état dont on ne peut plus sortir. La poubelle est absorbante. Un état final peut l'être aussi : dans l'automate de « contient $aba$ », le dernier état boucle sur $a$ et $b$, donc une fois $aba$ lu, le mot est accepté quoi qu'il arrive ensuite.
+La prof appelle **absorbant** un état dont on ne peut plus sortir. La poubelle est absorbante. Un état final peut l'être aussi. Dans l'automate de « contient $aba$ », le dernier état boucle sur $a$ et $b$ : une fois $aba$ lu, le mot est accepté quoi qu'il arrive ensuite.
 
 <details><summary>Essaie : un état n'a pas de flèche pour b, et un autre a deux flèches pour a. Qu'est-ce qui ne va pas ?</summary>
 

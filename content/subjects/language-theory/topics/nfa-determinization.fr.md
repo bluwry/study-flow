@@ -592,6 +592,18 @@ A: $\{q_0\}$ : $a \to \{q_0,q_1\}$, $b \to \{q_0\}$. $\{q_0,q_1\}$ : $a \to$ lui
 2. Sur $\{a, b\}$, un AFN a $q_0$ initial, $q_2$ final, et les flèches $q_0 \xrightarrow{a,b} q_0$, $q_0 \xrightarrow{a} q_1$, $q_1 \xrightarrow{a} q_2$, $q_2 \xrightarrow{a,b} q_2$. Déterminise-le et donne son langage.
    <details><summary>Solution</summary>
 
+   ```graph
+   N0 as "q0" at 0 0
+   N1 as "q1" at 1.8 0
+   N2 as "q2" at 3.6 0
+   start N0
+   final N2
+   N0 -> N0 a,b
+   N0 -> N1 a
+   N1 -> N2 a
+   N2 -> N2 a,b
+   ```
+
    | État AFD | a | b |
    | --- | --- | --- |
    | $\to A = \{q_0\}$ | $B = \{q_0, q_1\}$ | $A$ |
@@ -601,9 +613,37 @@ A: $\{q_0\}$ : $a \to \{q_0,q_1\}$, $b \to \{q_0\}$. $\{q_0,q_1\}$ : $a \to$ lui
 
    Ligne $B$ sur $b$ : $q_0$ donne $q_0$ et $q_1$ n'a pas de flèche $b$, donc $\{q_0\} = A$. $C$ et $D$ contiennent $q_2$, donc ils sont finaux. Le langage est celui des mots qui contiennent $aa$. $C$ et $D$ se comportent pareil, donc la minimisation les fusionnerait en un seul état final.
 
+   ```graph
+   A as "{q0}" at 0 0
+   B as "{q0,q1}" at 1.8 0
+   C as "{q0,q1,q2}" at 3.6 0
+   D as "{q0,q2}" at 3.6 1.6
+   start A
+   final C D
+   A -> A b
+   A -> B a
+   B -> A b
+   B -> C a
+   C -> C a
+   C -> D b
+   D -> C a
+   D -> D b
+   ```
+
    </details>
 3. Sur $\{0, 1\}$, un AFN a $p_0$ initial, $p_2$ final, et les flèches $p_0 \xrightarrow{0,1} p_0$, $p_0 \xrightarrow{1} p_1$, $p_1 \xrightarrow{0,1} p_2$. Déterminise-le. Quels mots accepte-t-il ?
    <details><summary>Solution</summary>
+
+   ```graph
+   N0 as "p0" at 0 0
+   N1 as "p1" at 1.8 0
+   N2 as "p2" at 3.6 0
+   start N0
+   final N2
+   N0 -> N0 0,1
+   N0 -> N1 1
+   N1 -> N2 0,1
+   ```
 
    | État AFD | 0 | 1 |
    | --- | --- | --- |
@@ -614,9 +654,38 @@ A: $\{q_0\}$ : $a \to \{q_0,q_1\}$, $b \to \{q_0\}$. $\{q_0,q_1\}$ : $a \to$ lui
 
    $p_2$ n'a aucune flèche, donc il n'ajoute rien à une union. Les finaux sont $C$ et $D$. L'AFN accepte les mots dont l'avant-dernière lettre est $1$, comme $10$ et $0111$.
 
+   ```graph
+   A as "{p0}" at 0 0
+   B as "{p0,p1}" at 2.4 0
+   C as "{p0,p2}" at 0 1.8
+   D as "{p0,p1,p2}" at 2.4 1.8
+   start A
+   final C D
+   A -> A 0
+   A -> B 1
+   B -> C 0
+   B -> D 1
+   C -> A 0
+   C -> B 1
+   D -> C 0
+   D -> D 1
+   ```
+   <p class="caption">L'AFD retient les deux dernières lettres : $C$ veut dire « l'avant-dernière était 1, la dernière 0 », $D$ « les deux dernières étaient 1 ».</p>
+
    </details>
 4. Un AFN sur $\{a, b\}$ a $1$ initial, $3$ final, et les flèches $1 \xrightarrow{a} 2$, $1 \xrightarrow{a} 3$, $2 \xrightarrow{b} 1$. Déterminise-le, avec le puits.
    <details><summary>Solution</summary>
+
+   ```graph
+   N1 as "1" at 0 0
+   N2 as "2" at 1.8 0
+   N3 as "3" at 0 1.6
+   start N1
+   final N3
+   N1 -> N2 a
+   N1 -> N3 a
+   N2 -> N1 b
+   ```
 
    | État AFD | a | b |
    | --- | --- | --- |
@@ -625,6 +694,19 @@ A: $\{q_0\}$ : $a \to \{q_0,q_1\}$, $b \to \{q_0\}$. $\{q_0,q_1\}$ : $a \to$ lui
    | $\emptyset$ | $\emptyset$ | $\emptyset$ |
 
    Depuis $\{2, 3\}$, seul 2 lit $b$, pour revenir en 1. $B$ contient 3, donc il est final. Le langage est $(ab)^*a$ : $a$, $aba$, $ababa$, et ainsi de suite.
+
+   ```graph
+   A as "{1}" at 0 0
+   B as "{2,3}" at 2.2 0
+   E as "∅" at 1.1 1.5
+   start A
+   final B
+   A -> B a
+   B -> A b
+   A -> E b
+   B -> E a
+   E -> E a,b
+   ```
 
    </details>
 5. (TD 3, exercice 3.) Un AFN $M$ sur $\{a, b\}$ a $q_0$ initial et $q_2$ final. Transitions : $\delta(q_0, a) = \{q_0, q_1\}$, $\delta(q_0, b) = \{q_0\}$, $\delta(q_1, b) = \{q_2\}$, $\delta(q_2, a) = \{q_2\}$, les autres vides. Calcule les ensembles d'états atteints pendant la lecture de $aab$, puis teste $bbb$.

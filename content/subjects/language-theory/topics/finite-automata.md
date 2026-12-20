@@ -416,7 +416,7 @@ For a machine that never hesitates, every state needs **exactly one** arrow for 
 
 To fill the missing arrows, add a **sink** (état poubelle). It is not final, and it loops on every letter. Every missing arrow goes to it, and once there, the word is rejected.
 
-The teacher calls a state you can never leave **absorbing** (état absorbant). The sink is absorbing. A final state can be absorbing too: in the automaton for "contains $aba$", the last state loops on $a$ and $b$, so once $aba$ is read, the word is accepted whatever follows.
+The teacher calls a state you can never leave **absorbing** (état absorbant). The sink is absorbing. A final state can be absorbing too. In the automaton for "contains $aba$", the last state loops on $a$ and $b$: once $aba$ is read, the word is accepted whatever follows.
 
 <details><summary>Try it: a state has no arrow for b, and another state has two arrows for a. What is wrong?</summary>
 

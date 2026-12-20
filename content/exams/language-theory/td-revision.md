@@ -128,7 +128,38 @@ Details for each grammar:
 - $G_1$: every rule is $A \to wB$ or $A \to w$, so it is right regular, type 3. It has no loop: $S \Rightarrow aA \Rightarrow aa$ or $aab$, and $S \Rightarrow bB \Rightarrow bb$ or $bcb$. A finite language, 4 words.
 - $G_2$: $S \to bA$ and $A \to aA$ are $A \to wB$, and $A \to \varepsilon$ is $A \to w$ with $w = \varepsilon$. So it is type 3. $S \Rightarrow bA \Rightarrow baA \Rightarrow baaA \Rightarrow baa$. One b, then any number of a.
 - $G_3$: one non-terminal on each left side, but in $S \to aSc$ the $S$ sits in the middle, so type 2. Each $S \to aSc$ adds one a on the left and one c on the right. Then $A$ makes at least one b. Examples: $b$, $abc$, $aabbbcc$. Counter-example: $ac$ (no b).
-- $G_4$: type 2 for the same reason, $S$ sits in the middle of $aSbS$. $S \Rightarrow aSbS \Rightarrow abS \Rightarrow abaSbS \Rightarrow ababS \Rightarrow abab$. Each a is closed later by its own b, like brackets: $\varepsilon$, ab, aabb, abab, aababb... Every word has as many a as b, and no prefix has more b than a. So $abba$ is refused: its prefix $abb$ has more b than a.
+- $G_4$: type 2 for the same reason, $S$ sits in the middle of $aSbS$. $S \Rightarrow aSbS \Rightarrow abS \Rightarrow abaSbS \Rightarrow ababS \Rightarrow abab$. Each a is closed later by its own b, like brackets: $\varepsilon$, ab, aabb, abab, aababb...
+
+  ```graph
+  S0 as "S" at 1.2 0
+  A1 as "a" at 0 0.8
+  S1 as "S" at 0.6 0.8
+  B1 as "b" at 1.2 0.8
+  S2 as "S" at 2.4 0.8
+  N1 as "ε" at 0.6 1.6
+  A2 as "a" at 1.8 1.6
+  S3 as "S" at 2.4 1.6
+  B2 as "b" at 3 1.6
+  S4 as "S" at 3.6 1.6
+  N2 as "ε" at 2.4 2.4
+  N3 as "ε" at 3.6 2.4
+  S0 - A1
+  S0 - S1
+  S0 - B1
+  S0 - S2
+  S1 - N1
+  S2 - A2
+  S2 - S3
+  S2 - B2
+  S2 - S4
+  S3 - N2
+  S4 - N3
+  good A1 B1 A2 B2
+  dim N1 N2 N3
+  ```
+  <p class="caption">The tree of abab in $G_4$: each $aSbS$ is one pair of brackets $a \dots b$, followed by what comes after it.</p>
+
+  Every word has as many a as b, and no prefix has more b than a. So $abba$ is refused: its prefix $abb$ has more b than a.
 - $G_5$ as printed: every left side is one non-terminal, and $S \to aRbc$ is not regular, so type 2. $R \to aRTb$ repeats, then $R \to aTb$ stops, so $R \Rightarrow^* a^n (Tb)^n$ with $n \ge 1$. $T \to bT \mid cc$ gives $T \Rightarrow^* b^j cc$. So
   $$L(G_5) = \{abc\} \cup \{a^{n+1}\,(b^{j_1}ccb)(b^{j_2}ccb)\cdots(b^{j_n}ccb)\,bc \mid n \ge 1,\ j_i \ge 0\}$$
   Shortest words: $abc$, then $S \Rightarrow aRbc \Rightarrow aaTbbc \Rightarrow aaccbbc$.
