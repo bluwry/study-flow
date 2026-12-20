@@ -61,7 +61,7 @@ A path cost to the root is the **sum** of the link costs along it.
 Tie-breakers:
 
 - For a root port: lowest cost, then the neighbour with the lowest Bridge ID, then the neighbour's lowest port ID.
-- For a designated port: lowest root cost of the switch, then the lowest Bridge ID.
+- For a designated port: lowest root cost of the switch, then the lowest Bridge ID, then the lowest port ID.
 
 Three rules follow:
 
@@ -184,7 +184,7 @@ port SW1 SW4 DP
 | SW3 | 8 | SW2 | via SW4: 19 + 19 = 38 |
 | SW4 | 19 | SW1 | via SW3: 8 + 19 = 27 |
 | SW5 | 23 | SW4 | via SW3: 8 + 19 = 27 |
-| SW6 | 38 | SW4 | via SW8: 42 + 4 = 46 |
+| SW6 | 38 | SW4 | via SW8 and SW7: 4 + 4 + 42 = 50 |
 | SW7 | 42 | SW5 | via SW8: 42 + 4 = 46 |
 | SW8 | 42 | SW6 | via SW7: 42 + 4 = 46 |
 
@@ -436,7 +436,7 @@ PortFast, ideally with BPDU guard.
 
 1. **Root**: lowest priority, then lowest MAC. Write it down.
 2. **Root ports**: for every other switch, list each path to the root and add the costs. The cheapest path gives the RP. Tie: neighbour with the lowest Bridge ID, then the neighbour's lowest port number.
-3. **Designated ports**: for every segment between switches, compare the two switches' costs to the root. Lower cost gets the DP. Tie: lower Bridge ID. All ports of the root switch are DP.
+3. **Designated ports**: for every segment between switches, compare the two switches' costs to the root. Lower cost gets the DP. Tie: lower Bridge ID, then lower port ID. All ports of the root switch are DP.
 4. **Blocked ports**: every switch-to-switch port that is neither RP nor DP.
 5. Check: blocked links = links between switches − (number of switches − 1).
 
@@ -757,6 +757,8 @@ A: SW8's port. Same cost, so the higher Bridge ID loses.
    Check: 10 links, 6 switches, so 10 − 5 = 5 blocked links. Found 5.
 
    The TD correction gives Sw4 the DP on Sw3–Sw4 and Sw4–Sw5. It compares the cost through each port (38 against 38) instead of the switches' own costs. Chapter 2 uses each switch's own cost, so write your costs in the exam to show the method.
+
+   The correction also gives 23 as the cost through Sw1's G0/1. 23 is Sw4's cost, and Sw4 reaches the root through Sw1 itself. The real other path is Sw1 → Sw4 → Sw3 (or Sw5) → Sw2: 4 + 19 + 19 = 42. The root port does not change: F0/1, cost 19.
 
    </details>
 

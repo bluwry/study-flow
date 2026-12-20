@@ -94,7 +94,7 @@ Query types: **recursive** (client wants the final answer, used by the resolver)
 </svg>
 </figure>
 
-The final answer is cached by the DNS cache and then by the resolver. There are **13** root servers (one primary and 12 secondaries) so that one failure does not stop the Internet. A primary update in the zone file is copied automatically to the secondaries.
+The final answer is cached by the DNS cache and then by the resolver. There are **13** root servers (one primary and 12 secondaries) so that one failure does not stop the Internet. (Today the 13 root names, A to M, are each copied on many machines around the world. The primary and secondaries picture is the course's.) A primary update in the zone file is copied automatically to the secondaries.
 
 ### What each server needs configured
 
@@ -132,7 +132,7 @@ The two A records are called **glue records**. They are needed because the names
 On the new servers, one becomes **primary** and the other **secondary**:
 
 - Primary (193.95.32.2): create the zone `isimm.tn`, its zone file, the same NS records and the A records of ns1 and ns2.
-- Secondary (193.95.32.3): declare the zone `isimm.tn` as secondary, with the primary's IP. It copies the zone file over TCP.
+- Secondary (193.95.32.3): declare the zone `isimm.tn` as secondary, with the primary's IP. It copies the zone file over TCP. The primary must allow this zone transfer to 193.95.32.3.
 
 ```mermaid
 flowchart TD
@@ -199,6 +199,18 @@ The sharing is **not balanced**. A cache keeps one answer for the whole TTL, so 
 
 - To send mail, the DNS **MX** record of the destination domain gives the mail server.
 - **SMTP** sends mail. **POP3** and **IMAP** receive it.
+
+### Other records and nslookup
+
+| Record | Role |
+| --- | --- |
+| CNAME | Alias: one name points to another name |
+| SOA | Start of authority: first record of a zone file (primary server, serial number, refresh times for the secondary) |
+| PTR | Reverse lookup: IP address to name |
+
+**Past exam (revision set).** The company web server is `serveur1.cfmoti.org`, IP 198.34.51.2. Which record makes `http://www.cfmoti.org` work? Answer: a **CNAME**, `www.cfmoti.org. CNAME serveur1.cfmoti.org.` If the company changes web server, only the A record of the server changes, and the published URL stays the same.
+
+The tool that queries a DNS server and shows its records is **nslookup** (or `dig` on Linux). Example: `nslookup www.isimm.tn 193.95.32.2` asks that server directly.
 
 ### UDP or TCP for DNS
 
@@ -541,6 +553,12 @@ A: Several A records for one name, returned in rotating order, so clients spread
 
 Q: Why is DNS round robin not balanced?
 A: Caches keep one answer for the whole TTL, and DNS does not know a server's load or state.
+
+Q: What is a CNAME record?
+A: An alias: a name that points to another name, for example www.cfmoti.org to serveur1.cfmoti.org.
+
+Q: Which tool shows the records of a DNS server?
+A: nslookup (or dig on Linux).
 
 ## Quiz
 

@@ -101,6 +101,8 @@ Example from TD 1, with PC-A on port 1, PC-B on port 2, PC-C on port 3:
 | Buffering | Yes | No |
 | Drawback | Slower | Corrupted frames can pass |
 
+The course slides only give these two methods. Cisco also names a third one, **fragment-free**. The switch waits for the first 64 bytes, so collision fragments (always shorter than 64 bytes) are dropped. Then it forwards without checking the FCS. It sits between the other two.
+
 ### Ethernet II versus IEEE 802.3
 
 Both frames carry: preamble, start delimiter, destination MAC, source MAC, a 2 byte field, data and **FCS** (a CRC). The source is always unicast. The destination can be unicast, multicast or broadcast.
@@ -526,6 +528,8 @@ A: Each port is its own collision domain (fewer collisions), frames go only to t
 
    The destination is a multicast address (it starts with 01:00:5E). The source is unicast. The field is 0x0800 = 2048 > 1500, so this is Ethernet II and the payload is IPv4. The trailing zeros are padding up to the 64 byte minimum. The FCS is missing because the network card removes it before the capture.
 
+   For the exam, "the trailing zeros are padding" is the expected answer, as in the TD correction. If you want to be exact: the IP header's total length is `00 28` = 40 bytes, so the IP packet ends at byte 14 + 40 = 54. Only the last 10 bytes are padding. The zeros just before them are still inside the IP packet (its TCP header is all zeros here).
+
    </details>
 
 2. Two PCs on a hub, the hub on port 1 of switch S, two PCs on ports 2 and 3, and port 4 of S to a router whose other side has one PC. Count the domains.
@@ -588,5 +592,14 @@ A: Each port is its own collision domain (fewer collisions), frames go only to t
    - **More privacy.** Other PCs do not receive frames that are not for them, so they cannot read them as easily.
 
    The exam's correction gives one more reason: the size of the network, and the number of switches between two stations, is not limited. Any three correct reasons, each with its "because", earn the points.
+
+   </details>
+
+8. TD 1, exercise 3. A router is on port 1 of a switch. PC1 is on port 2. Port 3 goes to a hub, with PC2 and PC3 on the hub. a) How many collision domains? b) How many broadcast domains on the LAN side?
+   <details><summary>Solution</summary>
+
+   a) **3 collision domains.** The switch gives each port its own: port 1 (link to the router), port 2 (PC1), port 3 (the hub with PC2 and PC3, which share one domain because a hub splits nothing).
+
+   b) **1 broadcast domain.** The switch and the hub pass broadcasts on. The router stops them, so the LAN behind it is one broadcast domain.
 
    </details>

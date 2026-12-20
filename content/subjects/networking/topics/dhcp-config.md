@@ -45,6 +45,8 @@ R1(dhcp-config)# domain-name ccna-lab.com
 - `network` sets the subnet the pool serves.
 - `default-router` sets the gateway given to clients.
 
+One small catch in the TP: with .1 to .5 excluded, pool A keeps only 57 addresses (.6 to .62), one fewer than the 58 hosts planned. On a real network you would exclude fewer addresses.
+
 The second pool, for subnet C:
 
 ```
@@ -107,15 +109,17 @@ R2(config-if)# ip helper-address 10.0.0.1
 
 ### IPv6: three ways to get an address
 
-IPv6 routers send **Router Advertisements** (RA). Two flags in the RA tell hosts what to do.
+IPv6 routers send **Router Advertisements** (RA). Flags in the RA tell hosts what to do.
 
 | Method | Address from | DNS and domain from | Router flag |
 | --- | --- | --- | --- |
-| **SLAAC** | The host builds it from the RA prefix | Not given | None |
+| **SLAAC** | The host builds it from the RA prefix | Not given | None (only the A flag, on by default) |
 | **Stateless DHCPv6** | SLAAC | DHCPv6 server | **O** flag: `ipv6 nd other-config-flag` |
 | **Stateful DHCPv6** | DHCPv6 server | DHCPv6 server | **M** flag: `ipv6 nd managed-config-flag` |
 
 "Stateless" means the server does not track who has which address. "Stateful" means it does, like DHCPv4.
+
+A third flag, **A** (autonomous), is on by default. It tells hosts to build an address with SLAAC. For pure stateful DHCPv6, Cisco also turns it off with `ipv6 nd prefix default no-autoconfig`, so hosts take only the server's address. The TP leaves it on.
 
 ### Router preparation for IPv6
 
@@ -226,7 +230,7 @@ It takes four messages, **DORA**, over UDP (server port 67, client port 68):
 
 1. **Discover**: the PC shouts "is there a DHCP server?" (broadcast).
 2. **Offer**: a server proposes an address.
-3. **Request**: the PC says "I take this one".
+3. **Request**: the PC says "I take this one" (broadcast too, so the other servers drop their offers).
 4. **Ack**: the server confirms.
 
 <details><summary>Try it: why is Discover a broadcast?</summary>
@@ -323,17 +327,17 @@ A PC showing **169.254.x.x** got no answer from any server.
 
 ### Step 7: IPv6, three ways
 
-An IPv6 router sends **Router Advertisements (RA)** with a prefix and two flags.
+An IPv6 router sends **Router Advertisements (RA)** with a prefix and flags.
 
 | Flags | Method | Address from | DNS from |
 | --- | --- | --- | --- |
-| None | **SLAAC** | The PC builds it from the prefix | Nobody |
+| None (A only) | **SLAAC** | The PC builds it from the prefix | Nobody |
 | O | **Stateless DHCPv6** | SLAAC | DHCPv6 server |
 | M | **Stateful DHCPv6** | DHCPv6 server | DHCPv6 server |
 
 "Stateless": the server does not remember who has which address. "Stateful": it does, like DHCPv4.
 
-The router sends RAs only after `ipv6 unicast-routing`. The O flag is `ipv6 nd other-config-flag`. The M flag is `ipv6 nd managed-config-flag`. A relay in IPv6 is `ipv6 dhcp relay destination <server address>` on the client side.
+A third flag, **A**, is on by default and lets the PC build its own address (SLAAC). The router sends RAs only after `ipv6 unicast-routing`. The O flag is `ipv6 nd other-config-flag`. The M flag is `ipv6 nd managed-config-flag`. A relay in IPv6 is `ipv6 dhcp relay destination <server address>` on the client side.
 
 <details><summary>Try it: the PC must get its address from the server. Which flag?</summary>
 
@@ -476,6 +480,9 @@ A: `ipv6 dhcp relay destination <server address> <interface>`
 
 Q: Some DHCP clients get no address, but the server still has free leases, and some PCs have fixed addresses. Likely cause?
 A: The fixed addresses were not excluded from the pool. The server offers an address a fixed PC already uses, so the client gets a conflict and no working address.
+
+Q: What does the A flag in a Router Advertisement tell hosts?
+A: To build their own address by SLAAC. It is on by default. For pure stateful DHCPv6, `ipv6 nd prefix default no-autoconfig` turns it off.
 
 ## Quiz
 

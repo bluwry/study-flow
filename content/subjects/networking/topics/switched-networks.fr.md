@@ -91,6 +91,8 @@ Exemple du TD 1, avec PC-A sur le port 1, PC-B sur le port 2, PC-C sur le port 3
 | Mise en mémoire tampon | Oui | Non |
 | Inconvénient | Plus lent | Des trames corrompues peuvent passer |
 
+Les diapos du cours ne donnent que ces deux méthodes. Cisco en cite une troisième, le **fragment-free**. Le switch attend les 64 premiers octets, donc les fragments de collision (toujours plus courts que 64 octets) sont jetés. Ensuite il transmet sans vérifier le FCS. C'est un entre-deux.
+
 ### Ethernet II ou IEEE 802.3
 
 Les deux trames contiennent : préambule, délimiteur de début, MAC destination, MAC source, un champ de 2 octets, les données et le **FCS** (un CRC). La source est toujours unicast. La destination peut être unicast, multicast ou broadcast.
@@ -516,6 +518,8 @@ A: Chaque port est son propre domaine de collision (moins de collisions), les tr
 
    La destination est une adresse multicast (elle commence par 01:00:5E). La source est unicast. Le champ vaut 0x0800 = 2048 > 1500, donc c'est de l'Ethernet II et la charge utile est de l'IPv4. Les zéros de fin sont du bourrage jusqu'au minimum de 64 octets. Le FCS manque car la carte réseau le retire avant la capture.
 
+   À l'examen, « les zéros de fin sont du bourrage » est la réponse attendue, comme dans la correction du TD. Si tu veux être exact : la longueur totale de l'en-tête IP vaut `00 28` = 40 octets, donc le paquet IP finit à l'octet 14 + 40 = 54. Seuls les 10 derniers octets sont du bourrage. Les zéros juste avant sont encore dans le paquet IP (son en-tête TCP est rempli de zéros ici).
+
    </details>
 
 2. Deux PC sur un hub, le hub sur le port 1 du switch S, deux PC sur les ports 2 et 3, et le port 4 de S vers un routeur dont l'autre côté a un PC. Compte les domaines.
@@ -578,5 +582,14 @@ A: Chaque port est son propre domaine de collision (moins de collisions), les tr
    - **Plus de confidentialité.** Les autres PC ne reçoivent pas les trames qui ne sont pas pour eux, donc ils ne peuvent pas les lire aussi facilement.
 
    La correction de l'examen donne une raison de plus : la taille du réseau, et le nombre de switchs entre deux stations, n'est pas limitée. Trois raisons justes, chacune avec son « parce que », rapportent les points.
+
+   </details>
+
+8. TD 1, exercice 3. Un routeur est sur le port 1 d'un switch. PC1 est sur le port 2. Le port 3 va vers un hub, avec PC2 et PC3 sur le hub. a) Combien de domaines de collision ? b) Combien de domaines de diffusion côté LAN ?
+   <details><summary>Solution</summary>
+
+   a) **3 domaines de collision.** Le switch donne à chaque port le sien : port 1 (lien vers le routeur), port 2 (PC1), port 3 (le hub avec PC2 et PC3, qui partagent un seul domaine car un hub ne coupe rien).
+
+   b) **1 domaine de diffusion.** Le switch et le hub laissent passer les broadcasts. Le routeur les arrête, donc le LAN derrière lui forme un seul domaine de diffusion.
 
    </details>

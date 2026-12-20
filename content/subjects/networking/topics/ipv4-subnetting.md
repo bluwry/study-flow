@@ -46,6 +46,37 @@ Example: cut `192.168.1.0/24` into 4 subnets. Borrow 2 bits, so the mask becomes
 
 `192.168.1.0/24` means 24 bits of network mask, which is `255.255.255.0`. CIDR gives flexibility: you choose the number of bits that fits the hosts you need.
 
+### Which subnet holds an address?
+
+Past exams give an address and ask for its subnet. Use the block size.
+
+**Worked example.** `199.150.30.19` with mask `255.255.255.240` (`/28`).
+
+1. Host bits: 32 − 28 = 4, so the block size is 2^4 = 16.
+2. Blocks start at 0, 16, 32, ... The last octet 19 falls in the block that starts at 16.
+3. Subnet `199.150.30.16`, broadcast `199.150.30.31`, hosts `.17` to `.30`.
+
+This is the same as a binary AND between the address and the mask.
+
+### Special addresses
+
+- `255.255.255.255`: broadcast to every host of the local network. Routers do not forward it.
+- `0.0.0.0`: "this host, no address yet" (source of a DHCP Discover). In a routing table, `0.0.0.0/0` is the default route.
+- `127.0.0.1`: the machine itself (loopback, `localhost`).
+
+### Aggregating routes (supernetting)
+
+Aggregation does the opposite of subnetting: it groups several contiguous networks into one route with a shorter mask.
+
+**Worked example.** Aggregate `212.56.132.0/24`, `212.56.133.0/24`, `212.56.134.0/24` and `212.56.135.0/24`.
+
+1. Write the third octet in binary: 132 = `10000100`, 133 = `10000101`, 134 = `10000110`, 135 = `10000111`.
+2. The first 6 bits `100001` are common, the last 2 change. So the common prefix is 8 + 8 + 6 = 22 bits.
+3. Keep the common bits and put 0 after them: `10000100` = 132.
+4. Answer: `212.56.132.0/22`, mask `255.255.252.0`. It covers exactly the four /24 networks (132 to 135).
+
+The first network must be a multiple of the number of networks grouped (here 132 is a multiple of 4), or the summary would cover extra networks.
+
 ### Who gives the addresses
 
 **IANA** manages the allocation of public IP addresses, the blocks given to the regional registries (**RIR**), and also ports and protocol numbers. In Africa the RIR is **AFRINIC**, and Tunisia depends on it, with the **ATI** as the main member.
@@ -157,6 +188,15 @@ A: 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16.
 
 Q: Can private addresses be routed on the Internet?
 A: No. They stay inside internal networks.
+
+Q: In which subnet is 199.150.30.19/28?
+A: Block size 16, so 199.150.30.16 (broadcast .31, hosts .17 to .30).
+
+Q: Aggregate 212.56.132.0/24 to 212.56.135.0/24.
+A: 212.56.132.0/22: the third octets 132 to 135 share their first 6 bits, so 16 + 6 = 22 bits.
+
+Q: What do 255.255.255.255, 0.0.0.0 and 127.0.0.1 mean?
+A: Local broadcast; this host with no address yet (and 0.0.0.0/0 = default route); the machine itself (loopback).
 
 ## Quiz
 

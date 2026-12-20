@@ -31,7 +31,7 @@ The key point: **every machine on the LAN receives the signal**, even in unicast
 
 - Unicast: the destination MAC is the one of the target machine.
 - Broadcast: the destination MAC is `FF:FF:FF:FF:FF:FF`. Every machine accepts it.
-- Multicast: a special multicast MAC address, agreed by convention when the card is made.
+- Multicast: a group MAC address. You spot it by the first byte: its lowest bit is 1 (IPv4 multicast uses `01:00:5E:xx:xx:xx`). A unicast MAC has this bit at 0. Broadcast is the case where all 48 bits are 1.
 
 ### The Ethernet frame (IEEE 802.3)
 
@@ -47,6 +47,8 @@ The protocol that carries information from one machine to one or several others 
 | FCS (frame check sequence) | 4 bytes |
 
 The **type** field says which protocol is carried (for example IP). The **FCS** is used to detect errors.
+
+The link layer has two sublayers. **MAC** (medium access control) decides when a machine may send on the shared medium (CSMA/CD in classic Ethernet), builds the frame with the MAC addresses and checks errors with the FCS. **LLC** (logical link control, 802.2) sits above it and sets up the logical link with the upper layer.
 
 ### MAC address
 
@@ -134,6 +136,12 @@ A: 48 bits, which is 6 bytes, written in hexadecimal.
 
 Q: What are OUI and NIC in a MAC address?
 A: OUI identifies the manufacturer (first half). NIC is the unique number of the card (second half).
+
+Q: Main role of the IEEE 802.3 MAC sublayer?
+A: Control access to the shared medium (CSMA/CD), build frames with MAC addresses, and detect errors with the FCS.
+
+Q: How do you tell a unicast MAC from a multicast MAC?
+A: Look at the lowest bit of the first byte: 0 means unicast, 1 means a group (multicast). All bits at 1 is broadcast.
 
 ## Quiz
 

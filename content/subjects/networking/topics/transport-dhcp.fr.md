@@ -20,6 +20,22 @@ Exemple pour une page web :
 
 Autres couches : la couche **présentation** convertit les formats et les codages (ASCII et Unicode). La couche **session** gère les sessions, par exemple en FTP un envoi ou un téléchargement, chaque opération étant liée à sa propre session.
 
+### TCP : ouvrir une connexion
+
+TCP est connecté : avant toute donnée, les deux machines ouvrent une connexion avec une **poignée de main en trois temps** (three-way handshake). Chaque côté choisit un numéro de séquence de départ (ISN).
+
+| Étape | Segment | Seq | Ack |
+| --- | --- | --- | --- |
+| 1 | Client vers serveur : **SYN** | x | aucun |
+| 2 | Serveur vers client : **SYN + ACK** | y | x + 1 |
+| 3 | Client vers serveur : **ACK** | x + 1 | y + 1 |
+
+Le numéro d'ack veut toujours dire « le prochain octet que j'attends ». Un SYN compte pour un octet, donc la réponse à seq x est ack x + 1.
+
+**Exemple résolu.** Le client choisit x = 1000 et le serveur y = 5000. SYN : seq 1000. SYN-ACK : seq 5000, ack 1001. ACK : seq 1001, ack 5001. Si le client envoie ensuite 200 octets avec seq 1001, le serveur répond ack 1201 (1001 + 200).
+
+UDP n'a rien de tout ça : pas de connexion, pas de numéros de séquence, pas d'acks.
+
 ### UDP
 
 UDP est non fiable, sans connexion et léger. Un segment UDP, ce sont les **données** plus un en-tête de 8 octets avec quatre champs de 2 octets :
@@ -50,7 +66,7 @@ DHCP utilise quatre messages, **DORA** :
 | **R**equest | client vers tous | Le client accepte une offre, et annonce en broadcast aux autres serveurs qu'il refuse les leurs |
 | **A**cknowledge | serveur vers client | Le client peut maintenant utiliser l'IP |
 
-Si le serveur voit un problème (IP déjà utilisée), le client envoie un **Decline**. Plusieurs serveurs DHCP peuvent coexister sur un réseau, mais chacun doit avoir un **pool d'adresses différent**, sinon il y a des conflits d'adresses.
+Si le client découvre que l'IP proposée est déjà utilisée (il vérifie avec ARP avant de s'en servir), il envoie un **Decline** au serveur. Si le serveur refuse un Request, il répond par un **NAK**. Plusieurs serveurs DHCP peuvent coexister sur un réseau, mais chacun doit avoir un **pool d'adresses différent**, sinon il y a des conflits d'adresses.
 
 DHCP n'utilise que UDP parce que ses messages doivent être envoyés en **broadcast**, et TCP ne fonctionne qu'en unicast.
 
@@ -90,8 +106,8 @@ DHCP n'utilise que UDP parce que ses messages doivent être envoyés en **broadc
 L'adresse est seulement **prêtée**, pour une durée de bail, par exemple 8 heures.
 
 - **T1, renouvellement (4 h)** : à mi-parcours, le client envoie un DHCP Request en unicast à son serveur. S'il répond ACK, le bail repart pour 8 h.
-- **T2, rebinding (3 h)** : si le serveur n'a pas répondu, le client continue d'essayer.
-- **Expiration (1 h)** : le serveur est considéré comme en panne. Le client envoie un nouveau Discover pour trouver un autre serveur avant la fin des 8 heures.
+- **T2, rebinding (3 h plus tard, à 7 h)** : si le serveur n'a pas répondu, le client continue d'essayer, cette fois en broadcast vers n'importe quel serveur.
+- **Expiration (1 h plus tard, à 8 h)** : le serveur est considéré comme en panne. Le cours dit que le client cherche alors un autre serveur. Selon la norme, le client arrête d'utiliser son adresse à la fin du bail et recommence avec un nouveau Discover.
 
 ### Ce qu'il faut configurer sur le serveur et sur le client
 
@@ -422,7 +438,7 @@ Q: Pourquoi le DHCP Request est-il en broadcast ?
 A: Pour dire aux autres serveurs que leurs offres sont refusées, afin qu'ils libèrent ces adresses.
 
 Q: Durées de renouvellement du bail dans l'exemple du cours ?
-A: Bail de 8 h. Renouvellement à 4 h (requête unicast), puis rebinding pendant 3 h, puis nouveau Discover dans la dernière heure.
+A: Bail de 8 h. Renouvellement (T1) à 4 h avec un Request unicast, rebinding (T2) à 7 h avec un Request en broadcast, et un nouveau Discover si le bail se termine à 8 h.
 
 Q: Deux serveurs DHCP dans un même réseau ?
 A: Autorisé seulement avec des pools d'adresses différents, sinon conflits d'adresses.
@@ -441,6 +457,9 @@ A: À 87,5 % du bail. Le client envoie alors un Request en broadcast à n'import
 
 Q: Comment deux serveurs DHCP peuvent-ils travailler dans le même LAN ?
 A: Avec le même masque, la même passerelle et le même DNS, mais des pools d'adresses qui ne se chevauchent pas.
+
+Q: Poignée de main TCP en trois temps, avec ISN client x et ISN serveur y ?
+A: SYN (seq x), puis SYN-ACK (seq y, ack x + 1), puis ACK (seq x + 1, ack y + 1).
 
 ## Quiz
 
@@ -503,7 +522,7 @@ A: Avec le même masque, la même passerelle et le même DNS, mais des pools d'a
 2. Un client a un bail de 8 heures. Quand essaie-t-il de renouveler pour la première fois, et que se passe-t-il si le serveur reste muet ?
    <details><summary>Solution</summary>
 
-   À 4 heures, il envoie un Request en unicast au serveur. Sans ACK, il continue de réessayer, puis dans la dernière heure il considère le serveur en panne et envoie un nouveau Discover pour trouver un autre serveur avant la fin du bail.
+   À 4 heures, il envoie un Request en unicast au serveur. Sans ACK, il continue de réessayer. À 7 heures (T2), il envoie un Request en broadcast pour que n'importe quel serveur prolonge le bail. Si le bail se termine à 8 heures sans ACK, il arrête d'utiliser l'adresse et recommence avec un Discover.
 
    </details>
 

@@ -73,6 +73,14 @@ Si deux machines utilisent le même port source, le routeur ne pourrait pas dist
 | 10.0.0.1, 10 | 1.0.0.1, 100 |
 | 172.10.0.5, 10 | 1.0.0.1, 101 |
 
+Ce tableau est l'exemple du cours. Attention : `172.10.0.5` n'est pas vraiment une adresse privée, car le bloc privé va de `172.16.0.0` à `172.31.255.255`. Sur un vrai LAN tu verrais plutôt `172.16.0.5`.
+
+**Trois types de NAT** (question classique : « quel type de NAT est utilisé ? ») :
+
+- **NAT statique** : une adresse privée est toujours traduite vers la même adresse publique (1 pour 1). Sert pour un serveur interne qui doit être joignable de l'extérieur.
+- **NAT dynamique** : les adresses privées prennent une adresse publique libre dans un **pool**, une adresse publique par machine active.
+- **PAT** (NAT overload) : beaucoup d'adresses privées partagent **une seule** adresse publique, et le routeur distingue les connexions par le **port** public. Tu le reconnais dans une table où la même IP publique apparaît avec des ports publics différents.
+
 Exemple complet : `192.168.1.10:4567` envoie du HTTP à `200.0.0.1`. Le routeur NAT/PAT réécrit la source en `41.226.10.5:40001`. Le serveur répond à `41.226.10.5:40001`. Le routeur consulte sa table et livre la réponse à `192.168.1.10:4567`.
 
 <figure class="fig">
@@ -187,6 +195,9 @@ A: La correspondance entre (IP privée, port) et (IP publique, port).
 
 Q: Type de RIP et d'OSPF ?
 A: RIP est à vecteur de distance. OSPF est à état de liens.
+
+Q: NAT statique, NAT dynamique, PAT ?
+A: Statique : une adresse privée toujours traduite vers une adresse publique. Dynamique : adresses publiques prises dans un pool. PAT : beaucoup d'adresses privées partagent une adresse publique, distinguées par le port.
 
 ## Quiz
 

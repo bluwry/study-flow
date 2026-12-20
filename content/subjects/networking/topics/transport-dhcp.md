@@ -23,6 +23,22 @@ Example for a web page:
 
 Other layers: the **presentation** layer converts formats and encodings (ASCII and Unicode). The **session** layer manages sessions, for example FTP upload or download, each operation tied to its own session.
 
+### TCP: opening a connection
+
+TCP is connected: before any data, the two machines open a connection with a **three-way handshake**. Each side picks a starting sequence number (ISN).
+
+| Step | Segment | Seq | Ack |
+| --- | --- | --- | --- |
+| 1 | Client to server: **SYN** | x | none |
+| 2 | Server to client: **SYN + ACK** | y | x + 1 |
+| 3 | Client to server: **ACK** | x + 1 | y + 1 |
+
+The ack number is always "the next byte I expect". A SYN counts as one byte, so the answer to seq x is ack x + 1.
+
+**Worked example.** The client picks x = 1000 and the server y = 5000. SYN: seq 1000. SYN-ACK: seq 5000, ack 1001. ACK: seq 1001, ack 5001. If the client then sends 200 bytes with seq 1001, the server answers ack 1201 (1001 + 200).
+
+UDP has none of this: no connection, no sequence numbers, no acks.
+
 ### UDP
 
 UDP is unreliable, connectionless and light. A UDP segment is the **data** plus an 8 byte header with four fields of 2 bytes:
@@ -53,7 +69,7 @@ DHCP uses four messages, **DORA**:
 | **R**equest | client to all | The client accepts one offer, and tells the other servers by broadcast that it refuses theirs |
 | **A**cknowledge | server to client | The client may now use the IP |
 
-If the server sees a problem (IP already used), the client sends a **Decline**. Several DHCP servers can coexist on one network, but each must have a **different pool** of addresses, otherwise there are address conflicts.
+If the client finds that the offered IP is already used (it checks with ARP before using it), it sends a **Decline** to the server. If the server refuses a Request, it answers with a **NAK**. Several DHCP servers can coexist on one network, but each must have a **different pool** of addresses, otherwise there are address conflicts.
 
 DHCP uses only UDP because its messages must be **broadcast**, and TCP works only in unicast.
 
@@ -92,8 +108,8 @@ DHCP uses only UDP because its messages must be **broadcast**, and TCP works onl
 The address is only **lent**, for a lease time, for example 8 hours.
 
 - **T1, renewal (4 h)**: halfway, the client sends a DHCP Request in unicast to its server. If it answers ACK the lease restarts for 8 h.
-- **T2, rebinding (3 h)**: if the server did not answer, the client keeps trying.
-- **Expiry (1 h)**: the server is considered down. The client sends a new Discover to find another server before the 8 hours end.
+- **T2, rebinding (3 h later, at 7 h)**: if the server did not answer, the client keeps trying, now by broadcast to any server.
+- **Expiry (1 h later, at 8 h)**: the server is considered down. The course says the client then looks for another server. By the standard, the client stops using its address when the lease ends and starts again with a new Discover.
 
 ### What to configure on the server and on the client
 
@@ -424,7 +440,7 @@ Q: Why is the DHCP Request broadcast?
 A: To tell the other servers that their offers are refused, so they can free those addresses.
 
 Q: Lease renewal times in the course example?
-A: Lease 8 h. Renewal at 4 h (unicast request), then rebinding for 3 h, then a new Discover in the last hour.
+A: Lease 8 h. Renewal (T1) at 4 h with a unicast Request, rebinding (T2) at 7 h with a broadcast Request, and a new Discover if the lease runs out at 8 h.
 
 Q: Two DHCP servers in one network?
 A: Allowed only with different address pools, otherwise address conflicts.
@@ -443,6 +459,9 @@ A: At 87.5 % of the lease. The client then broadcasts a Request to any server.
 
 Q: How can two DHCP servers work in the same LAN?
 A: With the same mask, gateway and DNS, but address pools that do not overlap.
+
+Q: TCP three-way handshake, with client ISN x and server ISN y?
+A: SYN (seq x), then SYN-ACK (seq y, ack x + 1), then ACK (seq x + 1, ack y + 1).
 
 ## Quiz
 
@@ -505,7 +524,7 @@ A: With the same mask, gateway and DNS, but address pools that do not overlap.
 2. A client has an 8 hour lease. When does it first try to renew, and what happens if the server stays silent?
    <details><summary>Solution</summary>
 
-   At 4 hours it sends a unicast Request to the server. If there is no ACK it keeps retrying, then in the last hour it declares the server down and sends a new Discover to find another server before the lease ends.
+   At 4 hours it sends a unicast Request to the server. If there is no ACK it keeps retrying. At 7 hours (T2) it broadcasts a Request so that any server can extend the lease. If the lease ends at 8 hours with no ACK, it stops using the address and starts again with a Discover.
 
    </details>
 

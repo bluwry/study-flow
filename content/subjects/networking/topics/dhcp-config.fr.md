@@ -37,6 +37,8 @@ R1(dhcp-config)# domain-name ccna-lab.com
 - `network` fixe le sous-réseau servi par le pool.
 - `default-router` fixe la passerelle donnée aux clients.
 
+Un petit piège dans le TP : avec .1 à .5 exclues, le pool A ne garde que 57 adresses (.6 à .62), une de moins que les 58 hôtes prévus. Sur un vrai réseau, tu exclurais moins d'adresses.
+
 Le deuxième pool, pour le sous-réseau C :
 
 ```
@@ -99,15 +101,17 @@ R2(config-if)# ip helper-address 10.0.0.1
 
 ### IPv6 : trois façons d'obtenir une adresse
 
-Les routeurs IPv6 envoient des **Router Advertisements** (RA). Deux drapeaux dans le RA disent aux hôtes quoi faire.
+Les routeurs IPv6 envoient des **Router Advertisements** (RA). Des drapeaux dans le RA disent aux hôtes quoi faire.
 
 | Méthode | Adresse fournie par | DNS et domaine fournis par | Drapeau du routeur |
 | --- | --- | --- | --- |
-| **SLAAC** | L'hôte la construit à partir du préfixe du RA | Non fournis | Aucun |
+| **SLAAC** | L'hôte la construit à partir du préfixe du RA | Non fournis | Aucun (seulement le drapeau A, actif par défaut) |
 | **DHCPv6 sans état** | SLAAC | Serveur DHCPv6 | Drapeau **O** : `ipv6 nd other-config-flag` |
 | **DHCPv6 avec état** | Serveur DHCPv6 | Serveur DHCPv6 | Drapeau **M** : `ipv6 nd managed-config-flag` |
 
 « Sans état » (stateless) signifie que le serveur ne mémorise pas qui a quelle adresse. « Avec état » (stateful) signifie qu'il le fait, comme DHCPv4.
+
+Un troisième drapeau, **A** (autonomous), est actif par défaut. Il dit aux hôtes de construire une adresse par SLAAC. Pour un DHCPv6 avec état pur, Cisco le coupe aussi avec `ipv6 nd prefix default no-autoconfig`, pour que les hôtes ne prennent que l'adresse du serveur. Le TP le laisse actif.
 
 ### Préparer le routeur pour IPv6
 
@@ -218,7 +222,7 @@ Il faut quatre messages, **DORA**, sur UDP (port 67 côté serveur, port 68 côt
 
 1. **Discover** : le PC crie « y a-t-il un serveur DHCP ? » (broadcast).
 2. **Offer** : un serveur propose une adresse.
-3. **Request** : le PC dit « je prends celle-ci ».
+3. **Request** : le PC dit « je prends celle-ci » (en broadcast aussi, pour que les autres serveurs retirent leur offre).
 4. **Ack** : le serveur confirme.
 
 <details><summary>Essaie : pourquoi Discover est-il un broadcast ?</summary>
@@ -315,17 +319,17 @@ Un PC qui affiche **169.254.x.x** n'a reçu de réponse d'aucun serveur.
 
 ### Étape 7 : IPv6, trois façons
 
-Un routeur IPv6 envoie des **Router Advertisements (RA)** avec un préfixe et deux drapeaux.
+Un routeur IPv6 envoie des **Router Advertisements (RA)** avec un préfixe et des drapeaux.
 
 | Drapeaux | Méthode | Adresse fournie par | DNS fourni par |
 | --- | --- | --- | --- |
-| Aucun | **SLAAC** | Le PC la construit à partir du préfixe | Personne |
+| Aucun (A seul) | **SLAAC** | Le PC la construit à partir du préfixe | Personne |
 | O | **DHCPv6 sans état** | SLAAC | Serveur DHCPv6 |
 | M | **DHCPv6 avec état** | Serveur DHCPv6 | Serveur DHCPv6 |
 
 « Sans état » : le serveur ne mémorise pas qui a quelle adresse. « Avec état » : il le fait, comme DHCPv4.
 
-Le routeur n'envoie des RA qu'après `ipv6 unicast-routing`. Le drapeau O est `ipv6 nd other-config-flag`. Le drapeau M est `ipv6 nd managed-config-flag`. En IPv6, un relais est `ipv6 dhcp relay destination <adresse du serveur>`, côté clients.
+Un troisième drapeau, **A**, est actif par défaut et permet au PC de construire sa propre adresse (SLAAC). Le routeur n'envoie des RA qu'après `ipv6 unicast-routing`. Le drapeau O est `ipv6 nd other-config-flag`. Le drapeau M est `ipv6 nd managed-config-flag`. En IPv6, un relais est `ipv6 dhcp relay destination <adresse du serveur>`, côté clients.
 
 <details><summary>Essaie : le PC doit recevoir son adresse du serveur. Quel drapeau ?</summary>
 
@@ -468,6 +472,9 @@ A: `ipv6 dhcp relay destination <adresse du serveur> <interface>`
 
 Q: Des clients DHCP n'obtiennent pas d'adresse alors que le serveur a encore des baux libres, et certains PC ont une adresse fixe. Cause probable ?
 A: Les adresses fixes n'ont pas été exclues du pool. Le serveur propose une adresse qu'un PC fixe utilise déjà, donc le client tombe sur un conflit et n'a pas d'adresse utilisable.
+
+Q: Que dit aux hôtes le drapeau A d'une annonce de routeur (RA) ?
+A: De construire eux-mêmes leur adresse par SLAAC. Il est actif par défaut. Pour un DHCPv6 avec état pur, `ipv6 nd prefix default no-autoconfig` le coupe.
 
 ## Quiz
 

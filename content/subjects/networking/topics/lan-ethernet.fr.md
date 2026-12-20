@@ -29,7 +29,7 @@ Le point clé : **chaque machine du LAN reçoit le signal**, même en unicast. S
 
 - Unicast : la MAC de destination est celle de la machine visée.
 - Broadcast : la MAC de destination est `FF:FF:FF:FF:FF:FF`. Toutes les machines l'acceptent.
-- Multicast : une adresse MAC multicast spéciale, fixée par convention à la fabrication de la carte.
+- Multicast : une adresse MAC de groupe. Tu la reconnais au premier octet : son bit de poids faible vaut 1 (le multicast IPv4 utilise `01:00:5E:xx:xx:xx`). Une MAC unicast a ce bit à 0. Le broadcast, c'est le cas où les 48 bits valent 1.
 
 ### La trame Ethernet (IEEE 802.3)
 
@@ -45,6 +45,8 @@ Le protocole qui transporte l'information d'une machine vers une ou plusieurs au
 | FCS (séquence de contrôle de trame) | 4 octets |
 
 Le champ **type** dit quel protocole est transporté (par exemple IP). Le **FCS** sert à détecter les erreurs.
+
+La couche liaison a deux sous-couches. **MAC** (contrôle d'accès au support) décide quand une machine peut émettre sur le support partagé (CSMA/CD dans l'Ethernet classique), construit la trame avec les adresses MAC et contrôle les erreurs avec le FCS. **LLC** (contrôle de lien logique, 802.2) est au-dessus et établit le lien logique avec la couche supérieure.
 
 ### L'adresse MAC
 
@@ -132,6 +134,12 @@ A: 48 bits, soit 6 octets, écrits en hexadécimal.
 
 Q: Que sont l'OUI et le NIC dans une adresse MAC ?
 A: L'OUI identifie le fabricant (première moitié). Le NIC est le numéro unique de la carte (seconde moitié).
+
+Q: Rôle principal de la sous-couche MAC IEEE 802.3 ?
+A: Contrôler l'accès au support partagé (CSMA/CD), construire les trames avec les adresses MAC et détecter les erreurs avec le FCS.
+
+Q: Comment distinguer une MAC unicast d'une MAC multicast ?
+A: Regarde le bit de poids faible du premier octet : 0 veut dire unicast, 1 veut dire groupe (multicast). Tous les bits à 1, c'est le broadcast.
 
 ## Quiz
 

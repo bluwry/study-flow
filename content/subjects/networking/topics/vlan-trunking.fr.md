@@ -95,6 +95,10 @@ Deux protocoles peuvent étiqueter les trames sur un trunk :
 | VLAN natif | Non | Oui, envoyé sans étiquette |
 | Aujourd'hui | Obsolète | Utilisé partout |
 
+Le chapitre 3 ajoute une remarque : une trame qui arrive sur un trunk ISL sans l'enveloppe ISL est mise dans le VLAN natif (le VLAN 1 par défaut). Si l'examen le demande, donne la réponse du cours.
+
+Sur les switchs qui connaissent les deux protocoles, tu en choisis un avec `switchport trunk encapsulation isl` ou `switchport trunk encapsulation dot1q`, avant `switchport mode trunk`. Le cours le fait pour ISL, en éteignant d'abord le port. Un 2960 ne connaît que 802.1Q, il n'a donc pas cette commande.
+
 ### Dans l'étiquette 802.1Q
 
 L'étiquette de 4 octets se place juste après l'adresse MAC source, avant le champ Type. La trame a changé, donc le switch recalcule un nouveau FCS.
@@ -194,10 +198,12 @@ Les switchs Cisco peuvent s'accorder seuls sur un trunk grâce à **DTP** (Dynam
 
 | Une extrémité \ l'autre | trunk | dynamic desirable | dynamic auto | access |
 | --- | --- | --- | --- | --- |
-| **trunk** | Trunk | Trunk | Trunk | Erreur |
+| **trunk** | Trunk | Trunk | Trunk | Connectivité limitée |
 | **dynamic desirable** | Trunk | Trunk | Trunk | Accès |
 | **dynamic auto** | Trunk | Trunk | Accès | Accès |
-| **access** | Erreur | Accès | Accès | Accès |
+| **access** | Connectivité limitée | Accès | Accès | Accès |
+
+« Connectivité limitée » (limited connectivity) est le nom que Cisco donne à ce désaccord : une extrémité étiquette les trames, l'autre n'attend pas d'étiquette. Ne laisse jamais un lien comme ça.
 
 Un port en dynamic auto attend seulement qu'on le lui demande. Deux ports en dynamic auto donnent donc un lien d'**accès**, car aucun ne demande. Beaucoup de switchs Cisco sortent d'usine en dynamic auto, c'est pourquoi les liens entre switchs neufs restent des ports d'accès.
 
@@ -215,6 +221,7 @@ S# show vlan name Students
 ```
 
 - Après `no vlan 100`, les ports du VLAN 100 ne passent pas dans le VLAN 1. Ils restent liés au VLAN supprimé et deviennent **inactifs** jusqu'à ce que tu leur donnes un autre VLAN.
+- Le nom d'un VLAN fait de 1 à 32 caractères ASCII (chapitre 3).
 - Si tu mets un port dans un VLAN qui n'existe pas encore, le switch affiche « % Access VLAN does not exist. Creating vlan 30 » et le crée.
 
 Un port peut porter un PC et un téléphone IP branchés l'un derrière l'autre, avec un VLAN chacun :

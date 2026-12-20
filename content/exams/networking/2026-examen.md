@@ -37,7 +37,7 @@ topics: [transport-dhcp]
 
 <details><summary>Solution</summary>
 
-**1.** The pool of addresses to give (a range), the subnet mask, the default gateway, the DNS server address, and the lease duration.
+**1.** The pool of addresses to give (a range), the subnet mask, the default gateway, the DNS server address, and the lease duration. The fixed addresses (gateway, servers) must be excluded from the pool. Other options can be added, such as the domain name or a WINS server.
 
 **2.** Almost nothing: the client only has to be set to obtain its configuration automatically (use DHCP). It then receives IP, mask, gateway and DNS from the server.
 
@@ -45,9 +45,9 @@ topics: [transport-dhcp]
 
 **4.** Yes, if the two servers have **different, non overlapping address pools**. Otherwise they could give the same address to two machines and cause conflicts.
 
-**5.** Right after the Offer, when the client accepts one offer. The Request is broadcast so that the other servers also learn that their offers were refused and can free the proposed addresses.
+**5.** Right after the Offer, when the client accepts one offer. The client still has no IP (source `0.0.0.0`, destination `255.255.255.255`), and the Request is broadcast so that the other servers also learn that their offers were refused and can free the proposed addresses. It is broadcast again at rebinding (T2, 87.5 % of the lease) when the usual server did not answer, so that any server can extend the lease.
 
-**6.** At renewal (T1, half of the lease), when the client already has an IP and asks the same server that gave it to extend the lease. The server is known, so it is unicast.
+**6.** At renewal (T1, half of the lease), when the client already has an IP and asks the same server that gave it to extend the lease. The client has a valid IP and knows the server's address, so it can send directly to it in unicast, without disturbing the other machines.
 
 </details>
 
@@ -101,7 +101,7 @@ L'administrateur décide ensuite de mettre en place un clone du site web sur une
   ```
 
 - On the primary of `isimm.tn` (193.95.32.2): create the zone `isimm.tn` with its zone file, the same NS records, and the A records of ns1 and ns2.
-- On the secondary (193.95.32.3): configure the zone `isimm.tn` as secondary with the IP of the primary, so it downloads the zone file over TCP.
+- On the secondary (193.95.32.3): configure the zone `isimm.tn` as secondary with the IP of the primary, so it downloads the zone file over TCP (zone transfer). On the primary, allow the zone transfer to 193.95.32.3.
 
 **5.** In the zone file of the primary of `isimm.tn`, add `www.isimm.tn. A 193.95.32.4` with a TTL. The secondary receives it automatically by synchronisation. Nothing is needed on `tn`.
 
@@ -163,8 +163,10 @@ flowchart LR
 
 R3 also hears the route from R2 with cost 2, which is worse, so it keeps the cost 1 route through R4.
 
-**4. R1 fails.** The LAN is still connected to R4, so reachability does not change. R2 stops hearing from R1. After 180 s the route through R1 becomes invalid (cost 16, hold-down). R2 keeps the route through R4 (cost 1), so it only loses the second equal-cost path, and traffic goes only through R4. No outage.
+**4. R1 fails.** R1 cannot warn anyone. The LAN is still connected to R4, so the LAN stays reachable. R2 stops hearing from R1. After 180 s with no update (150 to 180 s after the crash) the path through R1 becomes invalid: cost 16, hold-down, and a flash update. R2 keeps the path through R4 (cost 1), so it only loses the second equal-cost path, and then all traffic goes through R4. R3 is not affected, since its route already goes through R4. The flush timer removes the dead path 240 s after the last update.
 
-**5. Only the interface 10.0.0.1 of R1 fails.** The network is directly connected to that interface, so R1 detects it at once and starts hold-down immediately: cost 16 and a flash update to R2. R2 drops its route through R1 and keeps the one through R4. Later R1 learns `10.0.0.0/8` again from R2 with cost 2 (R2 to R4, then the LAN). Hold-down makes R1 ignore worse news for a while, so it is used only after the delay.
+Careful: this is not completely free. Until R2's invalid timer runs out, R2 still sends its share of the traffic (ECMP) to the dead R1, and those packets are lost. The network `1.0.3.0/30` between R1 and R2 also disappears from the other routers' tables.
+
+**5. Only the interface 10.0.0.1 of R1 fails.** The network is directly connected to that interface, so R1 detects it at once and starts hold-down immediately: cost 16 and a flash update to R2. R2 drops its route through R1 and keeps the one through R4. Now R2's only next hop is R4, so split horizon no longer blocks R2 toward R1: R2 announces `10.0.0.0/8, cost 1` to R1, which would store cost 2 (R1 to R2 to R4 to the LAN). Hold-down makes R1 ignore this worse news for a while, so R1 uses it only after the delay (end of hold-down, or when the flush timer removes the old route). R2, R3 and R4 see no outage.
 
 </details>
