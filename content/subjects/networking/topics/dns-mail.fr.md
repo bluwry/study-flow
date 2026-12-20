@@ -93,7 +93,7 @@ Types de requêtes : **récursive** (le client veut la réponse finale, utilisé
 </svg>
 </figure>
 
-La réponse finale est mise en cache par le DNS cache puis par le résolveur. Il y a **13** serveurs racine (un primaire et 12 secondaires) pour qu'une panne n'arrête pas Internet. Une mise à jour du fichier de zone sur le primaire est copiée automatiquement vers les secondaires.
+La réponse finale est mise en cache par le DNS cache puis par le résolveur. Il y a **13** serveurs racine (un primaire et 12 secondaires) pour qu'une panne n'arrête pas Internet. (Aujourd'hui, les 13 noms racine, de A à M, sont chacun copiés sur beaucoup de machines dans le monde. L'image primaire et secondaires est celle du cours.) Une mise à jour du fichier de zone sur le primaire est copiée automatiquement vers les secondaires.
 
 ### Ce que chaque serveur doit avoir configuré
 
@@ -131,7 +131,7 @@ Les deux enregistrements A s'appellent des **glue records**. Ils sont nécessair
 Sur les nouveaux serveurs, l'un devient **primaire** et l'autre **secondaire** :
 
 - Primaire (193.95.32.2) : crée la zone `isimm.tn`, son fichier de zone, les mêmes NS et les enregistrements A de ns1 et ns2.
-- Secondaire (193.95.32.3) : déclare la zone `isimm.tn` comme secondaire, avec l'IP du primaire. Il copie le fichier de zone en TCP.
+- Secondaire (193.95.32.3) : déclare la zone `isimm.tn` comme secondaire, avec l'IP du primaire. Il copie le fichier de zone en TCP. Le primaire doit autoriser ce transfert de zone vers 193.95.32.3.
 
 ```mermaid
 flowchart TD
@@ -198,6 +198,18 @@ Le partage n'est **pas équilibré**. Un cache garde une réponse pendant tout l
 
 - Pour envoyer un mail, l'enregistrement DNS **MX** du domaine de destination donne le serveur de messagerie.
 - **SMTP** envoie le courrier. **POP3** et **IMAP** le reçoivent.
+
+### Autres enregistrements et nslookup
+
+| Enregistrement | Rôle |
+| --- | --- |
+| CNAME | Alias : un nom pointe vers un autre nom |
+| SOA | Start of authority : premier enregistrement d'un fichier de zone (serveur primaire, numéro de série, délais de rafraîchissement pour le secondaire) |
+| PTR | Résolution inverse : adresse IP vers nom |
+
+**Ancien examen (série de révision).** Le serveur web de l'entreprise est `serveur1.cfmoti.org`, IP 198.34.51.2. Quel enregistrement fait marcher `http://www.cfmoti.org` ? Réponse : un **CNAME**, `www.cfmoti.org. CNAME serveur1.cfmoti.org.` Si l'entreprise change de serveur web, seul l'enregistrement A du serveur change, et l'URL publiée reste la même.
+
+L'outil qui interroge un serveur DNS et montre ses enregistrements est **nslookup** (ou `dig` sous Linux). Exemple : `nslookup www.isimm.tn 193.95.32.2` interroge directement ce serveur.
 
 ### UDP ou TCP pour le DNS
 
@@ -540,6 +552,12 @@ A: Plusieurs enregistrements A pour un nom, renvoyés dans un ordre qui tourne, 
 
 Q: Pourquoi le round robin DNS n'est-il pas équilibré ?
 A: Les caches gardent une réponse pendant tout le TTL, et le DNS ne connaît pas la charge ni l'état d'un serveur.
+
+Q: Qu'est-ce qu'un enregistrement CNAME ?
+A: Un alias : un nom qui pointe vers un autre nom, par exemple www.cfmoti.org vers serveur1.cfmoti.org.
+
+Q: Quel outil montre les enregistrements d'un serveur DNS ?
+A: nslookup (ou dig sous Linux).
 
 ## Quiz
 

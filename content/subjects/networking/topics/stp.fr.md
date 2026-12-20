@@ -47,7 +47,7 @@ Le coût d'un chemin vers la racine est la **somme** des coûts des liens traver
 Départage des égalités :
 
 - Pour un port racine : plus petit coût, puis le voisin de plus petit Bridge ID, puis le plus petit port ID du voisin.
-- Pour un port désigné : plus petit coût vers la racine du switch, puis le plus petit Bridge ID.
+- Pour un port désigné : plus petit coût vers la racine du switch, puis le plus petit Bridge ID, puis le plus petit port ID.
 
 Trois règles en découlent :
 
@@ -170,7 +170,7 @@ port SW1 SW4 DP
 | SW3 | 8 | SW2 | via SW4 : 19 + 19 = 38 |
 | SW4 | 19 | SW1 | via SW3 : 8 + 19 = 27 |
 | SW5 | 23 | SW4 | via SW3 : 8 + 19 = 27 |
-| SW6 | 38 | SW4 | via SW8 : 42 + 4 = 46 |
+| SW6 | 38 | SW4 | via SW8 et SW7 : 4 + 4 + 42 = 50 |
 | SW7 | 42 | SW5 | via SW8 : 42 + 4 = 46 |
 | SW8 | 42 | SW6 | via SW7 : 42 + 4 = 46 |
 
@@ -422,7 +422,7 @@ PortFast, idéalement avec BPDU guard.
 
 1. **Racine** : plus petite priorité, puis plus petite MAC. Écris-la.
 2. **Ports racines** : pour chaque autre switch, liste chaque chemin vers la racine et additionne les coûts. Le chemin le moins cher donne le RP. Égalité : voisin de plus petit Bridge ID, puis plus petit numéro de port du voisin.
-3. **Ports désignés** : pour chaque segment entre switchs, compare les coûts des deux switchs vers la racine. Le plus petit coût obtient le DP. Égalité : plus petit Bridge ID. Tous les ports de la racine sont DP.
+3. **Ports désignés** : pour chaque segment entre switchs, compare les coûts des deux switchs vers la racine. Le plus petit coût obtient le DP. Égalité : plus petit Bridge ID, puis plus petit numéro de port. Tous les ports de la racine sont DP.
 4. **Ports bloqués** : tout port switch-switch qui n'est ni RP ni DP.
 5. Vérifie : liens bloqués = liens entre switchs − (nombre de switchs − 1).
 
@@ -743,6 +743,8 @@ A: Le port de SW8. Même coût, donc le plus grand Bridge ID perd.
    Vérification : 10 liens, 6 switchs, donc 10 − 5 = 5 liens bloqués. On en a 5.
 
    La correction du TD donne le DP à Sw4 sur Sw3–Sw4 et Sw4–Sw5. Elle compare le coût à travers chaque port (38 contre 38) au lieu du coût propre des switchs. Le chapitre 2 utilise le coût propre de chaque switch, donc écris tes coûts à l'examen pour montrer la méthode.
+
+   La correction donne aussi 23 comme coût par le G0/1 de Sw1. 23 est le coût de Sw4, et Sw4 passe justement par Sw1 pour atteindre la racine. Le vrai autre chemin est Sw1 → Sw4 → Sw3 (ou Sw5) → Sw2 : 4 + 19 + 19 = 42. Le port racine ne change pas : F0/1, coût 19.
 
    </details>
 

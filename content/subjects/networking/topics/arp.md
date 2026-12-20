@@ -19,6 +19,8 @@ ARP gives the **MAC address that matches a known IP address**. Every machine has
 
 Machine A (192.0.2.1) wants to send data to B (192.0.2.2) and does not know B's MAC.
 
+A first looks in its ARP table. It broadcasts a request only if B's MAC is not there. To know whether B is on its own LAN, A compares the network parts: (A's IP AND mask) = (B's IP AND mask) means same network.
+
 1. **ARP request**. A sends a frame to the broadcast MAC `FF:FF:FF:FF:FF:FF`. Every host of the LAN receives it. The content is: source IP, source MAC, destination IP (192.0.2.2), destination MAC unknown (all zeros).
 2. **Reception**. Everybody gets the frame, but only B owns the asked IP.
 3. **ARP reply**. B answers A in **unicast**, directly to A's MAC, giving its own IP and MAC.
@@ -57,7 +59,7 @@ A stores the answer in its **ARP table**, then sends the IP data inside frames t
 
 If the destination is on another LAN, the ARP broadcast cannot cross the router. So:
 
-1. A sends an ARP request to find the MAC of its **gateway** (the router interface, MACR1).
+1. A sees that C's network part differs from its own (IP AND mask), so it sends an ARP request to find the MAC of its **gateway** (the router interface, MACR1).
 2. The router answers with MACR1.
 3. A sends the IP packet inside a frame to MACR1.
 4. The router forwards the packet to the other network.
@@ -154,6 +156,6 @@ A: No. Broadcasts stay inside the LAN.
 1. A (192.0.0.2) sends to P4 (192.0.1.2) through router R with LAN1 192.0.0.0/24 and LAN2 192.0.1.0/24. List the ARP exchanges.
    <details><summary>Solution</summary>
 
-   First A asks "who has 192.0.0.254?" (the router, broadcast on LAN1) and R answers with MAC1. A sends the frame to MAC1 with destination IP 192.0.1.2. Then R sees that 192.0.1.0/24 is on its second interface, asks "who has 192.0.1.2?" on LAN2, and P4 answers with its MAC. R sends the frame with source MAC = R's interface 2 and destination MAC = P4. The IP source and destination never change.
+   Say the router's LAN1 interface (A's gateway) is 192.0.0.254. A sees that 192.0.1.2 is not in 192.0.0.0/24. First A asks "who has 192.0.0.254?" (broadcast on LAN1) and R answers with MAC1. A sends the frame to MAC1 with destination IP 192.0.1.2. Then R sees that 192.0.1.0/24 is on its second interface, asks "who has 192.0.1.2?" on LAN2, and P4 answers with its MAC. R sends the frame with source MAC = R's interface 2 and destination MAC = P4. The IP source and destination never change.
 
    </details>

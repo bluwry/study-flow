@@ -107,6 +107,10 @@ Two protocols can tag frames on a trunk:
 | Native VLAN | No | Yes, sent untagged |
 | Today | Obsolete | Used everywhere |
 
+Chapter 3 adds a remark: a frame that reaches an ISL trunk without the ISL wrapping is put in the native VLAN (VLAN 1 by default). If the exam asks, give the course's answer.
+
+On switches that know both protocols, you pick one with `switchport trunk encapsulation isl` or `switchport trunk encapsulation dot1q`, before `switchport mode trunk`. The course does this for ISL, with the port shut down first. A 2960 knows only 802.1Q, so it has no such command.
+
 ### Inside the 802.1Q tag
 
 The 4-byte tag sits right after the source MAC address, before the Type field. The frame has changed, so the switch computes a new FCS.
@@ -206,10 +210,12 @@ Cisco switches can agree on a trunk by themselves with **DTP** (Dynamic Trunking
 
 | One end \ other end | trunk | dynamic desirable | dynamic auto | access |
 | --- | --- | --- | --- | --- |
-| **trunk** | Trunk | Trunk | Trunk | Error |
+| **trunk** | Trunk | Trunk | Trunk | Limited connectivity |
 | **dynamic desirable** | Trunk | Trunk | Trunk | Access |
 | **dynamic auto** | Trunk | Trunk | Access | Access |
-| **access** | Error | Access | Access | Access |
+| **access** | Limited connectivity | Access | Access | Access |
+
+"Limited connectivity" is Cisco's name for a mismatch: one end tags frames, the other does not expect tags. Never leave a link like that.
 
 A port in dynamic auto only waits to be asked. So two ports in dynamic auto give an **access** link, since neither one asks. Many Cisco switches ship in dynamic auto, which is why links between new switches stay access ports.
 
@@ -227,6 +233,7 @@ S# show vlan name Students
 ```
 
 - After `no vlan 100`, the ports of VLAN 100 do not move to VLAN 1. They stay tied to the deleted VLAN and become **inactive** until you give them another VLAN.
+- A VLAN name is 1 to 32 ASCII characters (chapter 3).
 - If you put a port in a VLAN that does not exist yet, the switch prints "% Access VLAN does not exist. Creating vlan 30" and creates it.
 
 A port can carry a PC and an IP phone plugged behind each other, with one VLAN each:

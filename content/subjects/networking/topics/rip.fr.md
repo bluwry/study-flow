@@ -33,7 +33,7 @@ Exemple de table du routeur R1 :
 | Update | 30 s | Chaque routeur envoie ses coûts à ses voisins |
 | Invalid | 180 s | Aucune mise à jour reçue pour un réseau pendant 180 s : la route est invalide |
 | Hold-down | 180 s | Après qu'une route devient invalide, elle est gardée avec un coût 16. Les nouvelles contradictoires sont ignorées |
-| Flush | | Supprime la route même si le hold-down n'est pas fini |
+| Flush | 240 s | Compté depuis la dernière mise à jour valide. Supprime la route de la table, même si le hold-down n'est pas fini |
 
 ### Gestion des pannes
 
@@ -41,7 +41,7 @@ Exemple de table du routeur R1 :
 2. Sans annonce pendant 180 s, la route devient invalide mais n'est pas supprimée.
 3. Le routeur **empoisonne** alors la route : coût mis à 16. Il lance le temporisateur hold-down et envoie immédiatement une **mise à jour flash** aux voisins.
 4. Un voisin qui utilisait ce routeur comme prochain saut met lui aussi la route à 16 et transmet la nouvelle (**poison inverse**).
-5. Quand le hold-down se termine sans nouvelle valide, la route est supprimée.
+5. Le **temporisateur flush** supprime la route 240 s après la dernière mise à jour valide, donc 60 s après qu'elle est devenue invalide. Avec ces temporisateurs par défaut (Cisco), ça arrive avant la fin des 180 s de hold-down.
 
 Si le lien cassé est directement connecté au routeur, le hold-down démarre tout de suite, sans attendre le temporisateur invalid.
 
@@ -120,12 +120,12 @@ L'examen compare deux pannes, car RIP réagit de façon très différente.
 
 | Ce qui tombe | Qui le voit, et quand | Convergence |
 | --- | --- | --- |
-| Un routeur entier | Ses voisins, quand leur **temporisateur invalid** expire | Environ 180 s, puis la route est supprimée après le hold-down (180 s de plus) |
+| Un routeur entier | Ses voisins, quand leur **temporisateur invalid** expire | Environ 180 s (150 à 180 s après la panne, car la dernière mise à jour est arrivée jusqu'à 30 s avant). Le flush supprime la route 240 s après la dernière mise à jour |
 | Une interface d'un routeur | Ce routeur lui-même, tout de suite, car le réseau est directement connecté | Quelques secondes : le hold-down démarre tout de suite, avec coût 16 et une mise à jour flash |
 
 Le **temporisateur invalid** expire dans deux cas typiques : le routeur voisin est tombé, ou le lien vers lui est coupé. Le **hold-down** démarre quand une route devient inutilisable : invalid a expiré, une interface connectée est tombée, ou un voisin a annoncé un coût 16.
 
-S'il existe un autre chemin, regarde les voisins. Un routeur avec deux routes égales abandonne juste la morte, sans coupure. Un routeur dont la seule route est morte doit attendre la fin de son hold-down avant d'accepter une route **moins bonne** d'un autre voisin.
+S'il existe un autre chemin, regarde les voisins. Un routeur avec deux routes égales abandonne la morte et garde l'autre. Mais tant qu'il attend son temporisateur invalid, il envoie encore sa part du trafic au routeur mort, et ce trafic est perdu. Un routeur dont la seule route est morte doit attendre la fin de son hold-down (ou que le flush supprime l'ancienne route) avant d'accepter une route **moins bonne** d'un autre voisin.
 
 <details><summary>Vérifie-toi : pourquoi une panne d'interface est-elle vue plus vite qu'une panne de routeur ?</summary>
 
@@ -183,11 +183,11 @@ Donne la table initiale de R4, les routes vers le LAN après convergence, les an
 | R1 | RIP, deux routes égales (ECMP) | R2 (10.0.12.2) et R3 (10.0.13.2) | 2 |
 | R5 | RIP | R1 (10.0.15.1) | 3 |
 
-R2 entend aussi le LAN par R1 avec un coût 3. C'est pire que 1, donc R2 garde la route par R4.
+R2 n'entend pas le LAN par R1 : R2 est un des prochains sauts de R1, donc le split horizon bloque (étape 3). Même sans split horizon, R1 proposerait un coût 3, pire que 1, donc R2 garde la route par R4.
 
 **Étape 3 : les annonces de R1.** R1 a appris le LAN de R2 et de R3. Le split horizon interdit de le leur renvoyer. Donc R1 annonce `172.16.0.0/24, coût 2` seulement à R5.
 
-**Étape 4 : R4 tombe.** Personne ne prévient R2 et R3. Après 180 s sans mise à jour, leurs temporisateurs invalid expirent. Ils mettent la route à 16, lancent le hold-down et envoient une mise à jour flash à R1. R1 perd ses deux chemins, met 16 et prévient R5. La convergence prend environ **180 s**, et les routes sont supprimées après le hold-down.
+**Étape 4 : R4 tombe.** Personne ne prévient R2 et R3. Après 180 s sans mise à jour, leurs temporisateurs invalid expirent. Ils mettent la route à 16, lancent le hold-down et envoient une mise à jour flash à R1. R1 perd ses deux chemins, met 16 et prévient R5. La convergence prend environ **180 s**, et le flush supprime les routes 240 s après la dernière mise à jour.
 
 **Étape 5 : seule 172.16.0.1 tombe.** R4 voit tout de suite sa propre interface tomber. Il met le LAN à 16, lance le hold-down et envoie une mise à jour flash à R2 et R3. Ils la passent à R1, puis à R5. La convergence prend **quelques secondes**.
 
@@ -196,7 +196,7 @@ R2 entend aussi le LAN par R1 avec un coût 3. C'est pire que 1, donc R2 garde l
 ### Erreurs fréquentes
 
 - **Mettre des routes RIP dans la table initiale.** Au démarrage un routeur ne connaît que ses réseaux connectés. Les routes apprises viennent après.
-- **Annoncer un réseau connecté avec un coût 1.** Dans ce cours un routeur annonce ses réseaux connectés avec un coût 0, et celui qui reçoit ajoute 1.
+- **Annoncer un réseau connecté avec un coût 1.** Dans ce cours un routeur annonce ses réseaux connectés avec un coût 0, et celui qui reçoit ajoute 1. (Un vrai routeur Cisco fait le +1 avant d'envoyer, donc le paquet porte la métrique 1. Les coûts rangés dans les tables sont les mêmes dans les deux cas.)
 - **Oublier l'ECMP.** Deux voisins avec le même coût le plus bas donnent deux routes. Écris les deux prochains sauts.
 - **Renvoyer une route là d'où elle vient.** Le split horizon l'interdit. Compare chaque interface aux prochains sauts.
 - **Utiliser le temporisateur invalid pour une panne d'interface.** Une panne directement connectée lance le hold-down tout de suite. L'attente de 180 s, c'est seulement pour un voisin silencieux.
@@ -279,7 +279,7 @@ Seulement à R5, avec un coût 2. R2 et R3 sont ses prochains sauts, donc le spl
 
 Chaque bonne mise à jour relance un compte à rebours de 180 s, le **temporisateur invalid**. S'il arrive à zéro, le voisin s'est tu. La route devient invalide.
 
-Le routeur **empoisonne** alors la route : il met le coût à **16**, qui veut dire « injoignable ». Il lance un deuxième compte à rebours de 180 s, le **hold-down**, et envoie une **mise à jour flash** (un message immédiat) à ses voisins. Pendant le hold-down, il ignore les nouvelles moins bonnes que l'ancienne route. À la fin du hold-down, la route est supprimée.
+Le routeur **empoisonne** alors la route : il met le coût à **16**, qui veut dire « injoignable ». Il lance un deuxième compte à rebours de 180 s, le **hold-down**, et envoie une **mise à jour flash** (un message immédiat) à ses voisins. Pendant le hold-down, il ignore les nouvelles moins bonnes que l'ancienne route. Un troisième compte à rebours, le **flush**, supprime la route 240 s après la dernière bonne mise à jour.
 
 <details><summary>Essaie : pourquoi ignorer les nouvelles moins bonnes pendant le hold-down ?</summary>
 
@@ -294,7 +294,7 @@ Ces deux pannes se ressemblent mais n'ont pas le même délai.
 - **Routeur entier mort.** Il ne peut prévenir personne. Ses voisins le voient seulement quand leur temporisateur invalid expire, après **180 s**.
 - **Une interface morte.** Le routeur qui la possède le voit tout de suite. Il empoisonne la route immédiatement et envoie une mise à jour flash. Tout le monde le sait en **quelques secondes**.
 
-Dans les deux cas, la route est supprimée après le hold-down. S'il existe un autre chemin, un routeur avec deux routes égales garde la bonne tout de suite.
+Dans les deux cas, le flush finit par supprimer la route. S'il existe un autre chemin, un routeur avec deux routes égales garde la bonne tout de suite.
 
 <details><summary>Essaie : R6 tombe en panne. Quand R5, son voisin, marque-t-il le réseau de R6 comme injoignable ?</summary>
 
@@ -336,7 +336,7 @@ Il voit deux coûts égaux, donc il garde les deux (ECMP) et partage le trafic. 
 2. Interface morte ? Le propriétaire réagit tout de suite : coût 16, hold-down, mise à jour flash. Quelques secondes.
 3. Propagation : chaque voisin qui utilisait la route morte met 16 et la fait suivre (reverse poison).
 4. Un autre chemin ? Les routeurs ECMP gardent l'autre route tout de suite. Les autres acceptent une route moins bonne seulement après le hold-down.
-5. Donne le temps : environ 180 s, ou quelques secondes. La suppression vient après le hold-down.
+5. Donne le temps : environ 180 s, ou quelques secondes. Suppression : flush, 240 s après la dernière mise à jour.
 
 ### Exercice type examen, résolu lentement
 
@@ -372,7 +372,7 @@ R3 entend aussi le LAN par R4 avec un coût 2. C'est pire que 1, donc R3 ne le g
 
 **3. R1 tombe.** R1 ne peut prévenir personne. Après 180 s sans mise à jour, le temporisateur invalid de R3 expire. R3 met la route à 16, lance le hold-down et envoie une mise à jour flash à R4. R4 garde sa propre route par R2.
 
-R4 continue de dire à R3 « coût 1 », que R3 enregistrerait comme 2. C'est pire que l'ancien coût 1 de R3, donc le hold-down l'ignore. Après le hold-down (180 s de plus), R3 accepte le coût 2 par R4.
+R4 continue de dire à R3 « coût 1 », que R3 enregistrerait comme 2. C'est pire que l'ancien coût 1 de R3, donc le hold-down l'ignore. R3 accepte le coût 2 par R4 une fois l'ancienne route partie : à la fin du hold-down, ou plus tôt quand le flush la supprime (240 s après la dernière mise à jour).
 
 **4. Seule 10.1.0.1 tombe.** R1 voit tout de suite sa propre interface tomber. Il met le LAN à 16, lance le hold-down et envoie une mise à jour flash à R3. R3 met aussi 16. R1 est toujours vivant, donc plus tard R1 et R3 peuvent de nouveau atteindre le LAN par R4 et R2, une fois leur hold-down fini.
 
@@ -383,7 +383,7 @@ R4 continue de dire à R3 « coût 1 », que R3 enregistrerait comme 2. C'est pi
 - Table initiale : seulement les réseaux connectés. On les annonce avec un coût 0.
 - Chaque routeur ajoute 1. Maximum 15. 16 = injoignable.
 - Split horizon : jamais annoncer une route vers son prochain saut.
-- Temporisateurs : update 30 s, invalid 180 s, hold-down 180 s.
+- Temporisateurs : update 30 s, invalid 180 s, hold-down 180 s, flush 240 s.
 - Routeur mort : environ 180 s. Interface morte : quelques secondes.
 - RIP compte les routeurs, pas la vitesse.
 
@@ -392,7 +392,7 @@ R4 continue de dire à R3 « coût 1 », que R3 enregistrerait comme 2. C'est pi
 - Vecteur de distance : envoyer la table aux voisins périodiquement.
 - RIP ajoute 1 par routeur. Max 15. 16 = injoignable.
 - Priorité : connectée > statique > OSPF > RIP.
-- Temporisateurs : update 30 s, invalid 180 s, hold-down 180 s, flush.
+- Temporisateurs : update 30 s, invalid 180 s, hold-down 180 s, flush 240 s.
 - Le comptage à l'infini est stoppé par split horizon, hold-down et poison inverse.
 - ECMP : les routes de même coût sont toutes gardées, le trafic est partagé.
 - IGP dans un AS (RIP, OSPF). EGP entre AS (BGP).
@@ -459,6 +459,9 @@ A: Oui avec RIP version 2, qui envoie le masque avec chaque route.
 Q: Pourquoi RIP peut-il choisir un lien lent ?
 A: Il compte les routeurs, pas le débit, donc un chemin lent avec moins de sauts semble meilleur.
 
+Q: Temporisateur flush de RIP ?
+A: 240 secondes après la dernière mise à jour valide. La route est alors retirée de la table, même si le hold-down n'est pas fini.
+
 ## Quiz
 
 ### R2 dit à R1 qu'il atteint Net3 avec un coût 0. Qu'enregistre R1 ?
@@ -514,7 +517,7 @@ A: Il compte les routeurs, pas le débit, donc un chemin lent avec moins de saut
 1. R1 ne reçoit aucune mise à jour de R2 sur Net1 pendant 180 s. Décris la suite.
    <details><summary>Solution</summary>
 
-   La route devient invalide. Le routeur met son coût à 16 (poison), lance le temporisateur hold-down et envoie une mise à jour flash à ses voisins. Les voisins qui l'utilisaient comme prochain saut mettent aussi le coût à 16 (poison inverse). Quand le hold-down se termine sans nouvelle valide, la route est supprimée.
+   La route devient invalide. Le routeur met son coût à 16 (poison), lance le temporisateur hold-down et envoie une mise à jour flash à ses voisins. Les voisins qui l'utilisaient comme prochain saut mettent aussi le coût à 16 (poison inverse). Le flush supprime la route 240 s après la dernière mise à jour (60 s après qu'elle est devenue invalide).
 
    </details>
 
@@ -539,6 +542,6 @@ A: Il compte les routeurs, pas le débit, donc un chemin lent avec moins de saut
 
    R4 a appris le LAN de R2 et de R3, donc le split horizon ne laisse que R5. R4 annonce `192.168.7.0/24, coût 2` à R5.
 
-   Si R1 tombe, R2 et R3 le voient après 180 s (temporisateur invalid). Ils mettent le coût 16, lancent le hold-down et envoient des mises à jour flash à R4. R4 perd ses deux routes et prévient R5. La convergence prend environ 180 s. Il n'y a pas d'autre chemin, donc le LAN reste injoignable, et les routes sont supprimées après le hold-down.
+   Si R1 tombe, R2 et R3 le voient après 180 s (temporisateur invalid). Ils mettent le coût 16, lancent le hold-down et envoient des mises à jour flash à R4. R4 perd ses deux routes et prévient R5. La convergence prend environ 180 s. Il n'y a pas d'autre chemin, donc le LAN reste injoignable, et le flush supprime les routes 240 s après la dernière mise à jour.
 
    </details>

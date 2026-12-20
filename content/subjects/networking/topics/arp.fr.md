@@ -16,6 +16,8 @@ ARP donne l'**adresse MAC qui correspond à une adresse IP connue**. Chaque mach
 
 La machine A (192.0.2.1) veut envoyer des données à B (192.0.2.2) et ne connaît pas la MAC de B.
 
+A regarde d'abord sa table ARP. Elle n'envoie une requête en broadcast que si la MAC de B n'y est pas. Pour savoir si B est sur son LAN, A compare les parties réseau : (IP de A ET masque) = (IP de B ET masque) veut dire même réseau.
+
 1. **Requête ARP**. A envoie une trame à la MAC de broadcast `FF:FF:FF:FF:FF:FF`. Tous les hôtes du LAN la reçoivent. Le contenu est : IP source, MAC source, IP de destination (192.0.2.2), MAC de destination inconnue (que des zéros).
 2. **Réception**. Tout le monde reçoit la trame, mais seul B possède l'IP demandée.
 3. **Réponse ARP**. B répond à A en **unicast**, directement à la MAC de A, en donnant son IP et sa MAC.
@@ -57,7 +59,7 @@ A enregistre la réponse dans sa **table ARP**, puis envoie les données IP dans
 
 Si la destination est sur un autre LAN, le broadcast ARP ne peut pas traverser le routeur. Donc :
 
-1. A envoie une requête ARP pour trouver la MAC de sa **passerelle** (l'interface du routeur, MACR1).
+1. A voit que la partie réseau de C diffère de la sienne (IP ET masque), donc elle envoie une requête ARP pour trouver la MAC de sa **passerelle** (l'interface du routeur, MACR1).
 2. Le routeur répond avec MACR1.
 3. A envoie le paquet IP dans une trame vers MACR1.
 4. Le routeur transfère le paquet vers l'autre réseau.
@@ -154,6 +156,6 @@ A: Non. Les broadcasts restent dans le LAN.
 1. A (192.0.0.2) envoie à P4 (192.0.1.2) à travers le routeur R, avec LAN1 192.0.0.0/24 et LAN2 192.0.1.0/24. Liste les échanges ARP.
    <details><summary>Solution</summary>
 
-   D'abord A demande « qui a 192.0.0.254 ? » (le routeur, broadcast sur LAN1) et R répond avec MAC1. A envoie la trame à MAC1 avec l'IP de destination 192.0.1.2. Ensuite R voit que 192.0.1.0/24 est sur sa seconde interface, demande « qui a 192.0.1.2 ? » sur LAN2, et P4 répond avec sa MAC. R envoie la trame avec MAC source = interface 2 de R et MAC de destination = P4. L'IP source et l'IP de destination ne changent jamais.
+   Disons que l'interface LAN1 du routeur (la passerelle de A) est 192.0.0.254. A voit que 192.0.1.2 n'est pas dans 192.0.0.0/24. D'abord A demande « qui a 192.0.0.254 ? » (broadcast sur LAN1) et R répond avec MAC1. A envoie la trame à MAC1 avec l'IP de destination 192.0.1.2. Ensuite R voit que 192.0.1.0/24 est sur sa seconde interface, demande « qui a 192.0.1.2 ? » sur LAN2, et P4 répond avec sa MAC. R envoie la trame avec MAC source = interface 2 de R et MAC de destination = P4. L'IP source et l'IP de destination ne changent jamais.
 
    </details>

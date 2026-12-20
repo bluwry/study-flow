@@ -36,7 +36,7 @@ Example table of router R1:
 | Update | 30 s | Each router sends its costs to its neighbours |
 | Invalid | 180 s | No update received for a network during 180 s: the route is invalid |
 | Hold-down | 180 s | After a route turns invalid it is kept with cost 16. Contradicting news is ignored |
-| Flush | | Removes the route even if hold-down is not finished |
+| Flush | 240 s | Counted from the last valid update. Removes the route from the table, even if hold-down is not finished |
 
 ### Failure handling
 
@@ -44,7 +44,7 @@ Example table of router R1:
 2. If no announcement for 180 s, the route becomes invalid but is not removed.
 3. The router then **poisons** the route: cost set to 16. It starts the hold-down timer and sends an immediate **flash update** to the neighbours.
 4. A neighbour that used this router as next hop sets the route to 16 too and passes the news on (**reverse poison**).
-5. When hold-down ends with no valid news, the route is deleted.
+5. The **flush timer** deletes the route 240 s after the last valid update, so 60 s after it became invalid. With these default (Cisco) timers that happens before the 180 s hold-down ends.
 
 If the broken link is directly connected to the router, the hold-down timer starts at once, without waiting for the invalid timer.
 
@@ -123,12 +123,12 @@ Exams compare two failures, because RIP reacts very differently.
 
 | What fails | Who notices, and when | Convergence |
 | --- | --- | --- |
-| A whole router | Its neighbours, when their **invalid timer** runs out | About 180 s, then the route is deleted after the hold-down (180 s more) |
+| A whole router | Its neighbours, when their **invalid timer** runs out | About 180 s (150 to 180 s after the crash, since the last update came up to 30 s before). The flush timer deletes the route 240 s after the last update |
 | One interface of a router | That router itself, at once, because the network is directly connected | A few seconds: hold-down starts at once, with cost 16 and a flash update |
 
 The **invalid timer** runs out in two typical cases: the neighbour router has crashed, or the link to it is cut. **Hold-down** starts when a route becomes unusable: the invalid timer ran out, a connected interface went down, or a neighbour announced cost 16.
 
-If another path exists, look at the neighbours. A router with two equal routes just drops the dead one, with no outage. A router whose only route died must wait out its hold-down before it accepts a **worse** route from another neighbour.
+If another path exists, look at the neighbours. A router with two equal routes drops the dead one and keeps the other. But while it waits for its invalid timer, it still sends its share of the traffic to the dead router, and that traffic is lost. A router whose only route died must wait out its hold-down (or until the flush timer removes the old route) before it accepts a **worse** route from another neighbour.
 
 <details><summary>Check yourself: why is an interface failure detected faster than a router failure?</summary>
 
@@ -186,11 +186,11 @@ Give the initial table of R4, the converged routes to the LAN, R1's announcement
 | R1 | RIP, two equal routes (ECMP) | R2 (10.0.12.2) and R3 (10.0.13.2) | 2 |
 | R5 | RIP | R1 (10.0.15.1) | 3 |
 
-R2 also hears the LAN from R1 with cost 3. That is worse than 1, so R2 keeps the route through R4.
+R2 does not hear the LAN from R1: R2 is one of R1's next hops, so split horizon blocks it (step 3). Even without split horizon, R1 would offer cost 3, worse than 1, so R2 keeps the route through R4.
 
 **Step 3: R1's announcements.** R1 learned the LAN from R2 and R3. Split horizon forbids sending it back to them. So R1 announces `172.16.0.0/24, cost 2` only to R5.
 
-**Step 4: R4 fails.** Nobody tells R2 and R3. After 180 s with no update, their invalid timers run out. They set the route to 16, start hold-down and send a flash update to R1. R1 loses both paths, sets 16 and warns R5. Convergence takes about **180 s**, and the routes are deleted after the hold-down.
+**Step 4: R4 fails.** Nobody tells R2 and R3. After 180 s with no update, their invalid timers run out. They set the route to 16, start hold-down and send a flash update to R1. R1 loses both paths, sets 16 and warns R5. Convergence takes about **180 s**, and the flush timer deletes the routes 240 s after the last update.
 
 **Step 5: only 172.16.0.1 fails.** R4 sees its own interface go down at once. It sets the LAN to cost 16, starts hold-down and sends a flash update to R2 and R3. They pass it to R1, then R5. Convergence takes **a few seconds**.
 
@@ -199,7 +199,7 @@ R2 also hears the LAN from R1 with cost 3. That is worse than 1, so R2 keeps the
 ### Common mistakes
 
 - **Putting RIP routes in the initial table.** At start a router knows only its connected networks. Learned routes come later.
-- **Announcing a connected network with cost 1.** In this course a router announces its connected networks with cost 0, and the receiver adds 1.
+- **Announcing a connected network with cost 1.** In this course a router announces its connected networks with cost 0, and the receiver adds 1. (A real Cisco router does the +1 before sending, so the packet carries metric 1. The costs stored in the tables are the same either way.)
 - **Forgetting ECMP.** Two neighbours with the same lowest cost give two routes. Write both next hops.
 - **Sending a route back to where it came from.** Split horizon forbids it. Check every interface against the next hops.
 - **Using the invalid timer for an interface failure.** A directly connected failure starts hold-down at once. The 180 s wait is only for a silent neighbour.
@@ -282,7 +282,7 @@ Only to R5, with cost 2. R2 and R3 are its next hops, so split horizon blocks th
 
 Each good update restarts a countdown of 180 s, the **invalid timer**. If it reaches zero, the neighbour has gone quiet. The route becomes invalid.
 
-Then the router **poisons** the route: it sets the cost to **16**, which means "unreachable". It starts a second countdown of 180 s, the **hold-down timer**, and sends a **flash update** (an immediate message) to its neighbours. During hold-down it ignores news that is worse than the old route. When hold-down ends, the route is deleted.
+Then the router **poisons** the route: it sets the cost to **16**, which means "unreachable". It starts a second countdown of 180 s, the **hold-down timer**, and sends a **flash update** (an immediate message) to its neighbours. During hold-down it ignores news that is worse than the old route. A third countdown, the **flush timer**, deletes the route 240 s after the last good update.
 
 <details><summary>Try it: why ignore worse news during hold-down?</summary>
 
@@ -297,7 +297,7 @@ These two failures look alike but differ in timing.
 - **Whole router dead.** It cannot warn anyone. Its neighbours notice only when their invalid timer runs out, after **180 s**.
 - **One interface dead.** The router that owns it sees it at once. It poisons the route immediately and sends a flash update. Everyone knows within **a few seconds**.
 
-In both cases the route is deleted after the hold-down. If another path exists, a router with two equal routes keeps the good one at once.
+In both cases the flush timer finally deletes the route. If another path exists, a router with two equal routes keeps the good one at once.
 
 <details><summary>Try it: R6 crashes. When does R5, its neighbour, mark R6's network as unreachable?</summary>
 
@@ -339,7 +339,7 @@ It sees two equal costs, so it keeps both (ECMP) and shares the traffic. Half go
 2. Interface dead? The owner reacts at once: cost 16, hold-down, flash update. A few seconds.
 3. Spread: each neighbour using the dead route sets 16 and passes it on (reverse poison).
 4. Another path? ECMP routers keep the other route at once. Others accept a worse route only after hold-down.
-5. Give the time: about 180 s, or a few seconds. Deletion comes after the hold-down.
+5. Give the time: about 180 s, or a few seconds. Deletion: flush timer, 240 s after the last update.
 
 ### Exam-style exercise, solved slowly
 
@@ -375,7 +375,7 @@ R3 also hears the LAN from R4 with cost 2. That is worse than 1, so R3 does not 
 
 **3. R1 crashes.** R1 cannot warn anyone. After 180 s with no update, R3's invalid timer runs out. R3 sets the route to 16, starts hold-down and sends a flash update to R4. R4 keeps its own route through R2.
 
-R4 keeps telling R3 "cost 1", which R3 would store as 2. That is worse than R3's old cost of 1, so hold-down ignores it. After the hold-down (180 s more), R3 accepts cost 2 through R4.
+R4 keeps telling R3 "cost 1", which R3 would store as 2. That is worse than R3's old cost of 1, so hold-down ignores it. R3 accepts cost 2 through R4 once the old route is gone: when hold-down ends, or earlier when the flush timer deletes it (240 s after the last update).
 
 **4. Only 10.1.0.1 fails.** R1 sees its own interface go down at once. It sets the LAN to 16, starts hold-down and sends a flash update to R3. R3 also sets 16. R1 is still alive, so later R1 and R3 can reach the LAN again through R4 and R2, once their hold-down ends.
 
@@ -386,7 +386,7 @@ R4 keeps telling R3 "cost 1", which R3 would store as 2. That is worse than R3's
 - Initial table: only connected networks. Announce them with cost 0.
 - Each router adds 1. Max 15. 16 = unreachable.
 - Split horizon: never announce a route back toward its next hop.
-- Timers: update 30 s, invalid 180 s, hold-down 180 s.
+- Timers: update 30 s, invalid 180 s, hold-down 180 s, flush 240 s.
 - Dead router: about 180 s. Dead interface: a few seconds.
 - RIP counts routers, not speed.
 
@@ -395,7 +395,7 @@ R4 keeps telling R3 "cost 1", which R3 would store as 2. That is worse than R3's
 - Distance vector: send the table to neighbours periodically.
 - RIP adds 1 per router. Max 15. 16 = unreachable.
 - Priority: connected > static > OSPF > RIP.
-- Timers: update 30 s, invalid 180 s, hold-down 180 s, flush.
+- Timers: update 30 s, invalid 180 s, hold-down 180 s, flush 240 s.
 - Count to infinity is stopped by split horizon, hold-down and poison reverse.
 - ECMP: equal cost routes are all kept, traffic shared.
 - IGP inside an AS (RIP, OSPF). EGP between ASes (BGP).
@@ -462,6 +462,9 @@ A: Yes with RIP version 2, which sends the mask with each route.
 Q: Why may RIP pick a slow link?
 A: It counts routers, not bandwidth, so a slow path with fewer hops looks better.
 
+Q: RIP flush timer?
+A: 240 seconds after the last valid update. The route is then removed from the table, even if hold-down is not over.
+
 ## Quiz
 
 ### R2 tells R1 it reaches Net3 with cost 0. What does R1 store?
@@ -517,7 +520,7 @@ A: It counts routers, not bandwidth, so a slow path with fewer hops looks better
 1. R1 has no update about Net1 from R2 for 180 s. Describe what happens next.
    <details><summary>Solution</summary>
 
-   The route becomes invalid. The router sets its cost to 16 (poison), starts the hold-down timer and sends a flash update to its neighbours. Neighbours that used it as next hop also set cost 16 (reverse poison). When hold-down ends with no valid news, the route is deleted.
+   The route becomes invalid. The router sets its cost to 16 (poison), starts the hold-down timer and sends a flash update to its neighbours. Neighbours that used it as next hop also set cost 16 (reverse poison). The flush timer deletes the route 240 s after the last update (60 s after it became invalid).
 
    </details>
 
@@ -542,6 +545,6 @@ A: It counts routers, not bandwidth, so a slow path with fewer hops looks better
 
    R4 learned the LAN from R2 and R3, so split horizon leaves only R5. R4 announces `192.168.7.0/24, cost 2` to R5.
 
-   If R1 crashes, R2 and R3 notice after 180 s (invalid timer). They set cost 16, start hold-down and send flash updates to R4. R4 loses both routes and warns R5. Convergence takes about 180 s. No other path exists, so the LAN stays unreachable, and the routes are deleted after the hold-down.
+   If R1 crashes, R2 and R3 notice after 180 s (invalid timer). They set cost 16, start hold-down and send flash updates to R4. R4 loses both routes and warns R5. Convergence takes about 180 s. No other path exists, so the LAN stays unreachable, and the flush timer deletes the routes 240 s after the last update.
 
    </details>

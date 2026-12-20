@@ -43,6 +43,37 @@ Exemple : découper `192.168.1.0/24` en 4 sous-réseaux. On emprunte 2 bits, don
 
 `192.168.1.0/24` signifie un masque réseau de 24 bits, soit `255.255.255.0`. CIDR apporte de la souplesse : on choisit le nombre de bits adapté au nombre d'hôtes nécessaires.
 
+### Dans quel sous-réseau est une adresse ?
+
+Les anciens examens donnent une adresse et demandent son sous-réseau. Utilise la taille du bloc.
+
+**Exemple résolu.** `199.150.30.19` avec le masque `255.255.255.240` (`/28`).
+
+1. Bits d'hôte : 32 − 28 = 4, donc la taille du bloc est 2^4 = 16.
+2. Les blocs commencent à 0, 16, 32, ... Le dernier octet 19 tombe dans le bloc qui commence à 16.
+3. Sous-réseau `199.150.30.16`, broadcast `199.150.30.31`, hôtes `.17` à `.30`.
+
+C'est la même chose qu'un ET binaire entre l'adresse et le masque.
+
+### Adresses spéciales
+
+- `255.255.255.255` : broadcast vers tous les hôtes du réseau local. Les routeurs ne la transmettent pas.
+- `0.0.0.0` : « cette machine, pas encore d'adresse » (source d'un DHCP Discover). Dans une table de routage, `0.0.0.0/0` est la route par défaut.
+- `127.0.0.1` : la machine elle-même (boucle locale, `localhost`).
+
+### Agréger des routes (supernetting)
+
+L'agrégation fait l'inverse du découpage : elle regroupe plusieurs réseaux contigus en une seule route avec un masque plus court.
+
+**Exemple résolu.** Agrège `212.56.132.0/24`, `212.56.133.0/24`, `212.56.134.0/24` et `212.56.135.0/24`.
+
+1. Écris le troisième octet en binaire : 132 = `10000100`, 133 = `10000101`, 134 = `10000110`, 135 = `10000111`.
+2. Les 6 premiers bits `100001` sont communs, les 2 derniers changent. Le préfixe commun fait donc 8 + 8 + 6 = 22 bits.
+3. Garde les bits communs et mets des 0 après : `10000100` = 132.
+4. Réponse : `212.56.132.0/22`, masque `255.255.252.0`. Elle couvre exactement les quatre réseaux /24 (132 à 135).
+
+Le premier réseau doit être un multiple du nombre de réseaux regroupés (ici 132 est un multiple de 4), sinon le résumé couvrirait des réseaux en trop.
+
 ### Qui attribue les adresses
 
 L'**IANA** gère l'attribution des adresses IP publiques, les blocs donnés aux registres régionaux (**RIR**), ainsi que les ports et les numéros de protocole. En Afrique, le RIR est l'**AFRINIC**, et la Tunisie en dépend, avec l'**ATI** comme membre principal.
@@ -154,6 +185,15 @@ A: 10.0.0.0/8, 172.16.0.0/12 et 192.168.0.0/16.
 
 Q: Les adresses privées peuvent-elles être routées sur Internet ?
 A: Non. Elles restent à l'intérieur des réseaux internes.
+
+Q: Dans quel sous-réseau est 199.150.30.19/28 ?
+A: Taille de bloc 16, donc 199.150.30.16 (broadcast .31, hôtes .17 à .30).
+
+Q: Agrège 212.56.132.0/24 à 212.56.135.0/24.
+A: 212.56.132.0/22 : les troisièmes octets 132 à 135 ont leurs 6 premiers bits en commun, donc 16 + 6 = 22 bits.
+
+Q: Que veulent dire 255.255.255.255, 0.0.0.0 et 127.0.0.1 ?
+A: Broadcast local ; cette machine sans adresse encore (et 0.0.0.0/0 = route par défaut) ; la machine elle-même (boucle locale).
 
 ## Quiz
 

@@ -76,6 +76,14 @@ If two machines use the same source port, the router could not tell their answer
 | 10.0.0.1, 10 | 1.0.0.1, 100 |
 | 172.10.0.5, 10 | 1.0.0.1, 101 |
 
+This table is the course example. Careful: `172.10.0.5` is not really a private address, since the private block is `172.16.0.0` to `172.31.255.255`. On a real LAN you would see something like `172.16.0.5`.
+
+**Three kinds of NAT** (a classic exam question: "which type of NAT is used?"):
+
+- **Static NAT**: one private address is always mapped to the same public address (1 to 1). Used for an internal server that must be reachable from outside.
+- **Dynamic NAT**: private addresses take a free public address from a **pool**, one public address per active machine.
+- **PAT** (NAT overload): many private addresses share **one** public address, and the router tells the connections apart by the public **port**. You recognise it in a table where the same public IP appears with different public ports.
+
 Full example: `192.168.1.10:4567` sends HTTP to `200.0.0.1`. The NAT/PAT router rewrites the source to `41.226.10.5:40001`. The server answers to `41.226.10.5:40001`. The router looks in its table and delivers the answer to `192.168.1.10:4567`.
 
 <figure class="fig">
@@ -189,6 +197,9 @@ A: The correspondence between (private IP, port) and (public IP, port).
 
 Q: RIP versus OSPF type?
 A: RIP is distance vector. OSPF is link state.
+
+Q: Static NAT, dynamic NAT, PAT?
+A: Static: one private address always mapped to one public address. Dynamic: public addresses taken from a pool. PAT: many private addresses share one public address, told apart by the port.
 
 ## Quiz
 
