@@ -6,89 +6,259 @@ lang: fr
 
 ## Learn
 
-### L'entreprise
+### L'information, vitale pour l'entreprise
 
-Une entreprise est un corps social qui a un aspect juridique, financier et social. Son but est soit de **produire des biens** (voitures, ordinateurs), soit de **fournir des services** (opérateurs téléphoniques, universités).
+Nous vivons dans une **société de l'information** (ou société de la connaissance) : les technologies de l'information et de la communication (TIC) y jouent un rôle central. L'humanité n'a jamais été aussi reliée, les frontières éclatent et les échanges sont facilités. Le marché est mondialisé et hyperconcurrentiel, donc l'entreprise doit **anticiper les changements** et adapter son fonctionnement.
 
-Elle vit toujours dans un environnement : les techniques évoluent, l'économie change, la société a des règles. L'entreprise suit ces changements et les influence aussi.
-
-### Types d'entreprise
-
-Il existe deux classifications.
-
-- Selon l'activité : **industrielle** (transformer des matières premières en produits), **commerciale** (acheter des biens et les revendre avec profit), **prestataire de services** (un hôpital).
-- Selon la propriété : **privée** ou **publique**.
-
-### L'organisation et l'organigramme
-
-Organiser une entreprise, c'est choisir des personnes et des tâches, attribuer les tâches aux personnes, les regrouper en services, et fixer une hiérarchie et un mode de communication. Le résultat est dessiné sous forme d'**organigramme**. Il montre les fonctions, les services, les responsables et la hiérarchie.
+Le cours compare le système d'information (SI) au **système nerveux** de l'organisation. Il fait circuler vite une information de qualité entre les « organes » de l'entreprise : **la bonne information, au bon interlocuteur, au bon moment**. Cela donne des décisions appropriées, une action adaptée à la situation et de meilleures performances.
 
 ### L'entreprise vue comme un système
 
-Un **système** est un ensemble d'éléments en interaction entre eux et avec l'extérieur, organisés autour d'un but. Il transforme des entrées en sorties. L'entreprise a trois sous-systèmes.
+**Avant 1970**, l'entreprise était vue comme une addition de services aux fonctions délimitées. Les employés percevaient parfois ces services comme ayant des visées contradictoires, voire antagonistes.
 
-| Sous-système | Rôle | Analogie |
+**À partir des années 1970**, l'entreprise est vue comme un **système** : « un ensemble d'éléments en interaction dynamique, organisé en fonction d'un but » (Joël de Rosnay, *Le macroscope*, 1975). Ses éléments sont des moyens humains, matériels, financiers et techniques, en interrelation. Toute organisation humaine (l'État, une famille) peut être vue ainsi.
+
+Comme tout système, l'entreprise est :
+
+- **ouverte** sur son environnement : elle échange avec les clients, les fournisseurs, l'État ;
+- **finalisée** : elle poursuit un but, par exemple le profit ;
+- **en constante évolution** : elle change tout le temps.
+
+Pour atteindre son but, elle tient compte de son environnement et **régule** son fonctionnement en s'adaptant aux changements.
+
+### Trois sous-systèmes
+
+Les éléments d'un système sont eux-mêmes des systèmes, appelés **sous-systèmes**. L'entreprise se décompose en trois, et chacun apporte des services aux autres.
+
+| Sous-système | Son rôle (résumé du prof) | Ses activités (diapo) |
 | --- | --- | --- |
-| Système opérant | Fait le vrai travail : produire, facturer, gérer le stock | les organes |
-| Système de décision (pilotage) | Contrôle et régule le système opérant selon les objectifs. C'est la direction | le cerveau |
-| Système d'information (SI) | Transporte l'information entre les deux autres | les nerfs |
+| **Système de pilotage** (ou système de décision) | Exploite les informations qui circulent, organise le fonctionnement du système, décide des actions à conduire sur le système opérant, raisonne selon les objectifs et les politiques de l'entreprise | Réfléchir (adaptation à l'environnement, conception), décider (prévisions, allocation, planification), contrôler (qualité) |
+| **Système d'information** | Génère, mémorise, traite et diffuse les informations | Générer, mémoriser, diffuser, traiter |
+| **Système opérant** | Reçoit les informations du système de pilotage, réalise les tâches confiées, renvoie des informations pour contrôler les écarts et agir en conséquence | Transformer, produire. Exemples : facturer les clients, régler les salaires, gérer les stocks |
 
-Le système de décision reçoit l'état des opérations et répond par des décisions. Le SI fait en sorte que cette information circule.
+Le SI **mémorise** aussi les informations, car le système en a besoin pour comparer et prévoir. Il a la charge de **diffuser** l'information et de réaliser tous les **traitements** nécessaires au fonctionnement du système.
+
+<figure class="fig">
+<svg viewBox="0 0 340 262" role="img" aria-label="Systèmes de pilotage, d’information et opérant">
+<rect class="f-a" x="24" y="4" width="292" height="54" rx="8"/>
+<text class="f-b" x="170" y="27">Système de pilotage</text>
+<text class="f-xs" x="170" y="47">réfléchir · décider · contrôler</text>
+<rect class="f-p" x="24" y="104" width="292" height="54" rx="8"/>
+<text class="f-b" x="170" y="127">Système d'information</text>
+<text class="f-xs" x="170" y="147">générer · mémoriser · traiter · diffuser</text>
+<rect class="f-g" x="24" y="204" width="292" height="54" rx="8"/>
+<text class="f-b" x="170" y="227">Système opérant</text>
+<text class="f-xs" x="170" y="247">transformer · produire</text>
+<path class="f-line" d="M110,58 L110.0,94.0"/>
+<polygon class="f-head" points="110,104 104.5,94.0 115.5,94.0"/>
+<path class="f-line" d="M110,158 L110.0,194.0"/>
+<polygon class="f-head" points="110,204 104.5,194.0 115.5,194.0"/>
+<path class="f-line" d="M190,204 L190.0,168.0"/>
+<polygon class="f-head" points="190,158 195.5,168.0 184.5,168.0"/>
+<path class="f-line" d="M190,104 L190.0,68.0"/>
+<polygon class="f-head" points="190,58 195.5,68.0 184.5,68.0"/>
+<text class="f-xs f-e f-halo" x="102" y="86">décisions</text>
+<text class="f-xs f-e f-halo" x="102" y="186">décisions</text>
+<text class="f-xs f-l f-halo" x="198" y="86">état des opérations</text>
+<text class="f-xs f-l f-halo" x="198" y="186">état des opérations</text>
+</svg>
+</figure>
+<p class="caption">Les décisions descendent, l'état des opérations remonte, et le système d'information est au milieu des deux flux.</p>
+
+### Un exemple de flux d'information
+
+La diapo suit une commande client à travers les trois sous-systèmes.
+
+<figure class="fig">
+<svg viewBox="0 0 340 336" role="img" aria-label="Flux d'information dans l'entreprise">
+<rect class="f-box" x="58" y="4" width="224" height="328" rx="26"/>
+<text class="f-s" x="170" y="24">Entreprise</text>
+<rect class="f-a" x="72" y="36" width="196" height="40" rx="8"/>
+<text class="f-b f-m" x="170" y="61">Système de pilotage</text>
+<rect class="f-p" x="72" y="146" width="196" height="40" rx="8"/>
+<text class="f-b f-m" x="170" y="171">Système d'information</text>
+<rect class="f-g" x="72" y="256" width="196" height="40" rx="8"/>
+<text class="f-b f-m" x="170" y="281">Système opérant</text>
+<path class="f-line" d="M140,76 L140.0,136.0"/>
+<polygon class="f-head" points="140,146 134.5,136.0 145.5,136.0"/>
+<path class="f-line" d="M140,186 L140.0,246.0"/>
+<polygon class="f-head" points="140,256 134.5,246.0 145.5,246.0"/>
+<path class="f-line" d="M200,146 L200.0,86.0"/>
+<polygon class="f-head" points="200,76 205.5,86.0 194.5,86.0"/>
+<path class="f-line" d="M200,256 L200.0,196.0"/>
+<polygon class="f-head" points="200,186 205.5,196.0 194.5,196.0"/>
+<text class="f-xs f-e f-halo" x="132" y="106">prix de</text>
+<text class="f-xs f-e f-halo" x="132" y="121">vente</text>
+<text class="f-xs f-l f-halo" x="208" y="106">statistiques</text>
+<text class="f-xs f-l f-halo" x="208" y="121">de vente</text>
+<text class="f-xs f-e f-halo" x="132" y="216">préparation</text>
+<text class="f-xs f-e f-halo" x="132" y="231">de la livraison</text>
+<text class="f-xs f-l f-halo" x="208" y="216">sortie</text>
+<text class="f-xs f-l f-halo" x="208" y="231">de stock</text>
+<path class="f-line" d="M2,276 L62.0,276.0"/>
+<polygon class="f-head" points="72,276 62.0,281.5 62.0,270.5"/>
+<text class="f-xs f-l f-b f-halo" x="4" y="304">commande</text>
+<text class="f-xs f-l f-b f-halo" x="4" y="319">client</text>
+<path class="f-line" d="M268,276 L328.0,276.0"/>
+<polygon class="f-head" points="338,276 328.0,281.5 328.0,270.5"/>
+<text class="f-xs f-e f-b f-halo" x="336" y="304">facture</text>
+</svg>
+</figure>
+<p class="caption">La commande entre par le système opérant et la facture sort par lui. Entre les deux, chaque flux passe par le système d'information.</p>
+
+1. Une **commande client** arrive au système opérant.
+2. La **sortie de stock** est enregistrée : du système opérant vers le SI.
+3. Le SI envoie les **statistiques de vente** au système de pilotage.
+4. Le système de pilotage fixe le **prix de vente** : du pilotage vers le SI.
+5. Le SI envoie la **préparation de la livraison** au système opérant.
+6. Le système opérant envoie la **facture** au client.
+
+<details><summary>Vérifie-toi : qui envoie les statistiques de vente, et à qui ?</summary>
+
+Le système d'information les envoie au système de pilotage. Le pilotage s'en sert ensuite pour décider, par exemple pour fixer le prix de vente.
+
+</details>
 
 ### Le système d'information
 
-Le SI est l'ensemble des flux d'information de l'organisation, plus les moyens utilisés pour les traiter (personnes, matériel, logiciels, données). Il a quatre fonctions.
+La définition de Robert Reix, à apprendre mot à mot : « Un système d'information est l'ensemble des **ressources** (matériels, logiciels, données, procédures, humains…) **structurées** pour acquérir, traiter, mémoriser, transmettre et rendre disponible l'information (sous forme de données, textes, sons, images…) dans et entre les organisations. »
 
-1. **Collecter** l'information, de l'intérieur (employés) et de l'extérieur (clients, fournisseurs, administration).
-2. **Mémoriser** durablement, dans des fichiers ou mieux dans une base de données.
-3. **Traiter** : trier les commandes, calculer le montant à payer, résumer.
-4. **Diffuser** rapidement à la bonne personne : oral, papier ou numérique.
+Le SI est une **notion abstraite**. C'est l'ensemble des **flux d'information** qui circulent dans l'organisation, associé aux **moyens** mis en œuvre pour les gérer :
 
-Le **système informatique** n'est que la partie automatisée du SI.
+- l'infrastructure matérielle et logicielle : réseau, serveurs, postes individuels, progiciels, SGBD, applications de gestion et applications métier ;
+- les moyens humains, avec leurs procédures internes (ISO 9001 par exemple).
 
-### Ce qu'ajoute le chapitre 2 de cette année
+Sa **frontière est floue**. Le **système informatique** n'est que la partie automatisée du SI : les personnes, les procédures et le papier font aussi partie du SI.
 
-**La société de l'information.** Les TIC jouent un rôle central : les gens sont plus connectés, les frontières s'effacent, les échanges sont plus faciles, et le marché est mondial et très concurrentiel. L'entreprise doit anticiper le changement.
+On peut étudier le SI de deux côtés (Laudon et Laudon) :
 
-**Avant et après 1970.** Avant, l'entreprise était vue comme une somme de services séparés, parfois aux objectifs contradictoires. À partir des années 1970, elle est vue comme un **système** : des éléments en interaction dynamique, organisés pour un but. Comme tout système, elle est **ouverte** sur son environnement, **finalisée** (elle poursuit un but, comme le profit) et **en évolution permanente**.
+| Approches techniques | Approches comportementales |
+| --- | --- |
+| Recherche opérationnelle, informatique, sciences de gestion | Sociologie, économie, psychologie |
 
-**La définition de Robert Reix.** « Un système d'information est un ensemble organisé de ressources (matériel, logiciel, données, procédures, personnel…) permettant d'acquérir, de traiter, de stocker, de communiquer des informations dans et entre des organisations. »
+### Les quatre fonctions du SI
 
-**Le système nerveux.** Le SI fait circuler vite la bonne information entre les organes de l'entreprise : la bonne information, à la bonne personne, au bon moment.
+<figure class="fig">
+<svg viewBox="0 0 340 340" role="img" aria-label="Les quatre fonctions du SI">
+<rect class="f-box" x="4" y="4" width="160" height="64" rx="8"/>
+<text class="f-b f-xs" x="84" y="22">externes</text>
+<text class="f-xs" x="84" y="40">clients, fournisseurs,</text>
+<text class="f-xs" x="84" y="56">administration</text>
+<rect class="f-box" x="176" y="4" width="160" height="64" rx="8"/>
+<text class="f-b f-xs" x="256" y="22">internes</text>
+<text class="f-xs" x="256" y="40">salariés, services,</text>
+<text class="f-xs" x="256" y="56">procédures</text>
+<path class="f-line" d="M84,68 L141.3,101.0"/>
+<polygon class="f-head" points="150,106 138.6,105.8 144.1,96.2"/>
+<path class="f-line" d="M256,68 L198.7,101.0"/>
+<polygon class="f-head" points="190,106 195.9,96.2 201.4,105.8"/>
+<rect class="f-y" x="100" y="106" width="140" height="40" rx="8"/>
+<text class="f-b f-yt" x="170" y="131">Collecter</text>
+<path class="f-line" d="M140,146 L112.2,173.0"/>
+<polygon class="f-head" points="105,180 108.3,169.1 116.0,177.0"/>
+<path class="f-line" d="M200,146 L227.8,173.0"/>
+<polygon class="f-head" points="235,180 224.0,177.0 231.7,169.1"/>
+<rect class="f-p" x="26" y="180" width="134" height="40" rx="8"/>
+<text class="f-b" x="93" y="205">Mémoriser</text>
+<rect class="f-p" x="180" y="180" width="134" height="40" rx="8"/>
+<text class="f-b" x="247" y="205">Traiter</text>
+<path class="f-line" d="M160,194 L170.0,194.0"/>
+<polygon class="f-head" points="180,194 170.0,199.5 170.0,188.5"/>
+<path class="f-line" d="M180,206 L170.0,206.0"/>
+<polygon class="f-head" points="160,206 170.0,200.5 170.0,211.5"/>
+<path class="f-line" d="M93,220 L131.9,248.1"/>
+<polygon class="f-head" points="140,254 128.7,252.6 135.1,243.7"/>
+<path class="f-line" d="M247,220 L208.1,248.1"/>
+<polygon class="f-head" points="200,254 204.9,243.7 211.3,252.6"/>
+<rect class="f-g" x="100" y="254" width="140" height="40" rx="8"/>
+<text class="f-b" x="170" y="279">Diffuser</text>
+<text class="f-xs" x="170" y="314">bonne personne, bon moment :</text>
+<text class="f-xs" x="170" y="330">oral, papier, numérique</text>
+</svg>
+</figure>
+<p class="caption">L'information entre par deux sortes de sources, elle est mémorisée et traitée, puis diffusée. La collecte est l'étape coûteuse.</p>
 
-**Une communication à deux niveaux.**
+1. **Collecter** : enregistrer une information (support papier, informatique…) avant son traitement.
+   - **Sources externes** : les flux venant des partenaires (clients, fournisseurs, administration). Être à l'écoute permet d'anticiper les changements.
+   - **Sources internes** : les flux générés par les acteurs (approvisionnements, production, gestion des salariés, comptabilité, ventes), les flux formalisés par des procédures, et les flux informels (climat social, savoir-faire). Les flux informels sont difficiles à recueillir mais très importants.
+   - La saisie est **onéreuse** et demande souvent une intervention humaine, donc on l'automatise : systèmes en temps réel, lecture optique, numérisation. L'information est vitale, mais elle a un coût.
+2. **Mémoriser** : conserver et archiver, pour une utilisation ultérieure ou par obligation légale. Le stockage doit être durable et fiable. Aujourd'hui il se fait surtout sur disque, et le **SGBD** est une composante fondamentale du SI. Le papier reste très utilisé, pour les archives et parfois par obligation légale.
+3. **Traiter** : trier les commandes par date et par client, calculer le montant à payer, classer, résumer. Les traitements sont manuels (de moins en moins) ou automatiques (faits par des ordinateurs).
+4. **Diffuser** : faire parvenir l'information traitée à la bonne personne dans les meilleurs délais. À l'oral, sur papier (courrier, note interne) ou de plus en plus en numérique (vitesse, large diffusion, web, email, mobiles, SI interconnectés).
 
-- Interne : entre le système de pilotage et le système opérant. Il collecte l'information de base et renvoie de l'information élaborée.
-- Externe : avec les fournisseurs, les clients, les concurrents, les institutions et d'autres systèmes d'information.
+### Le SI, un outil de communication
 
-Le SI est la mémoire, les oreilles et la voix de l'organisation.
+Les flux d'information permettent au système d'échanger avec son environnement. Ils circulent aussi à l'intérieur, ce qui permet à l'entreprise d'analyser son propre fonctionnement.
 
-**Qualités de l'information pour décider.** Elle doit être **pertinente** (organisée selon les besoins de gestion), **fiable** (vraie, précise, à jour) et **disponible** (elle existe et n'est pas cachée). Le SI aide les décideurs avec des tableaux de bord, des alertes, des statistiques, du reporting et du data mining.
+**À l'intérieur**, le SI relie le système de pilotage et le système opérant.
+
+<figure class="fig">
+<svg viewBox="0 0 340 250" role="img" aria-label="Le SI, outil de communication interne">
+<polygon class="f-a" points="130.0,8 210.0,8 246.0,90 94.0,90"/>
+<polygon class="f-p" points="94.0,90 246.0,90 277.5,162 62.5,162"/>
+<polygon class="f-g" points="62.5,162 277.5,162 310.0,236 30.0,236"/>
+<text class="f-b f-m" x="170" y="44">Système</text>
+<text class="f-b f-m" x="170" y="61">de pilotage</text>
+<text class="f-b f-m" x="170" y="122">Système</text>
+<text class="f-b f-m" x="170" y="139">d'information</text>
+<text class="f-b f-m" x="170" y="204">Système opérant</text>
+<path class="f-line" d="M40,84 L15.8,216.2"/>
+<polygon class="f-head" points="14,226 10.4,215.2 21.2,217.2"/>
+<path class="f-line" d="M326,226 L301.8,93.8"/>
+<polygon class="f-head" points="300,84 307.2,92.8 296.4,94.8"/>
+<text class="f-xs f-l" x="4" y="20">ordres et</text>
+<text class="f-xs f-l" x="4" y="35">infos globales</text>
+<text class="f-xs f-l" x="4" y="50">descendent</text>
+<text class="f-xs f-e" x="336" y="20">infos</text>
+<text class="f-xs f-e" x="336" y="35">élémentaires</text>
+<text class="f-xs f-e" x="336" y="50">qui montent,</text>
+<text class="f-xs f-e" x="336" y="65">puis élaborées</text>
+</svg>
+</figure>
+<p class="caption">Le système opérant produit l'information élémentaire. Le SI l'élabore pour le pilotage, et redescend les ordres du pilotage.</p>
+
+- Le système opérant **produit l'information élémentaire** et exécute les ordres du système de pilotage.
+- Le SI **collecte et traite** ces informations élémentaires et les transforme en **informations élaborées** pour le pilotage.
+- Le système de pilotage transmet des **informations globales** au système opérant, par l'intermédiaire du SI.
+
+**À l'extérieur**, le SI relie l'entreprise aux fournisseurs, aux clients, aux concurrents, aux institutions et aux autres SI.
+
+L'information est la matière première du SI. Le SI est la **mémoire**, les **oreilles** et la **parole** de l'organisation.
+
+### Le SI, un outil d'aide à la décision
+
+À partir des données mémorisées, le SI aide les managers à :
+
+- identifier des **alertes de gestion**, avec un tableau de bord qui les affiche ;
+- suivre l'évolution de l'activité ;
+- enquêter sur des sujets ou phénomènes particuliers ;
+- préparer les **statistiques** dont les managers ont besoin : tableaux préformatés, fonctionnalités de **reporting**.
+
+Il accompagne aussi les décideurs : il réduit les tâches de recherche de l'information et de présentation des résultats, et il permet la **fouille de données** dans des tableaux multidimensionnels (« hypercubes »).
+
+Pour décider, l'information doit avoir trois qualités :
+
+- **pertinente** : son organisation est adaptée aux besoins de gestion de l'entreprise ;
+- **fiable** : vraie, précise et à jour, on peut lui faire confiance ;
+- **disponible** : elle existe et n'est pas dissimulée (information structurée).
+
+<details><summary>Vérifie-toi : un rapport donne le stock du mois dernier, mais personne ne sait où il est rangé. Quelles qualités manquent ?</summary>
+
+Fiable, car le chiffre n'est pas à jour. Disponible, car l'information est cachée à la personne qui en a besoin.
+
+</details>
+
+### Du cours de l'an dernier : les sortes d'entreprise
+
+Ces points ne sont pas dans le chapitre 2 de cette année, mais les examens de l'an dernier s'en servaient.
+
+Une entreprise produit des **biens** (voitures, ordinateurs) ou fournit des **services** (opérateurs téléphoniques, universités). Selon l'activité, elle est **industrielle** (transforme des matières premières en produits), **commerciale** (achète des biens et les revend) ou **prestataire de services** (un hôpital). Selon la propriété, elle est **privée** ou **publique**.
+
+Organiser une entreprise, c'est attribuer des tâches aux personnes, les regrouper en services et fixer une hiérarchie. Le résultat se dessine en **organigramme** : fonctions, services, responsables et hiérarchie.
 
 ### Le problème qui a mené à l'ERP
 
 Dans beaucoup d'entreprises, chaque service avait sa propre application et sa propre base de données. Cela entraînait une communication manuelle entre services, les mêmes données saisies deux fois, des erreurs et des incohérences. L'ERP a été la réponse, et la leçon suivante explique comment.
-
-<figure class="fig">
-<svg viewBox="0 0 340 258" role="img" aria-label="Systèmes de décision, d'information et opérant">
-<path class="f-line" d="M170,54 V104 M170,154 V204"/>
-<path class="f-line" d="M60.0,29.0 L34.0,29.0 L34.0,229.0 L51.0,229.0"/>
-<polygon class="f-head" points="60.0,229.0 49.0,235.0 49.0,223.0"/>
-<path class="f-line" d="M280.0,229.0 L306.0,229.0 L306.0,29.0 L289.0,29.0"/>
-<polygon class="f-head" points="280.0,29.0 291.0,23.0 291.0,35.0"/>
-<text class="f-s f-ink f-halo" x="44" y="84.0">décisions</text>
-<text class="f-s f-ink f-halo" x="296" y="184.0">état des opérations</text>
-<rect class="f-a" x="60" y="4" width="220" height="50" rx="6"/>
-<text class="f-s f-ink f-b" x="170" y="25.4">Système de décision</text>
-<text class="f-s f-ink" x="170" y="42.4">le cerveau</text>
-<rect class="f-p" x="60" y="104" width="220" height="50" rx="6"/>
-<text class="f-s f-ink f-b" x="170" y="125.4">Système d'information</text>
-<text class="f-s f-ink" x="170" y="142.4">les nerfs</text>
-<rect class="f-a" x="60" y="204" width="220" height="50" rx="6"/>
-<text class="f-s f-ink f-b" x="170" y="225.4">Système opérant</text>
-<text class="f-s f-ink" x="170" y="242.4">les organes</text>
-</svg>
-</figure>
 
 ### Le diagramme de flux
 
@@ -112,7 +282,7 @@ Quatre règles gardent le dessin juste.
 - Un mot comme « sinon » ou « si non » donne aussi un flux, par exemple un avis de refus.
 - Un flux entre **deux acteurs externes** ne touche pas le domaine, donc tu ne le dessines pas.
 
-Les diapositives du cours ne donnent pas de règles de dessin. Ces règles suivent le diagramme de flux habituel de la méthode Merise, que la correction du DS 2026 utilise aussi.
+Les diapositives du cours ne donnent pas de règles de dessin. Ces règles suivent le diagramme de flux habituel de la méthode Merise. Aucune correction du prof n'a été trouvée pour le DS 2026, donc sa solution les suit aussi.
 
 <details><summary>Vérifie-toi : dans le DS 2026, un assureur demande l'avis d'un expert. L'expert est-il interne ou externe ?</summary>
 
@@ -193,8 +363,9 @@ Une entreprise est un système piloté grâce à son système d'information, qui
 
 ### Ce que tu sauras faire
 
-- Décrire l'entreprise comme un système à trois sous-systèmes.
+- Décrire l'entreprise comme un système à trois sous-systèmes, avec le rôle et les activités de chacun.
 - Donner les quatre fonctions d'un système d'information, avec un exemple.
+- Expliquer comment le SI relie le pilotage et l'opérant (la pyramide).
 - Donner la définition du SI de Reix et les trois qualités de l'information.
 - Lire un court cas et lister le domaine, les acteurs internes, les acteurs externes et les flux.
 - Dessiner le diagramme de flux de ce cas.
@@ -233,6 +404,47 @@ Parce qu'elle échange tout le temps avec son environnement : elle reçoit des c
 
 Le système opérant envoie l'**état des opérations** vers le haut. Le système de décision envoie les **décisions** vers le bas. Le SI transporte les deux.
 
+Apprends les verbes de chacun, comme sur la diapo. Le système de pilotage **réfléchit, décide et contrôle**. Le SI **génère, mémorise, traite et diffuse**. Le système opérant **transforme et produit**.
+
+Voici une commande client qui traverse les trois :
+
+<figure class="fig">
+<svg viewBox="0 0 340 336" role="img" aria-label="Flux d'information dans l'entreprise">
+<rect class="f-box" x="58" y="4" width="224" height="328" rx="26"/>
+<text class="f-s" x="170" y="24">Entreprise</text>
+<rect class="f-a" x="72" y="36" width="196" height="40" rx="8"/>
+<text class="f-b f-m" x="170" y="61">Système de pilotage</text>
+<rect class="f-p" x="72" y="146" width="196" height="40" rx="8"/>
+<text class="f-b f-m" x="170" y="171">Système d'information</text>
+<rect class="f-g" x="72" y="256" width="196" height="40" rx="8"/>
+<text class="f-b f-m" x="170" y="281">Système opérant</text>
+<path class="f-line" d="M140,76 L140.0,136.0"/>
+<polygon class="f-head" points="140,146 134.5,136.0 145.5,136.0"/>
+<path class="f-line" d="M140,186 L140.0,246.0"/>
+<polygon class="f-head" points="140,256 134.5,246.0 145.5,246.0"/>
+<path class="f-line" d="M200,146 L200.0,86.0"/>
+<polygon class="f-head" points="200,76 205.5,86.0 194.5,86.0"/>
+<path class="f-line" d="M200,256 L200.0,196.0"/>
+<polygon class="f-head" points="200,186 205.5,196.0 194.5,196.0"/>
+<text class="f-xs f-e f-halo" x="132" y="106">prix de</text>
+<text class="f-xs f-e f-halo" x="132" y="121">vente</text>
+<text class="f-xs f-l f-halo" x="208" y="106">statistiques</text>
+<text class="f-xs f-l f-halo" x="208" y="121">de vente</text>
+<text class="f-xs f-e f-halo" x="132" y="216">préparation</text>
+<text class="f-xs f-e f-halo" x="132" y="231">de la livraison</text>
+<text class="f-xs f-l f-halo" x="208" y="216">sortie</text>
+<text class="f-xs f-l f-halo" x="208" y="231">de stock</text>
+<path class="f-line" d="M2,276 L62.0,276.0"/>
+<polygon class="f-head" points="72,276 62.0,281.5 62.0,270.5"/>
+<text class="f-xs f-l f-b f-halo" x="4" y="304">commande</text>
+<text class="f-xs f-l f-b f-halo" x="4" y="319">client</text>
+<path class="f-line" d="M268,276 L328.0,276.0"/>
+<polygon class="f-head" points="338,276 328.0,281.5 328.0,270.5"/>
+<text class="f-xs f-e f-b f-halo" x="336" y="304">facture</text>
+</svg>
+</figure>
+<p class="caption">Commande qui entre, sortie de stock qui monte, statistiques qui montent, prix qui descend, préparation de la livraison qui descend, facture qui sort.</p>
+
 <details><summary>Essaie : un magasinier compte les cartons d'une étagère. Quel sous-système est-ce ?</summary>
 
 Le système opérant. Compter les cartons fait partie du travail quotidien, ce n'est pas une décision.
@@ -250,6 +462,48 @@ Pense à une pizzeria.
 
 Le **système informatique** n'est que la partie automatisée du SI. Les personnes et le papier font aussi partie du SI.
 
+D'où vient l'information ? De **sources externes** (clients, fournisseurs, administration) et de **sources internes** (salariés, services, procédures, et des choses informelles comme le climat social). La saisie est **onéreuse**, donc les entreprises automatisent la collecte : lecture optique, numérisation, systèmes en temps réel.
+
+<figure class="fig">
+<svg viewBox="0 0 340 340" role="img" aria-label="Les quatre fonctions du SI">
+<rect class="f-box" x="4" y="4" width="160" height="64" rx="8"/>
+<text class="f-b f-xs" x="84" y="22">externes</text>
+<text class="f-xs" x="84" y="40">clients, fournisseurs,</text>
+<text class="f-xs" x="84" y="56">administration</text>
+<rect class="f-box" x="176" y="4" width="160" height="64" rx="8"/>
+<text class="f-b f-xs" x="256" y="22">internes</text>
+<text class="f-xs" x="256" y="40">salariés, services,</text>
+<text class="f-xs" x="256" y="56">procédures</text>
+<path class="f-line" d="M84,68 L141.3,101.0"/>
+<polygon class="f-head" points="150,106 138.6,105.8 144.1,96.2"/>
+<path class="f-line" d="M256,68 L198.7,101.0"/>
+<polygon class="f-head" points="190,106 195.9,96.2 201.4,105.8"/>
+<rect class="f-y" x="100" y="106" width="140" height="40" rx="8"/>
+<text class="f-b f-yt" x="170" y="131">Collecter</text>
+<path class="f-line" d="M140,146 L112.2,173.0"/>
+<polygon class="f-head" points="105,180 108.3,169.1 116.0,177.0"/>
+<path class="f-line" d="M200,146 L227.8,173.0"/>
+<polygon class="f-head" points="235,180 224.0,177.0 231.7,169.1"/>
+<rect class="f-p" x="26" y="180" width="134" height="40" rx="8"/>
+<text class="f-b" x="93" y="205">Mémoriser</text>
+<rect class="f-p" x="180" y="180" width="134" height="40" rx="8"/>
+<text class="f-b" x="247" y="205">Traiter</text>
+<path class="f-line" d="M160,194 L170.0,194.0"/>
+<polygon class="f-head" points="180,194 170.0,199.5 170.0,188.5"/>
+<path class="f-line" d="M180,206 L170.0,206.0"/>
+<polygon class="f-head" points="160,206 170.0,200.5 170.0,211.5"/>
+<path class="f-line" d="M93,220 L131.9,248.1"/>
+<polygon class="f-head" points="140,254 128.7,252.6 135.1,243.7"/>
+<path class="f-line" d="M247,220 L208.1,248.1"/>
+<polygon class="f-head" points="200,254 204.9,243.7 211.3,252.6"/>
+<rect class="f-g" x="100" y="254" width="140" height="40" rx="8"/>
+<text class="f-b" x="170" y="279">Diffuser</text>
+<text class="f-xs" x="170" y="314">bonne personne, bon moment :</text>
+<text class="f-xs" x="170" y="330">oral, papier, numérique</text>
+</svg>
+</figure>
+<p class="caption">Collecter, puis mémoriser et traiter, puis diffuser à la bonne personne.</p>
+
 <details><summary>Essaie : un client remplit un bon de commande sur le site du magasin. Quelle fonction est-ce ?</summary>
 
 Collecter. Une nouvelle information entre dans le SI depuis l'extérieur.
@@ -258,7 +512,7 @@ Collecter. Une nouvelle information entre dans le SI depuis l'extérieur.
 
 ### Étape 5 : la définition de Reix et la bonne information
 
-Robert Reix définit le SI comme un ensemble de ressources : matériel, logiciel, données, procédures et personnes. Ces ressources sont organisées pour acquérir, traiter, mémoriser, transmettre et rendre disponible l'information, dans et entre les organisations.
+Robert Reix définit le SI comme l'ensemble des ressources (matériels, logiciels, données, procédures, humains…) structurées pour acquérir, traiter, mémoriser, transmettre et rendre disponible l'information dans et entre les organisations.
 
 L'information est utile pour décider quand elle a trois qualités.
 
@@ -272,7 +526,48 @@ Fiable, car le chiffre n'est pas à jour.
 
 </details>
 
-### Étape 6 : le domaine et les acteurs
+### Étape 6 : le SI transporte les messages dedans et dehors
+
+Dans l'entreprise, imagine une pyramide. Le système opérant est la large base, le pilotage le sommet, le SI entre les deux.
+
+<figure class="fig">
+<svg viewBox="0 0 340 250" role="img" aria-label="Le SI, outil de communication interne">
+<polygon class="f-a" points="130.0,8 210.0,8 246.0,90 94.0,90"/>
+<polygon class="f-p" points="94.0,90 246.0,90 277.5,162 62.5,162"/>
+<polygon class="f-g" points="62.5,162 277.5,162 310.0,236 30.0,236"/>
+<text class="f-b f-m" x="170" y="44">Système</text>
+<text class="f-b f-m" x="170" y="61">de pilotage</text>
+<text class="f-b f-m" x="170" y="122">Système</text>
+<text class="f-b f-m" x="170" y="139">d'information</text>
+<text class="f-b f-m" x="170" y="204">Système opérant</text>
+<path class="f-line" d="M40,84 L15.8,216.2"/>
+<polygon class="f-head" points="14,226 10.4,215.2 21.2,217.2"/>
+<path class="f-line" d="M326,226 L301.8,93.8"/>
+<polygon class="f-head" points="300,84 307.2,92.8 296.4,94.8"/>
+<text class="f-xs f-l" x="4" y="20">ordres et</text>
+<text class="f-xs f-l" x="4" y="35">infos globales</text>
+<text class="f-xs f-l" x="4" y="50">descendent</text>
+<text class="f-xs f-e" x="336" y="20">infos</text>
+<text class="f-xs f-e" x="336" y="35">élémentaires</text>
+<text class="f-xs f-e" x="336" y="50">qui montent,</text>
+<text class="f-xs f-e" x="336" y="65">puis élaborées</text>
+</svg>
+</figure>
+<p class="caption">L'information élémentaire monte et est élaborée. Les ordres et les informations globales descendent.</p>
+
+- Le système opérant **produit l'information élémentaire** : chaque vente, chaque sortie de stock.
+- Le SI la **collecte et la traite** pour en faire des **informations élaborées** pour les dirigeants : totaux, statistiques.
+- Les dirigeants renvoient des **informations globales** et des ordres vers le bas, par le SI.
+
+Dehors, le SI échange avec les fournisseurs, les clients, les concurrents, les institutions et les autres SI. C'est pourquoi le cours l'appelle la **mémoire, les oreilles et la parole** de l'organisation.
+
+<details><summary>Essaie : le SI transforme 2 000 tickets de caisse en un tableau mensuel des ventes pour le directeur. Dans quel sens va l'information, et comment s'appelle-t-elle ?</summary>
+
+Vers le haut, du système opérant vers le système de pilotage. Les tickets sont de l'information élémentaire, le tableau mensuel est de l'information élaborée.
+
+</details>
+
+### Étape 7 : le domaine et les acteurs
 
 Pour dessiner un diagramme de flux, cherche d'abord trois choses dans le texte.
 
@@ -288,7 +583,7 @@ Externes. Ils envoient le dossier d'inscription et reçoivent la réponse, mais 
 
 </details>
 
-### Étape 7 : les flux et le dessin
+### Étape 8 : les flux et le dessin
 
 Un **flux** est une information ou un document qui va d'un acteur à un autre. Nomme-le avec un nom : commande, facture, chèque.
 
@@ -321,6 +616,13 @@ Non. Le client et la banque sont tous les deux externes, donc ce flux ne touche 
 2. Mets les acteurs internes dedans, les acteurs externes dehors.
 3. Trace les flèches avec leur numéro et leur nom, dans l'ordre de ta liste.
 4. Vérifie : chaque flèche a un émetteur et un récepteur, et chaque acteur a au moins une flèche.
+
+### Méthode pour l'examen : « rôle du système de pilotage et du système opérant »
+
+1. Pilotage : exploite les informations qui circulent, organise le fonctionnement, décide des actions sur le système opérant, raisonne selon les objectifs et les politiques.
+2. Opérant : reçoit les informations du pilotage, réalise les tâches confiées, renvoie des informations pour contrôler les écarts.
+3. Donne un exemple d'opérant : facturer les clients, régler les salaires, gérer les stocks.
+4. Dis que le SI est entre les deux et transporte les deux flux.
 
 ### Méthode pour l'examen : « définir le SI »
 
@@ -387,6 +689,7 @@ flowchart LR
 - Entreprise = système opérant (organes) + système de décision (cerveau) + système d'information (nerfs).
 - Le SI collecte, mémorise, traite et diffuse l'information.
 - Une bonne information est pertinente, fiable et disponible.
+- L'information élémentaire monte et est élaborée, les ordres descendent. Le SI est la mémoire, les oreilles et la parole.
 - Diagramme de flux : un cadre pour le domaine, acteurs internes dedans, acteurs externes dehors, flèches numérotées nommées par des noms.
 - Pas de flèche entre deux acteurs externes.
 
@@ -396,7 +699,10 @@ flowchart LR
 - Classée selon l'activité (industrielle, commerciale, services) et la propriété (privée, publique).
 - Organigramme : fonctions, services, responsables, hiérarchie.
 - Système = éléments + interactions + but, des entrées transformées en sorties.
-- Trois sous-systèmes : opérant, décision, information.
+- Trois sous-systèmes : opérant, décision, information. Pilotage : réfléchir, décider, contrôler. SI : générer, mémoriser, traiter, diffuser. Opérant : transformer, produire.
+- Avant 1970 une addition de services, après 1970 un système : ouvert, finalisé, en constante évolution.
+- SI = les ressources de Reix + des flux + des moyens. Dedans, il fait monter l'information élémentaire et descendre les ordres. C'est la mémoire, les oreilles et la parole.
+- Une bonne information est pertinente, fiable, disponible.
 - Fonctions du SI : collecter, mémoriser, traiter, diffuser.
 - Des bases séparées par application causent double saisie et incohérences.
 - Diagramme de flux : un cadre pour le domaine, acteurs internes dedans, acteurs externes dehors, flux numérotés nommés par ce qu'ils portent.
@@ -453,6 +759,24 @@ A: Une information ou un document, nommé avec un nom (commande, facture) et num
 
 Q: Dessine-t-on un flux entre deux acteurs externes ?
 A: Non. Il ne touche pas le domaine, donc il reste hors du diagramme.
+
+Q: Les activités des systèmes de pilotage, d'information et opérant (diapo) ?
+A: Pilotage : réfléchir, décider, contrôler. Information : générer, mémoriser, traiter, diffuser. Opérant : transformer, produire.
+
+Q: Dans l'exemple de la diapo, quels flux montent vers le pilotage et lesquels descendent ?
+A: Montent : sortie de stock (opérant vers SI), puis statistiques de vente (SI vers pilotage). Descendent : prix de vente (pilotage vers SI), puis préparation de la livraison (SI vers opérant).
+
+Q: Les sources où le SI collecte l'information ?
+A: Externes : les partenaires comme les clients, les fournisseurs, l'administration. Internes : les flux générés par les acteurs, les flux formalisés par des procédures, les flux informels (climat social, savoir-faire).
+
+Q: Comment le SI sert-il d'outil de communication interne ?
+A: Le système opérant produit l'information élémentaire, le SI la collecte et l'élabore pour le pilotage, et les informations globales du pilotage redescendent par le SI.
+
+Q: Les deux approches pour étudier un SI (Laudon) ?
+A: Techniques (recherche opérationnelle, informatique, sciences de gestion) et comportementales (sociologie, économie, psychologie).
+
+Q: Qui a défini un système comme des éléments en interaction dynamique organisés en fonction d'un but, et quand ?
+A: Joël de Rosnay, dans Le macroscope, en 1975.
 
 ## Quiz
 

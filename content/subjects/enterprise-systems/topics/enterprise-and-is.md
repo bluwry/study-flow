@@ -13,89 +13,258 @@ sources:
 
 ## Learn
 
-### The enterprise
+### Information, vital for the enterprise
 
-An enterprise is a social body with a legal, a financial and a social side. Its goal is either to **produce goods** (cars, computers) or to **provide services** (phone operators, universities).
+We live in an **information society** (or knowledge society): information and communication technologies (ICT) play a central role. People are more connected than ever, borders fade and exchanges are easy. The market is global and very competitive, so the enterprise must **anticipate change** and adapt how it works.
 
-It always lives inside an environment: techniques evolve, the economy changes, society has rules. The enterprise follows these changes and also shapes them.
-
-### Types of enterprise
-
-There are two classifications.
-
-- By activity: **industrial** (turn raw materials into products), **commercial** (buy goods and resell them for profit), **service providers** (a hospital).
-- By ownership: **private** or **public**.
-
-### Organisation and the organigram
-
-Organising an enterprise means choosing people and tasks, giving tasks to people, grouping them into departments, and setting a hierarchy and a way to communicate. The result is drawn as an **organigram**. It shows functions, departments, managers and the hierarchy.
+The course compares the information system (IS) to the **nervous system** of the organisation. It carries good information fast between the "organs" of the enterprise: **the right information, to the right person, at the right time**. That gives fitting decisions, actions adapted to the situation and better performance.
 
 ### The enterprise as a system
 
-A **system** is a set of elements that interact with each other and with the outside, organised around a goal. It turns inputs into outputs. The enterprise has three sub-systems.
+**Before 1970**, the enterprise was seen as a sum of departments with separate functions. Staff sometimes saw these departments as having opposite, even hostile, aims.
 
-| Sub-system | Role | Analogy |
+**From the 1970s**, the enterprise is seen as a **system**: "a set of elements in dynamic interaction, organised around a goal" (Joël de Rosnay, *Le macroscope*, 1975). Its elements are human, material, financial and technical means, all linked. Any human organisation (the State, a family) can be seen this way.
+
+Like any system, the enterprise is:
+
+- **open** on its environment: it exchanges with clients, suppliers and the State;
+- **finalised**: it pursues a goal, such as profit;
+- **always evolving**: it changes all the time.
+
+To reach its goal, it takes its environment into account and **regulates** how it works, adapting to change.
+
+### Three sub-systems
+
+The elements of a system are systems themselves, called **sub-systems**. The enterprise splits into three, and each one serves the others.
+
+| Sub-system | Its role (teacher's summary) | Its activities (slide) |
 | --- | --- | --- |
-| Operating system | Does the real work: produce, invoice, manage stock | the organs |
-| Decision system (steering) | Controls and regulates the operating system according to goals. It is the management | the brain |
-| Information system (IS) | Carries information between the other two | the nerves |
+| **Decision system** (système de pilotage, also système de décision) | Uses the information that circulates, organises the system, decides the actions for the operating system, reasons from the company's goals and policies | Think (adapt to the environment, design), decide (forecasts, allocation, planning), control (quality) |
+| **Information system** | Generates, stores, processes and spreads the information | Generate, store, spread, process |
+| **Operating system** (système opérant) | Receives the information from the decision system, does the tasks given to it, sends information back so gaps can be checked and corrected | Transform, produce. Examples: invoice clients, pay salaries, manage stock |
 
-The decision system receives the state of operations and answers with decisions. The IS makes sure this information flows.
+The IS also **stores** information, because the system needs it to compare and forecast. It is in charge of **spreading** the information and of all the **processing** the system needs.
+
+<figure class="fig">
+<svg viewBox="0 0 340 262" role="img" aria-label="Decision, information and operating systems">
+<rect class="f-a" x="24" y="4" width="292" height="54" rx="8"/>
+<text class="f-b" x="170" y="27">Decision system</text>
+<text class="f-xs" x="170" y="47">think · decide · control</text>
+<rect class="f-p" x="24" y="104" width="292" height="54" rx="8"/>
+<text class="f-b" x="170" y="127">Information system</text>
+<text class="f-xs" x="170" y="147">generate · store · process · spread</text>
+<rect class="f-g" x="24" y="204" width="292" height="54" rx="8"/>
+<text class="f-b" x="170" y="227">Operating system</text>
+<text class="f-xs" x="170" y="247">transform · produce</text>
+<path class="f-line" d="M110,58 L110.0,94.0"/>
+<polygon class="f-head" points="110,104 104.5,94.0 115.5,94.0"/>
+<path class="f-line" d="M110,158 L110.0,194.0"/>
+<polygon class="f-head" points="110,204 104.5,194.0 115.5,194.0"/>
+<path class="f-line" d="M190,204 L190.0,168.0"/>
+<polygon class="f-head" points="190,158 195.5,168.0 184.5,168.0"/>
+<path class="f-line" d="M190,104 L190.0,68.0"/>
+<polygon class="f-head" points="190,58 195.5,68.0 184.5,68.0"/>
+<text class="f-xs f-e f-halo" x="102" y="86">decisions</text>
+<text class="f-xs f-e f-halo" x="102" y="186">decisions</text>
+<text class="f-xs f-l f-halo" x="198" y="86">state of operations</text>
+<text class="f-xs f-l f-halo" x="198" y="186">state of operations</text>
+</svg>
+</figure>
+<p class="caption">Decisions go down, the state of operations goes up, and the information system sits in the middle of both flows.</p>
+
+### An example of information flows
+
+The slide follows one client order through the three sub-systems.
+
+<figure class="fig">
+<svg viewBox="0 0 340 336" role="img" aria-label="Information flows inside the enterprise">
+<rect class="f-box" x="58" y="4" width="224" height="328" rx="26"/>
+<text class="f-s" x="170" y="24">Enterprise</text>
+<rect class="f-a" x="72" y="36" width="196" height="40" rx="8"/>
+<text class="f-b f-m" x="170" y="61">Decision system</text>
+<rect class="f-p" x="72" y="146" width="196" height="40" rx="8"/>
+<text class="f-b f-m" x="170" y="171">Information system</text>
+<rect class="f-g" x="72" y="256" width="196" height="40" rx="8"/>
+<text class="f-b f-m" x="170" y="281">Operating system</text>
+<path class="f-line" d="M140,76 L140.0,136.0"/>
+<polygon class="f-head" points="140,146 134.5,136.0 145.5,136.0"/>
+<path class="f-line" d="M140,186 L140.0,246.0"/>
+<polygon class="f-head" points="140,256 134.5,246.0 145.5,246.0"/>
+<path class="f-line" d="M200,146 L200.0,86.0"/>
+<polygon class="f-head" points="200,76 205.5,86.0 194.5,86.0"/>
+<path class="f-line" d="M200,256 L200.0,196.0"/>
+<polygon class="f-head" points="200,186 205.5,196.0 194.5,196.0"/>
+<text class="f-xs f-e f-halo" x="132" y="106">selling</text>
+<text class="f-xs f-e f-halo" x="132" y="121">price</text>
+<text class="f-xs f-l f-halo" x="208" y="106">sales</text>
+<text class="f-xs f-l f-halo" x="208" y="121">statistics</text>
+<text class="f-xs f-e f-halo" x="132" y="216">delivery</text>
+<text class="f-xs f-e f-halo" x="132" y="231">preparation</text>
+<text class="f-xs f-l f-halo" x="208" y="216">stock</text>
+<text class="f-xs f-l f-halo" x="208" y="231">exit</text>
+<path class="f-line" d="M2,276 L62.0,276.0"/>
+<polygon class="f-head" points="72,276 62.0,281.5 62.0,270.5"/>
+<text class="f-xs f-l f-b f-halo" x="4" y="304">client</text>
+<text class="f-xs f-l f-b f-halo" x="4" y="319">order</text>
+<path class="f-line" d="M268,276 L328.0,276.0"/>
+<polygon class="f-head" points="338,276 328.0,281.5 328.0,270.5"/>
+<text class="f-xs f-e f-b f-halo" x="336" y="304">invoice</text>
+</svg>
+</figure>
+<p class="caption">The order enters by the operating system and the invoice leaves by it. In between, every flow passes through the information system.</p>
+
+1. A **client order** reaches the operating system.
+2. The **stock exit** is recorded: operating system to IS.
+3. The IS sends **sales statistics** to the decision system.
+4. The decision system sets the **selling price**: decision system to IS.
+5. The IS sends the **delivery preparation** to the operating system.
+6. The operating system sends the **invoice** to the client.
+
+<details><summary>Check yourself: who sends the sales statistics, and to whom?</summary>
+
+The information system sends them to the decision system. The decision system then uses them to decide, for example to set the selling price.
+
+</details>
 
 ### The information system
 
-The IS is the set of information flows in the organisation, plus the means used to handle them (people, hardware, software, data). It has four functions.
+Robert Reix's definition, to learn word for word: "An information system is the set of **resources** (hardware, software, data, procedures, people…) **structured** to acquire, process, store, transmit and make available information (as data, texts, sounds, images…) in and between organisations."
 
-1. **Collect** information, from inside (employees) and outside (clients, suppliers, administration).
-2. **Store** it durably, in files or better in a database.
-3. **Process** it: sort orders, compute the amount to pay, summarise.
-4. **Distribute** it quickly to the right person: oral, paper or digital.
+The IS is an **abstract notion**. It is the set of **information flows** that circulate in the organisation, together with the **means** used to manage them:
 
-The **computer system** is only the automated part of the IS.
+- hardware and software infrastructure: network, servers, workstations, packages, DBMS, management and business applications;
+- human means, with their internal procedures (ISO 9001, for example).
 
-### What this year's chapter 2 adds
+Its border is **fuzzy**. The **computer system** is only the automated part of the IS: people, procedures and paper are part of the IS too.
 
-**The information society.** ICT plays a central role: people are more connected, borders fade, exchanges are easier, and the market is global and very competitive. The enterprise must anticipate change.
+The IS can be studied from two sides (Laudon & Laudon):
 
-**Before and after 1970.** Before, the enterprise was seen as a sum of separate departments, sometimes with conflicting goals. From the 1970s, it is seen as a **system**: elements in dynamic interaction, organised for a goal. Like any system it is **open** on its environment, **finalised** (it pursues a goal, such as profit) and **always evolving**.
+| Technical approaches | Behavioural approaches |
+| --- | --- |
+| Operations research, computer science, management science | Sociology, economics, psychology |
 
-**Robert Reix's definition.** "An information system is the set of resources (hardware, software, data, procedures, people…) structured to acquire, process, store, transmit and make information available in and between organisations."
+### The four functions of the IS
 
-**The nervous system.** The IS lets good information flow fast between the organs of the enterprise: the right information, to the right person, at the right time.
+<figure class="fig">
+<svg viewBox="0 0 340 340" role="img" aria-label="The four functions of the IS">
+<rect class="f-box" x="4" y="4" width="160" height="64" rx="8"/>
+<text class="f-b f-xs" x="84" y="22">external</text>
+<text class="f-xs" x="84" y="40">clients, suppliers,</text>
+<text class="f-xs" x="84" y="56">administration</text>
+<rect class="f-box" x="176" y="4" width="160" height="64" rx="8"/>
+<text class="f-b f-xs" x="256" y="22">internal</text>
+<text class="f-xs" x="256" y="40">staff, departments,</text>
+<text class="f-xs" x="256" y="56">procedures</text>
+<path class="f-line" d="M84,68 L141.3,101.0"/>
+<polygon class="f-head" points="150,106 138.6,105.8 144.1,96.2"/>
+<path class="f-line" d="M256,68 L198.7,101.0"/>
+<polygon class="f-head" points="190,106 195.9,96.2 201.4,105.8"/>
+<rect class="f-y" x="100" y="106" width="140" height="40" rx="8"/>
+<text class="f-b f-yt" x="170" y="131">Collect</text>
+<path class="f-line" d="M140,146 L112.2,173.0"/>
+<polygon class="f-head" points="105,180 108.3,169.1 116.0,177.0"/>
+<path class="f-line" d="M200,146 L227.8,173.0"/>
+<polygon class="f-head" points="235,180 224.0,177.0 231.7,169.1"/>
+<rect class="f-p" x="26" y="180" width="134" height="40" rx="8"/>
+<text class="f-b" x="93" y="205">Store</text>
+<rect class="f-p" x="180" y="180" width="134" height="40" rx="8"/>
+<text class="f-b" x="247" y="205">Process</text>
+<path class="f-line" d="M160,194 L170.0,194.0"/>
+<polygon class="f-head" points="180,194 170.0,199.5 170.0,188.5"/>
+<path class="f-line" d="M180,206 L170.0,206.0"/>
+<polygon class="f-head" points="160,206 170.0,200.5 170.0,211.5"/>
+<path class="f-line" d="M93,220 L131.9,248.1"/>
+<polygon class="f-head" points="140,254 128.7,252.6 135.1,243.7"/>
+<path class="f-line" d="M247,220 L208.1,248.1"/>
+<polygon class="f-head" points="200,254 204.9,243.7 211.3,252.6"/>
+<rect class="f-g" x="100" y="254" width="140" height="40" rx="8"/>
+<text class="f-b" x="170" y="279">Distribute</text>
+<text class="f-xs" x="170" y="314">right person, right time:</text>
+<text class="f-xs" x="170" y="330">oral, paper, digital</text>
+</svg>
+</figure>
+<p class="caption">Information enters from two kinds of sources, is stored and processed, then spread. Collecting is the costly step.</p>
 
-**Communication on two levels.**
+1. **Collect**: record a piece of information (on paper, on a computer…) before it is processed.
+   - **External sources**: flows from partners (clients, suppliers, administration). Listening to them lets the enterprise anticipate change.
+   - **Internal sources**: flows made by the actors (supplies, production, staff management, accounting, sales), flows set by procedures, and informal flows (social climate, know-how). Informal flows are hard to collect but matter a lot.
+   - Typing is **expensive** and often needs a person, so enterprises automate it: real-time systems, optical reading, scanning. Information is vital, but it has a cost.
+2. **Store** (mémoriser): keep and archive it, for later use or because the law requires it. Storage must be durable and reliable. Today it is mostly on disks, and the **DBMS** is a fundamental part of the IS. Paper is still used, for archives and sometimes by legal obligation.
+3. **Process**: sort orders by date and client, compute the amount to pay, classify, summarise. Processing is manual (less and less) or automatic (done by computers).
+4. **Distribute** (diffuser): get the processed information to the right person as fast as possible. Orally, on paper (letters, internal notes) or more and more digitally (fast, wide reach, web, email, mobiles, connected IS).
 
-- Internal: between the steering system and the operating system. It collects basic information and sends back elaborated information.
-- External: with suppliers, clients, competitors, institutions and other information systems.
+### The IS, a communication tool
 
-The IS is the memory, the ears and the voice of the organisation.
+Information flows let the system talk with its environment. They also circulate inside it, so the enterprise can analyse how it works.
 
-**Qualities of information for decisions.** It must be **relevant** (organised for management needs), **reliable** (true, precise, up to date) and **available** (it exists and is not hidden). The IS helps decision makers with dashboards, alerts, statistics, reporting and data mining.
+**Inside**, the IS links the decision system and the operating system.
+
+<figure class="fig">
+<svg viewBox="0 0 340 250" role="img" aria-label="The IS as internal communication tool">
+<polygon class="f-a" points="130.0,8 210.0,8 246.0,90 94.0,90"/>
+<polygon class="f-p" points="94.0,90 246.0,90 277.5,162 62.5,162"/>
+<polygon class="f-g" points="62.5,162 277.5,162 310.0,236 30.0,236"/>
+<text class="f-b f-m" x="170" y="44">Decision</text>
+<text class="f-b f-m" x="170" y="61">system</text>
+<text class="f-b f-m" x="170" y="122">Information</text>
+<text class="f-b f-m" x="170" y="139">system</text>
+<text class="f-b f-m" x="170" y="204">Operating system</text>
+<path class="f-line" d="M40,84 L15.8,216.2"/>
+<polygon class="f-head" points="14,226 10.4,215.2 21.2,217.2"/>
+<path class="f-line" d="M326,226 L301.8,93.8"/>
+<polygon class="f-head" points="300,84 307.2,92.8 296.4,94.8"/>
+<text class="f-xs f-l" x="4" y="20">orders and</text>
+<text class="f-xs f-l" x="4" y="35">global info</text>
+<text class="f-xs f-l" x="4" y="50">go down</text>
+<text class="f-xs f-e" x="336" y="20">elementary info</text>
+<text class="f-xs f-e" x="336" y="35">goes up and</text>
+<text class="f-xs f-e" x="336" y="50">is worked out</text>
+</svg>
+</figure>
+<p class="caption">The operating system produces elementary information. The IS works it out for the decision system, and passes the decision system's orders back down.</p>
+
+- The operating system **produces elementary information** and carries out the orders of the decision system.
+- The IS **collects and processes** that elementary information and turns it into **worked-out information** for the decision system.
+- The decision system sends **global information** to the operating system, through the IS.
+
+**Outside**, the IS links the enterprise with suppliers, clients, competitors, institutions and other information systems.
+
+Information is the raw material of the IS. The IS is the **memory**, the **ears** and the **voice** of the organisation.
+
+### The IS, a decision aid
+
+From the stored data, the IS helps the managers to:
+
+- spot **management alerts**, with a dashboard that shows them;
+- follow how the activity evolves;
+- investigate particular subjects;
+- prepare the **statistics** managers need: preformatted tables, **reporting** functions.
+
+It also supports decision makers: it saves them time searching for information and presenting results, and it allows **data mining** on multidimensional tables ("hypercubes").
+
+To decide, information must have three qualities:
+
+- **relevant** (pertinente): organised for the management needs of the enterprise;
+- **reliable** (fiable): true, precise and up to date, so you can trust it;
+- **available** (disponible): it exists and is not hidden (structured information).
+
+<details><summary>Check yourself: a report gives last month's stock, but nobody can find where it is saved. Which qualities are missing?</summary>
+
+Reliable, because the figure is not up to date. Available, because the information is hidden from the person who needs it.
+
+</details>
+
+### From last year's course: kinds of enterprise
+
+These points are not in this year's chapter 2, but last year's exams used them.
+
+An enterprise produces **goods** (cars, computers) or provides **services** (phone operators, universities). By activity it is **industrial** (turns raw materials into products), **commercial** (buys goods and resells them) or a **service provider** (a hospital). By ownership it is **private** or **public**.
+
+Organising an enterprise means giving tasks to people, grouping them into departments, and setting a hierarchy. The result is drawn as an **organigram**: functions, departments, managers and the hierarchy.
 
 ### The problem that led to ERP
 
 In many companies each department had its own application and its own database. That caused manual communication between departments, the same data typed twice, errors and inconsistencies. The ERP was the answer, and the next lesson explains how.
-
-<figure class="fig">
-<svg viewBox="0 0 340 258" role="img" aria-label="Decision, information and operating systems">
-<path class="f-line" d="M170,54 V104 M170,154 V204"/>
-<path class="f-line" d="M60.0,29.0 L34.0,29.0 L34.0,229.0 L51.0,229.0"/>
-<polygon class="f-head" points="60.0,229.0 49.0,235.0 49.0,223.0"/>
-<path class="f-line" d="M280.0,229.0 L306.0,229.0 L306.0,29.0 L289.0,29.0"/>
-<polygon class="f-head" points="280.0,29.0 291.0,23.0 291.0,35.0"/>
-<text class="f-s f-ink f-halo" x="44" y="84.0">decisions</text>
-<text class="f-s f-ink f-halo" x="296" y="184.0">state of operations</text>
-<rect class="f-a" x="60" y="4" width="220" height="50" rx="6"/>
-<text class="f-s f-ink f-b" x="170" y="25.4">Decision system</text>
-<text class="f-s f-ink" x="170" y="42.4">the brain</text>
-<rect class="f-p" x="60" y="104" width="220" height="50" rx="6"/>
-<text class="f-s f-ink f-b" x="170" y="125.4">Information system</text>
-<text class="f-s f-ink" x="170" y="142.4">the nerves</text>
-<rect class="f-a" x="60" y="204" width="220" height="50" rx="6"/>
-<text class="f-s f-ink f-b" x="170" y="225.4">Operating system</text>
-<text class="f-s f-ink" x="170" y="242.4">the organs</text>
-</svg>
-</figure>
 
 ### The flow diagram
 
@@ -119,7 +288,7 @@ Four rules keep the drawing correct.
 - A word like "otherwise" or "if not" also gives a flow, such as a refusal notice.
 - A flow between **two external actors** does not touch the domain, so you do not draw it.
 
-The course slides do not give drawing rules. These rules follow the usual flow diagram from the Merise method, which the 2026 DS correction also uses.
+The course slides do not give drawing rules. These rules follow the usual flow diagram of the Merise method. No teacher's correction of the 2026 DS was found, so its solution follows them too.
 
 <details><summary>Check yourself: in the 2026 DS, an insurer asks an expert for an assessment. Is the expert internal or external?</summary>
 
@@ -200,8 +369,9 @@ An enterprise is a system steered through its information system, which collects
 
 ### What you will be able to do
 
-- Describe an enterprise as a system with three sub-systems.
+- Describe an enterprise as a system with three sub-systems, with the role and activities of each.
 - Give the four functions of an information system, with an example.
+- Explain how the IS links the decision and operating systems (the pyramid).
 - Give Reix's definition of the IS and the three qualities of information.
 - Read a short case and list the domain, the internal actors, the external actors and the flows.
 - Draw the flow diagram of that case.
@@ -240,6 +410,47 @@ Because it exchanges with its environment all the time: it receives orders and r
 
 The operating system sends the **state of operations** up. The decision system sends **decisions** down. The IS carries both.
 
+Learn the verbs of each one, as on the slide. The decision system **thinks, decides and controls**. The IS **generates, stores, processes and spreads**. The operating system **transforms and produces**.
+
+Here is one client order going through the three:
+
+<figure class="fig">
+<svg viewBox="0 0 340 336" role="img" aria-label="Information flows inside the enterprise">
+<rect class="f-box" x="58" y="4" width="224" height="328" rx="26"/>
+<text class="f-s" x="170" y="24">Enterprise</text>
+<rect class="f-a" x="72" y="36" width="196" height="40" rx="8"/>
+<text class="f-b f-m" x="170" y="61">Decision system</text>
+<rect class="f-p" x="72" y="146" width="196" height="40" rx="8"/>
+<text class="f-b f-m" x="170" y="171">Information system</text>
+<rect class="f-g" x="72" y="256" width="196" height="40" rx="8"/>
+<text class="f-b f-m" x="170" y="281">Operating system</text>
+<path class="f-line" d="M140,76 L140.0,136.0"/>
+<polygon class="f-head" points="140,146 134.5,136.0 145.5,136.0"/>
+<path class="f-line" d="M140,186 L140.0,246.0"/>
+<polygon class="f-head" points="140,256 134.5,246.0 145.5,246.0"/>
+<path class="f-line" d="M200,146 L200.0,86.0"/>
+<polygon class="f-head" points="200,76 205.5,86.0 194.5,86.0"/>
+<path class="f-line" d="M200,256 L200.0,196.0"/>
+<polygon class="f-head" points="200,186 205.5,196.0 194.5,196.0"/>
+<text class="f-xs f-e f-halo" x="132" y="106">selling</text>
+<text class="f-xs f-e f-halo" x="132" y="121">price</text>
+<text class="f-xs f-l f-halo" x="208" y="106">sales</text>
+<text class="f-xs f-l f-halo" x="208" y="121">statistics</text>
+<text class="f-xs f-e f-halo" x="132" y="216">delivery</text>
+<text class="f-xs f-e f-halo" x="132" y="231">preparation</text>
+<text class="f-xs f-l f-halo" x="208" y="216">stock</text>
+<text class="f-xs f-l f-halo" x="208" y="231">exit</text>
+<path class="f-line" d="M2,276 L62.0,276.0"/>
+<polygon class="f-head" points="72,276 62.0,281.5 62.0,270.5"/>
+<text class="f-xs f-l f-b f-halo" x="4" y="304">client</text>
+<text class="f-xs f-l f-b f-halo" x="4" y="319">order</text>
+<path class="f-line" d="M268,276 L328.0,276.0"/>
+<polygon class="f-head" points="338,276 328.0,281.5 328.0,270.5"/>
+<text class="f-xs f-e f-b f-halo" x="336" y="304">invoice</text>
+</svg>
+</figure>
+<p class="caption">Order in, stock exit up, statistics up, price down, delivery preparation down, invoice out.</p>
+
 <details><summary>Try it: a warehouse worker counts the boxes on a shelf. Which sub-system is that?</summary>
 
 The operating system. Counting the boxes is part of the daily work, not a decision.
@@ -256,6 +467,48 @@ Think of a pizza shop.
 4. **Distribute**: the ticket goes to the kitchen and to the delivery person.
 
 The **computer system** is only the automated part of the IS. People and paper are part of the IS too.
+
+Where does the information come from? From **external sources** (clients, suppliers, administration) and **internal sources** (staff, departments, procedures, and informal things like the social climate). Typing it in is **expensive**, so firms try to automate collection: optical reading, scanning, real-time systems.
+
+<figure class="fig">
+<svg viewBox="0 0 340 340" role="img" aria-label="The four functions of the IS">
+<rect class="f-box" x="4" y="4" width="160" height="64" rx="8"/>
+<text class="f-b f-xs" x="84" y="22">external</text>
+<text class="f-xs" x="84" y="40">clients, suppliers,</text>
+<text class="f-xs" x="84" y="56">administration</text>
+<rect class="f-box" x="176" y="4" width="160" height="64" rx="8"/>
+<text class="f-b f-xs" x="256" y="22">internal</text>
+<text class="f-xs" x="256" y="40">staff, departments,</text>
+<text class="f-xs" x="256" y="56">procedures</text>
+<path class="f-line" d="M84,68 L141.3,101.0"/>
+<polygon class="f-head" points="150,106 138.6,105.8 144.1,96.2"/>
+<path class="f-line" d="M256,68 L198.7,101.0"/>
+<polygon class="f-head" points="190,106 195.9,96.2 201.4,105.8"/>
+<rect class="f-y" x="100" y="106" width="140" height="40" rx="8"/>
+<text class="f-b f-yt" x="170" y="131">Collect</text>
+<path class="f-line" d="M140,146 L112.2,173.0"/>
+<polygon class="f-head" points="105,180 108.3,169.1 116.0,177.0"/>
+<path class="f-line" d="M200,146 L227.8,173.0"/>
+<polygon class="f-head" points="235,180 224.0,177.0 231.7,169.1"/>
+<rect class="f-p" x="26" y="180" width="134" height="40" rx="8"/>
+<text class="f-b" x="93" y="205">Store</text>
+<rect class="f-p" x="180" y="180" width="134" height="40" rx="8"/>
+<text class="f-b" x="247" y="205">Process</text>
+<path class="f-line" d="M160,194 L170.0,194.0"/>
+<polygon class="f-head" points="180,194 170.0,199.5 170.0,188.5"/>
+<path class="f-line" d="M180,206 L170.0,206.0"/>
+<polygon class="f-head" points="160,206 170.0,200.5 170.0,211.5"/>
+<path class="f-line" d="M93,220 L131.9,248.1"/>
+<polygon class="f-head" points="140,254 128.7,252.6 135.1,243.7"/>
+<path class="f-line" d="M247,220 L208.1,248.1"/>
+<polygon class="f-head" points="200,254 204.9,243.7 211.3,252.6"/>
+<rect class="f-g" x="100" y="254" width="140" height="40" rx="8"/>
+<text class="f-b" x="170" y="279">Distribute</text>
+<text class="f-xs" x="170" y="314">right person, right time:</text>
+<text class="f-xs" x="170" y="330">oral, paper, digital</text>
+</svg>
+</figure>
+<p class="caption">Collect, then store and process, then distribute to the right person.</p>
 
 <details><summary>Try it: a client fills in an order form on the shop's website. Which function is that?</summary>
 
@@ -279,7 +532,47 @@ Reliable, because the figure is not up to date.
 
 </details>
 
-### Step 6: the domain and the actors
+### Step 6: the IS carries messages inside and outside
+
+Inside the enterprise, picture a pyramid. The operating system is the wide base, the decision system the top, the IS in between.
+
+<figure class="fig">
+<svg viewBox="0 0 340 250" role="img" aria-label="The IS as internal communication tool">
+<polygon class="f-a" points="130.0,8 210.0,8 246.0,90 94.0,90"/>
+<polygon class="f-p" points="94.0,90 246.0,90 277.5,162 62.5,162"/>
+<polygon class="f-g" points="62.5,162 277.5,162 310.0,236 30.0,236"/>
+<text class="f-b f-m" x="170" y="44">Decision</text>
+<text class="f-b f-m" x="170" y="61">system</text>
+<text class="f-b f-m" x="170" y="122">Information</text>
+<text class="f-b f-m" x="170" y="139">system</text>
+<text class="f-b f-m" x="170" y="204">Operating system</text>
+<path class="f-line" d="M40,84 L15.8,216.2"/>
+<polygon class="f-head" points="14,226 10.4,215.2 21.2,217.2"/>
+<path class="f-line" d="M326,226 L301.8,93.8"/>
+<polygon class="f-head" points="300,84 307.2,92.8 296.4,94.8"/>
+<text class="f-xs f-l" x="4" y="20">orders and</text>
+<text class="f-xs f-l" x="4" y="35">global info</text>
+<text class="f-xs f-l" x="4" y="50">go down</text>
+<text class="f-xs f-e" x="336" y="20">elementary info</text>
+<text class="f-xs f-e" x="336" y="35">goes up and</text>
+<text class="f-xs f-e" x="336" y="50">is worked out</text>
+</svg>
+</figure>
+<p class="caption">Elementary information goes up and is worked out. Orders and global information come down.</p>
+
+- The operating system **produces elementary information**: each sale, each stock exit.
+- The IS **collects and processes** it into **worked-out information** for the managers: totals, statistics.
+- The managers send **global information** and orders back down, through the IS.
+
+Outside, the IS talks with suppliers, clients, competitors, institutions and other information systems. That is why the course calls it the **memory, the ears and the voice** of the organisation.
+
+<details><summary>Try it: the IS turns 2,000 sales tickets into one monthly sales table for the director. Which way does the information go, and what is it called?</summary>
+
+Upwards, from the operating system to the decision system. The tickets are elementary information, the monthly table is worked-out information.
+
+</details>
+
+### Step 7: the domain and the actors
 
 To draw a flow diagram, first find three things in the text.
 
@@ -295,7 +588,7 @@ External. They send the enrolment file and receive the answer, but they are not 
 
 </details>
 
-### Step 7: flows and the drawing
+### Step 8: flows and the drawing
 
 A **flow** is one piece of information or one document that goes from one actor to another. Name it with a noun: order, invoice, cheque.
 
@@ -328,6 +621,13 @@ No. The client and the bank are both external actors, so this flow does not touc
 2. Put the internal actors inside, the external actors outside.
 3. Draw the arrows with their number and name, in the order of your list.
 4. Check: each arrow has one sender and one receiver, and each actor has at least one arrow.
+
+### Exam recipe: "give the role of the decision system and of the operating system"
+
+1. Decision system: uses the information that circulates, organises the system, decides the actions on the operating system, reasons from goals and policies.
+2. Operating system: receives the information from the decision system, does its tasks, sends information back up so gaps can be checked.
+3. Give an operating example: invoice clients, pay salaries, manage stock.
+4. Say that the IS sits between them and carries both flows.
 
 ### Exam recipe: "define the IS"
 
@@ -394,6 +694,7 @@ flowchart LR
 - Enterprise = operating system (organs) + decision system (brain) + information system (nerves).
 - The IS collects, stores, processes and distributes information.
 - Good information is relevant, reliable and available.
+- Elementary information goes up and is worked out. Orders go down. The IS is the memory, the ears and the voice.
 - Flow diagram: a frame for the domain, internal actors inside, external actors outside, numbered arrows named with nouns.
 - No arrow between two external actors.
 
@@ -403,7 +704,10 @@ flowchart LR
 - Classified by activity (industrial, commercial, services) and ownership (private, public).
 - Organigram: functions, departments, managers, hierarchy.
 - System = elements + interactions + goal, inputs turned into outputs.
-- Three sub-systems: operating, decision, information.
+- Three sub-systems: operating, decision, information. Decision: think, decide, control. IS: generate, store, process, spread. Operating: transform, produce.
+- Before 1970 a sum of departments, after 1970 a system: open, finalised, always evolving.
+- IS = Reix's resources + flows + means. Inside it carries elementary information up and orders down. It is the memory, ears and voice.
+- Good information is relevant, reliable, available.
 - IS functions: collect, store, process, distribute.
 - Separate databases per application cause double entry and inconsistency.
 - Flow diagram: a frame for the domain, internal actors inside, external actors outside, numbered flows named by what they carry.
@@ -461,6 +765,24 @@ A: One piece of information or one document, named with a noun (order, invoice) 
 
 Q: Do you draw a flow between two external actors?
 A: No. It does not touch the domain, so it stays out of the diagram.
+
+Q: Activities of the decision, information and operating systems (slide)?
+A: Decision: think, decide, control. Information: generate, store, process, spread. Operating: transform, produce.
+
+Q: In the slide's example, which flows go up to the decision system and which come down?
+A: Up: stock exit (operating to IS), then sales statistics (IS to decision). Down: selling price (decision to IS), then delivery preparation (IS to operating).
+
+Q: Sources where the IS collects information?
+A: External: partners such as clients, suppliers, administration. Internal: flows made by the actors, flows set by procedures, informal flows (social climate, know-how).
+
+Q: How does the IS work as an internal communication tool?
+A: The operating system produces elementary information, the IS collects and works it out for the decision system, and the decision system's global information goes back down through the IS.
+
+Q: The two approaches to study an IS (Laudon)?
+A: Technical (operations research, computer science, management science) and behavioural (sociology, economics, psychology).
+
+Q: Who defined a system as elements in dynamic interaction organised around a goal, and when?
+A: Joël de Rosnay, in Le macroscope, 1975.
 
 ## Quiz
 
