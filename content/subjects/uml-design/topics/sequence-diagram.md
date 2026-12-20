@@ -492,6 +492,33 @@ It makes the diagram long, and any change must then be made in two places. `ref`
 
 </details>
 
+### Step 8: two more pictures from chapter 4
+
+**par** is a frame whose parts run at the same time. The parts are separated by a dashed line. A microwave heats the plate and turns it at once:
+
+```mermaid
+sequenceDiagram
+  actor A as Amin
+  participant M as m : Microwave
+  A->>M: heatDish()
+  par heat
+    M->>M: heat()
+  and turn
+    M->>M: turn()
+  end
+  M-->>A: dish heated
+```
+
+Line by line: Amin asks for the dish to be heated. Inside `par`, `heat()` and `turn()` happen together, not one after the other. Then the microwave answers.
+
+A **communication diagram** shows the same messages without a time axis. Each pair of objects that talk gets one line. Each message is written on its line with a number, `1: call()`, `2: switchOn()`, and the numbers give the order.
+
+<details><summary>Try it: in a communication diagram, how do you know which message comes first?</summary>
+
+By its number. There is no time going down the page, so message 1 comes first, then 2, and so on.
+
+</details>
+
 ### Exam recipe: system sequence diagram from numbered steps
 
 1. Draw the main actor on the left, `System` in the middle, secondary actors on the right.
@@ -560,6 +587,7 @@ sequenceDiagram
 - "if" gives `opt`, "if / otherwise" gives `alt`, "for each" or "n times" gives `loop`, "uses" gives `ref`.
 - Every fragment part has a guard in brackets.
 - At design level, a message to `b : B` is an operation of class `B`.
+- `par` means at the same time; a communication diagram gives the order by numbers.
 
 ## Key points
 

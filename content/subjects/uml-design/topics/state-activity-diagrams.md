@@ -707,6 +707,8 @@ flowchart TD
 
 Line by line: after compiling, test for errors. If there are some, edit the code and compile again. If not, go on to linking.
 
+Chapter 5 also allows a second way to repeat: two thick bars around the repeated actions, with `* for each item` written next to the top bar. Either way is accepted.
+
 <details><summary>Try it: what does "in all cases, enter the dates" tell you to draw?</summary>
 
 A merge: the branches of the previous decision meet in one diamond, then "Enter the dates" follows once.
@@ -718,6 +720,68 @@ A merge: the branches of the previous decision meet in one diamond, then "Enter 
 A **fork** is a thick bar that starts several actions at the same time. A **join** is a thick bar that waits until all of them are finished. A **swimlane** is a column for one actor; each action goes in the lane of who does it.
 
 Example: after "Accept order", a fork starts "Pack items" (warehouse lane) and "Send invoice" (accounting lane). A join waits for both before "Ship order".
+
+Here is the chapter 5 drawing of a whole car repair, with all three ideas at once.
+
+<figure class="fig">
+<svg viewBox="0 0 340 460" role="img" aria-label="Activity diagram with three swimlanes: the whole repair">
+<rect class="f-box" x="2" y="2" width="134" height="456" rx="6"/>
+<text class="f-xs f-b" x="69" y="22.9">Manager</text>
+<rect class="f-box" x="138" y="2" width="100" height="456" rx="6"/>
+<text class="f-xs f-b" x="188" y="22.9">Storekeeper</text>
+<rect class="f-box" x="240" y="2" width="98" height="456" rx="6"/>
+<text class="f-xs f-b" x="289" y="22.9">Accountant</text>
+<circle class="f-ink" cx="68" cy="48" r="8"/>
+<path class="f-line" d="M68,56 V66"/>
+<polygon class="f-head" points="68,70 62,59 74,59"/>
+<rect class="f-a" x="8" y="70" width="120" height="46" rx="14"/>
+<text class="f-m" x="68" y="89.9">Create the</text>
+<text class="f-m" x="68" y="107.9">repair sheet</text>
+<path class="f-line" d="M68,116 V136"/>
+<polygon class="f-head" points="68,140 62,129 74,129"/>
+<rect class="f-ink" x="26" y="140" width="184" height="6"/>
+<path class="f-line" d="M68,146 V172"/>
+<polygon class="f-head" points="68,176 62,165 74,165"/>
+<rect class="f-a" x="8" y="176" width="120" height="46" rx="14"/>
+<text class="f-m" x="68" y="195.9">Enter the</text>
+<text class="f-m" x="68" y="213.9">employees' work</text>
+<path class="f-line" d="M188,146 V172"/>
+<polygon class="f-head" points="188,176 182,165 194,165"/>
+<rect class="f-a" x="143" y="176" width="90" height="46" rx="14"/>
+<text class="f-m" x="188" y="195.9">Enter spare</text>
+<text class="f-m" x="188" y="213.9">parts used</text>
+<path class="f-line" d="M68,222 V242"/>
+<polygon class="f-head" points="68,246 62,235 74,235"/>
+<polygon class="f-hol" points="68,246 84,262 68,278 52,262"/>
+<text class="f-xs f-l f-halo" x="88" y="258">Repair</text>
+<text class="f-xs f-l f-halo" x="88" y="274">OK?</text>
+<path class="f-line" d="M52,262 H5 V199 H5"/>
+<polygon class="f-head" points="8,199 1,194 1,204"/>
+<text class="f-c f-l" x="10" y="254">[no]</text>
+<path class="f-line" d="M68,278 V312"/>
+<polygon class="f-head" points="68,316 62,305 74,305"/>
+<text class="f-c f-l" x="74" y="302">[yes]</text>
+<path class="f-line" d="M188,222 V312"/>
+<polygon class="f-head" points="188,316 182,305 194,305"/>
+<rect class="f-ink" x="26" y="316" width="184" height="6"/>
+<path class="f-line" d="M68,322 V346"/>
+<polygon class="f-head" points="68,350 62,339 74,339"/>
+<rect class="f-a" x="8" y="350" width="120" height="46" rx="14"/>
+<text class="f-m" x="68" y="369.9">Close the</text>
+<text class="f-m" x="68" y="387.9">repair sheet</text>
+<path class="f-line" d="M128,373 H240"/>
+<polygon class="f-head" points="244,373 233,367 233,379"/>
+<rect class="f-a" x="242" y="350" width="94" height="46" rx="14"/>
+<text class="f-m" x="289" y="369.9">Export to</text>
+<text class="f-m" x="289" y="387.9">accounting</text>
+<path class="f-line" d="M289,396 V424"/>
+<polygon class="f-head" points="289,428 283,417 295,417"/>
+<circle class="f-ring" cx="289" cy="440" r="11"/><circle class="f-ink" cx="289" cy="440" r="6"/>
+</svg>
+</figure>
+<p class="caption">Two thick bars: the fork starts two flows, the join waits for both.</p>
+
+Line by line: the manager creates the sheet. The fork starts two flows: the manager enters the work, the storekeeper enters the parts. If the repair is not OK, the manager goes back and enters more work. The join waits until the repair is OK and the parts are entered. The manager closes the sheet, and the accountant exports it.
 
 <details><summary>Try it: "the tester runs the unit tests". Which lane does the action go in?</summary>
 

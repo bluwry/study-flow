@@ -484,6 +484,33 @@ Le diagramme devient long, et chaque changement doit alors se faire à deux endr
 
 </details>
 
+### Étape 8 : deux autres dessins du chapitre 4
+
+**par** est un cadre dont les parties s'exécutent en même temps. Les parties sont séparées par un trait pointillé. Un micro-ondes chauffe le plat et le fait tourner à la fois :
+
+```mermaid
+sequenceDiagram
+  actor A as Amin
+  participant M as m : MicroOndes
+  A->>M: rechaufferPlat()
+  par chauffer
+    M->>M: chauffer()
+  and tourner
+    M->>M: tourner()
+  end
+  M-->>A: plat réchauffé
+```
+
+Ligne par ligne : Amin demande de réchauffer le plat. Dans `par`, `chauffer()` et `tourner()` se font ensemble, pas l'un après l'autre. Puis le micro-ondes répond.
+
+Un **diagramme de communication** montre les mêmes messages sans axe du temps. Chaque paire d'objets qui se parlent a un lien. Chaque message est écrit sur son lien avec un numéro, `1: appel()`, `2: allumer()`, et les numéros donnent l'ordre.
+
+<details><summary>Essaie : dans un diagramme de communication, comment sais-tu quel message vient en premier ?</summary>
+
+Par son numéro. Il n'y a pas de temps qui descend sur la page, donc le message 1 vient en premier, puis le 2, et ainsi de suite.
+
+</details>
+
 ### Méthode pour l'examen : diagramme de séquence système à partir d'étapes numérotées
 
 1. Dessine l'acteur principal à gauche, `Systeme` au milieu, les acteurs secondaires à droite.
@@ -552,6 +579,7 @@ sequenceDiagram
 - « si » donne `opt`, « si / sinon » donne `alt`, « pour chaque » ou « n fois » donne `loop`, « utilise » donne `ref`.
 - Chaque partie de fragment a une garde entre crochets.
 - Au niveau conception, un message vers `b : B` est une opération de la classe `B`.
+- `par` veut dire en même temps ; un diagramme de communication donne l'ordre par des numéros.
 
 ## Key points
 
