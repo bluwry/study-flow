@@ -101,6 +101,8 @@ B -> A b
 
 <p class="caption">Sept états sont devenus trois : un était inaccessible, et les six autres se regroupent en trois classes. Le langage n'a pas changé.</p>
 
+**Quel langage ?** Sur l'AFD minimal, $a$ ne change jamais d'état, et $b$ fait tourner $A \to C \to B \to A$. Le mot est donc accepté quand son nombre de $b$ est un multiple de 3 : $\varepsilon$, $a$, $bbb$, $babab$. Le cours ne le demande pas, mais trouver le langage est une bonne façon de vérifier le résultat : l'AFD de départ accepte exactement les mêmes mots.
+
 <details><summary>Vérifie-toi : dans un AFD de finaux {2,3}, les états 2 et 3 vont tous deux en 3 sur a et en 2 sur b. Peut-on les fusionner ?</summary>
 
 Oui. Ils sont tous deux finaux et se comportent de la même façon sur chaque symbole, donc ils sont équivalents.
@@ -138,6 +140,52 @@ Dans $F$, les états 3 et 4 donnent le même couple $(N, F)$, donc $F$ reste. Da
 
 **2e itération.** L'état 1 va vers $(Q, F)$ et l'état 2 vers $(Q, F)$. Les états 3 et 4 vont tous deux vers $(Q, F)$. Aucune classe ne se coupe, on s'arrête.
 
+```graph
+N5 as "5" at 1.6 0
+N1 as "1" at 1.6 1.4
+N3 as "3" at 3.2 1.4
+N0 as "0" at 0 2.4
+N2 as "2" at 1.6 3.4
+N4 as "4" at 3.2 3.4
+start N0
+final N3 N4
+N0 -> N1 a
+N0 -> N2 b
+N1 -> N1 a
+N1 -> N3 b
+N2 -> N1 a
+N2 -> N4 b
+N3 -> N1 a
+N3 -> N4 b
+N4 -> N1 a
+N4 -> N4 b
+N5 -> N3 a
+N5 -> N0 b
+step: L'AFD de l'énoncé. Des flèches sortent de 5, mais aucune n'y entre : 5 est inaccessible, on le barre.
+bad N5 N5-N3 N5-N0
+step: **Départ.** Deux classes : $F = \{3, 4\}$ (finaux) et $N = \{0, 1, 2\}$.
+dim N5 N5-N3 N5-N0
+note N0 N
+note N1 N
+note N2 N
+note N3 F
+note N4 F
+step: **1re itération.** Sur $b$, 1 et 2 vont dans $F$ (vers 3 et 4), mais 0 reste dans $N$ (il va vers 2).
+focus N1-N3 N2-N4 N0-N2
+step: On coupe $N$ : $P = \{0\}$ et $Q = \{1, 2\}$.
+plain N1-N3 N2-N4 N0-N2
+note N0 P
+note N1 Q
+note N2 Q
+focus N0
+step: **2e itération.** 1 et 2 donnent $(Q, F)$, 3 et 4 donnent $(Q, F)$. Rien ne se coupe : trois classes, une couleur chacune.
+plain N0
+good N3 N4
+done N1 N2
+seen N0
+```
+<p class="caption">Chaque couleur est une classe : $P = \{0\}$, $Q = \{1, 2\}$ et $F = \{3, 4\}$. L'état 5 ne compte jamais.</p>
+
 | État | a | b |
 | --- | --- | --- |
 | $P$ (initial) | $Q$ | $Q$ |
@@ -145,6 +193,20 @@ Dans $F$, les états 3 et 4 donnent le même couple $(N, F)$, donc $F$ reste. Da
 | $F$ (final) | $Q$ | $F$ |
 
 Six états sont devenus trois. Le langage est celui des mots de longueur au moins 2 qui finissent par $b$.
+
+```graph
+P at 0 0
+Q at 1.8 0
+F at 3.6 0
+start P
+final F
+P -> Q a,b
+Q -> Q a
+Q -> F b
+F -> Q a
+F -> F b
+```
+<p class="caption">L'AFD minimal. $P$ veut dire « rien lu ». $F$ veut dire « au moins 2 lettres, et la dernière est $b$ ». $Q$ regroupe tous les autres mots non vides.</p>
 
 <details><summary>Vérifie-toi : pourquoi ne peut-on pas fusionner P et Q, alors qu'aucun n'est final ?</summary>
 
@@ -367,6 +429,8 @@ B -> A b
 ```
 <p class="caption">L'AFD minimal du cours : trois états au lieu de sept.</p>
 
+Lis le dessin : $a$ boucle sur chaque état, et $b$ fait le tour du triangle $A \to C \to B \to A$. Après trois $b$, on est revenu sur $A$. Cet AFD accepte donc les mots dont le nombre de $b$ est un multiple de 3.
+
 <details><summary>Essaie : teste le mot bbb sur l'AFD minimal. Accepté ?</summary>
 
 $A \xrightarrow{b} C \xrightarrow{b} B \xrightarrow{b} A$. Il finit en $A$, qui est final, donc $bbb$ est accepté. Dans l'AFD de départ, $1 \to 5 \to 6 \to 1$ finit aussi sur un état final.
@@ -483,6 +547,9 @@ A: Comme $2 \in A$ : l'arrivée est l'état 2, qui appartient à la classe $A$.
 Q: AFD minimal de l'exemple du cours (finaux 1 et 2) ?
 A: $A=\{1,2\}$ initial et final : $a \to A$, $b \to C$. $B=\{3,6\}$ : $a \to B$, $b \to A$. $C=\{4,5\}$ : $a \to C$, $b \to B$.
 
+Q: Quel langage reconnaît l'AFD minimal de l'exemple du cours ?
+A: Les mots dont le nombre de $b$ est un multiple de 3. $a$ ne change jamais d'état, et $b$ fait tourner $A \to C \to B \to A$.
+
 ## Quiz
 
 ### Comment l'algorithme commence-t-il ?
@@ -516,6 +583,19 @@ A: $A=\{1,2\}$ initial et final : $a \to A$, $b \to C$. $B=\{3,6\}$ : $a \to B$,
 
    L'AFD minimal a 3 états : $\{0\}$ (initial), $\{1\}$ et $\{2,3\}$ (final). Les états 2 et 3 sont fusionnés. Il reconnaît les mots qui contiennent $ab$.
 
+   ```graph
+   S0 as "{0}" at 0 0
+   S1 as "{1}" at 1.8 0
+   S2 as "{2,3}" at 3.6 0
+   start S0
+   final S2
+   S0 -> S0 b
+   S0 -> S1 a
+   S1 -> S1 a
+   S1 -> S2 b
+   S2 -> S2 a,b
+   ```
+
    </details>
 2. Un AFD sur $\{a, b\}$ a les états 0 à 5, l'état initial 0 et les finaux $\{0, 3\}$. Depuis l'état $i$, $a$ et $b$ mènent tous deux à l'état $i + 1$, et l'état 5 revient à 0. Minimise-le et donne le langage.
    <details><summary>Solution</summary>
@@ -530,6 +610,17 @@ A: $A=\{1,2\}$ initial et final : $a \to A$, $b \to C$. $B=\{3,6\}$ : $a \to B$,
 
    L'AFD minimal a 3 états en cycle : $\{0, 3\} \to \{1, 4\} \to \{2, 5\} \to \{0, 3\}$, sur les deux lettres. Le langage est celui des mots dont la longueur est un multiple de 3.
 
+   ```graph
+   X as "{0,3}" at 0 0
+   Y as "{1,4}" at 2.4 0
+   Z as "{2,5}" at 1.2 1.6
+   start X
+   final X
+   X -> Y a,b
+   Y -> Z a,b
+   Z -> X a,b
+   ```
+
    </details>
 3. Un AFD sur $\{a, b\}$ a l'état initial A et les finaux $\{C, D\}$. Transitions sur $a$ : A vers B, B vers C, C vers D, D vers C, E vers B. Transitions sur $b$ : A vers A, B vers E, C vers C, D vers D, E vers A. Minimise-le.
    <details><summary>Solution</summary>
@@ -543,6 +634,19 @@ A: $A=\{1,2\}$ initial et final : $a \to A$, $b \to C$. $B=\{3,6\}$ : $a \to B$,
    2e itération : A et E vont tous deux vers $\{B\}$ sur $a$ et vers $\{A, E\}$ sur $b$. Rien ne se coupe.
 
    L'AFD minimal a 3 états : $\{A, E\}$ (départ), $\{B\}$ et $\{C, D\}$ (final). Il reconnaît les mots qui contiennent $aa$.
+
+   ```graph
+   X as "{A,E}" at 0 0
+   Y as "{B}" at 1.8 0
+   Z as "{C,D}" at 3.6 0
+   start X
+   final Z
+   X -> X b
+   X -> Y a
+   Y -> X b
+   Y -> Z a
+   Z -> Z a,b
+   ```
 
    </details>
 4. (TD 3, exercice 4.) La construction par sous-ensembles pour « contient $aba$ » a donné cet AFD sur $\{a, b\}$, avec A initial et D, E, G finaux. A : a→B, b→A. B : a→B, b→C. C : a→D, b→A. D : a→D, b→E. E : a→D, b→G. G : a→D, b→G. Minimise-le.

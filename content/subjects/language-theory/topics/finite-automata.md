@@ -38,6 +38,31 @@ Course example: an **identifier** is a letter followed by letters or digits. Sta
 
 `x25` is accepted ($1 \to 3 \to 3 \to 3$). `2x` is rejected (it starts with a digit).
 
+```graph
+S1 as "1" at 0 0
+S3 as "3" at 2.2 0
+S2 as "2" at 0 1.6
+start S1
+final S3
+S1 -> S3 lettre
+S1 -> S2 chiffre
+S3 -> S3 lettre,chiffre
+step: Read `x25`. Start in 1.
+focus S1
+step: `x` is a lettre: 1 goes to 3.
+plain S1
+done S1-S3
+focus S3
+step: `2` and `5` are chiffres: the loop keeps the machine in 3, which is final. **Accepted.**
+done S3-S3
+good S3
+step: Now `2x`: the chiffre `2` sends 1 to 2. No arrow leaves 2, so the table writes ERREUR. **Rejected.**
+plain S1-S3 S3-S3 S3
+done S1-S2
+bad S2
+```
+<p class="caption">The identifier diagram of the course. State 2 has no arrow out: every cell of its row says ERREUR.</p>
+
 ### Complete, unambiguous, deterministic
 
 | Property | Meaning, for every state $e$ and symbol $s$ |
@@ -106,6 +131,24 @@ Course example: $(\{A, B, C\}, \{a, b, c\}, \delta, A, \{A, B\})$. Its transitio
 | C | A | B | C |
 
 You can also write $\delta$ as a set of pairs: $\{((A, a), B), ((A, b), C), \dots\}$.
+
+```graph
+A at 0 0
+B at 2.4 0
+C at 1.2 1.8
+start A
+final A B
+A -> A c
+A -> B a
+B -> A a
+A -> C b
+C -> A a
+B -> B b
+B -> C c
+C -> B b
+C -> C c
+```
+<p class="caption">The course DFA drawn from its table. Nine cells give nine arrows: exactly one per state and letter. A and B are final.</p>
 
 ### Accepting a word
 
@@ -194,19 +237,55 @@ The word $b$ alone is in $L_1$, with $n = m = 0$, which is why $p_1$ is final. T
 
 **Step 2: $L_2$.** State $q_0$ is the start, and $q_1$ means "the first $a$ is read". Arrows: $q_0 \xrightarrow{a} q_1$ and $q_1 \xrightarrow{b} q_1$. Only $q_1$ is final. A $b$ from $q_0$, or an $a$ from $q_1$, goes to the sink.
 
-```mermaid
-flowchart LR
-  p0((p0)) -- a --> p2((p2))
-  p0 -- b --> p1(((p1)))
-  p1 -- b --> p1
-  p1 -- a --> p2
-  p2 -- a --> p2
-  p2 -- b --> p3(((p3)))
-  q0((q0)) -- a --> q1(((q1)))
-  q1 -- b --> q1
+```graph
+P0 as "p0" at 0 1
+P1 as "p1" at 1.6 0
+P2 as "p2" at 1.6 2
+P3 as "p3" at 3.2 2
+P4 as "p4" at 3.2 0
+start P0
+final P1 P3
+P0 -> P1 b
+P0 -> P2 a
+P1 -> P1 b
+P1 -> P2 a
+P2 -> P2 a
+P2 -> P3 b
+P3 -> P4 a,b
+P4 -> P4 a,b
+step: The DFA of $L_1$. Test $bab$: start in $p_0$.
+focus P0
+step: $b$: $p_0$ goes to $p_1$, "only $b$ so far".
+plain P0
+done P0-P1
+focus P1
+step: $a$: $p_1$ goes to $p_2$, "waiting for the last $b$".
+plain P1
+done P1-P2
+focus P2
+step: $b$: $p_2$ goes to $p_3$, which is final. $bab$ is **accepted**.
+plain P2
+done P2-P3
+good P3
+step: $babb$ goes one step further, into the sink $p_4$. **Rejected**: nothing may follow the last $b$.
+done P3-P4
+bad P4
 ```
+<p class="caption">$L_1 = b^*a^*b$. Two final states: $p_1$ for the word $b$ alone, $p_3$ for a last $b$ after the $a$ block. $p_4$ is the sink.</p>
 
-<p class="caption">Double circles are final. The sink and its arrows are left out to keep the picture small.</p>
+```graph
+Q0 as "q0" at 0 0
+Q1 as "q1" at 2.2 0
+S as "sink" at 1.1 1.6
+start Q0
+final Q1
+Q0 -> Q1 a
+Q1 -> Q1 b
+Q0 -> S b
+Q1 -> S a
+S -> S a,b
+```
+<p class="caption">$L_2 = ab^*$. The first letter must be $a$; after it, only $b$ may come.</p>
 
 **Step 3: the union.** $L_3$ is the set of words $b^n a^m b$, together with the words $ab^n$. As an expression: $b^*a^*b + ab^*$. The word $ab$ is in both languages. $L_3$ is regular, because the union of two regular languages is regular.
 
@@ -257,6 +336,34 @@ To test a word, put your finger on the initial state. Follow one arrow per lette
 
 Example: states $\alpha$ (start), $\beta$, $\gamma$ (final), with $\alpha \xrightarrow{b} \beta$, $\beta \xrightarrow{b} \beta$, $\beta \xrightarrow{a} \gamma$ and $\gamma \xrightarrow{b} \gamma$. For $bbab$: $\alpha \to \beta \to \beta \to \gamma \to \gamma$. It ends in $\gamma$, so it is accepted.
 
+```graph
+AL as "α" at 0 0
+BE as "β" at 1.8 0
+GA as "γ" at 3.6 0
+start AL
+final GA
+AL -> BE b
+BE -> BE b
+BE -> GA a
+GA -> GA b
+step: Put your finger on $\alpha$, the start. The word is $bbab$.
+focus AL
+step: First $b$: from $\alpha$ to $\beta$.
+plain AL
+done AL-BE
+focus BE
+step: Second $b$: the loop keeps you on $\beta$.
+done BE-BE
+step: $a$: from $\beta$ to $\gamma$.
+plain BE
+done BE-GA
+focus GA
+step: Last $b$: the loop keeps you on $\gamma$. The word is over and $\gamma$ is final: **accepted**.
+done GA-GA
+good GA
+```
+<p class="caption">The course automaton "one or more b, then one a, then any b". Press Next to follow the finger.</p>
+
 <details><summary>Try it: is bba accepted? And bb?</summary>
 
 $bba$: $\alpha \to \beta \to \beta \to \gamma$, final, so accepted. $bb$: $\alpha \to \beta \to \beta$. The word ends in $\beta$, which is not final, so it is rejected. Passing near a final state does not count.
@@ -275,6 +382,23 @@ A table is easier to check than a drawing. Each row is a state, each column a le
 | $\delta$ | $\delta$ | $\delta$ | ERREUR |
 
 Row $\alpha$ says: reading $a$ goes to $\delta$, reading $b$ goes to $\beta$. Here $\delta$ is a trash state, explained in the next step.
+
+```graph
+AL as "α" at 0 0
+BE as "β" at 1.8 0
+GA as "γ" at 3.6 0
+DE as "δ" at 1.8 1.6
+start AL
+final GA
+AL -> BE b
+BE -> BE b
+BE -> GA a
+GA -> GA b
+AL -> DE a
+GA -> DE a
+DE -> DE a,b
+```
+<p class="caption">The table drawn as a diagram: one arrow per cell. Every move that breaks the pattern ends in $\delta$, which never leaves.</p>
 
 <details><summary>Try it: using the table, where does ab end?</summary>
 
@@ -309,13 +433,17 @@ Give each state one thing to remember. Take "exactly one $b$" over $\{a, b\}$:
 3. In $q_1$, more $a$ change nothing: $q_1 \xrightarrow{a} q_1$. The word may stop here, so $q_1$ is final.
 4. A second $b$ breaks the rule: $q_1 \xrightarrow{b}$ sink.
 
-```mermaid
-flowchart LR
-  q0((q0)) -- a --> q0
-  q0 -- b --> q1(((q1)))
-  q1 -- a --> q1
-  q1 -- b --> s((sink))
-  s -- a, b --> s
+```graph
+Q0 as "q0" at 0 0
+Q1 as "q1" at 1.8 0
+S as "sink" at 3.6 0
+start Q0
+final Q1
+Q0 -> Q0 a
+Q0 -> Q1 b
+Q1 -> Q1 a
+Q1 -> S b
+S -> S a,b
 ```
 
 <p class="caption">Each state is one fact: "no b yet", "one b", or "too many b".</p>
@@ -547,6 +675,18 @@ A: A state the automaton can never leave: all its arrows loop back to it. A sink
 
    $(\{E, O\}, \{a, b\}, \delta, E, \{E\})$ with $\delta(E, a) = E$, $\delta(E, b) = O$, $\delta(O, a) = O$, $\delta(O, b) = E$. An $a$ changes nothing; a $b$ switches the parity. It is complete and unambiguous, so it is deterministic.
 
+   ```graph
+   E at 0 0
+   O at 2.2 0
+   start E
+   final E
+   E -> E a
+   E -> O b
+   O -> E b
+   O -> O a
+   ```
+   <p class="caption">E means "even number of b so far", O "odd". E is the start and the only final state, so $\varepsilon$ is accepted.</p>
+
    </details>
 
 2. Write the transition table (with FIN) of the "one or more b, then one a, then any b" automaton.
@@ -597,6 +737,29 @@ A: A state the automaton can never leave: all its arrows loop back to it. A sink
    | $\emptyset$ | $\emptyset$ | $\emptyset$ | no |
 
    The empty set is the sink. $\{p_2, q_1\}$ is final because the word $a$ is in $L_2$.
+
+   ```graph
+   S as "{s}" at 0 0
+   X as "{p2,q1}" at 1.8 0
+   Y as "{p3,q1}" at 3.6 0
+   Q1 as "{q1}" at 3.6 1.5
+   P1 as "{p1}" at 0 1.6
+   P2 as "{p2}" at 1.8 1.6
+   P3 as "{p3}" at 1.8 3
+   start S
+   final X Y Q1 P1 P3
+   S -> X a
+   S -> P1 b
+   X -> Y b
+   X -> P2 a
+   Y -> Q1 b
+   Q1 -> Q1 b
+   P1 -> P1 b
+   P1 -> P2 a
+   P2 -> P2 a
+   P2 -> P3 b
+   ```
+   <p class="caption">The union DFA. Every missing arrow goes to the sink $\emptyset$, left out to keep the drawing light. Only $\{s\}$ and $\{p_2\}$ are not final.</p>
 
    </details>
 6. (Chapter 3 slides, example.) The DFA $M$ below reads numbers. Its alphabet is $\{0, 1, \dots, 9, .\}$, and the label C stands for any digit. Its final states are 1 and 3. Run $M$ on $123.45$ and on $88.0.$, and say which word it accepts. Then describe its language in words.
@@ -652,6 +815,24 @@ A: A state the automaton can never leave: all its arrows loop back to it. A sink
    | $101$ | A, C, D, D | accepted |
    | $1101$ | A, C, C, D, D | accepted |
    | $\varepsilon$ | A, not final | rejected |
+
+   ```graph
+   A at 0 0
+   B at 2.4 0
+   C at 0 2
+   D at 2.4 2
+   start A
+   final D
+   A -> B 0
+   B -> A 0
+   A -> C 1
+   B -> D 1
+   C -> D 0
+   D -> C 0
+   C -> C 1
+   D -> D 1
+   ```
+   <p class="caption">A 0 moves left or right (it switches the parity of 0). A 1 moves down (a 1 has been read). Only D is final.</p>
 
    Each state remembers two facts: is the number of 0 odd, and has a 1 been read? A is (even, no), B (odd, no), C (even, yes), D (odd, yes). So $L = \{ w \in \{0,1\}^* \mid \lvert w\rvert_0 \text{ is odd and } \lvert w\rvert_1 \ge 1 \}$, as in the teacher's correction. The whole exercise is on the TD 3 page.
 
