@@ -19,6 +19,8 @@ sources:
     url: https://drive.google.com/file/d/12DYmTjY1CoU0xp3v_GDVJ_AKek5HwRfW/view
   - title: TD 2 STP, solution
     url: https://drive.google.com/file/d/1TF36WPC-6LK1x2XHbr0RIFoyixbKCddX/view
+  - title: Exercices STP, corrigés
+    url: https://drive.google.com/file/d/1FqhZhuvGmQQwg0AUcfbJ_xuYyiomaq0m/view
   - title: TD 3 VLAN, correction
     url: https://drive.google.com/file/d/12HRtF5kD561opKUgo9EN-44GbB2ICLWl/view
   - title: DS Services des réseaux 2026, correction
@@ -32,4 +34,18 @@ sources:
   - title: TP DHCPv6
     url: https://drive.google.com/file/d/1OpQjtZYv02oYZgVyZ5GsyzEWuslFyddl/view
 background_from: lan-ethernet   # topics from here on come from last year's course
+exam_scope:
+  date: "2026-12-10"
+  en:
+    - "All four chapters: chapter 0 (network recap), chapter 1 (switched networks), chapter 2 (STP) and chapter 3 (VLAN)."
+    - "Practise with TD 1, TD 2, the corrected STP exercises, TD 3 and the November DS."
+    - "For the DS the teacher said: no course questions, and every answer and every step must be justified."
+  fr:
+    - "Les quatre chapitres : chapitre 0 (rappel réseaux), chapitre 1 (réseaux commutés), chapitre 2 (STP) et chapitre 3 (VLAN)."
+    - "Entraîne-toi avec le TD 1, le TD 2, les exercices STP corrigés, le TD 3 et le DS de novembre."
+    - "Pour le DS, le prof a dit : pas de questions de cours, et toutes les réponses et démarches doivent être justifiées."
+  note_en: "DHCP comes from the Cisco TPs, not from a chapter. The other topics come from last year's course, taught by another teacher, and go with last year's past exams."
+  note_fr: "Le DHCP vient des TP Cisco, pas d'un chapitre. Les autres leçons viennent du cours de l'an dernier, fait par un autre prof, et vont avec les anciens examens."
+exam_focus: [network-recap, switched-networks, stp, vlan-trunking]
+not_on_exam: [lan-ethernet, arp, ipv4-subnetting, routing-nat, rip, transport-dhcp, dns-mail]
 topics: [network-recap, switched-networks, stp, vlan-trunking, dhcp-config, lan-ethernet, arp, ipv4-subnetting, routing-nat, rip, transport-dhcp, dns-mail]
