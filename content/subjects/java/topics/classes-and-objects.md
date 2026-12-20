@@ -345,9 +345,41 @@ Point p = end;     // p and end share the second point
 p.x = 12;          // so end.x is now 12 as well
 start = p;         // start leaves (4, 3) and points to the second point too
 System.out.println(start.x + " " + start.y + " " + end.x);   // 12 32 12
+p = null;          // p points to nothing now; start and end still reach the point
 ```
 
-After the last line, no reference points to the point `(4, 3)` any more. Java's **garbage collector** frees the memory of such objects by itself, at a time it chooses. Setting a reference to `null` removes one arrow, so the object may become collectable.
+Java keeps the variables of a method in a zone called the **stack**, and every object made with `new` in a zone called the **heap**. The picture shows both after the last line. (The slides draw the arrows without naming the two zones.)
+
+<figure class="fig">
+<svg viewBox="0 0 340 232" role="img" aria-label="start and end point to the same Point, p is null, nothing points to the point (4, 3)">
+<text class="f-xs" x="54" y="14">stack: variables</text>
+<text class="f-xs" x="240" y="14">heap: objects</text>
+<rect class="f-box f-dash" x="150" y="28" width="180" height="62" rx="10"/>
+<text class="f-c f-b" x="240" y="54">Point</text>
+<text class="f-c" x="240" y="78">x = 4, y = 3</text>
+<text class="f-xs" x="240" y="108">no arrow left: garbage</text>
+<rect class="f-a" x="150" y="128" width="180" height="86" rx="10"/>
+<text class="f-c f-b" x="240" y="154">Point</text>
+<text class="f-c" x="240" y="178">x = 12</text>
+<text class="f-c" x="240" y="202">y = 32</text>
+<rect class="f-box" x="10" y="34" width="84" height="40" rx="8"/>
+<text class="f-c f-b" x="40" y="59">start</text>
+<circle class="f-ink" cx="80" cy="54" r="4.5"/>
+<path class="f-line" d="M80,54 L143.4,143.5"/>
+<polygon class="f-head" points="148.0,150.0 136.7,144.5 146.5,137.6"/>
+<rect class="f-box" x="10" y="104" width="84" height="40" rx="8"/>
+<text class="f-c f-b" x="40" y="129">end</text>
+<circle class="f-ink" cx="80" cy="124" r="4.5"/>
+<path class="f-line" d="M80,124 L141.3,163.7"/>
+<polygon class="f-head" points="148.0,168.0 135.5,167.1 142.0,157.0"/>
+<rect class="f-box" x="10" y="174" width="84" height="40" rx="8"/>
+<text class="f-c f-b" x="40" y="199">p</text>
+<text class="f-c f-s" x="72" y="199">null</text>
+</svg>
+</figure>
+<p class="caption">start and end share one Point. p is null. The point (4, 3) has no arrow left, so the garbage collector may free it.</p>
+
+After `start = p`, no reference points to the point `(4, 3)` any more. Java's **garbage collector** frees the memory of such objects by itself, at a time it chooses. Setting a reference to `null` removes one arrow, so the object may become collectable.
 
 The course also shows `finalize()`, a method the garbage collector called before destroying an object. Recent Java versions mark it as deprecated and planned for removal, so know what it is for the exam, but do not rely on it in new code.
 
@@ -579,6 +611,33 @@ The lines between boxes become `extends`, `implements` or fields:
 | plain line or arrow, maybe a diamond | association or composition, "has a" | a field of the other class |
 
 When an association line carries a number at the far end, it says how many objects are held. `1` gives one field, as in `private Produit produit;`. `*` or `0..10` gives an array with a counter, as in `Facture` above.
+
+```mermaid
+classDiagram
+  direction TB
+  class Facture {
+    -codeFacture : String
+    -nbLigneDeFactures : int
+    +Facture(codeFacture : String, taille : int)
+    +ajouterLigneDeFacture(ldf : LigneDeFacture)
+    +total() double
+  }
+  class LigneDeFacture {
+    -quantiteVendue : int
+    +sousTotal() double
+    +afficher()
+  }
+  class Produit {
+    -nom : String
+    -prixUnitaire : double
+    -quantite : int
+    +retirerQuantite(qte : int) boolean
+  }
+  Facture "1" o-- "0..*" LigneDeFacture : lignes
+  LigneDeFacture "*" --> "1" Produit : produit
+```
+
+<p class="caption">The invoice classes above as UML. The role name on a line (lignes, produit) becomes the field: an array for 0..*, one reference for 1.</p>
 
 Then write the class in a fixed order: fields, constructors, getters and setters, then the other methods. Add `toString` or `afficher` if the TP asks for a display.
 
@@ -1146,6 +1205,35 @@ Point b = a;          // b points to the same point
 Point c = new Point(1, 2);
 ```
 
+<figure class="fig">
+<svg viewBox="0 0 340 222" role="img" aria-label="a and b point to the same Point, c points to another Point with the same values">
+<text class="f-xs" x="54" y="14">stack: variables</text>
+<text class="f-xs" x="240" y="14">heap: objects</text>
+<rect class="f-a" x="150" y="28" width="180" height="62" rx="10"/>
+<text class="f-c f-b" x="240" y="54">Point</text>
+<text class="f-c" x="240" y="78">x = 1, y = 2</text>
+<rect class="f-box" x="150" y="150" width="180" height="62" rx="10"/>
+<text class="f-c f-b" x="240" y="176">Point</text>
+<text class="f-c" x="240" y="200">x = 1, y = 2</text>
+<rect class="f-box" x="10" y="34" width="84" height="40" rx="8"/>
+<text class="f-c f-b" x="40" y="59">a</text>
+<circle class="f-ink" cx="80" cy="54" r="4.5"/>
+<path class="f-line" d="M80,54 L140.0,52.2"/>
+<polygon class="f-head" points="148.0,52.0 137.2,58.3 136.8,46.3"/>
+<rect class="f-box" x="10" y="94" width="84" height="40" rx="8"/>
+<text class="f-c f-b" x="40" y="119">b</text>
+<circle class="f-ink" cx="80" cy="114" r="4.5"/>
+<path class="f-line" d="M80,114 L141.3,74.3"/>
+<polygon class="f-head" points="148.0,70.0 142.0,81.0 135.5,70.9"/>
+<rect class="f-box" x="10" y="164" width="84" height="40" rx="8"/>
+<text class="f-c f-b" x="40" y="189">c</text>
+<circle class="f-ink" cx="80" cy="184" r="4.5"/>
+<path class="f-line" d="M80,184 L140.0,182.2"/>
+<polygon class="f-head" points="148.0,182.0 137.2,188.3 136.8,176.3"/>
+</svg>
+</figure>
+<p class="caption">Two arrows reach the blue Point. c reaches a second Point that only looks the same.</p>
+
 | Test | Result | Why |
 | --- | --- | --- |
 | `a == b` | `true` | same object |
@@ -1247,6 +1335,26 @@ Lines between boxes:
 | solid line ending in an empty triangle | inheritance ("is a") | `extends`, a later lesson |
 | dashed line ending in an empty triangle | implements an interface | `implements`, a later lesson |
 | plain line, sometimes with a diamond | one class holds another ("has a") | a field of that type |
+
+```mermaid
+classDiagram
+  direction TB
+  class Cercle {
+    -rayon : double
+    +Cercle()
+    +surface() double
+  }
+  class Point {
+    -x : double
+    -y : double
+    +Point(x : double, y : double)
+    +getX() double
+    +setX(x : double)
+  }
+  Cercle "1" --> "1" Point : centre
+```
+
+<p class="caption">Read each box top to bottom: name, fields, methods. The line named centre becomes the field private Point centre; in Cercle.</p>
 
 <details><summary>Try it: translate - rayon : double and + surface() : double to Java.</summary>
 

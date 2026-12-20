@@ -331,9 +331,41 @@ Point p = end;     // p et end partagent le second point
 p.x = 12;          // donc end.x vaut 12 aussi
 start = p;         // start quitte (4, 3) et pointe lui aussi vers le second point
 System.out.println(start.x + " " + start.y + " " + end.x);   // 12 32 12
+p = null;          // p ne pointe plus vers rien ; start et end atteignent encore le point
 ```
 
-Après la dernière ligne, plus aucune référence ne pointe vers le point `(4, 3)`. Le **ramasse-miettes** (garbage collector) de Java libère tout seul la mémoire de ces objets, au moment qu'il choisit. Mettre une référence à `null` supprime une flèche, donc l'objet peut devenir récupérable.
+Java range les variables d'une méthode dans une zone appelée la **pile** (stack), et chaque objet créé avec `new` dans une zone appelée le **tas** (heap). Le dessin montre les deux après la dernière ligne. (Les slides dessinent les flèches sans nommer les deux zones.)
+
+<figure class="fig">
+<svg viewBox="0 0 340 232" role="img" aria-label="start et end pointent vers le même Point, p vaut null, plus rien ne pointe vers le point (4, 3)">
+<text class="f-xs" x="54" y="14">pile : variables</text>
+<text class="f-xs" x="240" y="14">tas : objets</text>
+<rect class="f-box f-dash" x="150" y="28" width="180" height="62" rx="10"/>
+<text class="f-c f-b" x="240" y="54">Point</text>
+<text class="f-c" x="240" y="78">x = 4, y = 3</text>
+<text class="f-xs" x="240" y="108">plus de flèche : déchet</text>
+<rect class="f-a" x="150" y="128" width="180" height="86" rx="10"/>
+<text class="f-c f-b" x="240" y="154">Point</text>
+<text class="f-c" x="240" y="178">x = 12</text>
+<text class="f-c" x="240" y="202">y = 32</text>
+<rect class="f-box" x="10" y="34" width="84" height="40" rx="8"/>
+<text class="f-c f-b" x="40" y="59">start</text>
+<circle class="f-ink" cx="80" cy="54" r="4.5"/>
+<path class="f-line" d="M80,54 L143.4,143.5"/>
+<polygon class="f-head" points="148.0,150.0 136.7,144.5 146.5,137.6"/>
+<rect class="f-box" x="10" y="104" width="84" height="40" rx="8"/>
+<text class="f-c f-b" x="40" y="129">end</text>
+<circle class="f-ink" cx="80" cy="124" r="4.5"/>
+<path class="f-line" d="M80,124 L141.3,163.7"/>
+<polygon class="f-head" points="148.0,168.0 135.5,167.1 142.0,157.0"/>
+<rect class="f-box" x="10" y="174" width="84" height="40" rx="8"/>
+<text class="f-c f-b" x="40" y="199">p</text>
+<text class="f-c f-s" x="72" y="199">null</text>
+</svg>
+</figure>
+<p class="caption">start et end partagent un seul Point. p vaut null. Le point (4, 3) n'a plus de flèche, donc le ramasse-miettes peut le libérer.</p>
+
+Après `start = p`, plus aucune référence ne pointe vers le point `(4, 3)`. Le **ramasse-miettes** (garbage collector) de Java libère tout seul la mémoire de ces objets, au moment qu'il choisit. Mettre une référence à `null` supprime une flèche, donc l'objet peut devenir récupérable.
 
 Le cours montre aussi `finalize()`, une méthode que le ramasse-miettes appelait avant de détruire un objet. Les versions récentes de Java la marquent comme dépréciée et destinée à disparaître : sache à quoi elle sert pour l'examen, mais ne compte pas dessus dans du code neuf.
 
@@ -565,6 +597,33 @@ Les traits entre les boîtes deviennent `extends`, `implements` ou des attributs
 | trait simple ou flèche, parfois un losange | association ou composition, « a un » | un attribut de l'autre classe |
 
 Quand un trait d'association porte un nombre à l'autre bout, il dit combien d'objets sont gardés. `1` donne un attribut, comme `private Produit produit;`. `*` ou `0..10` donne un tableau avec un compteur, comme `Facture` ci-dessus.
+
+```mermaid
+classDiagram
+  direction TB
+  class Facture {
+    -codeFacture : String
+    -nbLigneDeFactures : int
+    +Facture(codeFacture : String, taille : int)
+    +ajouterLigneDeFacture(ldf : LigneDeFacture)
+    +total() double
+  }
+  class LigneDeFacture {
+    -quantiteVendue : int
+    +sousTotal() double
+    +afficher()
+  }
+  class Produit {
+    -nom : String
+    -prixUnitaire : double
+    -quantite : int
+    +retirerQuantite(qte : int) boolean
+  }
+  Facture "1" o-- "0..*" LigneDeFacture : lignes
+  LigneDeFacture "*" --> "1" Produit : produit
+```
+
+<p class="caption">Les classes de la facture ci-dessus en UML. Le nom de rôle sur un trait (lignes, produit) devient l'attribut : un tableau pour 0..*, une seule référence pour 1.</p>
 
 Écris ensuite la classe dans un ordre fixe : attributs, constructeurs, getters et setters, puis les autres méthodes. Ajoute `toString` ou `afficher` si le TP demande un affichage.
 
@@ -1129,9 +1188,38 @@ Une variable d'un type classe contient une flèche, pas l'objet. Donc `=` copie 
 
 ```java
 Point a = new Point(1, 2);
-Point b = a;          // b points to the same point
+Point b = a;          // b pointe vers le même point
 Point c = new Point(1, 2);
 ```
+
+<figure class="fig">
+<svg viewBox="0 0 340 222" role="img" aria-label="a et b pointent vers le même Point, c pointe vers un autre Point aux mêmes valeurs">
+<text class="f-xs" x="54" y="14">pile : variables</text>
+<text class="f-xs" x="240" y="14">tas : objets</text>
+<rect class="f-a" x="150" y="28" width="180" height="62" rx="10"/>
+<text class="f-c f-b" x="240" y="54">Point</text>
+<text class="f-c" x="240" y="78">x = 1, y = 2</text>
+<rect class="f-box" x="150" y="150" width="180" height="62" rx="10"/>
+<text class="f-c f-b" x="240" y="176">Point</text>
+<text class="f-c" x="240" y="200">x = 1, y = 2</text>
+<rect class="f-box" x="10" y="34" width="84" height="40" rx="8"/>
+<text class="f-c f-b" x="40" y="59">a</text>
+<circle class="f-ink" cx="80" cy="54" r="4.5"/>
+<path class="f-line" d="M80,54 L140.0,52.2"/>
+<polygon class="f-head" points="148.0,52.0 137.2,58.3 136.8,46.3"/>
+<rect class="f-box" x="10" y="94" width="84" height="40" rx="8"/>
+<text class="f-c f-b" x="40" y="119">b</text>
+<circle class="f-ink" cx="80" cy="114" r="4.5"/>
+<path class="f-line" d="M80,114 L141.3,74.3"/>
+<polygon class="f-head" points="148.0,70.0 142.0,81.0 135.5,70.9"/>
+<rect class="f-box" x="10" y="164" width="84" height="40" rx="8"/>
+<text class="f-c f-b" x="40" y="189">c</text>
+<circle class="f-ink" cx="80" cy="184" r="4.5"/>
+<path class="f-line" d="M80,184 L140.0,182.2"/>
+<polygon class="f-head" points="148.0,182.0 137.2,188.3 136.8,176.3"/>
+</svg>
+</figure>
+<p class="caption">Deux flèches atteignent le Point bleu. c atteint un second Point qui a seulement l'air pareil.</p>
 
 | Test | Résultat | Pourquoi |
 | --- | --- | --- |
@@ -1234,6 +1322,26 @@ Les traits entre les boîtes :
 | trait plein terminé par un triangle vide | héritage (« est un ») | `extends`, dans une leçon suivante |
 | trait pointillé terminé par un triangle vide | implémente une interface | `implements`, dans une leçon suivante |
 | trait simple, parfois avec un losange | une classe en contient une autre (« a un ») | un attribut de ce type |
+
+```mermaid
+classDiagram
+  direction TB
+  class Cercle {
+    -rayon : double
+    +Cercle()
+    +surface() double
+  }
+  class Point {
+    -x : double
+    -y : double
+    +Point(x : double, y : double)
+    +getX() double
+    +setX(x : double)
+  }
+  Cercle "1" --> "1" Point : centre
+```
+
+<p class="caption">Lis chaque boîte de haut en bas : nom, attributs, méthodes. Le trait nommé centre devient l'attribut private Point centre; dans Cercle.</p>
 
 <details><summary>Essaie : traduis - rayon : double et + surface() : double en Java.</summary>
 
