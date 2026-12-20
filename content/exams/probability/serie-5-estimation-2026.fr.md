@@ -115,6 +115,28 @@ Le produit des indicatrices vaut 1 seulement quand **tous** les $x_i \le \theta$
 
 Donc $L$ est maximale pour le plus petit $\theta$ permis, c'est-à-dire $\max x_i$. D'où $\hat\theta_n = \max(X_1, \dots, X_n)$. (L'équation $\ell'(\theta) = -\frac{3n}{2\theta} = 0$ n'a pas de solution : ici, le maximum est au saut de l'indicatrice.)
 
+<figure class="fig">
+<svg viewBox="0 0 340 210" role="img" aria-label="Vraisemblance de thêta pour les données 0,7, 2,1 et 3,4 : nulle avant 3,4, maximale en 3,4, puis décroissante">
+<path class="f-line" d="M20,170 H305 M30,178 V25"/>
+<polygon class="f-head" points="313,170 302,165 302,175"/>
+<polygon class="f-head" points="30,17 25,28 35,28"/>
+<text class="f-s f-l" x="309" y="190">θ</text>
+<text class="f-s f-l" x="38" y="25">L(θ)</text>
+<path class="f-line-r" d="M30,170 H166.0"/>
+<polyline class="f-rule" points="166,40 168.6,50.8 171.3,60.5 173.9,69.2 176.6,77.1 179.2,84.3 181.8,90.8 184.5,96.7 187.1,102.1 189.8,107 192.4,111.5 195,115.6 197.7,119.3 200.3,122.8 203,125.9 205.6,128.8 208.2,131.5 210.9,134 213.5,136.2 216.2,138.3 218.8,140.3 221.4,142.1 224.1,143.8 226.7,145.3 229.4,146.7 232,148.1 234.6,149.3 237.3,150.5 239.9,151.6 242.6,152.6 245.2,153.5 247.8,154.4 250.5,155.2 253.1,156 255.8,156.7 258.4,157.4 261,158 263.7,158.6 266.3,159.2 269,159.7 271.6,160.2 274.2,160.7 276.9,161.1 279.5,161.5 282.2,161.9 284.8,162.3 287.4,162.6 290.1,163 292.7,163.3 295.4,163.6 298,163.9"/>
+<path class="f-line f-dash" d="M166.0,170 V40"/>
+<circle class="f-hol" cx="166.0" cy="170" r="4"/>
+<circle class="f-y" cx="166.0" cy="40" r="7"/><circle class="f-ring" cx="166.0" cy="40" r="7"/>
+<circle class="f-ink" cx="58" cy="184" r="3.5"/><circle class="f-ink" cx="114" cy="184" r="3.5"/><circle class="f-ink" cx="166" cy="184" r="3.5"/>
+<text class="f-xs" x="58" y="200">0,7</text><text class="f-xs" x="114" y="200">2,1</text><text class="f-xs f-b" x="166" y="200">3,4</text>
+<text class="f-xs f-l f-halo" x="34" y="160">L = 0 : un xᵢ > θ</text>
+<text class="f-xs f-l f-halo" x="206.0" y="115.4">décroissante</text>
+<text class="f-m f-l f-halo" x="178.0" y="45">EMV = max xᵢ</text>
+</svg>
+</figure>
+
+<p class="caption">La question 5 sur les données d’exemple 0,7, 2,1 et 3,4 : la vraisemblance vaut 0 tant que θ est sous une donnée, puis elle décroît. Son sommet est à la plus grande observation.</p>
+
 **6. Loi du max.** $\hat\theta_n \le t$ exactement quand tous les $X_i \le t$. Par indépendance, pour $t \in [0, \theta]$ :
 
 $$

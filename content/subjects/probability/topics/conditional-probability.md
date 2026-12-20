@@ -215,6 +215,46 @@ Think with 100 students instead of formulas:
 - 40 guess. One in 4 guesses right, so 10 answer right.
 - So 70 answered right, and 60 of them knew.
 
+The same count as a tree. Multiply along each path, then add the paths that end in "Right":
+
+<figure class="fig">
+<svg viewBox="0 0 340 292" role="img" aria-label="Tree: knows 0.6 then right 1; guesses 0.4 then right 1/4 or wrong 3/4">
+<circle class="f-p" cx="170" cy="30" r="28"/>
+<text class="f-s f-ink f-b" x="170" y="35">Start</text>
+<rect class="f-a" x="20" y="100" width="120" height="30" rx="6"/>
+<text class="f-s f-ink" x="80" y="120">Knows</text>
+<rect class="f-a" x="200" y="100" width="120" height="30" rx="6"/>
+<text class="f-s f-ink" x="260" y="120">Guesses</text>
+<path class="f-line" d="M150,50 L101.7,93.9"/>
+<polygon class="f-head" points="95,100 98,89.9 105.4,98"/>
+<text class="f-c f-acc f-halo" x="103" y="72">0.6</text>
+<path class="f-line" d="M190,50 L238.3,93.9"/>
+<polygon class="f-head" points="245,100 234.6,98 242,89.9"/>
+<text class="f-c f-acc f-halo" x="237" y="72">0.4</text>
+<rect class="f-g" x="20" y="215" width="100" height="48" rx="6"/>
+<text class="f-s f-ink" x="70" y="235">Right</text>
+<text class="f-s f-ink" x="70" y="252">0.6 × 1</text>
+<rect class="f-g" x="130" y="215" width="100" height="48" rx="6"/>
+<text class="f-s f-ink" x="180" y="235">Right</text>
+<text class="f-s f-ink" x="180" y="252">0.4 × 1/4</text>
+<rect class="f-box" x="240" y="215" width="96" height="48" rx="6"/>
+<text class="f-s f-ink" x="288" y="235">Wrong</text>
+<text class="f-s f-ink" x="288" y="252">0.4 × 3/4</text>
+<path class="f-line" d="M80,130 L72.8,206"/>
+<polygon class="f-head" points="72,215 67.4,205.5 78.3,206.6"/>
+<text class="f-c f-acc f-halo" x="66" y="178">1</text>
+<path class="f-line" d="M240,130 L190.8,207.4"/>
+<polygon class="f-head" points="186,215 186.2,204.5 195.5,210.4"/>
+<text class="f-c f-acc f-halo" x="196" y="170">1/4</text>
+<path class="f-line" d="M275,130 L284.8,206.1"/>
+<polygon class="f-head" points="286,215 279.4,206.8 290.3,205.4"/>
+<text class="f-c f-acc f-halo" x="300" y="178">3/4</text>
+<text class="f-s" x="70" y="282">= 0.6</text><text class="f-s" x="180" y="282">= 0.1</text><text class="f-s" x="288" y="282">= 0.3</text>
+</svg>
+</figure>
+
+<p class="caption">The two green leaves are the right answers: 0.6 + 0.1 = 0.7. The leaf "knows and right" holds 0.6 of them, so P(knew | right) = 0.6 / 0.7.</p>
+
 The answer is $\frac{60}{70} \approx 86\%$. Play with it below.
 
 <visual name="guess-crowd"></visual>
@@ -238,6 +278,15 @@ P(A \cap B) = P(A) \times P(B)
 $$
 
 That equation is the test for independence. If it holds, the events are independent.
+
+### Exam recipe: total probability and Bayes
+
+1. Name the causes: the events at the first level of the tree ($H_1$, $H_2$, ...). They must not overlap and must cover every case.
+2. Write their chances on the first branches. They add up to 1.
+3. Write the chances "given the cause" on the second branches: $P(A \mid H_i)$.
+4. Total probability: multiply along each path that ends in $A$, then add: $P(A) = \sum_i P(A \mid H_i)\,P(H_i)$.
+5. Bayes (the question asks for a cause "given that" $A$ happened): take the one path you want and divide by $P(A)$: $P(H_j \mid A) = \frac{P(A \mid H_j)\,P(H_j)}{P(A)}$.
+6. Check: the answer is between 0 and 1, and the paths of $A$ and of "not $A$" add up to 1.
 
 ### Mistakes students make
 
