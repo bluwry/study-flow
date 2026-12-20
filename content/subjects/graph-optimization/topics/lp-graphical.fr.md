@@ -198,7 +198,7 @@ La région n'est pas bornée et $Z$ grandit quand $x_1$ grandit, donc il n'y a p
 <text class="f-b f-halo f-l" x="199.0" y="229.5">(3 ; 1,5)</text>
 </svg>
 </figure>
-<p class="caption">La région bleue garde le côté autorisé des quatre droites. La droite rouge en pointillés est $Z = 21$ : elle ne touche la région qu'en $(3 ; 1{,}5)$.</p>
+<p class="caption">La région bleue garde le côté autorisé des quatre droites. La droite rouge en pointillés est Z = 21 : elle ne touche la région qu'en (3 ; 1,5).</p>
 
 **Étape 4 : comparer $Z$.**
 
@@ -384,7 +384,7 @@ L'origine passe tous les tests, donc garde le côté de l'origine pour chaque dr
 <text class="f-xs f-halo f-l" x="54.0" y="155.0">(0, 35)</text>
 </svg>
 </figure>
-<p class="caption">La région bleue garde le côté de l'origine des quatre droites. La droite rouge en pointillés est $Z = 1400$ : elle ne touche la région qu'en $(30, 20)$.</p>
+<p class="caption">La région bleue garde le côté de l'origine des quatre droites. La droite rouge en pointillés est Z = 1400 : elle ne touche la région qu'en (30, 20).</p>
 
 **3. Vérification.** Chaque sommet passe les quatre droites. Par exemple $(20, 30)$ : $80 \le 80$, $150 \le 150$, $30 \le 35$ et $70 \le 80$.
 

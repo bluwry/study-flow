@@ -252,7 +252,7 @@ step: Niveaux pairs en bleu, impairs en vert. Chaque arête relie un sommet bleu
 done 1 3 5
 good 2 4 6
 ```
-<p class="caption">Le cycle $C_6$ : niveaux 0 à 3, et aucune arête dans un même niveau.</p>
+<p class="caption">Le cycle C₆ : niveaux 0 à 3, et aucune arête dans un même niveau.</p>
 
 **Exemple : $C_1$ de la diapo des composantes.** Le BFS depuis 1 donne les niveaux 0 : $\{1\}$, 1 : $\{2, 3\}$, 2 : $\{4\}$. L'arête $\{2, 3\}$ est dans le niveau 1, donc $C_1$ n'est pas biparti. Le cycle impair est le triangle $1, 2, 3$.
 
@@ -324,7 +324,7 @@ done 5 6
 dim 5-4 6-5
 good 1-2 2-3 3-6
 ```
-<p class="caption">Les arcs bleus forment l'arbre du BFS. Entre 1 et 4 il y a deux arcs : seul $1 \to 4$ est dans l'arbre, $4 \to 1$ trouve 1 déjà noir.</p>
+<p class="caption">Les arcs bleus forment l'arbre du BFS. Entre 1 et 4 il y a deux arcs : seul 1 → 4 est dans l'arbre, 4 → 1 trouve 1 déjà noir.</p>
 
 **Vérifie le résultat.** Le tableau est celui du corrigé du cours. Chaque arc va d'un niveau $k$ vers un niveau au plus $k + 1$, comme il se doit dans un BFS.
 
@@ -493,7 +493,7 @@ step: En vert : le plus court chemin $A \to B \to D \to F \to H$. En rouge : $F$
 good A-B B-D D-F F-H
 bad F-G
 ```
-<p class="caption">En bleu : l'arbre du BFS. En vert : le chemin vers $H$. En rouge : l'arête dans le niveau 3.</p>
+<p class="caption">En bleu : l'arbre du BFS. En vert : le chemin vers H. En rouge : l'arête dans le niveau 3.</p>
 
 **Étape 1.** Départ : $d[A] = 0$, $F = (A)$. Tous les autres $d$ valent $\infty$.
 

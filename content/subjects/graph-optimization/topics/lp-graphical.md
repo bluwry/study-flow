@@ -204,7 +204,7 @@ The region is unbounded and $Z$ grows as $x_1$ grows, so there is no finite opti
 <text class="f-b f-halo f-l" x="199.0" y="229.5">(3, 1.5)</text>
 </svg>
 </figure>
-<p class="caption">The blue region keeps the allowed side of the four lines. The red dashed line is $Z = 21$: it touches the region only at $(3, 1.5)$.</p>
+<p class="caption">The blue region keeps the allowed side of the four lines. The red dashed line is Z = 21: it touches the region only at (3, 1.5).</p>
 
 **Step 4: compare $Z$.**
 
@@ -390,7 +390,7 @@ The origin passes every test, so keep the origin's side of each line.
 <text class="f-xs f-halo f-l" x="54.0" y="155.0">(0, 35)</text>
 </svg>
 </figure>
-<p class="caption">The blue region keeps the origin side of the four lines. The red dashed line is $Z = 1400$: it touches the region only at $(30, 20)$.</p>
+<p class="caption">The blue region keeps the origin side of the four lines. The red dashed line is Z = 1400: it touches the region only at (30, 20).</p>
 
 **3. Check.** Each corner passes all four lines. For example $(20, 30)$: $80 \le 80$, $150 \le 150$, $30 \le 35$ and $70 \le 80$.
 

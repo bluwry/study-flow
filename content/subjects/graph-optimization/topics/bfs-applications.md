@@ -260,7 +260,7 @@ step: Even levels in blue, odd levels in green. Every edge joins a blue vertex t
 done 1 3 5
 good 2 4 6
 ```
-<p class="caption">The cycle $C_6$: levels 0 to 3, and no edge inside a level.</p>
+<p class="caption">The cycle C₆: levels 0 to 3, and no edge inside a level.</p>
 
 **Example: $C_1$ from the components slide.** BFS from 1 gives levels 0: $\{1\}$, 1: $\{2, 3\}$, 2: $\{4\}$. The edge $\{2, 3\}$ is inside level 1, so $C_1$ is not bipartite. The odd cycle is the triangle $1, 2, 3$.
 
@@ -332,7 +332,7 @@ done 5 6
 dim 5-4 6-5
 good 1-2 2-3 3-6
 ```
-<p class="caption">Blue arcs form the BFS tree. Between 1 and 4 there are two arcs: only $1 \to 4$ is in the tree, $4 \to 1$ finds 1 already black.</p>
+<p class="caption">Blue arcs form the BFS tree. Between 1 and 4 there are two arcs: only 1 → 4 is in the tree, 4 → 1 finds 1 already black.</p>
 
 **Check the result.** The table is the one in the course correction. Each arc goes from level $k$ to a level at most $k + 1$, as it must in a BFS.
 
@@ -501,7 +501,7 @@ step: Green: the shortest path $A \to B \to D \to F \to H$. Red: $F$–$G$ joins
 good A-B B-D D-F F-H
 bad F-G
 ```
-<p class="caption">Blue: the BFS tree. Green: the path to $H$. Red: the edge inside level 3.</p>
+<p class="caption">Blue: the BFS tree. Green: the path to H. Red: the edge inside level 3.</p>
 
 **Step 1.** Start: $d[A] = 0$, $F = (A)$. Every other $d$ is $\infty$.
 
