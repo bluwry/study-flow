@@ -1,10 +1,12 @@
 ---
 id: state-activity-diagrams
-title: Diagrammes d'états-transitions et d'activités
+title: Diagrammes d'activités et d'états-transitions
 lang: fr
 ---
 
 ## Learn
+
+**Programme de l'examen.** Le diagramme d'activités (chapitre 5) fait partie des quatre chapitres de l'examen. Le diagramme d'états-transitions n'en fait pas partie : la liste du prof du 10 décembre cite seulement les cas d'utilisation, les classes, les séquences et les activités. Lis les parties sur les états comme du complément, et commence par Diagramme d'activités si tu manques de temps.
 
 ### Diagramme d'états-transitions
 
@@ -224,6 +226,8 @@ Un diagramme d'activités se lit comme un organigramme, avec ces nœuds :
 
 Une **boucle** est juste une flèche qui remonte vers une action précédente. « S'il y a des erreurs, on retourne en (a) » est une décision dont la sortie « oui » revient à l'étape d'édition.
 
+Le chapitre 5 dessine une **itération** de deux façons. La première est cette flèche qui remonte, à travers une décision comme `[il reste des articles]` / `[plus d'article]`. La seconde est une paire de barres épaisses autour des actions répétées, avec `* pour chaque article` écrit à côté de la barre du haut.
+
 ### D'un texte à un diagramme d'activités
 
 1. Chaque verbe du processus devient une action, dans l'ordre du texte.
@@ -310,7 +314,7 @@ flowchart TD
 
 **Vérifie le résultat.** Chaque action est dans le couloir de l'acteur qui la fait. Une seule branche de la décision s'exécute. La jonction attend les deux actions parallèles.
 
-### Exemple résolu : une fiche de réparation (examen 2025)
+### Exemple résolu : une fiche de réparation (chapitre 5, examen 2025)
 
 **Énoncé.** Pour créer une fiche de réparation, le chef d'atelier saisit des critères de recherche. Le logiciel donne la liste des voitures correspondantes. Si la voiture existe, le chef la sélectionne et le logiciel affiche ses informations. Si la voiture est sous garantie, le chef saisit la date de demande de réparation. Si la voiture n'existe pas, le chef saisit les informations du nouveau véhicule. Dans tous les cas, il saisit les dates de réception et de restitution. Si l'assurance paie le dommage, le logiciel affiche les assurances et le chef en choisit une. Enfin, le logiciel enregistre la fiche. Dessine le diagramme d'activités.
 
@@ -408,6 +412,82 @@ flowchart TD
 
 **Vérifie le résultat.** Chaque « si » a un losange avec deux gardes. Chaque branche revient par une fusion. Un seul début, une seule fin.
 
+Les diapos du chapitre 5 résolvent ce même exercice avec deux couloirs : le chef d'atelier saisit et sélectionne, le logiciel fournit les listes, affiche et enregistre. La diapo fait aussi entrer les branches directement dans « Saisir les dates de réception et de restitution », sans losange de fusion. Les deux dessins sont acceptés ; le losange de fusion est la forme la plus stricte.
+
+### Exemple résolu : toute la réparation, avec trois couloirs (chapitre 5)
+
+**Énoncé.** Dessine le diagramme d'activités de tout le traitement d'une réparation. Le chef d'atelier crée la fiche de réparation. Ensuite, en même temps, le chef saisit le travail fait par les employés et le magasinier saisit les pièces de rechange fournies. Le chef essaie la voiture : si elle n'est pas en ordre, on saisit encore du travail. Quand la réparation est bonne et les pièces saisies, le chef clôture la fiche. Le comptable exporte la fiche clôturée dans le logiciel comptable.
+
+**Étape 1 : les couloirs.** Trois personnes agissent : chef d'atelier, magasinier, comptable. Un couloir chacun.
+
+**Étape 2 : la partie parallèle.** Le travail et les pièces sont saisis en même temps par deux personnes. C'est une **fourche** (synchronisation disjonctive) : une barre épaisse, une flèche qui entre, deux qui sortent.
+
+**Étape 3 : la boucle.** « Si elle n'est pas en ordre, on saisit encore du travail » est une décision après « Saisir le travail des employés », dont la flèche `[non]` remonte vers cette action.
+
+**Étape 4 : attendre les deux.** On ne clôture la fiche que quand la réparation est OK **et** les pièces sont saisies. C'est une **jonction** (synchronisation conjonctive) : une seconde barre, deux flèches qui entrent, une qui sort.
+
+**Étape 5 : le passage de main.** « Clôturer la fiche » est au chef ; « Exporter en comptabilité » est dans le couloir du comptable, puis la fin.
+
+<figure class="fig">
+<svg viewBox="0 0 340 460" role="img" aria-label="Diagramme d'activité à trois couloirs : toute la réparation">
+<rect class="f-box" x="2" y="2" width="134" height="456" rx="6"/>
+<text class="f-xs f-b" x="69" y="22.9">Chef d'atelier</text>
+<rect class="f-box" x="138" y="2" width="100" height="456" rx="6"/>
+<text class="f-xs f-b" x="188" y="22.9">Magasinier</text>
+<rect class="f-box" x="240" y="2" width="98" height="456" rx="6"/>
+<text class="f-xs f-b" x="289" y="22.9">Comptable</text>
+<circle class="f-ink" cx="68" cy="48" r="8"/>
+<path class="f-line" d="M68,56 V66"/>
+<polygon class="f-head" points="68,70 62,59 74,59"/>
+<rect class="f-a" x="8" y="70" width="120" height="46" rx="14"/>
+<text class="f-m" x="68" y="89.9">Créer la fiche</text>
+<text class="f-m" x="68" y="107.9">de réparation</text>
+<path class="f-line" d="M68,116 V136"/>
+<polygon class="f-head" points="68,140 62,129 74,129"/>
+<rect class="f-ink" x="26" y="140" width="184" height="6"/>
+<path class="f-line" d="M68,146 V172"/>
+<polygon class="f-head" points="68,176 62,165 74,165"/>
+<rect class="f-a" x="8" y="176" width="120" height="46" rx="14"/>
+<text class="f-m" x="68" y="195.9">Saisir le travail</text>
+<text class="f-m" x="68" y="213.9">des employés</text>
+<path class="f-line" d="M188,146 V172"/>
+<polygon class="f-head" points="188,176 182,165 194,165"/>
+<rect class="f-a" x="143" y="176" width="90" height="46" rx="14"/>
+<text class="f-m" x="188" y="195.9">Saisir les</text>
+<text class="f-m" x="188" y="213.9">pièces</text>
+<path class="f-line" d="M68,222 V242"/>
+<polygon class="f-head" points="68,246 62,235 74,235"/>
+<polygon class="f-hol" points="68,246 84,262 68,278 52,262"/>
+<text class="f-xs f-l f-halo" x="88" y="258">Réparation</text>
+<text class="f-xs f-l f-halo" x="88" y="274">OK ?</text>
+<path class="f-line" d="M52,262 H5 V199 H5"/>
+<polygon class="f-head" points="8,199 1,194 1,204"/>
+<text class="f-c f-l" x="10" y="254">[non]</text>
+<path class="f-line" d="M68,278 V312"/>
+<polygon class="f-head" points="68,316 62,305 74,305"/>
+<text class="f-c f-l" x="74" y="302">[oui]</text>
+<path class="f-line" d="M188,222 V312"/>
+<polygon class="f-head" points="188,316 182,305 194,305"/>
+<rect class="f-ink" x="26" y="316" width="184" height="6"/>
+<path class="f-line" d="M68,322 V346"/>
+<polygon class="f-head" points="68,350 62,339 74,339"/>
+<rect class="f-a" x="8" y="350" width="120" height="46" rx="14"/>
+<text class="f-m" x="68" y="369.9">Clôturer</text>
+<text class="f-m" x="68" y="387.9">la fiche</text>
+<path class="f-line" d="M128,373 H240"/>
+<polygon class="f-head" points="244,373 233,367 233,379"/>
+<rect class="f-a" x="242" y="350" width="94" height="46" rx="14"/>
+<text class="f-m" x="289" y="369.9">Exporter en</text>
+<text class="f-m" x="289" y="387.9">comptabilité</text>
+<path class="f-line" d="M289,396 V424"/>
+<polygon class="f-head" points="289,428 283,417 295,417"/>
+<circle class="f-ring" cx="289" cy="440" r="11"/><circle class="f-ink" cx="289" cy="440" r="6"/>
+</svg>
+</figure>
+<p class="caption">La barre de fourche lance deux flots à la fois ; la barre de jonction attend les deux. La boucle reste dans le flot du chef, avant la jonction.</p>
+
+**Vérifie le résultat.** Chaque flèche qui sort de la fourche arrive à la jonction. Chaque action est dans le couloir de celui qui la fait. C'est la solution dessinée dans les diapos du chapitre 5.
+
 ### Exemple résolu : compiler, lier, tester (examen 2026)
 
 **Énoncé.** Développer un composant : (a) éditer le code source ; (b) compiler ; (c) s'il y a des erreurs, retourner en (a) ; (d) sinon faire l'édition de liens ; (e) s'il y a des erreurs, retourner en (a) ; (f) sinon générer le composant ; (g) réaliser les tests unitaires ; (h) générer un rapport de tests ; (i) si les tests ne sont pas concluants, retourner en (a) ; (j) sinon le processus est terminé. Un développeur et un testeur se partagent le travail. Dessine le diagramme d'activités avec leurs couloirs.
@@ -504,6 +584,8 @@ flowchart TD
 Un diagramme d'états suit un objet avec des flèches `evenement [garde] / action` ; un diagramme d'activités suit un processus avec décisions, fusions, fourches et couloirs.
 
 ## Learn (beginner)
+
+**Programme de l'examen.** À cet examen, le diagramme d'activités compte, le diagramme d'états-transitions non (liste du prof du 10 décembre). Les étapes 5 à 7 sont la partie activités.
 
 ### Ce que tu sauras faire
 
@@ -750,6 +832,12 @@ A: Une fourche lance plusieurs actions en même temps. Une jonction attend qu'el
 
 Q: Comment dessiner « s'il y a des erreurs, on retourne à l'édition » dans un diagramme d'activités ?
 A: Une décision après l'étape, avec la flèche `[erreurs]` qui remonte vers l'action d'édition.
+
+Q: Quelles sont les deux façons de dessiner une itération dans le chapitre 5 ?
+A: Une flèche qui remonte à travers une décision (`[il reste des articles]` / `[plus d'article]`), ou deux barres épaisses autour des actions répétées avec `* pour chaque article`.
+
+Q: Lequel des diagrammes de ce chapitre est à l'examen ?
+A: Le diagramme d'activités. Le diagramme d'états-transitions n'est pas dans la liste des chapitres d'examen du prof.
 
 ## Quiz
 
