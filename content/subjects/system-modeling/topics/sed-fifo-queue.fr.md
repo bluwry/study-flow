@@ -83,18 +83,83 @@ Le cœur du moteur tient en cinq étapes répétées :
 
 Le moteur saute de date en date, mais le temps sauté compte quand même dans les mesures.
 
+```mermaid
+flowchart TD
+  A[Prendre l'événement le plus proche dans l'échéancier] --> B[Avancer l'horloge à sa date]
+  B --> C{Quel événement ?}
+  C -- arrivée --> D{Guichetier libre ?}
+  D -- oui --> E[Commencer le service et programmer FIN = maintenant + service]
+  D -- non --> F[Placer le client au bout de la file]
+  C -- fin de service --> G{File vide ?}
+  G -- non --> H[Le premier de la file commence, programmer sa FIN]
+  G -- oui --> I[Le guichetier devient libre]
+  E --> J{Échéancier vide ?}
+  F --> J
+  H --> J
+  I --> J
+  J -- non --> A
+  J -- oui --> K[Arrêter et calculer les mesures]
+```
+<p class="caption">La boucle de l'échéancier. Il n'existe que deux sortes d'événements, et une FIN n'est écrite que quand un service commence.</p>
+
 ### L'exemple fil rouge : A, B, C
 
 Un guichetier, file FIFO. Clients (arrivée, service) : A(1, 4), B(3, 2), C(4, 3).
 
-| Après | Événements traités | En service | File | Échéancier |
-| --- | --- | --- | --- | --- |
-| t = 1 | A arrive, guichetier libre, A commence. FIN(A, 5) programmée | A | vide | ARR(B,3), ARR(C,4), FIN(A,5) |
-| t = 3 | B arrive, guichetier occupé, B entre dans la file | A | B | ARR(C,4), FIN(A,5) |
-| t = 4 | C arrive, se place derrière B | A | B, C | FIN(A,5) |
-| t = 5 | A part, B commence. FIN(B, 7) programmée | B | C | FIN(B,7) |
-| t = 7 | B part, C commence. FIN(C, 10) programmée | C | vide | FIN(C,10) |
-| t = 10 | C part | aucun | vide | vide |
+```steps
+Au départ, l'échéancier contient les trois arrivées : ARR(A,1), ARR(B,3), ARR(C,4).
+
+step: **t = 1.** A arrive et le guichetier est libre, donc A commence. Sa fin n'est connue que maintenant : FIN(A, 1 + 4 = 5).
+
+| t | En service | File | Échéancier |
+| --- | --- | --- | --- |
+| 1 | A | vide | ARR(B,3), ARR(C,4), <mark>FIN(A,5)</mark> |
+
+step: **t = 3.** B arrive, le guichetier est occupé, donc B entre dans la file. Rien de nouveau n'est programmé : le début de B est inconnu.
+
+| t | En service | File | Échéancier |
+| --- | --- | --- | --- |
+| 1 | A | vide | ARR(B,3), ARR(C,4), FIN(A,5) |
+| 3 | A | <mark>B</mark> | ARR(C,4), FIN(A,5) |
+
+step: **t = 4.** C arrive et se place derrière B. L'échéancier ne contient plus que FIN(A,5).
+
+| t | En service | File | Échéancier |
+| --- | --- | --- | --- |
+| 1 | A | vide | ARR(B,3), ARR(C,4), FIN(A,5) |
+| 3 | A | B | ARR(C,4), FIN(A,5) |
+| 4 | A | B, <mark>C</mark> | FIN(A,5) |
+
+step: **t = 5.** A part et B, premier de la file, commence. FIN(B, 5 + 2 = 7) est programmée.
+
+| t | En service | File | Échéancier |
+| --- | --- | --- | --- |
+| 1 | A | vide | ARR(B,3), ARR(C,4), FIN(A,5) |
+| 3 | A | B | ARR(C,4), FIN(A,5) |
+| 4 | A | B, C | FIN(A,5) |
+| 5 | <mark>B</mark> | C | <mark>FIN(B,7)</mark> |
+
+step: **t = 7.** B part et C commence. FIN(C, 7 + 3 = 10) est programmée. La file est vide, mais C est encore en service.
+
+| t | En service | File | Échéancier |
+| --- | --- | --- | --- |
+| 1 | A | vide | ARR(B,3), ARR(C,4), FIN(A,5) |
+| 3 | A | B | ARR(C,4), FIN(A,5) |
+| 4 | A | B, C | FIN(A,5) |
+| 5 | B | C | FIN(B,7) |
+| 7 | <mark>C</mark> | vide | <mark>FIN(C,10)</mark> |
+
+step: **t = 10.** C part. File, guichetier et échéancier sont tous vides : l'exécution s'arrête.
+
+| t | En service | File | Échéancier |
+| --- | --- | --- | --- |
+| 1 | A | vide | ARR(B,3), ARR(C,4), FIN(A,5) |
+| 3 | A | B | ARR(C,4), FIN(A,5) |
+| 4 | A | B, C | FIN(A,5) |
+| 5 | B | C | FIN(B,7) |
+| 7 | C | vide | FIN(C,10) |
+| 10 | <mark>aucun</mark> | vide | vide |
+```
 
 À t = 7 la file est vide, mais l'exécution ne peut pas s'arrêter : C est en service et FIN(C, 10) est encore en attente. Sans horizon, on s'arrête quand la file, le guichetier et l'échéancier sont tous vides.
 
@@ -114,6 +179,53 @@ Pour un guichetier, clients pris dans l'ordre d'arrivée :
 | C | 4 | 3 | 7 | 10 | 3 |
 
 Attente moyenne = (0 + 2 + 3) / 3 = 5/3 ≈ 1,67 min.
+
+<figure class="fig">
+<svg viewBox="0 0 340 148" role="img" aria-label="Frise de A, B et C à un guichet">
+<text class="f-s f-b" x="23" y="22.5">A</text>
+<rect class="f-a" x="76.2" y="8" width="112.8" height="20" rx="3"/>
+<text class="f-xs" x="132.6" y="22.5">4</text>
+<path class="f-line" d="M76.2,7 V29"/>
+<text class="f-s f-b" x="23" y="46.5">B</text>
+<rect class="f-box f-dash" x="132.6" y="34" width="56.4" height="16"/>
+<rect class="f-a" x="189" y="32" width="56.4" height="20" rx="3"/>
+<text class="f-xs" x="217.2" y="46.5">2</text>
+<path class="f-line" d="M132.6,31 V53"/>
+<text class="f-s f-b" x="23" y="70.5">C</text>
+<rect class="f-box f-dash" x="160.8" y="58" width="84.6" height="16"/>
+<rect class="f-a" x="245.4" y="56" width="84.6" height="20" rx="3"/>
+<text class="f-xs" x="287.7" y="70.5">3</text>
+<path class="f-line" d="M160.8,55 V77"/>
+<text class="f-s f-b" x="23" y="94.5">agent</text>
+<rect class="f-r" x="48" y="84" width="28.2" height="12"/>
+<rect class="f-g" x="76.2" y="84" width="253.8" height="12"/>
+<path class="f-rule" d="M48,110 H330"/>
+<path class="f-rule" d="M48,110 v5"/>
+<text class="f-xs" x="48" y="129">0</text>
+<path class="f-rule" d="M76.2,110 v5"/>
+<text class="f-xs" x="76.2" y="129">1</text>
+<path class="f-rule" d="M104.4,110 v5"/>
+<text class="f-xs" x="104.4" y="129">2</text>
+<path class="f-rule" d="M132.6,110 v5"/>
+<text class="f-xs" x="132.6" y="129">3</text>
+<path class="f-rule" d="M160.8,110 v5"/>
+<text class="f-xs" x="160.8" y="129">4</text>
+<path class="f-rule" d="M189,110 v5"/>
+<text class="f-xs" x="189" y="129">5</text>
+<path class="f-rule" d="M217.2,110 v5"/>
+<text class="f-xs" x="217.2" y="129">6</text>
+<path class="f-rule" d="M245.4,110 v5"/>
+<text class="f-xs" x="245.4" y="129">7</text>
+<path class="f-rule" d="M273.6,110 v5"/>
+<text class="f-xs" x="273.6" y="129">8</text>
+<path class="f-rule" d="M301.8,110 v5"/>
+<text class="f-xs" x="301.8" y="129">9</text>
+<path class="f-rule" d="M330,110 v5"/>
+<text class="f-xs" x="330" y="129">10</text>
+<text class="f-xs f-e" x="330" y="143">temps (min)</text>
+</svg>
+</figure>
+<p class="caption">Une ligne par client : le cadre en pointillé est l'attente, la barre bleue le service, le trait l'arrivée. La ligne du guichetier est verte quand il travaille, rouge quand il est inoccupé.</p>
 
 Une date se lit « à la minute … ». Une durée se lit « pendant … minutes ». La différence de deux dates est une durée. « départ = arrivée + service » n'est juste que si l'attente est nulle.
 
@@ -251,6 +363,99 @@ Non. B est un événement futur. B n'entre dans la file qu'à t = 3, quand son a
 - Débit = 4 / 12 ≈ **0,33 client/min**.
 - File moyenne = 6 clients-minutes / 12 = **0,5 client**. Toutes les attentes sont dans la fenêtre, donc l'aire vaut la somme des attentes.
 
+<figure class="fig">
+<svg viewBox="0 0 340 172" role="img" aria-label="Frise de l’exemple résolu">
+<text class="f-s f-b" x="23" y="22.5">A</text>
+<rect class="f-a" x="48" y="8" width="70.5" height="20" rx="3"/>
+<text class="f-xs" x="83.2" y="22.5">3</text>
+<path class="f-line" d="M48,7 V29"/>
+<text class="f-s f-b" x="23" y="46.5">B</text>
+<rect class="f-box f-dash" x="71.5" y="34" width="47" height="16"/>
+<rect class="f-a" x="118.5" y="32" width="47" height="20" rx="3"/>
+<text class="f-xs" x="142" y="46.5">2</text>
+<path class="f-line" d="M71.5,31 V53"/>
+<text class="f-s f-b" x="23" y="70.5">C</text>
+<rect class="f-box f-dash" x="95" y="58" width="70.5" height="16"/>
+<rect class="f-a" x="165.5" y="56" width="94" height="20" rx="3"/>
+<text class="f-xs" x="212.5" y="70.5">4</text>
+<path class="f-line" d="M95,55 V77"/>
+<text class="f-s f-b" x="23" y="94.5">D</text>
+<rect class="f-box f-dash" x="236" y="82" width="23.5" height="16"/>
+<rect class="f-a" x="259.5" y="80" width="23.5" height="20" rx="3"/>
+<text class="f-xs" x="271.2" y="94.5">1</text>
+<path class="f-line" d="M236,79 V101"/>
+<text class="f-s f-b" x="23" y="118.5">agent</text>
+<rect class="f-g" x="48" y="108" width="235" height="12"/>
+<rect class="f-r" x="283" y="108" width="47" height="12"/>
+<path class="f-rule" d="M48,134 H330"/>
+<path class="f-rule" d="M48,134 v5"/>
+<text class="f-xs" x="48" y="153">0</text>
+<path class="f-rule" d="M71.5,134 v3"/>
+<path class="f-rule" d="M95,134 v5"/>
+<text class="f-xs" x="95" y="153">2</text>
+<path class="f-rule" d="M118.5,134 v3"/>
+<path class="f-rule" d="M142,134 v5"/>
+<text class="f-xs" x="142" y="153">4</text>
+<path class="f-rule" d="M165.5,134 v3"/>
+<path class="f-rule" d="M189,134 v5"/>
+<text class="f-xs" x="189" y="153">6</text>
+<path class="f-rule" d="M212.5,134 v3"/>
+<path class="f-rule" d="M236,134 v5"/>
+<text class="f-xs" x="236" y="153">8</text>
+<path class="f-rule" d="M259.5,134 v3"/>
+<path class="f-rule" d="M283,134 v5"/>
+<text class="f-xs" x="283" y="153">10</text>
+<path class="f-rule" d="M306.5,134 v3"/>
+<path class="f-rule" d="M330,134 v5"/>
+<text class="f-xs" x="330" y="153">12</text>
+<text class="f-xs f-e" x="330" y="167">temps (min)</text>
+</svg>
+</figure>
+
+<figure class="fig">
+<svg viewBox="0 0 340 142" role="img" aria-label="Longueur de file Q(t) de l’exemple résolu">
+<path class="f-tree" d="M30,64 H330" stroke-dasharray="2 4"/>
+<path class="f-tree" d="M30,30 H330" stroke-dasharray="2 4"/>
+<text class="f-xs f-e" x="24" y="102.5">0</text>
+<text class="f-xs f-e" x="24" y="68.5">1</text>
+<text class="f-xs f-e" x="24" y="34.5">2</text>
+<polygon class="f-a" style="stroke:none" points="30,98 30,98 55,98 55,64 80,64 80,30 105,30 105,64 155,64 155,98 230,98 230,64 255,64 255,98 330,98 330,98"/>
+<path class="f-line" d="M30,98 H55 V64 H80 V30 H105 V64 H155 V98 H230 V64 H255 V98 H330"/>
+<path class="f-rule" d="M30,98 H330 M30,98 V24"/>
+<path class="f-rule" d="M30,98 v5"/>
+<text class="f-xs" x="30" y="117">0</text>
+<path class="f-rule" d="M55,98 v5"/>
+<text class="f-xs" x="55" y="117">1</text>
+<path class="f-rule" d="M80,98 v5"/>
+<text class="f-xs" x="80" y="117">2</text>
+<path class="f-rule" d="M105,98 v5"/>
+<text class="f-xs" x="105" y="117">3</text>
+<path class="f-rule" d="M130,98 v5"/>
+<text class="f-xs" x="130" y="117">4</text>
+<path class="f-rule" d="M155,98 v5"/>
+<text class="f-xs" x="155" y="117">5</text>
+<path class="f-rule" d="M180,98 v5"/>
+<text class="f-xs" x="180" y="117">6</text>
+<path class="f-rule" d="M205,98 v5"/>
+<text class="f-xs" x="205" y="117">7</text>
+<path class="f-rule" d="M230,98 v5"/>
+<text class="f-xs" x="230" y="117">8</text>
+<path class="f-rule" d="M255,98 v5"/>
+<text class="f-xs" x="255" y="117">9</text>
+<path class="f-rule" d="M280,98 v5"/>
+<text class="f-xs" x="280" y="117">10</text>
+<path class="f-rule" d="M305,98 v5"/>
+<text class="f-xs" x="305" y="117">11</text>
+<path class="f-rule" d="M330,98 v5"/>
+<text class="f-xs" x="330" y="117">12</text>
+<text class="f-xs f-l" x="10" y="16">Q(t), clients dans la file</text>
+<text class="f-xs f-e" x="330" y="133">temps (min)</text>
+<text class="f-s" x="192.5" y="53.8">aire = 6</text>
+</svg>
+</figure>
+<p class="caption">En haut : qui attend et quand. En bas : Q(t) ne change qu'aux événements, et son aire bleue (1 + 2 + 2 + 1 = 6) est la somme des attentes.</p>
+
+
 **Vérification.** Séjour moyen = attente moyenne + service moyen = 1,5 + 10/4 = 4. Ça correspond.
 
 ### Erreurs fréquentes
@@ -328,6 +533,21 @@ Non. B n'est pas encore là. B entre dans la file seulement à t = 1, quand son 
 3. Applique sa règle. **Arrivée** : si le guichetier est libre, le client commence ; sinon, il se place au bout de la file. **Fin de service** : le premier client de la file commence ; si la file est vide, le guichetier devient libre.
 4. Écris les nouveaux événements dans l'échéancier (la fin d'un service qui vient de commencer).
 5. Recommence jusqu'à ce que l'échéancier soit vide, ou jusqu'à l'horizon.
+
+```mermaid
+flowchart TD
+  A[Événement le plus proche] --> B{Arrivée ou fin ?}
+  B -- arrivée, guichetier libre --> C[Commencer, écrire sa FIN]
+  B -- arrivée, guichetier occupé --> D[Entrer dans la file]
+  B -- fin, file non vide --> E[Le suivant commence, écrire sa FIN]
+  B -- fin, file vide --> F[Guichetier libre]
+  C --> G[Événement suivant]
+  D --> G
+  E --> G
+  F --> G
+  G --> A
+```
+<p class="caption">Quatre cas, et seuls deux d'entre eux écrivent une nouvelle FIN dans l'échéancier.</p>
 
 <details><summary>Essaie : le service de A finit et B est le premier de la file. Que se passe-t-il ?</summary>
 
@@ -409,6 +629,58 @@ Les services qui dépassent la fin de la fenêtre ajoutent des minutes hors de l
    | D | 9 | 2 | 9 | 11 | 0 | 2 |
 
    À t = 3, la fin de A et l'arrivée de C ont la même date. Avec un guichetier, l'ordre ne change rien : B est le premier de la file, donc B commence.
+
+   <figure class="fig">
+   <svg viewBox="0 0 340 172" role="img" aria-label="Frise de l’exercice type examen, un guichetier">
+   <text class="f-s f-b" x="23" y="22.5">A</text>
+   <rect class="f-a" x="48" y="8" width="70.5" height="20" rx="3"/>
+   <text class="f-xs" x="83.2" y="22.5">3</text>
+   <path class="f-line" d="M48,7 V29"/>
+   <text class="f-s f-b" x="23" y="46.5">B</text>
+   <rect class="f-box f-dash" x="95" y="34" width="23.5" height="16"/>
+   <rect class="f-a" x="118.5" y="32" width="94" height="20" rx="3"/>
+   <text class="f-xs" x="165.5" y="46.5">4</text>
+   <path class="f-line" d="M95,31 V53"/>
+   <text class="f-s f-b" x="23" y="70.5">C</text>
+   <rect class="f-box f-dash" x="118.5" y="58" width="94" height="16"/>
+   <rect class="f-a" x="212.5" y="56" width="23.5" height="20" rx="3"/>
+   <text class="f-xs" x="224.2" y="70.5">1</text>
+   <path class="f-line" d="M118.5,55 V77"/>
+   <text class="f-s f-b" x="23" y="94.5">D</text>
+   <rect class="f-a" x="259.5" y="80" width="47" height="20" rx="3"/>
+   <text class="f-xs" x="283" y="94.5">2</text>
+   <path class="f-line" d="M259.5,79 V101"/>
+   <text class="f-s f-b" x="23" y="118.5">agent</text>
+   <rect class="f-g" x="48" y="108" width="188" height="12"/>
+   <rect class="f-r" x="236" y="108" width="23.5" height="12"/>
+   <rect class="f-g" x="259.5" y="108" width="47" height="12"/>
+   <rect class="f-r" x="306.5" y="108" width="23.5" height="12"/>
+   <path class="f-rule" d="M48,134 H330"/>
+   <path class="f-rule" d="M48,134 v5"/>
+   <text class="f-xs" x="48" y="153">0</text>
+   <path class="f-rule" d="M71.5,134 v3"/>
+   <path class="f-rule" d="M95,134 v5"/>
+   <text class="f-xs" x="95" y="153">2</text>
+   <path class="f-rule" d="M118.5,134 v3"/>
+   <path class="f-rule" d="M142,134 v5"/>
+   <text class="f-xs" x="142" y="153">4</text>
+   <path class="f-rule" d="M165.5,134 v3"/>
+   <path class="f-rule" d="M189,134 v5"/>
+   <text class="f-xs" x="189" y="153">6</text>
+   <path class="f-rule" d="M212.5,134 v3"/>
+   <path class="f-rule" d="M236,134 v5"/>
+   <text class="f-xs" x="236" y="153">8</text>
+   <path class="f-rule" d="M259.5,134 v3"/>
+   <path class="f-rule" d="M283,134 v5"/>
+   <text class="f-xs" x="283" y="153">10</text>
+   <path class="f-rule" d="M306.5,134 v3"/>
+   <path class="f-rule" d="M330,134 v5"/>
+   <text class="f-xs" x="330" y="153">12</text>
+   <text class="f-xs f-e" x="330" y="167">temps (min)</text>
+   </svg>
+   </figure>
+   <p class="caption">B attend 1 min (de 2 à 3), C attend 4 min (de 3 à 7). Le guichetier se repose de 8 à 9 et de 11 à 12.</p>
+
 
 2. **Mesures sur [0, 12].** Attente moyenne = 5/4 = **1,25 min**. Séjour moyen = 15/4 = **3,75 min**. Vérification : 1,25 + 10/4 = 3,75. Occupation = 10/12 ≈ **83,3 %** (libre de 8 à 9 et de 11 à 12). Débit = 4/12 ≈ **0,33 client/min**. File moyenne = 5/12 ≈ **0,42 client**.
 3. **Deux guichetiers.** A prend le guichetier 1 (0 → 3). B arrive à 2, le guichetier 2 est libre : 2 → 6. C arrive à 3, le guichetier 1 est de nouveau libre : 3 → 4. D prend le guichetier 1 à 9 : 9 → 11. Personne n'attend : attente moyenne **0**, séjour moyen 10/4 = **2,5 min**. Occupation = 10 / (2 × 12) ≈ **41,7 %**. Le débit reste 4/12.
