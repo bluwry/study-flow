@@ -337,7 +337,7 @@ The path is not just "need, project, product". It is: an idea, a **filter**, the
 <path class="f-line" d="M105,262 L105.0,252.0"/>
 <polygon class="f-head" points="105,242 110.5,252.0 99.5,252.0"/>
 <rect class="f-y" x="40" y="202" width="130" height="40" rx="8"/>
-<text class="f-b" x="105" y="228">Filter</text>
+<text class="f-b f-yt" x="105" y="228">Filter</text>
 <text class="f-s f-l" x="186" y="228">keep or drop</text>
 <path class="f-line" d="M105,202 L105.0,192.0"/>
 <polygon class="f-head" points="105,182 110.5,192.0 99.5,192.0"/>
