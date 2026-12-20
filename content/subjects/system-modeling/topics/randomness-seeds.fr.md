@@ -33,6 +33,17 @@ Regrouper plus de matinées rapproche l'écart moyen observé du réglage : 1,88
 2. **Simuler** : appliquer la récurrence FIFO (début, départ, attente).
 3. **Mesurer** : attente moyenne, occupation, file moyenne, toujours avec la population et la fenêtre [0 ; H].
 
+```mermaid
+flowchart TD
+  G[Graine g] --> A[arr = Random g : écarts]
+  G --> S[srv = Random g + 1 : services]
+  A --> D[Somme cumulée des écarts : dates gardées si strictement avant H]
+  D --> F[Moteur FIFO du chapitre 2 : début, départ, attente]
+  S --> F
+  F --> M[Mesures, chacune avec sa population ou sa fenêtre]
+```
+<p class="caption">Seule la moitié haute est nouvelle au chapitre 3. Chaque source de hasard a son propre générateur, et le moteur ne change pas.</p>
+
 ### Prévoir avant de calculer
 
 Écarts de moyenne 4 min, services de moyenne 3 min, H = 30 min, un guichetier :
@@ -195,6 +206,93 @@ srv = random.Random(graine + 1)   # services
 | 6 | 20,18 | 3,94 | 22,13 | 26,07 | 1,95 |
 | 7 | 24,40 | 3,68 | 26,07 | 29,75 | 1,67 |
 
+<figure class="fig">
+<svg viewBox="0 0 340 244" role="img" aria-label="Frise de la matinée de graine 1">
+<text class="f-s f-b" x="23" y="22.5">1</text>
+<rect class="f-a" x="53.5" y="8" width="45.3" height="20" rx="3"/>
+<text class="f-xs" x="76.1" y="22.5">4,82</text>
+<path class="f-line" d="M53.5,7 V29"/>
+<text class="f-s f-b" x="23" y="46.5">2</text>
+<rect class="f-a" x="124.1" y="32" width="45" height="20" rx="3"/>
+<text class="f-xs" x="146.7" y="46.5">4,79</text>
+<path class="f-line" d="M124.1,31 V53"/>
+<text class="f-s f-b" x="23" y="70.5">3</text>
+<rect class="f-a" x="178.4" y="56" width="11.6" height="20" rx="3"/>
+<text class="f-xs f-l" x="192.9" y="70.5">1,23</text>
+<path class="f-line" d="M178.4,55 V77"/>
+<text class="f-s f-b" x="23" y="94.5">4</text>
+<rect class="f-box f-dash" x="189.5" y="82" width="0.5" height="16"/>
+<rect class="f-a" x="189.9" y="80" width="12.6" height="20" rx="3"/>
+<text class="f-xs f-l" x="205.5" y="94.5">1,34</text>
+<path class="f-line" d="M189.5,79 V101"/>
+<text class="f-s f-b" x="23" y="118.5">5</text>
+<rect class="f-a" x="215.2" y="104" width="40.8" height="20" rx="3"/>
+<text class="f-xs" x="235.6" y="118.5">4,34</text>
+<path class="f-line" d="M215.2,103 V125"/>
+<text class="f-s f-b" x="23" y="142.5">6</text>
+<rect class="f-box f-dash" x="237.7" y="130" width="18.3" height="16"/>
+<rect class="f-a" x="256" y="128" width="37" height="20" rx="3"/>
+<text class="f-xs" x="274.5" y="142.5">3,94</text>
+<path class="f-line" d="M237.7,127 V149"/>
+<text class="f-s f-b" x="23" y="166.5">7</text>
+<rect class="f-box f-dash" x="277.4" y="154" width="15.7" height="16"/>
+<rect class="f-a" x="293.1" y="152" width="34.6" height="20" rx="3"/>
+<text class="f-xs" x="310.4" y="166.5">3,68</text>
+<path class="f-line" d="M277.4,151 V173"/>
+<text class="f-s f-b" x="23" y="190.5">agent</text>
+<rect class="f-r" x="48" y="180" width="5.5" height="12"/>
+<rect class="f-g" x="53.5" y="180" width="45.3" height="12"/>
+<rect class="f-r" x="98.8" y="180" width="25.4" height="12"/>
+<rect class="f-g" x="124.1" y="180" width="45" height="12"/>
+<rect class="f-r" x="169.2" y="180" width="9.2" height="12"/>
+<rect class="f-g" x="178.4" y="180" width="24.2" height="12"/>
+<rect class="f-r" x="202.5" y="180" width="12.7" height="12"/>
+<rect class="f-g" x="215.2" y="180" width="112.4" height="12"/>
+<rect class="f-r" x="327.7" y="180" width="2.4" height="12"/>
+<path class="f-rule" d="M48,206 H330"/>
+<path class="f-rule" d="M48,206 v5"/>
+<text class="f-xs" x="48" y="225">0</text>
+<path class="f-rule" d="M57.4,206 v3"/>
+<path class="f-rule" d="M66.8,206 v3"/>
+<path class="f-rule" d="M76.2,206 v3"/>
+<path class="f-rule" d="M85.6,206 v3"/>
+<path class="f-rule" d="M95,206 v5"/>
+<text class="f-xs" x="95" y="225">5</text>
+<path class="f-rule" d="M104.4,206 v3"/>
+<path class="f-rule" d="M113.8,206 v3"/>
+<path class="f-rule" d="M123.2,206 v3"/>
+<path class="f-rule" d="M132.6,206 v3"/>
+<path class="f-rule" d="M142,206 v5"/>
+<text class="f-xs" x="142" y="225">10</text>
+<path class="f-rule" d="M151.4,206 v3"/>
+<path class="f-rule" d="M160.8,206 v3"/>
+<path class="f-rule" d="M170.2,206 v3"/>
+<path class="f-rule" d="M179.6,206 v3"/>
+<path class="f-rule" d="M189,206 v5"/>
+<text class="f-xs" x="189" y="225">15</text>
+<path class="f-rule" d="M198.4,206 v3"/>
+<path class="f-rule" d="M207.8,206 v3"/>
+<path class="f-rule" d="M217.2,206 v3"/>
+<path class="f-rule" d="M226.6,206 v3"/>
+<path class="f-rule" d="M236,206 v5"/>
+<text class="f-xs" x="236" y="225">20</text>
+<path class="f-rule" d="M245.4,206 v3"/>
+<path class="f-rule" d="M254.8,206 v3"/>
+<path class="f-rule" d="M264.2,206 v3"/>
+<path class="f-rule" d="M273.6,206 v3"/>
+<path class="f-rule" d="M283,206 v5"/>
+<text class="f-xs" x="283" y="225">25</text>
+<path class="f-rule" d="M292.4,206 v3"/>
+<path class="f-rule" d="M301.8,206 v3"/>
+<path class="f-rule" d="M311.2,206 v3"/>
+<path class="f-rule" d="M320.6,206 v3"/>
+<path class="f-rule" d="M330,206 v5"/>
+<text class="f-xs" x="330" y="225">30</text>
+<text class="f-xs f-e" x="330" y="239">temps (min)</text>
+</svg>
+</figure>
+<p class="caption">La même trace sur un axe du temps, comme la frise du cours. Seuls les clients 4, 6 et 7 attendent (cadres en pointillé), et le guichetier est inoccupé de 5,40 à 8,10 (en rouge).</p>
+
 | Mesure | Calcul | Valeur | Porte sur |
 | --- | --- | --- | --- |
 | Attente moyenne | 3,67 / 7 | 0,52 min | les 7 clients admis |
@@ -254,7 +352,7 @@ assert (dates1, serv1) != (dates2, serv2)     # autre graine, autre trace
 assert len(dates1) == 7                       # taille attendue
 ```
 
-Contrôle de plausibilité : la moyenne de N écarts tirés doit s'approcher de 4 (1,71 pour N = 10, 3,98 pour N = 10 000). Un taux faux donne environ 0,25 quel que soit N.
+Contrôle de plausibilité : la moyenne de N écarts tirés doit s'approcher de 4. Avec un générateur de graine 7, elle vaut 1,71 pour N = 10, 3,61 pour N = 100, 3,87 pour N = 1 000 et 3,98 pour N = 10 000. Un taux faux donne environ 0,25 quel que soit N.
 
 ### Ce qu'il faut noter
 
@@ -433,6 +531,14 @@ Non. Les deux exécutions ont des clients différents. Lance les deux organisati
 1. **Générer** : les dates à partir des écarts, puis un service par client admis.
 2. **Simuler** : la récurrence FIFO du chapitre 2, inchangée.
 3. **Mesurer** : l'attente moyenne sur les clients admis, l'occupation sur [0 ; H].
+
+```mermaid
+flowchart LR
+  A[Graine] --> B[Générer : dates et services]
+  B --> C[Simuler : FIFO]
+  C --> D[Mesurer]
+```
+<p class="caption">Même graine, mêmes trois étapes, mêmes nombres. C'est la reproductibilité.</p>
 
 Prévois d'abord pour repérer les erreurs : clients ≈ H / écart moyen, occupation ≈ clients × service moyen / H.
 
