@@ -142,4 +142,6 @@ Pour chaque événement, donner t, l'événement, la machine, LQ, LS et la liste
 
 **Final results.** NB = 3 (repairs of 30, 25 and 28 minutes). NR = 7 repairs finished before 480. TM = (30 + 45 + 25 + 40 + 35 + 50 + 28)/7 = 253/7 = 36.1 minutes of unavailability per failure.
 
+TM above counts only the repair time, as this solution reads "temps d'indisponibilité". If your teacher means the whole time a machine is down, from its failure to the end of its repair, add the waits: 30 + 60 + 75 + 95 + 118 + 150 + 153 = 681, so TM = 681/7 ≈ 97.3 minutes (the blocked failure counted from 100). Say which one you compute.
+
 </details>

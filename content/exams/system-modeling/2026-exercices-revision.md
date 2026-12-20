@@ -129,11 +129,127 @@ Un technicien, FIFO, libre initialement. Aucun abandon. En cas de simultanéité
 | E | 11 | 4 | 14 | 18 | 3 | 7 |
 | F | 15 | 3 | 18 | 21 | 3 | 6 |
 
+<figure class="fig">
+<svg viewBox="0 0 340 220" role="img" aria-label="Timeline of the repair shop, one technician">
+<text class="f-s f-b" x="23" y="22.5">A</text>
+<rect class="f-a" x="48" y="8" width="53.7" height="20" rx="3"/>
+<text class="f-xs" x="74.9" y="22.5">4</text>
+<path class="f-line" d="M48,7 V29"/>
+<text class="f-s f-b" x="23" y="46.5">B</text>
+<rect class="f-box f-dash" x="74.9" y="34" width="26.9" height="16"/>
+<rect class="f-a" x="101.7" y="32" width="40.3" height="20" rx="3"/>
+<text class="f-xs" x="121.9" y="46.5">3</text>
+<path class="f-line" d="M74.9,31 V53"/>
+<text class="f-s f-b" x="23" y="70.5">C</text>
+<rect class="f-box f-dash" x="101.7" y="58" width="40.3" height="16"/>
+<rect class="f-a" x="142" y="56" width="67.1" height="20" rx="3"/>
+<text class="f-xs" x="175.6" y="70.5">5</text>
+<path class="f-line" d="M101.7,55 V77"/>
+<text class="f-s f-b" x="23" y="94.5">D</text>
+<rect class="f-box f-dash" x="128.6" y="82" width="80.6" height="16"/>
+<rect class="f-a" x="209.1" y="80" width="26.9" height="20" rx="3"/>
+<text class="f-xs" x="222.6" y="94.5">2</text>
+<path class="f-line" d="M128.6,79 V101"/>
+<text class="f-s f-b" x="23" y="118.5">E</text>
+<rect class="f-box f-dash" x="195.7" y="106" width="40.3" height="16"/>
+<rect class="f-a" x="236" y="104" width="53.7" height="20" rx="3"/>
+<text class="f-xs" x="262.9" y="118.5">4</text>
+<path class="f-line" d="M195.7,103 V125"/>
+<text class="f-s f-b" x="23" y="142.5">F</text>
+<rect class="f-box f-dash" x="249.4" y="130" width="40.3" height="16"/>
+<rect class="f-a" x="289.7" y="128" width="40.3" height="20" rx="3"/>
+<text class="f-xs" x="309.9" y="142.5">3</text>
+<path class="f-line" d="M249.4,127 V149"/>
+<text class="f-s f-b" x="23" y="166.5">tech.</text>
+<rect class="f-g" x="48" y="156" width="282" height="12"/>
+<path class="f-rule" d="M48,182 H330"/>
+<path class="f-rule" d="M48,182 v5"/>
+<text class="f-xs" x="48" y="201">0</text>
+<path class="f-rule" d="M61.4,182 v3"/>
+<path class="f-rule" d="M74.9,182 v3"/>
+<path class="f-rule" d="M88.3,182 v5"/>
+<text class="f-xs" x="88.3" y="201">3</text>
+<path class="f-rule" d="M101.7,182 v3"/>
+<path class="f-rule" d="M115.1,182 v3"/>
+<path class="f-rule" d="M128.6,182 v5"/>
+<text class="f-xs" x="128.6" y="201">6</text>
+<path class="f-rule" d="M142,182 v3"/>
+<path class="f-rule" d="M155.4,182 v3"/>
+<path class="f-rule" d="M168.9,182 v5"/>
+<text class="f-xs" x="168.9" y="201">9</text>
+<path class="f-rule" d="M182.3,182 v3"/>
+<path class="f-rule" d="M195.7,182 v3"/>
+<path class="f-rule" d="M209.1,182 v5"/>
+<text class="f-xs" x="209.1" y="201">12</text>
+<path class="f-rule" d="M222.6,182 v3"/>
+<path class="f-rule" d="M236,182 v3"/>
+<path class="f-rule" d="M249.4,182 v5"/>
+<text class="f-xs" x="249.4" y="201">15</text>
+<path class="f-rule" d="M262.9,182 v3"/>
+<path class="f-rule" d="M276.3,182 v3"/>
+<path class="f-rule" d="M289.7,182 v5"/>
+<text class="f-xs" x="289.7" y="201">18</text>
+<path class="f-rule" d="M303.1,182 v3"/>
+<path class="f-rule" d="M316.6,182 v3"/>
+<path class="f-rule" d="M330,182 v5"/>
+<text class="f-xs" x="330" y="201">21</text>
+<text class="f-xs f-e" x="330" y="215">time</text>
+</svg>
+</figure>
+<p class="caption">One line per computer: dashed = waiting, blue = repair, tick = arrival. The technician never stops between 0 and 21.</p>
+
 **4. Q(t).** Q changes only at events. At t = 4, B leaves the queue to start and C joins it, so Q stays at 1.
 
 | Interval | [0; 2[ | [2; 4[ | [4; 6[ | [6; 7[ | [7; 11[ | [11; 12[ | [12; 14[ | [14; 15[ | [15; 18[ | [18; 21] |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Q(t) | 0 | 1 | 1 | 2 | 1 | 2 | 1 | 0 | 1 | 0 |
+
+<figure class="fig">
+<svg viewBox="0 0 340 142" role="img" aria-label="Queue length Q(t) of the repair shop">
+<path class="f-tree" d="M30,64 H330" stroke-dasharray="2 4"/>
+<path class="f-tree" d="M30,30 H330" stroke-dasharray="2 4"/>
+<text class="f-xs f-e" x="24" y="102.5">0</text>
+<text class="f-xs f-e" x="24" y="68.5">1</text>
+<text class="f-xs f-e" x="24" y="34.5">2</text>
+<polygon class="f-a" style="stroke:none" points="30,98 30,98 58.6,98 58.6,64 87.1,64 87.1,64 115.7,64 115.7,30 130,30 130,64 187.1,64 187.1,30 201.4,30 201.4,64 230,64 230,98 244.3,98 244.3,64 287.1,64 287.1,98 330,98 330,98"/>
+<path class="f-line" d="M30,98 H58.6 V64 H87.1 V64 H115.7 V30 H130 V64 H187.1 V30 H201.4 V64 H230 V98 H244.3 V64 H287.1 V98 H330"/>
+<path class="f-rule" d="M30,98 H330 M30,98 V24"/>
+<path class="f-rule" d="M30,98 v5"/>
+<text class="f-xs" x="30" y="117">0</text>
+<path class="f-rule" d="M44.3,98 v3"/>
+<path class="f-rule" d="M58.6,98 v3"/>
+<path class="f-rule" d="M72.9,98 v5"/>
+<text class="f-xs" x="72.9" y="117">3</text>
+<path class="f-rule" d="M87.1,98 v3"/>
+<path class="f-rule" d="M101.4,98 v3"/>
+<path class="f-rule" d="M115.7,98 v5"/>
+<text class="f-xs" x="115.7" y="117">6</text>
+<path class="f-rule" d="M130,98 v3"/>
+<path class="f-rule" d="M144.3,98 v3"/>
+<path class="f-rule" d="M158.6,98 v5"/>
+<text class="f-xs" x="158.6" y="117">9</text>
+<path class="f-rule" d="M172.9,98 v3"/>
+<path class="f-rule" d="M187.1,98 v3"/>
+<path class="f-rule" d="M201.4,98 v5"/>
+<text class="f-xs" x="201.4" y="117">12</text>
+<path class="f-rule" d="M215.7,98 v3"/>
+<path class="f-rule" d="M230,98 v3"/>
+<path class="f-rule" d="M244.3,98 v5"/>
+<text class="f-xs" x="244.3" y="117">15</text>
+<path class="f-rule" d="M258.6,98 v3"/>
+<path class="f-rule" d="M272.9,98 v3"/>
+<path class="f-rule" d="M287.1,98 v5"/>
+<text class="f-xs" x="287.1" y="117">18</text>
+<path class="f-rule" d="M301.4,98 v3"/>
+<path class="f-rule" d="M315.7,98 v3"/>
+<path class="f-rule" d="M330,98 v5"/>
+<text class="f-xs" x="330" y="117">21</text>
+<text class="f-xs f-l" x="10" y="16">Q(t), computers waiting</text>
+<text class="f-xs f-e" x="330" y="133">time</text>
+<text class="f-s" x="301.4" y="50.4">area = 17</text>
+</svg>
+</figure>
+<p class="caption">This is the drawing question 4 asks for. Q(t) only moves at events, and stays at 1 through t = 4 (B leaves the queue as C joins it).</p>
 
 Area under Q(t) = 2 + 2 + 2 + 4 + 2 + 2 + 0 + 3 + 0 = **17** computer-units. Check: it equals the sum of the waits (0 + 2 + 3 + 6 + 3 + 3 = 17).
 

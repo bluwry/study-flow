@@ -52,6 +52,38 @@ On veut tester si l'échantillon suivant provient de la loi uniforme U[0,1] : X 
 
 **Step 3. Take the largest gap.** K = 0.15.
 
+<figure class="fig">
+<svg viewBox="0 0 340 270" role="img" aria-label="Empirical and uniform distribution functions of the sample, largest gap 0.15">
+<path class="f-tree" d="M40,124 H320" stroke-dasharray="2 4"/>
+<path class="f-tree" d="M40,14 H320" stroke-dasharray="2 4"/>
+<text class="f-xs f-e" x="34" y="238.5">0</text>
+<text class="f-xs f-e" x="34" y="128.5">0.5</text>
+<text class="f-xs f-e" x="34" y="18.5">1</text>
+<path class="f-line f-dash" d="M40,234 L320,14"/>
+<path class="f-a" style="fill:none;stroke-width:3" d="M40,234 H73.6 V212 H98.8 V190 H138 V168 H157.6 V146 H194 V124 H210.8 V102 H233.2 V80 H241.6 V58 H264 V36 H286.4 V14 H320"/>
+<path class="f-line-r" d="M138,190 V157"/>
+<path class="f-line-r" d="M194,146 V113"/>
+<text class="f-xs f-l f-bad" x="144" y="194">0.15</text>
+<text class="f-xs f-l f-bad" x="200" y="150">0.15</text>
+<path class="f-rule" d="M40,234 H320 M40,234 V8"/>
+<path class="f-rule" d="M40,234 v5"/>
+<text class="f-xs" x="40" y="253">0</text>
+<path class="f-rule" d="M96,234 v5"/>
+<text class="f-xs" x="96" y="253">0.2</text>
+<path class="f-rule" d="M152,234 v5"/>
+<text class="f-xs" x="152" y="253">0.4</text>
+<path class="f-rule" d="M208,234 v5"/>
+<text class="f-xs" x="208" y="253">0.6</text>
+<path class="f-rule" d="M264,234 v5"/>
+<text class="f-xs" x="264" y="253">0.8</text>
+<path class="f-rule" d="M320,234 v5"/>
+<text class="f-xs" x="320" y="253">1</text>
+<text class="f-xs f-l" x="46" y="18">F0(x), steps</text>
+<text class="f-xs f-e" x="320" y="25">Fe(x) = x, dashed</text>
+</svg>
+</figure>
+<p class="caption">The staircase is F0, the dashed line Fe(x) = x. The largest vertical gap (red) is 0.15, just before the jumps at 0.35 and 0.55.</p>
+
 **Step 4. Decide.** Since K = 0.15 < 0.40925, we do not reject the hypothesis. The sample is compatible with a uniform law on [0, 1].
 
 </details>
@@ -99,6 +131,46 @@ For u = 0.8 we look for the interval where c(i-1) < 0.8 <= c(i). It is 9 - 12 (0
 
 x = 9 + (0.8 - 0.5333)/0.1111 = 9 + 2.4 = 11.4 minutes.
 
+<figure class="fig">
+<svg viewBox="0 0 340 212" role="img" aria-label="Empirical CDF of the taxi table, u = 0.8 gives x = 11.4">
+<path class="f-tree" d="M40,93 H322" stroke-dasharray="2 4"/>
+<path class="f-tree" d="M40,14 H322" stroke-dasharray="2 4"/>
+<text class="f-xs f-e" x="34" y="176.5">0</text>
+<text class="f-xs f-e" x="34" y="97.5">0.5</text>
+<text class="f-xs f-e" x="34" y="18.5">1</text>
+<path class="f-a" style="fill:none;stroke-width:3" d="M40,172 L96.4,161.5 L152.8,129.9 L209.2,87.7 L265.6,35.1 L322,14"/>
+<path class="f-line-r f-dash" d="M40,45.6 H254.3 V172"/>
+<polygon class="f-head-r" points="254.3,172 249.3,163 259.3,163"/>
+<text class="f-xs f-l f-bad" x="44" y="40.6">u = 0.8</text>
+<text class="f-xs f-bad" x="254.3" y="206">x = 11.4</text>
+<path class="f-rule" d="M40,172 H322 M40,172 V8"/>
+<path class="f-rule" d="M40,172 v5"/>
+<text class="f-xs" x="40" y="190">0</text>
+<path class="f-rule" d="M58.8,172 v3"/>
+<path class="f-rule" d="M77.6,172 v3"/>
+<path class="f-rule" d="M96.4,172 v5"/>
+<text class="f-xs" x="96.4" y="190">3</text>
+<path class="f-rule" d="M115.2,172 v3"/>
+<path class="f-rule" d="M134,172 v3"/>
+<path class="f-rule" d="M152.8,172 v5"/>
+<text class="f-xs" x="152.8" y="190">6</text>
+<path class="f-rule" d="M171.6,172 v3"/>
+<path class="f-rule" d="M190.4,172 v3"/>
+<path class="f-rule" d="M209.2,172 v5"/>
+<text class="f-xs" x="209.2" y="190">9</text>
+<path class="f-rule" d="M228,172 v3"/>
+<path class="f-rule" d="M246.8,172 v3"/>
+<path class="f-rule" d="M265.6,172 v5"/>
+<text class="f-xs" x="265.6" y="190">12</text>
+<path class="f-rule" d="M284.4,172 v3"/>
+<path class="f-rule" d="M303.2,172 v3"/>
+<path class="f-rule" d="M322,172 v5"/>
+<text class="f-xs" x="322" y="190">15</text>
+<text class="f-xs f-l" x="44" y="12">F(x)</text>
+</svg>
+</figure>
+<p class="caption">The cumulative frequencies drawn as straight lines (x in minutes). Across from u = 0.8, down to x = 11.4.</p>
+
 </details>
 
 ### Exercice 4 : Simulation manuelle d'un parking de 3 places
@@ -135,7 +207,7 @@ At most 2 cars are parked at the same time, so the 3 spaces are never full and n
 - F = number of stays of 5 minutes or more = **6** (only the 4-minute stay is shorter).
 - ND = **7**.
 
-At two simultaneous times (18 and 27) the order of the two events does not change the final statistics. Here we processed the departure first at t = 18 and the arrival first at t = 27.
+At two simultaneous times (18 and 27) the order of the two events does not change the final statistics, because a space is always free. Here we processed the departure first at both times, as the table shows.
 
 </details>
 

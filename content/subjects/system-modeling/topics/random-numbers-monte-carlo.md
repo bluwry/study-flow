@@ -146,6 +146,38 @@ flowchart LR
 
 **Step 3: take the largest gap.** K = 0.15, reached at x = 0.35 and x = 0.55.
 
+<figure class="fig">
+<svg viewBox="0 0 340 270" role="img" aria-label="Empirical and uniform distribution functions of the sample, largest gap 0.15">
+<path class="f-tree" d="M40,124 H320" stroke-dasharray="2 4"/>
+<path class="f-tree" d="M40,14 H320" stroke-dasharray="2 4"/>
+<text class="f-xs f-e" x="34" y="238.5">0</text>
+<text class="f-xs f-e" x="34" y="128.5">0.5</text>
+<text class="f-xs f-e" x="34" y="18.5">1</text>
+<path class="f-line f-dash" d="M40,234 L320,14"/>
+<path class="f-a" style="fill:none;stroke-width:3" d="M40,234 H73.6 V212 H98.8 V190 H138 V168 H157.6 V146 H194 V124 H210.8 V102 H233.2 V80 H241.6 V58 H264 V36 H286.4 V14 H320"/>
+<path class="f-line-r" d="M138,190 V157"/>
+<path class="f-line-r" d="M194,146 V113"/>
+<text class="f-xs f-l f-bad" x="144" y="194">0.15</text>
+<text class="f-xs f-l f-bad" x="200" y="150">0.15</text>
+<path class="f-rule" d="M40,234 H320 M40,234 V8"/>
+<path class="f-rule" d="M40,234 v5"/>
+<text class="f-xs" x="40" y="253">0</text>
+<path class="f-rule" d="M96,234 v5"/>
+<text class="f-xs" x="96" y="253">0.2</text>
+<path class="f-rule" d="M152,234 v5"/>
+<text class="f-xs" x="152" y="253">0.4</text>
+<path class="f-rule" d="M208,234 v5"/>
+<text class="f-xs" x="208" y="253">0.6</text>
+<path class="f-rule" d="M264,234 v5"/>
+<text class="f-xs" x="264" y="253">0.8</text>
+<path class="f-rule" d="M320,234 v5"/>
+<text class="f-xs" x="320" y="253">1</text>
+<text class="f-xs f-l" x="46" y="18">F0(x), steps</text>
+<text class="f-xs f-e" x="320" y="25">Fe(x) = x, dashed</text>
+</svg>
+</figure>
+<p class="caption">F0 is the staircase, Fe(x) = x the dashed line. K is the longest red segment: 0.15, just before the jumps at 0.35 and 0.55.</p>
+
 **Step 4: decide.** K = 0.15 < 0.40925, so we do not reject H0. The sample is compatible with the uniform law.
 
 **Check the result.** K can never be above 1, and a small K means the points sit close to the line y = x. Here every value is within 0.15 of where a perfect uniform sample would put it.
