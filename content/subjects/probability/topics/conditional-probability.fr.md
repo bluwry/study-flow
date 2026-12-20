@@ -286,6 +286,32 @@ Cette égalité est le test d'indépendance. Si elle est vraie, les événements
 5. Bayes (on demande une cause « sachant que » $A$ est arrivé) : prends le seul chemin voulu et divise par $P(A)$ : $P(H_j \mid A) = \frac{P(A \mid H_j)\,P(H_j)}{P(A)}$.
 6. Vérifie : le résultat est entre 0 et 1, et les chemins de $A$ et de « non $A$ » font 1 au total.
 
+### Exercice type examen, résolu lentement
+
+**Exercice.** Une usine a trois machines. La machine $A$ fabrique 50 % des pièces, $B$ en fabrique 30 % et $C$ 20 %. Une pièce de $A$ est défectueuse avec probabilité 0.02, de $B$ avec probabilité 0.03, de $C$ avec probabilité 0.05. (1) Quelle est la probabilité qu'une pièce soit défectueuse ? (2) Une pièce est défectueuse. Quelle est la probabilité qu'elle vienne de $C$ ?
+
+**Nomme les événements.** $A$, $B$, $C$ = « la pièce vient de cette machine ». $D$ = « la pièce est défectueuse ». $A$, $B$, $C$ ne se chevauchent pas et couvrent toutes les pièces : ce sont les causes de l'arbre.
+
+**Premières branches.** $P(A) = 0.5$, $P(B) = 0.3$, $P(C) = 0.2$. Vérifie : $0.5 + 0.3 + 0.2 = 1$.
+
+**Deuxièmes branches.** $P(D \mid A) = 0.02$, $P(D \mid B) = 0.03$, $P(D \mid C) = 0.05$.
+
+**Question 1.** Multiplie le long de chaque chemin qui finit sur « défectueuse » :
+
+- par $A$ : $0.5 \times 0.02 = 0.010$ ;
+- par $B$ : $0.3 \times 0.03 = 0.009$ ;
+- par $C$ : $0.2 \times 0.05 = 0.010$.
+
+Additionne : $P(D) = 0.010 + 0.009 + 0.010 = 0.029$. C'est la formule des probabilités totales.
+
+**Question 2.** On sait « défectueuse » et on veut la cause $C$ : c'est Bayes. Prends le chemin par $C$ et divise par tous les chemins « défectueuse » :
+
+$$
+P(C \mid D) = \frac{P(D \mid C)\,P(C)}{P(D)} = \frac{0.010}{0.029} = \frac{10}{29} \approx 0.345
+$$
+
+**Vérifie le résultat.** De la même façon, $P(A \mid D) = \frac{10}{29}$ et $P(B \mid D) = \frac{9}{29}$. Les trois font $\frac{29}{29} = 1$, comme il se doit. $C$ ne fabrique que 20 % des pièces, mais 34,5 % des pièces défectueuses, car c'est la pire machine.
+
 ### Erreurs des étudiants
 
 - Inverser la condition. « Juste, sachant qu'il savait » vaut 100 %. « Savait, sachant qu'il a répondu juste » vaut 86 %.

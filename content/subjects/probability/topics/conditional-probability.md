@@ -288,6 +288,32 @@ That equation is the test for independence. If it holds, the events are independ
 5. Bayes (the question asks for a cause "given that" $A$ happened): take the one path you want and divide by $P(A)$: $P(H_j \mid A) = \frac{P(A \mid H_j)\,P(H_j)}{P(A)}$.
 6. Check: the answer is between 0 and 1, and the paths of $A$ and of "not $A$" add up to 1.
 
+### Exam-style exercise, solved slowly
+
+**Exercise.** A factory has three machines. Machine $A$ makes 50 % of the parts, $B$ makes 30 % and $C$ makes 20 %. A part from $A$ is faulty with chance 0.02, from $B$ with chance 0.03, from $C$ with chance 0.05. (1) What is the chance that a part is faulty? (2) A part is faulty. What is the chance that it came from $C$?
+
+**Name the events.** $A$, $B$, $C$ = "the part comes from that machine". $D$ = "the part is faulty". $A$, $B$, $C$ never overlap and cover every part, so they are the causes of the tree.
+
+**First branches.** $P(A) = 0.5$, $P(B) = 0.3$, $P(C) = 0.2$. Check: $0.5 + 0.3 + 0.2 = 1$.
+
+**Second branches.** $P(D \mid A) = 0.02$, $P(D \mid B) = 0.03$, $P(D \mid C) = 0.05$.
+
+**Question 1.** Multiply along each path that ends in "faulty":
+
+- through $A$: $0.5 \times 0.02 = 0.010$;
+- through $B$: $0.3 \times 0.03 = 0.009$;
+- through $C$: $0.2 \times 0.05 = 0.010$.
+
+Add them: $P(D) = 0.010 + 0.009 + 0.010 = 0.029$. That is the total probability formula.
+
+**Question 2.** "Faulty" is known, and we want the cause $C$: that is Bayes. Take the path through $C$ and divide by all the faulty paths:
+
+$$
+P(C \mid D) = \frac{P(D \mid C)\,P(C)}{P(D)} = \frac{0.010}{0.029} = \frac{10}{29} \approx 0.345
+$$
+
+**Check the result.** In the same way $P(A \mid D) = \frac{10}{29}$ and $P(B \mid D) = \frac{9}{29}$. The three add up to $\frac{29}{29} = 1$, as they must. $C$ makes only 20 % of the parts, but 34.5 % of the faulty ones, because it is the worst machine.
+
 ### Mistakes students make
 
 - Swapping the condition. "Right, knowing they knew" is 100%. "Knew, knowing they were right" is 86%.
