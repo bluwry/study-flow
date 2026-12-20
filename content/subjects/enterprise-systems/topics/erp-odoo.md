@@ -29,6 +29,38 @@ It manages all the operational processes of a company by integrating several man
 1. Build **independent but fully compatible modules** on **one single, shared database**.
 2. Use a **workflow engine**: when a piece of data is recorded, it is propagated automatically to the modules that need it, following predefined rules.
 
+<figure class="fig">
+<svg viewBox="0 0 340 282" role="img" aria-label="ERP modules around one database">
+<path class="f-conn" d="M170,136 L170.0,32.0"/>
+<path class="f-conn" d="M170,136 L270.1,71.2"/>
+<path class="f-conn" d="M170,136 L294.8,159.1"/>
+<path class="f-conn" d="M170,136 L225.5,229.7"/>
+<path class="f-conn" d="M170,136 L114.5,229.7"/>
+<path class="f-conn" d="M170,136 L45.2,159.1"/>
+<path class="f-conn" d="M170,136 L69.9,71.2"/>
+<rect class="f-a" x="130" y="15" width="80" height="34" rx="8"/>
+<text class="f-m" x="170" y="38">Sales</text>
+<rect class="f-a" x="230" y="54" width="80" height="34" rx="8"/>
+<text class="f-m" x="270" y="77">Purchases</text>
+<rect class="f-a" x="255" y="142" width="80" height="34" rx="8"/>
+<text class="f-m" x="295" y="165">Finance</text>
+<rect class="f-a" x="186" y="213" width="80" height="34" rx="8"/>
+<text class="f-m" x="226" y="236">CRM</text>
+<rect class="f-a" x="74" y="213" width="80" height="34" rx="8"/>
+<text class="f-m" x="114" y="236">Projects</text>
+<rect class="f-a" x="5" y="142" width="80" height="34" rx="8"/>
+<text class="f-m" x="45" y="165">Analysis</text>
+<rect class="f-a" x="30" y="54" width="80" height="34" rx="8"/>
+<text class="f-m" x="70" y="77">Mail</text>
+<path class="f-g" d="M108,110 L108,162 A62,12 0 0 0 232,162 L232,110"/>
+<ellipse class="f-g" cx="170" cy="110" rx="62" ry="12"/>
+<text class="f-b f-xs f-ink" x="170" y="140">Single</text>
+<text class="f-b f-xs f-ink" x="170" y="155">database</text>
+<text class="f-xs" x="170" y="276">workflow engine spreads each entry</text>
+</svg>
+</figure>
+<p class="caption">The chapter's picture of an ERP: every module is plugged into the same database. Data typed in one module is seen by all the others.</p>
+
 ### Three-tier architecture
 
 The ERP is client-server on three levels:
@@ -38,6 +70,29 @@ The ERP is client-server on three levels:
 | **Presentation** | The user interface. Depends on the user's operating system |
 | **Applications** | The information processing functions |
 | **Database** | Manages the large volumes of data the company keeps |
+
+<figure class="fig">
+<svg viewBox="0 0 340 196" role="img" aria-label="Three-tier client-server architecture">
+<rect class="f-box" x="30" y="4" width="280" height="50" rx="8"/>
+<text class="f-b" x="170" y="26">Presentation</text>
+<text class="f-xs" x="170" y="45">user interface, depends on the OS</text>
+<path class="f-line" d="M150,54 L150.0,60.0"/>
+<polygon class="f-head" points="150,70 144.5,60.0 155.5,60.0"/>
+<path class="f-line" d="M190,70 L190.0,64.0"/>
+<polygon class="f-head" points="190,54 195.5,64.0 184.5,64.0"/>
+<rect class="f-a" x="30" y="70" width="280" height="50" rx="8"/>
+<text class="f-b" x="170" y="92">Applications</text>
+<text class="f-xs" x="170" y="111">processing of the information</text>
+<path class="f-line" d="M150,120 L150.0,126.0"/>
+<polygon class="f-head" points="150,136 144.5,126.0 155.5,126.0"/>
+<path class="f-line" d="M190,136 L190.0,130.0"/>
+<polygon class="f-head" points="190,120 195.5,130.0 184.5,130.0"/>
+<rect class="f-g" x="30" y="136" width="280" height="50" rx="8"/>
+<text class="f-b" x="170" y="158">Database</text>
+<text class="f-xs" x="170" y="177">the large volumes of data</text>
+</svg>
+</figure>
+<p class="caption">The user only touches the presentation tier. The data lives in one place, at the bottom.</p>
 
 ### What makes an ERP different
 
@@ -111,6 +166,27 @@ Its technical architecture has three components:
 
 A **module** is a folder with a predefined structure. It holds **Python code** (business objects, the ORM, workflows, wizards, reports) and **XML files** (views, menus, actions, data, demo). Views can be form, tree (list), graph, calendar, Gantt or diagram.
 
+<figure class="fig">
+<svg viewBox="0 0 340 222" role="img" aria-label="Structure of an Odoo module">
+<path class="f-hol" d="M4,26 L4,218 L336,218 L336,26 L196,26 L182,8 L18,8 L4,26 Z"/>
+<text class="f-b f-xs" x="98" y="22">Module = one folder</text>
+<rect class="f-a" x="16" y="40" width="146" height="166" rx="8"/>
+<text class="f-b f-m" x="89" y="62">Python code</text>
+<text class="f-xs" x="89" y="88">business objects</text>
+<text class="f-xs" x="89" y="108">ORM, workflows</text>
+<text class="f-xs" x="89" y="128">wizards</text>
+<text class="f-xs" x="89" y="148">reports</text>
+<rect class="f-p" x="178" y="40" width="146" height="166" rx="8"/>
+<text class="f-b f-m" x="251" y="62">XML files</text>
+<text class="f-xs" x="251" y="88">views: form, tree,</text>
+<text class="f-xs" x="251" y="108">graph, calendar,</text>
+<text class="f-xs" x="251" y="128">Gantt, diagram</text>
+<text class="f-xs" x="251" y="148">menus, actions</text>
+<text class="f-xs" x="251" y="168">data, demo</text>
+</svg>
+</figure>
+<p class="caption">Python holds the logic, XML holds what the user sees. Every Odoo module has this same structure.</p>
+
 ### Using Odoo
 
 - Create an account on odoo.com, then create a database and open the apps.
@@ -123,36 +199,68 @@ A **module** is a folder with a predefined structure. It holds **Python code** (
 ### The sales and purchase flows
 
 <figure class="fig">
-<svg viewBox="0 0 340 433" role="img" aria-label="From opportunity to accounting entry in Odoo">
-<rect class="f-a" x="50" y="4" width="240" height="35" rx="6"/>
-<text class="" x="170" y="27.1">CRM opportunity</text>
-<path class="f-line" d="M170.0,39.0 L170.0,60.0"/>
-<polygon class="f-head" points="170.0,69.0 164.0,58.0 176.0,58.0"/>
-<rect class="f-a" x="50" y="69" width="240" height="35" rx="6"/>
-<text class="" x="170" y="92.1">Quotation (devis)</text>
-<path class="f-line" d="M170.0,104.0 L170.0,125.0"/>
-<polygon class="f-head" points="170.0,134.0 164.0,123.0 176.0,123.0"/>
-<rect class="f-a" x="50" y="134" width="240" height="35" rx="6"/>
-<text class="" x="170" y="157.1">Sales order</text>
-<path class="f-line" d="M170.0,169.0 L170.0,190.0"/>
-<polygon class="f-head" points="170.0,199.0 164.0,188.0 176.0,188.0"/>
-<rect class="f-a" x="50" y="199" width="240" height="35" rx="6"/>
-<text class="" x="170" y="222.1">Delivery order</text>
-<path class="f-line" d="M170.0,234.0 L170.0,255.0"/>
-<polygon class="f-head" points="170.0,264.0 164.0,253.0 176.0,253.0"/>
-<rect class="f-a" x="50" y="264" width="240" height="35" rx="6"/>
-<text class="" x="170" y="287.1">Invoice</text>
-<path class="f-line" d="M170.0,299.0 L170.0,320.0"/>
-<polygon class="f-head" points="170.0,329.0 164.0,318.0 176.0,318.0"/>
-<rect class="f-a" x="50" y="329" width="240" height="35" rx="6"/>
-<text class="" x="170" y="352.1">Payment</text>
-<path class="f-line" d="M170.0,364.0 L170.0,385.0"/>
-<polygon class="f-head" points="170.0,394.0 164.0,383.0 176.0,383.0"/>
-<rect class="f-a" x="50" y="394" width="240" height="35" rx="6"/>
-<text class="" x="170" y="417.1">Accounting entry</text>
+<svg viewBox="0 0 340 378" role="img" aria-label="The sales and purchase flows in Odoo">
+<text class="f-b" x="144" y="18">Sales</text>
+<text class="f-b" x="274" y="18">Purchases</text>
+<text class="f-xs f-l" x="2" y="47.5">CRM</text>
+<text class="f-xs f-l" x="2" y="62.5">Purchases</text>
+<rect class="f-a" x="82" y="28" width="124" height="44" rx="8"/>
+<text class="f-xs f-ink" x="144" y="55">Opportunity</text>
+<path class="f-line" d="M144,72 L144.0,76.0"/>
+<polygon class="f-head" points="144,86 138.5,76.0 149.5,76.0"/>
+<rect class="f-p" x="212" y="28" width="124" height="44" rx="8"/>
+<text class="f-xs f-ink" x="274" y="47">Request for</text>
+<text class="f-xs" x="274" y="64">quotation</text>
+<path class="f-line" d="M274,72 L274.0,76.0"/>
+<polygon class="f-head" points="274,86 268.5,76.0 279.5,76.0"/>
+<text class="f-xs f-l" x="2" y="105.5">Sales</text>
+<text class="f-xs f-l" x="2" y="120.5">Purchases</text>
+<rect class="f-a" x="82" y="86" width="124" height="44" rx="8"/>
+<text class="f-xs f-ink" x="144" y="105">Quotation</text>
+<text class="f-xs" x="144" y="122">→ sales order</text>
+<path class="f-line" d="M144,130 L144.0,134.0"/>
+<polygon class="f-head" points="144,144 138.5,134.0 149.5,134.0"/>
+<rect class="f-p" x="212" y="86" width="124" height="44" rx="8"/>
+<text class="f-xs f-ink" x="274" y="113">Purchase order</text>
+<path class="f-line" d="M274,130 L274.0,134.0"/>
+<polygon class="f-head" points="274,144 268.5,134.0 279.5,134.0"/>
+<text class="f-xs f-l" x="2" y="171.0">Inventory</text>
+<rect class="f-a" x="82" y="144" width="124" height="44" rx="8"/>
+<text class="f-xs f-ink" x="144" y="171">Delivery order</text>
+<path class="f-line" d="M144,188 L144.0,192.0"/>
+<polygon class="f-head" points="144,202 138.5,192.0 149.5,192.0"/>
+<rect class="f-p" x="212" y="144" width="124" height="44" rx="8"/>
+<text class="f-xs f-ink" x="274" y="171">Receipt</text>
+<path class="f-line" d="M274,188 L274.0,192.0"/>
+<polygon class="f-head" points="274,202 268.5,192.0 279.5,192.0"/>
+<text class="f-xs f-l" x="2" y="229.0">Invoicing</text>
+<rect class="f-a" x="82" y="202" width="124" height="44" rx="8"/>
+<text class="f-xs f-ink" x="144" y="221">Invoice</text>
+<text class="f-xs" x="144" y="238">draft → posted</text>
+<path class="f-line" d="M144,246 L144.0,250.0"/>
+<polygon class="f-head" points="144,260 138.5,250.0 149.5,250.0"/>
+<rect class="f-p" x="212" y="202" width="124" height="44" rx="8"/>
+<text class="f-xs f-ink" x="274" y="221">Vendor bill</text>
+<text class="f-xs" x="274" y="238">draft → posted</text>
+<path class="f-line" d="M274,246 L274.0,250.0"/>
+<polygon class="f-head" points="274,260 268.5,250.0 279.5,250.0"/>
+<text class="f-xs f-l" x="2" y="287.0">Invoicing</text>
+<rect class="f-a" x="82" y="260" width="124" height="44" rx="8"/>
+<text class="f-xs f-ink" x="144" y="287">Payment</text>
+<path class="f-line" d="M144,304 L144.0,308.0"/>
+<polygon class="f-head" points="144,318 138.5,308.0 149.5,308.0"/>
+<rect class="f-p" x="212" y="260" width="124" height="44" rx="8"/>
+<text class="f-xs f-ink" x="274" y="287">Payment</text>
+<path class="f-line" d="M274,304 L274.0,308.0"/>
+<polygon class="f-head" points="274,318 268.5,308.0 279.5,308.0"/>
+<text class="f-xs f-l" x="2" y="345.0">Accounting</text>
+<rect class="f-g" x="82" y="318" width="124" height="44" rx="8"/>
+<text class="f-xs f-ink" x="144" y="345">Journal entry</text>
+<rect class="f-g" x="212" y="318" width="124" height="44" rx="8"/>
+<text class="f-xs f-ink" x="274" y="345">Journal entry</text>
 </svg>
 </figure>
-<p class="caption">Sales: from the CRM opportunity to the accounting entry.</p>
+<p class="caption">Read each column downwards. The two flows mirror each other: delivery on the sales side, receipt on the purchase side, and both end with a payment and a journal entry.</p>
 
 - A **quotation** is made when a commercial proposal is accepted. It is emailed to the client, then confirmed into a sales order, which allows delivery.
 - The **invoice** is created once the quotation is confirmed. It is confirmed and posted after delivery and payment. The opportunity is then paid and won.
@@ -165,6 +273,38 @@ Purchases follow the mirror path: request for quotation → purchase order → r
 Why does a single database matter more than the number of modules?
 
 Because it is what lets data be entered once and shared everywhere in real time, without redundancy or inconsistency.
+
+</details>
+
+### In the TPs: the same flows, click by click
+
+TP 1 and TP 2 make you run these flows yourself. The TP calls every client, supplier or employee a **partner**: any third party in relation with the company.
+
+| Task | Menu path in the TP |
+| --- | --- |
+| Create a client | Sales > Orders > Customers > Create |
+| Create a supplier | Purchase > Orders > Vendors > Create, or Accounting > Vendors > Create |
+| Create a product | Purchase, Sales or Inventory > Products > Create |
+| Request for quotation | Purchase > Orders > Requests for quotation > Create, then send by email |
+| Purchase order | Purchase > Orders > Purchase orders > Create > Confirm order |
+| Receive the goods | Inventory > Receipts to process > pick the reference > type the quantity in Done > Validate |
+| Vendor bill | Purchase > Orders > Purchase orders > pick the order > Create bill > Confirm |
+| Pay the vendor | Accounting > Vendor bills > the bill > Register payment > Create payment |
+| Sales quotation | Sales > Orders > Quotations > Create > Save, then send by email |
+| Sales order | Confirm the quotation (or Sales > Orders > Orders > Create) |
+| Deliver | Inventory > Deliveries to process > pick the delivery order > Validate |
+| Customer invoice | Sales > Orders > pick the order > Create invoice > Confirm |
+| Customer payment | Accounting > Customers > Customer invoices > the invoice > Register payment > Create payment |
+
+Three details the TPs stress:
+
+- A product has a **type**: consumable, storable or service. The product form also says whether it can be sold and bought, its sale price, its cost, its supplier and its minimum stock.
+- If fewer items arrive than ordered, Odoo offers to create a **backorder** (reliquat) for the rest. The same works for a partial delivery.
+- An invoice is created as a **draft** (brouillon). It counts only once it is **confirmed** (validated), and it is paid when a payment is registered.
+
+<details><summary>Check yourself: in TP 2 you sell 20 chairs at 100.00 each, with 20% VAT. What does the quotation show?</summary>
+
+Untaxed amount 20 × 100 = 2,000.00. VAT 20% of 2,000 = 400.00. Total 2,400.00.
 
 </details>
 
@@ -303,7 +443,7 @@ PostgreSQL.
 
 - **Install an app**: home menu, Applications, pick the app, Install, Confirm.
 - **Import**: in the app, Favourites, Import records. **Export**: list view, select, Export all.
-- **Add a contact**: Create, choose Individual or Company, fill in, Save.
+- **Add a contact**: Create, choose Individual or Company, fill in every field, Save.
 
 The **CRM** keeps every contact with clients. A **lead** becomes a **qualified lead** (prospect), then moves through the **pipeline** stages until it is won.
 
@@ -319,11 +459,91 @@ Un prospect.
 
 **Purchases**, the mirror: request for quotation → purchase order → receipt → invoice → payment → accounting entry.
 
+<figure class="fig">
+<svg viewBox="0 0 340 378" role="img" aria-label="The sales and purchase flows in Odoo">
+<text class="f-b" x="144" y="18">Sales</text>
+<text class="f-b" x="274" y="18">Purchases</text>
+<text class="f-xs f-l" x="2" y="47.5">CRM</text>
+<text class="f-xs f-l" x="2" y="62.5">Purchases</text>
+<rect class="f-a" x="82" y="28" width="124" height="44" rx="8"/>
+<text class="f-xs f-ink" x="144" y="55">Opportunity</text>
+<path class="f-line" d="M144,72 L144.0,76.0"/>
+<polygon class="f-head" points="144,86 138.5,76.0 149.5,76.0"/>
+<rect class="f-p" x="212" y="28" width="124" height="44" rx="8"/>
+<text class="f-xs f-ink" x="274" y="47">Request for</text>
+<text class="f-xs" x="274" y="64">quotation</text>
+<path class="f-line" d="M274,72 L274.0,76.0"/>
+<polygon class="f-head" points="274,86 268.5,76.0 279.5,76.0"/>
+<text class="f-xs f-l" x="2" y="105.5">Sales</text>
+<text class="f-xs f-l" x="2" y="120.5">Purchases</text>
+<rect class="f-a" x="82" y="86" width="124" height="44" rx="8"/>
+<text class="f-xs f-ink" x="144" y="105">Quotation</text>
+<text class="f-xs" x="144" y="122">→ sales order</text>
+<path class="f-line" d="M144,130 L144.0,134.0"/>
+<polygon class="f-head" points="144,144 138.5,134.0 149.5,134.0"/>
+<rect class="f-p" x="212" y="86" width="124" height="44" rx="8"/>
+<text class="f-xs f-ink" x="274" y="113">Purchase order</text>
+<path class="f-line" d="M274,130 L274.0,134.0"/>
+<polygon class="f-head" points="274,144 268.5,134.0 279.5,134.0"/>
+<text class="f-xs f-l" x="2" y="171.0">Inventory</text>
+<rect class="f-a" x="82" y="144" width="124" height="44" rx="8"/>
+<text class="f-xs f-ink" x="144" y="171">Delivery order</text>
+<path class="f-line" d="M144,188 L144.0,192.0"/>
+<polygon class="f-head" points="144,202 138.5,192.0 149.5,192.0"/>
+<rect class="f-p" x="212" y="144" width="124" height="44" rx="8"/>
+<text class="f-xs f-ink" x="274" y="171">Receipt</text>
+<path class="f-line" d="M274,188 L274.0,192.0"/>
+<polygon class="f-head" points="274,202 268.5,192.0 279.5,192.0"/>
+<text class="f-xs f-l" x="2" y="229.0">Invoicing</text>
+<rect class="f-a" x="82" y="202" width="124" height="44" rx="8"/>
+<text class="f-xs f-ink" x="144" y="221">Invoice</text>
+<text class="f-xs" x="144" y="238">draft → posted</text>
+<path class="f-line" d="M144,246 L144.0,250.0"/>
+<polygon class="f-head" points="144,260 138.5,250.0 149.5,250.0"/>
+<rect class="f-p" x="212" y="202" width="124" height="44" rx="8"/>
+<text class="f-xs f-ink" x="274" y="221">Vendor bill</text>
+<text class="f-xs" x="274" y="238">draft → posted</text>
+<path class="f-line" d="M274,246 L274.0,250.0"/>
+<polygon class="f-head" points="274,260 268.5,250.0 279.5,250.0"/>
+<text class="f-xs f-l" x="2" y="287.0">Invoicing</text>
+<rect class="f-a" x="82" y="260" width="124" height="44" rx="8"/>
+<text class="f-xs f-ink" x="144" y="287">Payment</text>
+<path class="f-line" d="M144,304 L144.0,308.0"/>
+<polygon class="f-head" points="144,318 138.5,308.0 149.5,308.0"/>
+<rect class="f-p" x="212" y="260" width="124" height="44" rx="8"/>
+<text class="f-xs f-ink" x="274" y="287">Payment</text>
+<path class="f-line" d="M274,304 L274.0,308.0"/>
+<polygon class="f-head" points="274,318 268.5,308.0 279.5,308.0"/>
+<text class="f-xs f-l" x="2" y="345.0">Accounting</text>
+<rect class="f-g" x="82" y="318" width="124" height="44" rx="8"/>
+<text class="f-xs f-ink" x="144" y="345">Journal entry</text>
+<rect class="f-g" x="212" y="318" width="124" height="44" rx="8"/>
+<text class="f-xs f-ink" x="274" y="345">Journal entry</text>
+</svg>
+</figure>
+<p class="caption">Left column for sales, right column for purchases, with the Odoo module of each step on the far left.</p>
+
 A **down payment** can be invoiced from the confirmed quotation, as a percentage or a fixed amount, before the final invoice.
 
 <details><summary>Try it: what comes right after a confirmed quotation in the sales flow?</summary>
 
 The sales order, which allows the delivery.
+
+</details>
+
+### Step 9: the clicks of the TPs
+
+In the TPs, each document has a menu path. You do not need every click, but learn the logic: the document lives in the module of its step.
+
+- Clients are created in **Sales**, suppliers in **Purchase** (or Accounting), products in Purchase, Sales or Inventory.
+- Receipts and deliveries are validated in **Inventory**: type the quantity done, then Validate.
+- Invoices are created from the order (**Create invoice**), then confirmed. Payments are registered in **Accounting**.
+- A product is **consumable**, **storable** or a **service**.
+- If part of the goods is missing, Odoo creates a **backorder** (reliquat) for the rest.
+
+<details><summary>Try it: you ordered 10 boxes and only 7 arrive. What do you type, and what does Odoo offer?</summary>
+
+Type 7 in the Done column of the receipt and validate. Odoo offers a backorder for the 3 missing boxes.
 
 </details>
 
@@ -420,6 +640,21 @@ A: Opportunity, quotation, sales order, delivery, invoice, payment, accounting e
 
 Q: What is a down payment invoice (acompte)?
 A: An invoice for part of the amount (percentage or fixed) made from a confirmed quotation, before the final invoice.
+
+Q: In the Odoo TPs, what is a partner?
+A: Any third party in relation with the company: a client, a supplier, an employee.
+
+Q: The three product types in Odoo (TP 1)?
+A: Consumable, storable and service.
+
+Q: What does Odoo offer when fewer items arrive than ordered?
+A: To create a backorder (reliquat) for the missing quantity.
+
+Q: TP path to receive goods from a supplier?
+A: Inventory > Receipts to process > pick the reference > type the quantity in Done > Validate.
+
+Q: TP path to invoice a delivered sales order?
+A: Sales > Orders > pick the order > Create invoice > Confirm.
 
 ## Quiz
 
