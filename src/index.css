@@ -1445,3 +1445,69 @@ a.today-subject { display: block; color: var(--ink); }
   .lesson .part-step { padding-left: 16px; }
   .lesson .part-step > h3::before { left: -25px; }
 }
+
+/* Course tree: semester headings, course icons, the trail on a course page and lesson numbers.
+   Colours come from the theme tokens, so Light, Dark, Mono Ice and Cahier each keep their own look. */
+.sem-head { display: flex; align-items: flex-start; gap: 14px; margin: 34px 0 14px; scroll-margin-top: 24px; }
+.shelf-section:first-of-type .sem-head { margin-top: 22px; }
+.sem-mark {
+  flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px;
+  font-family: var(--font-display); font-weight: 800; font-size: 1.1rem; letter-spacing: -0.01em;
+  color: var(--spine-course); background: color-mix(in srgb, var(--spine-course) 14%, var(--surface));
+  border: 1.5px solid color-mix(in srgb, var(--spine-course) 40%, transparent);
+}
+.sem-text { flex: 1; min-width: 0; }
+.sem-head .section-title {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0;
+  font-family: var(--font-display); font-size: 1.35rem; font-weight: 750; color: var(--ink);
+}
+.sem-status { font-family: var(--font-body, inherit); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.02em; text-transform: uppercase; padding: 2px 8px; border-radius: 4px; }
+.sem-now { color: var(--highlight-ink); background: var(--highlight); }
+.sem-next { color: var(--muted); border: 1px solid var(--rule); }
+.sem-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 16px; margin: 4px 0 0; color: var(--muted); font-size: 0.9rem; }
+.sem-meter { display: block; max-width: 360px; height: 6px; margin: 8px 0 0; background: color-mix(in srgb, var(--ink) 10%, transparent); }
+.sem-meter span { background: var(--spine-course); }
+.shelf-section:has(.sem-head) .shelf { padding-left: 62px; }
+
+.notebook-top { display: flex; align-items: flex-start; gap: 12px; }
+.notebook-top .notebook-title { flex: 1; min-width: 0; padding-top: 4px; }
+.subject-icon {
+  flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px;
+  color: var(--spine, var(--blue)); background: color-mix(in srgb, var(--spine, var(--blue)) 12%, transparent);
+}
+.subject-icon svg { width: 22px; height: 22px; }
+.subject-icon-large { width: 44px; height: 44px; border-radius: 12px; }
+.subject-icon-large svg { width: 26px; height: 26px; }
+
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 0; margin-bottom: 18px; font-weight: 600; }
+.crumbs::before { content: ''; width: 8px; height: 8px; margin-right: 8px; border-left: 2px solid var(--blue); border-bottom: 2px solid var(--blue); transform: rotate(45deg); }
+.crumb { display: inline-flex; align-items: center; }
+.crumb-sep { margin: 0 8px; color: var(--muted); font-weight: 400; }
+.crumb:last-child a { color: var(--ink); }
+.subject-eyebrow { display: flex; align-items: center; gap: 10px; }
+.subject-progress { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; width: 100%; max-width: 460px; color: var(--muted); font-size: 0.92rem; }
+.subject-progress .meter { flex: 1 1 100%; height: 6px; margin: 4px 0 0; background: color-mix(in srgb, var(--ink) 10%, transparent); }
+.course-group-title { display: flex; align-items: baseline; gap: 10px; font-family: var(--font-display); font-size: 1.2rem; font-weight: 750; color: var(--ink); margin-top: 34px; }
+.course-group-count { font-family: inherit; font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+.topic-row-num { width: 1.75em; height: 1.75em; font-size: 0.78rem; font-weight: 700; color: var(--muted); }
+.topic-row-read .topic-row-num { color: var(--surface); }
+.topic-place { display: flex; flex-wrap: wrap; margin: -6px 0 6px; color: var(--muted); font-size: 0.9rem; font-weight: 700; }
+.topic-place { gap: 2px 16px; }
+
+:root[data-theme='mono'] .sem-now { background: var(--blue); color: #000; }
+:root[data-theme='cahier'] .sem-mark { font-family: var(--font-hand); font-size: 1.6rem; color: var(--margin); background: var(--paper); border-color: var(--margin); }
+:root[data-theme='cahier'] .sem-meter span, :root[data-theme='cahier'] .sem-mark + .sem-text .meter span { background: var(--blue); }
+
+@media (max-width: 600px) {
+  .shelf-section:has(.sem-head) .shelf { padding-left: 0; }
+  .sem-mark { width: 40px; height: 40px; font-size: 1rem; border-radius: 10px; }
+  .notebook { min-height: 0; padding: 14px 16px; gap: 8px; }
+  .shelf { gap: 10px; }
+  .notebook-progress { flex-direction: row; align-items: center; gap: 10px; }
+  .notebook-progress .meter { flex: 1; min-width: 40px; }
+  .notebook-progress > span:last-child { white-space: nowrap; }
+}
+@media (max-width: 380px) {
+  .segment { padding: 6px 9px; font-size: 0.85rem; }
+  .sem-head { gap: 10px; }
+}
