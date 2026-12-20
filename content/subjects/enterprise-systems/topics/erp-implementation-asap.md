@@ -20,6 +20,24 @@ An ERP implementation touches **10 to 20% of the staff**. Its problems are chang
 
 The needs of the organisation and the functions of the ERP only partly **overlap**.
 
+<figure class="fig">
+<svg viewBox="0 0 340 238" role="img" aria-label="Needs and ERP functions only partly overlap">
+<circle class="f-a" cx="120" cy="110" r="90"/>
+<circle class="f-p" cx="220" cy="110" r="90"/>
+<path class="f-y" d="M170,35.2 A90,90 0 0 1 170,184.8 A90,90 0 0 1 170,35.2 Z"/>
+<text class="f-b" x="92" y="42">Needs</text>
+<text class="f-b" x="248" y="42">ERP</text>
+<path class="f-conn" d="M170,170 L170,214"/>
+<text class="f-b f-xs f-ink" x="170" y="230">overlap</text>
+<text class="f-xs" x="86" y="100">needs the ERP</text>
+<text class="f-xs" x="86" y="115">does not cover</text>
+<text class="f-xs" x="254" y="100">functions the</text>
+<text class="f-xs" x="254" y="115">company does</text>
+<text class="f-xs" x="254" y="130">not need</text>
+</svg>
+</figure>
+<p class="caption">The slide draws two circles, needs and SAP, and marks their overlap (recouvrement). The project works on the two parts outside it.</p>
+
 ### Four engineering problems
 
 1. Grasp the **conceptual mismatch** between levels.
@@ -37,6 +55,30 @@ The needs of the organisation and the functions of the ERP only partly **overlap
 | Wanted by | Every business actor | The vendor and the integrators |
 | Result | A system that fits the needs exactly | The standard functions of the ERP |
 | How | Classic approach | Simple **parameter setting and configuration**, avoiding new developments for the organisation's specifics |
+
+<figure class="fig">
+<svg viewBox="0 0 340 290" role="img" aria-label="Needs-driven versus ERP-driven approach">
+<rect class="f-a" x="70" y="4" width="200" height="92" rx="8"/>
+<text class="f-b f-m" x="170" y="26">Organisation: needs</text>
+<text class="f-xs" x="170" y="50">high level</text>
+<text class="f-xs" x="170" y="67">goals and strategy</text>
+<text class="f-xs" x="170" y="84">global vision</text>
+<rect class="f-p" x="70" y="192" width="200" height="92" rx="8"/>
+<text class="f-b f-m" x="170" y="214">ERP: descriptions</text>
+<text class="f-xs" x="170" y="238">low level</text>
+<text class="f-xs" x="170" y="255">oriented to functions</text>
+<text class="f-xs" x="170" y="272">local vision</text>
+<path class="f-line" d="M130,96 L130.0,182.0"/>
+<polygon class="f-head" points="130,192 124.5,182.0 135.5,182.0"/>
+<path class="f-line" d="M210,192 L210.0,106.0"/>
+<polygon class="f-head" points="210,96 215.5,106.0 204.5,106.0"/>
+<text class="f-xs f-e f-halo" x="122" y="140">needs-</text>
+<text class="f-xs f-e f-halo" x="122" y="155">driven</text>
+<text class="f-xs f-l f-halo" x="218" y="140">ERP-</text>
+<text class="f-xs f-l f-halo" x="218" y="155">driven</text>
+</svg>
+</figure>
+<p class="caption">The same two levels, seen from both ends: the needs-driven approach starts at the top, the ERP-driven approach starts at the bottom.</p>
 
 ### Other difficulties
 
@@ -58,28 +100,44 @@ Classic strategies: **big bang** (everything at once), **incremental** ("by batc
 ASAP fits a life cycle of analysis, implementation and continuous improvement.
 
 <figure class="fig">
-<svg viewBox="0 0 340 303" role="img" aria-label="The five ASAP phases">
-<rect class="f-a" x="50" y="4" width="240" height="35" rx="6"/>
-<text class="" x="170" y="27.1">1. Project preparation</text>
-<path class="f-line" d="M170.0,39.0 L170.0,60.0"/>
-<polygon class="f-head" points="170.0,69.0 164.0,58.0 176.0,58.0"/>
-<rect class="f-a" x="50" y="69" width="240" height="35" rx="6"/>
-<text class="" x="170" y="92.1">2. Business blueprint</text>
-<path class="f-line" d="M170.0,104.0 L170.0,125.0"/>
-<polygon class="f-head" points="170.0,134.0 164.0,123.0 176.0,123.0"/>
-<rect class="f-a" x="50" y="134" width="240" height="35" rx="6"/>
-<text class="" x="170" y="157.1">3. Realisation</text>
-<path class="f-line" d="M170.0,169.0 L170.0,190.0"/>
-<polygon class="f-head" points="170.0,199.0 164.0,188.0 176.0,188.0"/>
-<rect class="f-a" x="50" y="199" width="240" height="35" rx="6"/>
-<text class="" x="170" y="222.1">4. Final preparation</text>
-<path class="f-line" d="M170.0,234.0 L170.0,255.0"/>
-<polygon class="f-head" points="170.0,264.0 164.0,253.0 176.0,253.0"/>
-<rect class="f-a" x="50" y="264" width="240" height="35" rx="6"/>
-<text class="" x="170" y="287.1">5. Go live and support</text>
+<svg viewBox="0 0 340 350" role="img" aria-label="The ASAP roadmap and its deliverables">
+<path class="f-tree" d="M20,24 L20,78"/>
+<circle class="f-a" cx="20" cy="22" r="15"/>
+<text class="f-b" x="20" y="28">1</text>
+<text class="f-b f-l" x="46" y="27">Project preparation</text>
+<rect class="f-g" x="46" y="35" width="290" height="32" rx="6"/>
+<text class="f-xs f-l" x="56" y="49">project charter</text>
+<text class="f-xs f-l" x="56" y="63">change management charter</text>
+<path class="f-tree" d="M20,94 L20,148"/>
+<circle class="f-a" cx="20" cy="92" r="15"/>
+<text class="f-b" x="20" y="98">2</text>
+<text class="f-b f-l" x="46" y="97">Business blueprint</text>
+<rect class="f-box" x="46" y="105" width="290" height="32" rx="6"/>
+<text class="f-xs f-l" x="56" y="119">blueprint document</text>
+<text class="f-xs f-l" x="56" y="133">OSL, BPML, DL, AL · tool: ARICE</text>
+<path class="f-tree" d="M20,164 L20,218"/>
+<circle class="f-a" cx="20" cy="162" r="15"/>
+<text class="f-b" x="20" y="168">3</text>
+<text class="f-b f-l" x="46" y="167">Realisation</text>
+<rect class="f-box" x="46" y="175" width="290" height="32" rx="6"/>
+<text class="f-xs f-l" x="56" y="189">configuration and test plan</text>
+<text class="f-xs f-l" x="56" y="203">MOT, training material</text>
+<path class="f-tree" d="M20,234 L20,288"/>
+<circle class="f-a" cx="20" cy="232" r="15"/>
+<text class="f-b" x="20" y="238">4</text>
+<text class="f-b f-l" x="46" y="237">Final preparation</text>
+<rect class="f-box" x="46" y="245" width="290" height="32" rx="6"/>
+<text class="f-xs f-l" x="56" y="259">load and volume tests</text>
+<text class="f-xs f-l" x="56" y="273">cutover plan, operations manual</text>
+<circle class="f-a" cx="20" cy="302" r="15"/>
+<text class="f-b" x="20" y="308">5</text>
+<text class="f-b f-l" x="46" y="307">Go live and support</text>
+<rect class="f-g" x="46" y="315" width="290" height="32" rx="6"/>
+<text class="f-xs f-l" x="56" y="329">performance report</text>
+<text class="f-xs f-l" x="56" y="343">of the live system</text>
 </svg>
 </figure>
-<p class="caption">The five ASAP phases in order.</p>
+<p class="caption">The five phases with their key deliverables. Green marks the start and the end: the two charters of phase 1 and the single report of phase 5.</p>
 
 | Phase | Main work | Deliverables |
 | --- | --- | --- |
@@ -160,6 +218,24 @@ An ERP project closes the gap between needs and standard functions, and ASAP run
 An ERP project touches **10 to 20% of the staff**. People change their habits, occasional users must cope, there are more transactions, and new interfaces are needed.
 
 The biggest problem is **fit**. Picture two circles: what the company needs, and what the ERP offers. They only **partly overlap**. The project is the work of closing that gap.
+
+<figure class="fig">
+<svg viewBox="0 0 340 238" role="img" aria-label="Needs and ERP functions only partly overlap">
+<circle class="f-a" cx="120" cy="110" r="90"/>
+<circle class="f-p" cx="220" cy="110" r="90"/>
+<path class="f-y" d="M170,35.2 A90,90 0 0 1 170,184.8 A90,90 0 0 1 170,35.2 Z"/>
+<text class="f-b" x="92" y="42">Needs</text>
+<text class="f-b" x="248" y="42">ERP</text>
+<path class="f-conn" d="M170,170 L170,214"/>
+<text class="f-b f-xs f-ink" x="170" y="230">overlap</text>
+<text class="f-xs" x="86" y="100">needs the ERP</text>
+<text class="f-xs" x="86" y="115">does not cover</text>
+<text class="f-xs" x="254" y="100">functions the</text>
+<text class="f-xs" x="254" y="115">company does</text>
+<text class="f-xs" x="254" y="130">not need</text>
+</svg>
+</figure>
+<p class="caption">The yellow part is what the ERP covers as it is. Everything else is the gap.</p>
 
 <details><summary>Try it: what share of the staff does an ERP project touch?</summary>
 
@@ -242,6 +318,46 @@ Think of moving house: plan the move, draw the new layout, set up the rooms, pac
 Phase 1, project preparation.
 
 </details>
+
+<figure class="fig">
+<svg viewBox="0 0 340 350" role="img" aria-label="The ASAP roadmap and its deliverables">
+<path class="f-tree" d="M20,24 L20,78"/>
+<circle class="f-a" cx="20" cy="22" r="15"/>
+<text class="f-b" x="20" y="28">1</text>
+<text class="f-b f-l" x="46" y="27">Project preparation</text>
+<rect class="f-g" x="46" y="35" width="290" height="32" rx="6"/>
+<text class="f-xs f-l" x="56" y="49">project charter</text>
+<text class="f-xs f-l" x="56" y="63">change management charter</text>
+<path class="f-tree" d="M20,94 L20,148"/>
+<circle class="f-a" cx="20" cy="92" r="15"/>
+<text class="f-b" x="20" y="98">2</text>
+<text class="f-b f-l" x="46" y="97">Business blueprint</text>
+<rect class="f-box" x="46" y="105" width="290" height="32" rx="6"/>
+<text class="f-xs f-l" x="56" y="119">blueprint document</text>
+<text class="f-xs f-l" x="56" y="133">OSL, BPML, DL, AL · tool: ARICE</text>
+<path class="f-tree" d="M20,164 L20,218"/>
+<circle class="f-a" cx="20" cy="162" r="15"/>
+<text class="f-b" x="20" y="168">3</text>
+<text class="f-b f-l" x="46" y="167">Realisation</text>
+<rect class="f-box" x="46" y="175" width="290" height="32" rx="6"/>
+<text class="f-xs f-l" x="56" y="189">configuration and test plan</text>
+<text class="f-xs f-l" x="56" y="203">MOT, training material</text>
+<path class="f-tree" d="M20,234 L20,288"/>
+<circle class="f-a" cx="20" cy="232" r="15"/>
+<text class="f-b" x="20" y="238">4</text>
+<text class="f-b f-l" x="46" y="237">Final preparation</text>
+<rect class="f-box" x="46" y="245" width="290" height="32" rx="6"/>
+<text class="f-xs f-l" x="56" y="259">load and volume tests</text>
+<text class="f-xs f-l" x="56" y="273">cutover plan, operations manual</text>
+<circle class="f-a" cx="20" cy="302" r="15"/>
+<text class="f-b" x="20" y="308">5</text>
+<text class="f-b f-l" x="46" y="307">Go live and support</text>
+<rect class="f-g" x="46" y="315" width="290" height="32" rx="6"/>
+<text class="f-xs f-l" x="56" y="329">performance report</text>
+<text class="f-xs f-l" x="56" y="343">of the live system</text>
+</svg>
+</figure>
+<p class="caption">Learn the five names in order, then one or two deliverables under each.</p>
 
 ### Step 7: the abbreviations
 
