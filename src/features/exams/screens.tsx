@@ -63,8 +63,8 @@ export function ExamsScreen() {
     <main className="page">
       <h1 className="page-title">{t('Exams')}</h1>
       <p className="lede">{t('Questions stay in French, as on the paper. Solutions are in English.')}</p>
-      {dates.map((d) => (
-        <section key={d} className="exam-day">
+      {dates.map((d, i) => (
+        <section key={d} className={i === 0 ? 'exam-day exam-day-next' : 'exam-day'}>
           <h2 className="exam-day-head">
             <DateBadge iso={d} />
             <span className="exam-day-text">
@@ -135,6 +135,7 @@ export function ExamScreen() {
   const [timed, setTimed] = useState(false);
   const page = useRef<HTMLElement>(null);
   const t = useT();
+  const { opened } = useProgress();
   const { id } = useParams();
   const e = id ? content.exams[id] : undefined;
   if (!e) return <Placeholder title={t('Exam not found')} note={t('Check its id, or go back to Exams.')} />;
@@ -176,7 +177,7 @@ export function ExamScreen() {
             <p className="exercise-topics">
               {t('Revise:')}{' '}
               {x.topics.map((tid, i) => (
-                <span key={tid}>{i > 0 && ', '}<Link to={`/topic/${tid}`}>{(fr && content.topics[tid]?.fr?.title) || content.topics[tid]?.title || tid}</Link></span>
+                <span key={tid}>{i > 0 && ', '}<Link to={`/topic/${tid}`} className={opened[tid] ? 'revise-read' : 'revise-unread'}>{(fr && content.topics[tid]?.fr?.title) || content.topics[tid]?.title || tid}</Link></span>
               ))}
             </p>
           )}
