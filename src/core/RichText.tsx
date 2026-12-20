@@ -12,6 +12,11 @@ import { rehypeLessonParts } from './lessonParts';
 
 const renderText = (md: string) => <RichText>{md}</RichText>;
 
+type Node = { type?: string; properties?: { className?: unknown }; children?: Node[] };
+/** True when a Markdown element holds maths, which KaTeX has already turned into <span class="katex">. */
+const hasMaths = (n: Node | undefined): boolean =>
+  !!n && ((Array.isArray(n.properties?.className) && n.properties.className.includes('katex')) || (n.children ?? []).some(hasMaths));
+
 // ```mermaid blocks become diagrams, ```graph blocks become drawn graphs and networks,
 // ```steps blocks become Markdown shown one step at a time; everything else renders as normal Markdown.
 const components: Components = {
@@ -22,6 +27,11 @@ const components: Components = {
     if (props?.className === 'language-graph') return <GraphFigure source={String(props.children)} renderText={renderText} />;
     if (props?.className === 'language-steps') return <MarkdownSteps source={String(props.children)} render={renderText} />;
     return <pre {...rest}>{children}</pre>;
+  },
+  // A list item with maths scrolls sideways when the maths is too wide for a phone. The scrolling goes on a box
+  // inside the item, because a list item that scrolls itself loses its bullet or number.
+  li({ node, children, ...rest }) {
+    return hasMaths(node as Node) ? <li {...rest}><div className="li-maths">{children}</div></li> : <li {...rest}>{children}</li>;
   },
   // <visual name="paper-race"></visual> embeds an interactive visual from src/visuals/.
   ...({
