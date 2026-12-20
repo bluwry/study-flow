@@ -760,3 +760,50 @@ A: Le port de SW8. Même coût, donc le plus grand Bridge ID perd.
    **Bloqué** : le port 4 de B n'est ni RP ni DP, donc il est bloqué. Vérification : 2 liens, 2 switchs, donc 2 − 1 = 1 lien bloqué.
 
    </details>
+
+8. Exercices STP corrigés (postés par le prof), exercice 1. Quatre switchs, écrits priorité.MAC : R = 32766.02.11.ab.f7, A = 32768.02.11.af.77, B = 32768.02.11.ab.aa, C = 32768.02.11.ab.27. Liens : R 5/2 – A 5/1 à 10 Mb/s, R 3/5 – B 3/6 à 1 Gb/s, R 3/9 – C 3/1 à 1 Gb/s, A 1/1 – B 1/2 à 100 Mb/s, A 1/3 – B 1/1 à 100 Mb/s, B 4/1 – C 4/2 à 100 Mb/s. Applique les quatre étapes et justifie chacune.
+   <details><summary>Solution</summary>
+
+   **Coûts** : 10 Mb/s = 100, 100 Mb/s = 19, 1 Gb/s = 4.
+
+   **Étape 1, racine** : R a la priorité 32766, plus petite que 32768. **R est racine**, et tous ses ports sont DP : 5/2, 3/5 et 3/9.
+
+   **Étape 2, ports racine** :
+   - B : lien gigabit direct vers R, coût 4. **RP = B 3/6.**
+   - C : lien gigabit direct vers R, coût 4. L'autre chemin, par B, coûte 4 + 19 = 23. **RP = C 3/1.**
+   - A : le lien direct à 10 Mb/s coûte 100. Par B, ça coûte 4 + 19 = 23, sur l'un ou l'autre câble. Égalité de coût et de voisin (les deux mènent à B), donc on compare l'ID de port côté B : B 1/1 est plus petit que B 1/2. **RP = A 1/3**, le port face à B 1/1.
+
+   **Étape 3, ports désignés** :
+   - R – A : R coûte 0. **DP = R 5/2.**
+   - A 1/1 – B 1/2 : A coûte 23, B coûte 4. **DP = B 1/2.**
+   - A 1/3 – B 1/1 : mêmes coûts. **DP = B 1/1.**
+   - B 4/1 – C 4/2 : les deux coûtent 4. Égalité, donc on compare les Bridge ID : même priorité, et la MAC 02.11.ab.27 est plus petite que 02.11.ab.aa. **DP = C 4/2.**
+
+   **Étape 4, bloqués** : **A 5/1, A 1/1 et B 4/1.** Vérification : 6 liens et 4 switchs, donc 6 − 3 = 3 liens bloqués.
+
+   C'est la même réponse que la diapo corrigée du prof.
+
+   </details>
+
+9. Exercices STP corrigés, exercice 2. Mêmes switchs R, A, B, C, plus D = 32768.02.11.ab.ff. Liens : R 5/2 – A 5/1 à 100 Mb/s, R 3/5 – B 3/6 à 1 Gb/s, R 3/9 – C 3/1 à 10 Mb/s, A 1/1 – B 1/2 et A 1/3 – B 1/1 à 100 Mb/s, B 4/1 – C 4/2 à 100 Mb/s, A 6/1 – D 3/5 à 1 Gb/s, B 5/2 – D 5/2 à 1 Gb/s, C 6/1 – D 4/1 à 1 Gb/s. Applique STP.
+   <details><summary>Solution</summary>
+
+   **Étape 1, racine** : encore R (priorité 32766). Ses ports 5/2, 3/5 et 3/9 sont DP.
+
+   **Étape 2, ports racine.** Commence par les switchs proches de R, puis utilise leurs coûts.
+   - B : gigabit direct, coût 4. **RP = B 3/6.**
+   - D : par B, 4 + 4 = 8. Par A, c'est plus cher (voir A plus bas). **RP = D 5/2.**
+   - A : lien direct 19. Par B, 4 + 19 = 23. Par D, 8 + 4 = **12**, le plus petit. **RP = A 6/1.**
+   - C : lien direct à 10 Mb/s, 100. Par B, 4 + 19 = 23. Par D, 8 + 4 = **12**. **RP = C 6/1.**
+
+   Le piège : le lien direct n'est pas toujours le port racine. Un lien direct lent perd contre un chemin plus long fait de liens rapides.
+
+   **Étape 3, ports désignés** :
+   - R – A et R – C : R coûte 0. **DP = R 5/2 et R 3/9.**
+   - A – B (les deux câbles) : A coûte 12, B coûte 4. **DP = B 1/2 et B 1/1.**
+   - B 4/1 – C 4/2 : B coûte 4, C coûte 12. **DP = B 4/1.**
+   - A 6/1 – D 3/5, B 5/2 – D 5/2 et C 6/1 – D 4/1 : chaque segment a un port racine, donc l'autre bout est DP. **DP = D 3/5, B 5/2 et D 4/1.**
+
+   **Étape 4, bloqués** : **A 5/1, A 1/1, A 1/3, C 3/1 et C 4/2.** Vérification : 9 liens et 5 switchs, donc 9 − 4 = 5 liens bloqués. C'est la même chose que la diapo finale du prof (4 RP, 5 bloqués).
+
+   </details>

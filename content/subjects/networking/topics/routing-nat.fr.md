@@ -1,6 +1,6 @@
 ---
 id: routing-nat
-title: Routage, NAT et PAT
+title: Routage, NAT, PAT et ACL
 lang: fr
 ---
 
@@ -113,6 +113,49 @@ Exemple complet : `192.168.1.10:4567` envoie du HTTP à `200.0.0.1`. Le routeur 
 </svg>
 </figure>
 
+### Les listes d'accès (ACL)
+
+*Cette partie vient des exercices de révision postés par le prof le 16 décembre (exercices.pdf, exercice 2 C). Les chapitres ne couvrent pas les ACL, donc les règles ci-dessous sont celles de Cisco.*
+
+Une **ACL** (liste de contrôle d'accès) est une liste de règles sur un routeur. Chaque règle dit **permit** (autoriser) ou **deny** (interdire) pour les paquets qui la vérifient. Le routeur lit la liste **de haut en bas** et s'arrête à la **première règle qui correspond**. À la fin de chaque liste, il y a une règle invisible, **deny any** : un paquet qui n'a rien vérifié est jeté.
+
+| Type | Numéros | Ce qu'elle regarde | Où la placer |
+| --- | --- | --- | --- |
+| **Standard** | 1 à 99 | L'IP source seulement | Près de la **destination** |
+| **Étendue** | 100 à 199 | Protocole, source, destination, port | Près de la **source** |
+
+Une ACL standard ne connaît que l'émetteur. Mets-la près de la destination, sinon elle bloque l'émetteur partout. Une ACL étendue sait exactement quoi arrêter, donc arrête le trafic le plus tôt possible.
+
+**Écrire les adresses.** Une ACL utilise un **masque générique** (wildcard), l'inverse d'un masque de sous-réseau : un bit à 0 doit correspondre, un bit à 1 peut valoir n'importe quoi.
+
+- `193.48.29.0 0.0.0.255`, c'est tout le réseau 193.48.29.0/24.
+- `host 193.48.29.2`, c'est une seule machine (pareil que `193.48.29.2 0.0.0.0`).
+- `any`, c'est toutes les adresses (pareil que `0.0.0.0 255.255.255.255`).
+
+**Format d'une règle** (étendue) :
+
+```
+access-list 101 permit tcp host 193.48.29.2 any eq 80
+                 action proto  source        dest port
+```
+
+Ports à connaître : Telnet 23, SMTP 25, DNS 53 (UDP et TCP), HTTP 80.
+
+**L'appliquer.** Une liste ne fait rien tant que tu ne la mets pas sur une interface, dans un sens :
+
+```
+interface g0/0
+ ip access-group 101 in
+```
+
+`in` filtre les paquets qui entrent dans le routeur par cette interface, `out` ceux qui en sortent. Une seule ACL par interface et par sens. Pour filtrer le Telnet vers le routeur lui-même, mets une ACL standard sur les lignes virtuelles : `line vty 0 4`, puis `access-class 10 in`.
+
+<details><summary>Vérifie-toi : une ACL n'a que des règles deny. Qu'est-ce qui passe ?</summary>
+
+Rien. Le trafic que tes règles n'interdisent pas est quand même jeté par le **deny any** invisible de la fin. C'est pour ça que les listes qui bloquent quelques choses finissent par `permit ip any any`.
+
+</details>
+
 ## Learn (beginner)
 
 ### Le routeur est un bureau de poste
@@ -139,6 +182,20 @@ Dans un immeuble, beaucoup de personnes ont des numéros de poste privés. Quand
 ### PAT, c'est le détail en plus
 
 Deux personnes ont appelé l'extérieur en même temps et ont toutes deux utilisé « la ligne 10 ». L'accueil ne peut pas savoir qui est qui. Alors il donne à chaque appel un **nouveau numéro de ligne** (le port) et le note dans un carnet. C'est le PAT.
+
+### La liste du gardien (ACL)
+
+Un routeur peut tenir une **liste du gardien**, appelée ACL. Chaque ligne dit « laisse entrer » (**permit**) ou « refuse » (**deny**) pour un type de paquet. Le gardien lit les lignes dans l'ordre et suit la **première** ligne qui correspond. Si aucune ligne ne correspond, la réponse est **non** : chaque liste finit par un « tout interdire » caché.
+
+- Une liste **standard** (numéros 1 à 99) regarde seulement qui envoie. Mets-la près de la destination.
+- Une liste **étendue** (numéros 100 à 199) regarde aussi le protocole, la destination et le port. Mets-la près de la source.
+- `host 10.0.0.5` veut dire une machine, `any` veut dire tout le monde, et `10.0.0.0 0.0.0.255` veut dire tout le réseau 10.0.0.x.
+
+<details><summary>Essaie : pourquoi une liste qui bloque finit par <code>permit ip any any</code> ?</summary>
+
+À cause du « tout interdire » caché à la fin. Sans cette dernière ligne, tout le trafic que tu ne voulais pas bloquer serait jeté aussi.
+
+</details>
 
 ### Vérifie-toi
 
@@ -199,6 +256,12 @@ A: RIP est à vecteur de distance. OSPF est à état de liens.
 Q: NAT statique, NAT dynamique, PAT ?
 A: Statique : une adresse privée toujours traduite vers une adresse publique. Dynamique : adresses publiques prises dans un pool. PAT : beaucoup d'adresses privées partagent une adresse publique, distinguées par le port.
 
+Q: Dans quel ordre un routeur lit une ACL, et que devient un paquet qui ne vérifie aucune règle ?
+A: De haut en bas, et la première règle qui correspond décide. Un paquet qui ne vérifie rien est jeté par le deny any caché de la fin.
+
+Q: ACL standard ou étendue : numéros, ce qu'elles regardent, où les placer ?
+A: Standard 1 à 99, IP source seulement, près de la destination. Étendue 100 à 199, protocole, source, destination et port, près de la source.
+
 ## Quiz
 
 ### Les routes 10.0.0.0/8 et 10.0.1.0/24 correspondent toutes deux. Laquelle est utilisée ?
@@ -238,5 +301,63 @@ A: Statique : une adresse privée toujours traduite vers une adresse publique. D
    <details><summary>Solution</summary>
 
    Par exemple `10.0.0.1:10` devient `1.0.0.1:100` et `172.10.0.5:10` devient `1.0.0.1:101`. Les réponses à `1.0.0.1:100` reviennent à `10.0.0.1:10`, et celles à `1.0.0.1:101` vont à `172.10.0.5:10`.
+
+   </details>
+
+3. Exercices de révision du 16 décembre (exercices.pdf, exercice 2 C). Le LAN est 193.48.29.0/24 et l'adresse du routeur sur ce LAN est 193.48.29.40 (la figure manque ; cette adresse vient de la correction du prof). Écris des ACL qui :
+   (1) n'autorisent que les machines 193.48.29.2 et 193.48.29.4 à se connecter en Telnet sur le routeur ;
+   (2) interdisent aux machines du réseau de sortir en UDP et TCP sur les ports 135, 139 et 445 ;
+   (3) n'autorisent depuis l'extérieur que les services web, SMTP et DNS de la machine 193.48.29.100.
+   <details><summary>Solution</summary>
+
+   **(1) Telnet vers le routeur.** Telnet, c'est TCP port 23. Autorise les deux machines, interdis le Telnet vers le routeur pour tous les autres, puis laisse passer le reste du trafic (sinon le deny any caché le bloquerait) :
+
+   ```
+   access-list 101 permit tcp host 193.48.29.2 host 193.48.29.40 eq telnet
+   access-list 101 permit tcp host 193.48.29.4 host 193.48.29.40 eq telnet
+   access-list 101 deny tcp any host 193.48.29.40 eq telnet
+   access-list 101 permit ip any any
+   interface g0/0
+    ip access-group 101 in
+   ```
+
+   C'est la réponse du prof, appliquée en entrée sur l'interface du LAN. Une façon plus courte, qui marche quelle que soit l'interface par où arrive le Telnet : une liste standard sur les lignes virtuelles.
+
+   ```
+   access-list 10 permit host 193.48.29.2
+   access-list 10 permit host 193.48.29.4
+   line vty 0 4
+    access-class 10 in
+   ```
+
+   **(2) Bloquer les ports 135, 139 et 445 en sortie.** Un deny par protocole et par port (6 lignes), puis `permit ip any any` pour que le reste sorte quand même. La source est tout le LAN, écrite avec un masque générique :
+
+   ```
+   access-list 102 deny udp 193.48.29.0 0.0.0.255 any eq 135
+   access-list 102 deny udp 193.48.29.0 0.0.0.255 any eq 139
+   access-list 102 deny udp 193.48.29.0 0.0.0.255 any eq 445
+   access-list 102 deny tcp 193.48.29.0 0.0.0.255 any eq 135
+   access-list 102 deny tcp 193.48.29.0 0.0.0.255 any eq 139
+   access-list 102 deny tcp 193.48.29.0 0.0.0.255 any eq 445
+   access-list 102 permit ip any any
+   ```
+
+   C'est une liste étendue, donc place-la près de la source : en entrée sur l'interface du LAN. C'est la même chose que la correction du prof.
+
+   **(3) Seulement web, SMTP et DNS de 193.48.29.100 depuis l'extérieur.** Les clients de l'extérieur ouvrent des connexions **vers** le serveur, donc la destination est le serveur et le port est le service. Le DNS utilise UDP et TCP 53 :
+
+   ```
+   access-list 103 permit tcp any host 193.48.29.100 eq 80
+   access-list 103 permit tcp any host 193.48.29.100 eq 25
+   access-list 103 permit udp any host 193.48.29.100 eq 53
+   access-list 103 permit tcp any host 193.48.29.100 eq 53
+   access-list 103 deny ip any any
+   interface g0/1
+    ip access-group 103 in
+   ```
+
+   Mets-la en entrée sur l'interface tournée vers l'extérieur. La dernière ligne est facultative (le deny any caché fait pareil), mais l'écrire montre que tu le sais.
+
+   La correction du prof écrit cette liste avec `host 193.48.29.2` comme source et `deny any any` à la fin. La question parle de 193.48.29.100, et une règle étendue a besoin d'un protocole (`deny ip any any`), donc utilise la version ci-dessus. Si tu lis la question comme « le serveur peut joindre ces services à l'extérieur », inverse source et destination : `permit tcp host 193.48.29.100 any eq 80`, etc.
 
    </details>

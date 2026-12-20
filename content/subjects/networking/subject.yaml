@@ -19,6 +19,8 @@ sources:
     url: https://drive.google.com/file/d/12DYmTjY1CoU0xp3v_GDVJ_AKek5HwRfW/view
   - title: TD 2 STP, solution
     url: https://drive.google.com/file/d/1TF36WPC-6LK1x2XHbr0RIFoyixbKCddX/view
+  - title: Exercices STP, corrigés
+    url: https://drive.google.com/file/d/1FqhZhuvGmQQwg0AUcfbJ_xuYyiomaq0m/view
   - title: TD 3 VLAN, correction
     url: https://drive.google.com/file/d/12HRtF5kD561opKUgo9EN-44GbB2ICLWl/view
   - title: DS Services des réseaux 2026, correction
@@ -31,5 +33,29 @@ sources:
     url: https://drive.google.com/file/d/11UxSzl6PnG0uWXKbXOTnYj8WwKfNDwsS/view
   - title: TP DHCPv6
     url: https://drive.google.com/file/d/1OpQjtZYv02oYZgVyZ5GsyzEWuslFyddl/view
+  - title: Exercices de révision (exercices.pdf)
+    url: https://drive.google.com/file/d/12XngYASCP7WbrFK51MgROI7kb38GOnhG/view
+  - title: QCM de révision
+    url: https://drive.google.com/file/d/1ER3ofy3dpYyV1QirtmyYK6uI3CeBDCqJ/view
+  - title: Examen CCNA 2 (révision)
+    url: https://drive.google.com/file/d/1NVb2mOtufOO4NHzU13T5HzdLvAbcfSeH/view
+  - title: Examen modules 1 à 4 (révision)
+    url: https://drive.google.com/file/d/1erlnFTFTqrI8s4U4fIVH7Mk4nLTTQlSZ/view
 background_from: lan-ethernet   # topics from here on come from last year's course
+exam_scope:
+  date: "2026-12-10"
+  en:
+    - "All four chapters: chapter 0 (network recap), chapter 1 (switched networks), chapter 2 (STP) and chapter 3 (VLAN)."
+    - "Practise with TD 1, TD 2, the corrected STP exercises, TD 3 and the November DS."
+    - "Revision exercises and MCQs posted on 16 December: exercices.pdf, qcm.pdf, the CCNA 2 exam and the modules 1 to 4 exam. They also ask about DHCP, IPv4 addressing, NAT, DNS and ACLs."
+    - "For the DS the teacher said: no course questions, and every answer and every step must be justified."
+  fr:
+    - "Les quatre chapitres : chapitre 0 (rappel réseaux), chapitre 1 (réseaux commutés), chapitre 2 (STP) et chapitre 3 (VLAN)."
+    - "Entraîne-toi avec le TD 1, le TD 2, les exercices STP corrigés, le TD 3 et le DS de novembre."
+    - "Exercices et QCM de révision postés le 16 décembre : exercices.pdf, qcm.pdf, l'examen CCNA 2 et l'examen des modules 1 à 4. Ils portent aussi sur le DHCP, l'adressage IPv4, le NAT, le DNS et les ACL."
+    - "Pour le DS, le prof a dit : pas de questions de cours, et toutes les réponses et démarches doivent être justifiées."
+  note_en: "The lessons under Also useful come from last year's course, taught by another teacher. The revision exercises use them for addressing, NAT, DHCP and DNS. ACLs, also in the revision exercises, are in the Routing, NAT, PAT and ACLs lesson."
+  note_fr: "Les leçons sous Utile aussi viennent du cours de l'an dernier, fait par un autre prof. Les exercices de révision s'en servent pour l'adressage, le NAT, le DHCP et le DNS. Les ACL, aussi dans les exercices de révision, sont dans la leçon Routage, NAT, PAT et ACL."
+exam_focus: [network-recap, switched-networks, stp, vlan-trunking, dhcp-config]
+not_on_exam: [rip]
 topics: [network-recap, switched-networks, stp, vlan-trunking, dhcp-config, lan-ethernet, arp, ipv4-subnetting, routing-nat, rip, transport-dhcp, dns-mail]

@@ -1,6 +1,6 @@
 ---
 id: routing-nat
-title: Routing, NAT and PAT
+title: Routing, NAT, PAT and ACLs
 lang: en
 minutes: 30
 tags: [network, routing, nat, pat]
@@ -115,6 +115,51 @@ Full example: `192.168.1.10:4567` sends HTTP to `200.0.0.1`. The NAT/PAT router 
 </svg>
 </figure>
 
+### Access lists (ACL)
+
+*This section comes from the revision exercises the teacher posted on 16 December (exercices.pdf, exercise 2 C). The chapters do not cover ACLs, so the rules below are the standard Cisco ones.*
+
+An **ACL** (access control list) is a list of rules on a router. Each rule says **permit** or **deny** for packets that match it.
+
+The router reads the list **from top to bottom** and stops at the **first rule that matches**. At the end of every list there is an invisible rule, **deny any**: a packet that matched nothing is dropped.
+
+| Kind | Numbers | Checks | Place it |
+| --- | --- | --- | --- |
+| **Standard** | 1 to 99 | Source IP only | Close to the **destination** |
+| **Extended** | 100 to 199 | Protocol, source, destination, port | Close to the **source** |
+
+A standard ACL only knows who sends, so put it close to the destination, or it blocks the sender everywhere. An extended ACL knows exactly what to stop, so stop the traffic as early as possible.
+
+**Writing addresses.** An ACL uses a **wildcard mask**, the opposite of a subnet mask: a 0 bit must match, a 1 bit can be anything.
+
+- `193.48.29.0 0.0.0.255` is the whole network 193.48.29.0/24.
+- `host 193.48.29.2` is one machine (same as `193.48.29.2 0.0.0.0`).
+- `any` is every address (same as `0.0.0.0 255.255.255.255`).
+
+**Rule format** (extended):
+
+```
+access-list 101 permit tcp host 193.48.29.2 any eq 80
+                 action proto  source        dest port
+```
+
+Ports to know: Telnet 23, SMTP 25, DNS 53 (UDP and TCP), HTTP 80.
+
+**Applying it.** A list does nothing until you put it on an interface, in one direction:
+
+```
+interface g0/0
+ ip access-group 101 in
+```
+
+`in` filters packets entering the router on that interface, `out` filters packets leaving it. Only one ACL per interface, per direction. To filter Telnet to the router itself, put a standard ACL on the virtual lines: `line vty 0 4`, then `access-class 10 in`.
+
+<details><summary>Check yourself: an ACL has only deny rules. What gets through?</summary>
+
+Nothing. Traffic that is not denied by your rules is still dropped by the invisible **deny any** at the end. That is why lists that block a few things end with `permit ip any any`.
+
+</details>
+
 ## Learn (beginner)
 
 ### The router is a post office
@@ -141,6 +186,20 @@ In a building, many people have private extension numbers. When they call outsid
 ### PAT is the extra detail
 
 Two people called outside at the same time and both used "line 10". The reception cannot tell who is who. So it gives each call a **new line number** (the port) and writes it in a notebook. That is PAT.
+
+### The guard's list (ACL)
+
+A router can keep a **guard's list**, called an ACL. Each line says "let in" (**permit**) or "keep out" (**deny**) for some kind of packet. The guard reads the lines in order and follows the **first** line that fits. If no line fits, the answer is **no**: every list ends with a hidden "deny everything".
+
+- A **standard** list (numbers 1 to 99) only looks at who sends. Put it near the destination.
+- An **extended** list (numbers 100 to 199) also looks at the protocol, the destination and the port. Put it near the source.
+- `host 10.0.0.5` means one machine, `any` means everybody, and `10.0.0.0 0.0.0.255` means the whole 10.0.0.x network.
+
+<details><summary>Try it: why does a blocking list end with <code>permit ip any any</code>?</summary>
+
+Because of the hidden "deny everything" at the end. Without that last line, all the traffic you did not mean to block would be dropped too.
+
+</details>
 
 ### Check yourself
 
@@ -201,6 +260,12 @@ A: RIP is distance vector. OSPF is link state.
 Q: Static NAT, dynamic NAT, PAT?
 A: Static: one private address always mapped to one public address. Dynamic: public addresses taken from a pool. PAT: many private addresses share one public address, told apart by the port.
 
+Q: In which order does a router read an ACL, and what happens to a packet that matches no rule?
+A: Top to bottom, and the first matching rule decides. A packet that matches nothing is dropped by the hidden deny any at the end.
+
+Q: Standard ACL versus extended ACL: numbers, what they check, where to place them?
+A: Standard 1 to 99, source IP only, near the destination. Extended 100 to 199, protocol, source, destination and port, near the source.
+
 ## Quiz
 
 ### Routes 10.0.0.0/8 and 10.0.1.0/24 both match. Which is used?
@@ -240,5 +305,63 @@ A: Static: one private address always mapped to one public address. Dynamic: pub
    <details><summary>Solution</summary>
 
    For example `10.0.0.1:10` becomes `1.0.0.1:100` and `172.10.0.5:10` becomes `1.0.0.1:101`. Replies to `1.0.0.1:100` go back to `10.0.0.1:10`, and replies to `1.0.0.1:101` go to `172.10.0.5:10`.
+
+   </details>
+
+3. Revision exercises of 16 December (exercices.pdf, exercise 2 C). The LAN is 193.48.29.0/24 and the router's address on it is 193.48.29.40 (the figure is missing; this address comes from the teacher's correction). Write ACLs that:
+   (1) allow only the machines 193.48.29.2 and 193.48.29.4 to open a Telnet session on the router;
+   (2) stop the machines of the network from going out in UDP and TCP on ports 135, 139 and 445;
+   (3) allow from outside only the web, SMTP and DNS services of the machine 193.48.29.100.
+   <details><summary>Solution</summary>
+
+   **(1) Telnet to the router.** Telnet is TCP port 23. Allow the two hosts, deny Telnet to the router for everybody else, then let all other traffic pass (or the hidden deny any would block it):
+
+   ```
+   access-list 101 permit tcp host 193.48.29.2 host 193.48.29.40 eq telnet
+   access-list 101 permit tcp host 193.48.29.4 host 193.48.29.40 eq telnet
+   access-list 101 deny tcp any host 193.48.29.40 eq telnet
+   access-list 101 permit ip any any
+   interface g0/0
+    ip access-group 101 in
+   ```
+
+   This is the teacher's answer, applied inbound on the LAN interface. A shorter way that works whatever interface Telnet arrives on: a standard list on the virtual lines.
+
+   ```
+   access-list 10 permit host 193.48.29.2
+   access-list 10 permit host 193.48.29.4
+   line vty 0 4
+    access-class 10 in
+   ```
+
+   **(2) Block ports 135, 139 and 445 going out.** One deny per protocol and per port (6 lines), then `permit ip any any` so that the rest still goes out. The source is the whole LAN, written with a wildcard:
+
+   ```
+   access-list 102 deny udp 193.48.29.0 0.0.0.255 any eq 135
+   access-list 102 deny udp 193.48.29.0 0.0.0.255 any eq 139
+   access-list 102 deny udp 193.48.29.0 0.0.0.255 any eq 445
+   access-list 102 deny tcp 193.48.29.0 0.0.0.255 any eq 135
+   access-list 102 deny tcp 193.48.29.0 0.0.0.255 any eq 139
+   access-list 102 deny tcp 193.48.29.0 0.0.0.255 any eq 445
+   access-list 102 permit ip any any
+   ```
+
+   It is an extended list, so place it near the source: inbound on the LAN interface. This matches the teacher's correction.
+
+   **(3) Only web, SMTP and DNS of 193.48.29.100 from outside.** Outside clients open connections **to** the server, so the destination is the server and the port is the service. DNS uses UDP and TCP 53:
+
+   ```
+   access-list 103 permit tcp any host 193.48.29.100 eq 80
+   access-list 103 permit tcp any host 193.48.29.100 eq 25
+   access-list 103 permit udp any host 193.48.29.100 eq 53
+   access-list 103 permit tcp any host 193.48.29.100 eq 53
+   access-list 103 deny ip any any
+   interface g0/1
+    ip access-group 103 in
+   ```
+
+   Put it inbound on the interface that faces outside. The last line is optional (the hidden deny any does the same), but writing it shows you know it.
+
+   The teacher's correction writes this list with `host 193.48.29.2` as the source and `deny any any` at the end. The question is about 193.48.29.100, and an extended rule needs a protocol (`deny ip any any`), so use the version above. If you read the question as "the server may reach those services outside", swap source and destination: `permit tcp host 193.48.29.100 any eq 80`, and so on.
 
    </details>

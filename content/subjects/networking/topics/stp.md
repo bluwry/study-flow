@@ -774,3 +774,50 @@ A: SW8's port. Same cost, so the higher Bridge ID loses.
    **Blocked**: B's port 4 is neither RP nor DP, so it is blocked. Check: 2 links, 2 switches, so 2 − 1 = 1 blocked link.
 
    </details>
+
+8. Corrected STP exercises (posted by the teacher), exercise 1. Four switches, written priority.MAC: R = 32766.02.11.ab.f7, A = 32768.02.11.af.77, B = 32768.02.11.ab.aa, C = 32768.02.11.ab.27. Links: R 5/2 – A 5/1 at 10 Mb/s, R 3/5 – B 3/6 at 1 Gb/s, R 3/9 – C 3/1 at 1 Gb/s, A 1/1 – B 1/2 at 100 Mb/s, A 1/3 – B 1/1 at 100 Mb/s, B 4/1 – C 4/2 at 100 Mb/s. Run the four steps and justify each one.
+   <details><summary>Solution</summary>
+
+   **Costs**: 10 Mb/s = 100, 100 Mb/s = 19, 1 Gb/s = 4.
+
+   **Step 1, root**: R has priority 32766, lower than 32768. **R is root**, and all its ports are DP: 5/2, 3/5 and 3/9.
+
+   **Step 2, root ports**:
+   - B: direct gigabit link to R, cost 4. **RP = B 3/6.**
+   - C: direct gigabit link to R, cost 4. The other way, through B, costs 4 + 19 = 23. **RP = C 3/1.**
+   - A: the direct 10 Mb/s link costs 100. Through B it costs 4 + 19 = 23, on either cable. Tie on cost and on neighbour (both lead to B), so compare the port ID on B's side: B 1/1 is lower than B 1/2. **RP = A 1/3**, the port facing B 1/1.
+
+   **Step 3, designated ports**:
+   - R – A: R costs 0. **DP = R 5/2.**
+   - A 1/1 – B 1/2: A costs 23, B costs 4. **DP = B 1/2.**
+   - A 1/3 – B 1/1: same costs. **DP = B 1/1.**
+   - B 4/1 – C 4/2: both cost 4. Tie, so compare Bridge IDs: same priority, and MAC 02.11.ab.27 is lower than 02.11.ab.aa. **DP = C 4/2.**
+
+   **Step 4, blocked**: **A 5/1, A 1/1 and B 4/1.** Check: 6 links and 4 switches, so 6 − 3 = 3 blocked links.
+
+   This matches the teacher's corrected slide.
+
+   </details>
+
+9. Corrected STP exercises, exercise 2. Same switches R, A, B, C, plus D = 32768.02.11.ab.ff. Links: R 5/2 – A 5/1 at 100 Mb/s, R 3/5 – B 3/6 at 1 Gb/s, R 3/9 – C 3/1 at 10 Mb/s, A 1/1 – B 1/2 and A 1/3 – B 1/1 at 100 Mb/s, B 4/1 – C 4/2 at 100 Mb/s, A 6/1 – D 3/5 at 1 Gb/s, B 5/2 – D 5/2 at 1 Gb/s, C 6/1 – D 4/1 at 1 Gb/s. Run STP.
+   <details><summary>Solution</summary>
+
+   **Step 1, root**: R again (priority 32766). Its ports 5/2, 3/5 and 3/9 are DP.
+
+   **Step 2, root ports.** Do the switches near R first, then use their costs.
+   - B: direct gigabit, cost 4. **RP = B 3/6.**
+   - D: through B, 4 + 4 = 8. Through A it costs more (see A below). **RP = D 5/2.**
+   - A: direct link 19. Through B, 4 + 19 = 23. Through D, 8 + 4 = **12**, the lowest. **RP = A 6/1.**
+   - C: direct 10 Mb/s link 100. Through B, 4 + 19 = 23. Through D, 8 + 4 = **12**. **RP = C 6/1.**
+
+   The trap: the direct link is not always the root port. A slow direct link loses to a longer path made of fast links.
+
+   **Step 3, designated ports**:
+   - R – A and R – C: R costs 0. **DP = R 5/2 and R 3/9.**
+   - A – B (both cables): A costs 12, B costs 4. **DP = B 1/2 and B 1/1.**
+   - B 4/1 – C 4/2: B costs 4, C costs 12. **DP = B 4/1.**
+   - A 6/1 – D 3/5, B 5/2 – D 5/2 and C 6/1 – D 4/1: each segment holds a root port, so the other end is DP. **DP = D 3/5, B 5/2 and D 4/1.**
+
+   **Step 4, blocked**: **A 5/1, A 1/1, A 1/3, C 3/1 and C 4/2.** Check: 9 links and 5 switches, so 9 − 4 = 5 blocked links. This matches the teacher's final slide (4 RP, 5 blocked).
+
+   </details>
