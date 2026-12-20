@@ -13,6 +13,8 @@ Some quantities take any value in an interval: a waiting time, the lifetime of a
 
 This lesson builds the tools, then drills what TD 5 and the exams ask. That means a density with a parameter, a mean by integration by parts, the exponential law, the minimum of two lifetimes and the law of $Y = g(X)$.
 
+"TD 5" below is last year's sheet. Its exercises 1, 2, 3, 5 and 6 are this year's Série 3, exercises 1 to 5. The Série 3 page solves them in full.
+
 ### Continuous variables
 
 $X$ is continuous when $X(\Omega)$ is uncountable, like $\mathbb{R}$ or an interval. Its distribution function is still $F_X(t) = P(X \le t)$. It is increasing, **continuous**, and goes from 0 to 1. For $a \le b$:

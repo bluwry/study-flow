@@ -6,6 +6,8 @@ lang: fr
 
 ## Learn
 
+**Pas à cet examen.** Le dénombrement n'est pas au programme de l'examen de janvier 2027, d'après le message d'un étudiant, pas de l'enseignante. Un point reste utile : $\binom{n}{k}$ apparaît dans la loi binomiale $\binom{n}{k}p^k(1-p)^{n-k}$, donc sache le calculer.
+
 Une combinaison est un choix où l'ordre ne compte pas. Un podium est un arrangement, mais une équipe est une combinaison. La plupart des questions de cartes, de loto et de comités utilisent les combinaisons.
 
 ### La formule
@@ -77,6 +79,8 @@ Par symétrie, $C_{20}^{18} = C_{20}^{2} = \frac{20 \times 19}{2} = 190$.
 - Dans la formule multinomiale, diviser aussi par $k!$ alors que les groupes ont des noms (comme des joueurs). Ne le fais que si les groupes sont identiques.
 
 ## Learn (beginner)
+
+**Pas à cet examen.** Le dénombrement n'est pas au programme de l'examen de janvier 2027, d'après le message d'un étudiant, pas de l'enseignante. Un point reste utile : $\binom{n}{k}$ apparaît dans la loi binomiale $\binom{n}{k}p^k(1-p)^{n-k}$, donc sache le calculer.
 
 ### Podium ou équipe ?
 

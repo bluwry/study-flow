@@ -283,7 +283,7 @@ Sometimes you know the chance and want the limit. "When should he leave to be on
 
 <details><summary>Try it: X ~ N(100, 10²). Which value t has P(X ≤ t) = 0.95?</summary>
 
-$\Phi(z) = 0.95$ gives $z = 1.645$. So $t = 100 + 1.645 \times 10 \approx 116.5$.
+$\Phi(z) = 0.95$ gives $z = 1.645$. So $t = 100 + 1.645 \times 10 = 116.45$.
 
 </details>
 

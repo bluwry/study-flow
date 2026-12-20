@@ -280,7 +280,7 @@ Parfois tu connais la probabilité et tu veux la borne. « À quelle heure doit-
 
 <details><summary>Essaie : X ~ N(100, 10²). Quelle valeur t donne P(X ≤ t) = 0.95 ?</summary>
 
-$\Phi(z) = 0.95$ donne $z = 1.645$. Donc $t = 100 + 1.645 \times 10 \approx 116.5$.
+$\Phi(z) = 0.95$ donne $z = 1.645$. Donc $t = 100 + 1.645 \times 10 = 116.45$.
 
 </details>
 

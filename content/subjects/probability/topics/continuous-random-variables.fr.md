@@ -10,6 +10,8 @@ Certaines grandeurs prennent n'importe quelle valeur d'un intervalle : un temps 
 
 Cette leçon construit les outils, puis entraîne à ce que demandent le TD 5 et les examens. C'est-à-dire une densité avec un paramètre, une espérance par intégration par parties, la loi exponentielle, le minimum de deux durées de vie et la loi de $Y = g(X)$.
 
+Le « TD 5 » cité plus bas est la série de l'an dernier. Ses exercices 1, 2, 3, 5 et 6 sont les exercices 1 à 5 de la Série 3 de cette année. La page de la Série 3 les résout en entier.
+
 ### Variables continues
 
 $X$ est continue quand $X(\Omega)$ n'est pas dénombrable, comme $\mathbb{R}$ ou un intervalle. Sa fonction de répartition est toujours $F_X(t) = P(X \le t)$. Elle est croissante, **continue**, et va de 0 à 1. Pour $a \le b$ :

@@ -9,6 +9,8 @@ prereqs: []
 
 ## Learn
 
+**Not on this exam.** Counting (*dénombrement*) is left out of the January 2027 exam, according to a student's message, not the teacher. Keep this lesson as background: the exam problems never ask you to count arrangements.
+
 Many probability questions are counting questions in disguise. When every outcome is equally likely, a probability is just a fraction:
 
 $$
@@ -119,6 +121,8 @@ No repetition, so $A_{10}^4 = 10 \times 9 \times 8 \times 7 = 5040$.
 - Writing $0! = 0$. It is $0! = 1$.
 
 ## Learn (beginner)
+
+**Not on this exam.** Counting (*dénombrement*) is left out of the January 2027 exam, according to a student's message, not the teacher. Keep this lesson as background: the exam problems never ask you to count arrangements.
 
 ### Why we count
 

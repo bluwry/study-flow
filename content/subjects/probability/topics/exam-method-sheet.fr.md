@@ -19,6 +19,10 @@ C'est la page à lire la veille et le matin de l'examen. Chaque ligne est un typ
 | $E(X)$, $V(X)$ | $E(X) = \int x f$, $E(X^2) = \int x^2 f$, $V = E(X^2) - E(X)^2$. |
 | $\int_0^\infty x^n e^{-x}\,dx$ | $n!$, ou par parties avec $u = x^n$. |
 | $P(A \mid B)$ | $\frac{P(A \cap B)}{P(B)}$ ; pour « $Y < 4$ sachant $Y > 1$ » : $\frac{P(1 < Y < 4)}{P(Y > 1)}$. |
+| Probabilités totales | Arbre : causes $H_i$ sur les premières branches ; $P(A) = \sum_i P(A \mid H_i)\,P(H_i)$. |
+| Bayes (« quelle cause, sachant $A$ ? ») | $P(H_j \mid A) = \frac{P(A \mid H_j)\,P(H_j)}{P(A)}$ : un chemin divisé par tous les chemins de $A$. |
+| Loi discrète, une probabilité | Nomme la loi : nombre de succès $\mathcal{B}(n,p)$, premier succès $\mathcal{G}(p)$, événements rares $\mathcal{P}(\lambda)$ ; « au moins un » $= 1 - P(X = 0)$. |
+| Queue de la loi géométrique | $P(X > n) = (1-p)^n$ : les $n$ premiers essais échouent tous. |
 | Densité de $Y = g(X)$ | Valeurs de $Y$ ; $F_Y(y) = P(g(X) \le y)$ comme événement sur $X$ ; écris avec $F_X$ ; dérive (dérivée composée). |
 | $Y = X^2$ | $F_Y(y) = F_X(\sqrt y) - F_X(-\sqrt y)$, $f_Y(y) = \frac{f_X(\sqrt y) + f_X(-\sqrt y)}{2\sqrt y}$, $y > 0$. |
 | $\min$ / $\max$ de variables indépendantes | $P(\min > t) = \prod P(X_i > t)$ ; $P(\max \le t) = \prod F_i(t)$. |
