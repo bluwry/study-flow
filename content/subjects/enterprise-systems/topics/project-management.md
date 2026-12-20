@@ -65,42 +65,31 @@ A project has three zones of intervention:
 The simple view "need → project → product" hides a path: idea, then a **filter**, then the pre-project, then the project, then the **deliverable**.
 
 <figure class="fig">
-<svg viewBox="0 0 340 328" role="img" aria-label="The six steps of a project">
-<rect class="f-a" x="44" y="4" width="292" height="46" rx="8"/>
-<circle class="f-a" cx="20" cy="27" r="15"/>
-<text class="f-b" x="20" y="33">1</text>
-<text class="f-b f-l" x="56" y="24">Pre-project, programming</text>
-<text class="f-xs f-l" x="56" y="42">request, framing note, budget, specs</text>
-<path class="f-conn" d="M20,42 L20,66"/>
-<rect class="f-a" x="44" y="58" width="292" height="46" rx="8"/>
-<circle class="f-a" cx="20" cy="81" r="15"/>
-<text class="f-b" x="20" y="87">2</text>
-<text class="f-b f-l" x="56" y="78">Launch</text>
-<text class="f-xs f-l" x="56" y="96">committee, team, plan, retro-planning</text>
-<path class="f-conn" d="M20,96 L20,120"/>
-<rect class="f-box" x="44" y="112" width="292" height="46" rx="8"/>
-<circle class="f-a" cx="20" cy="135" r="15"/>
-<text class="f-b" x="20" y="141">3</text>
-<text class="f-b f-l" x="56" y="132">Realisation</text>
-<text class="f-xs f-l" x="56" y="150">the planned actions are carried out</text>
-<path class="f-conn" d="M20,150 L20,174"/>
-<rect class="f-box" x="44" y="166" width="292" height="46" rx="8"/>
-<circle class="f-a" cx="20" cy="189" r="15"/>
-<text class="f-b" x="20" y="195">4</text>
-<text class="f-b f-l" x="56" y="186">Implementation</text>
-<text class="f-xs f-l" x="56" y="204">the chosen solutions go into use</text>
-<path class="f-conn" d="M20,204 L20,228"/>
-<rect class="f-box" x="44" y="220" width="292" height="46" rx="8"/>
-<circle class="f-a" cx="20" cy="243" r="15"/>
-<text class="f-b" x="20" y="249">5</text>
-<text class="f-b f-l" x="56" y="240">Support and handover</text>
-<text class="f-xs f-l" x="56" y="258">users are helped, result handed over</text>
-<path class="f-conn" d="M20,258 L20,282"/>
-<rect class="f-box" x="44" y="274" width="292" height="46" rx="8"/>
-<circle class="f-a" cx="20" cy="297" r="15"/>
-<text class="f-b" x="20" y="303">6</text>
-<text class="f-b f-l" x="56" y="294">Review</text>
-<text class="f-xs f-l" x="56" y="312">final evaluation of the project</text>
+<svg viewBox="0 0 340 330" role="img" aria-label="The rocket principle">
+<rect class="f-box" x="40" y="262" width="130" height="40" rx="8"/>
+<text x="105" y="288">Idea</text>
+<text class="f-s f-l" x="186" y="288">many ideas</text>
+<path class="f-line" d="M105,262 L105.0,252.0"/>
+<polygon class="f-head" points="105,242 110.5,252.0 99.5,252.0"/>
+<rect class="f-y" x="40" y="202" width="130" height="40" rx="8"/>
+<text class="f-b f-yt" x="105" y="228">Filter</text>
+<text class="f-s f-l" x="186" y="228">keep or drop</text>
+<path class="f-line" d="M105,202 L105.0,192.0"/>
+<polygon class="f-head" points="105,182 110.5,192.0 99.5,192.0"/>
+<rect class="f-a" x="40" y="142" width="130" height="40" rx="8"/>
+<text x="105" y="168">Pre-project</text>
+<text class="f-s f-l" x="186" y="168">framing, budget</text>
+<path class="f-line" d="M105,142 L105.0,132.0"/>
+<polygon class="f-head" points="105,122 110.5,132.0 99.5,132.0"/>
+<rect class="f-a" x="40" y="82" width="130" height="40" rx="8"/>
+<text x="105" y="108">Project</text>
+<text class="f-s f-l" x="186" y="108">carried out</text>
+<path class="f-line" d="M105,82 L105.0,72.0"/>
+<polygon class="f-head" points="105,62 110.5,72.0 99.5,72.0"/>
+<rect class="f-g" x="40" y="22" width="130" height="40" rx="8"/>
+<text class="f-b" x="105" y="48">Deliverable</text>
+<text class="f-s f-l" x="186" y="48">what users get</text>
+<text class="f-xs" x="170" y="324">Simplistic view: need → project → product</text>
 </svg>
 </figure>
 <p class="caption">Read it from the bottom. The filter keeps only the ideas worth a pre-project.</p>
@@ -179,29 +168,42 @@ A **project team** is built **specifically** for the project and led by the proj
 The slide numbers six steps, with pre-project and programming in one box. The teacher's question-and-answer summary splits that box and lists seven steps. Both come from the teacher, so either count is accepted.
 
 <figure class="fig">
-<svg viewBox="0 0 340 368" role="img" aria-label="The phases of a project">
-<rect class="f-a" x="50" y="4" width="240" height="35" rx="6"/>
-<text class="" x="170" y="27.1">Pre-project programming</text>
-<path class="f-line" d="M170.0,39.0 L170.0,60.0"/>
-<polygon class="f-head" points="170.0,69.0 164.0,58.0 176.0,58.0"/>
-<rect class="f-a" x="50" y="69" width="240" height="35" rx="6"/>
-<text class="" x="170" y="92.1">Launch</text>
-<path class="f-line" d="M170.0,104.0 L170.0,125.0"/>
-<polygon class="f-head" points="170.0,134.0 164.0,123.0 176.0,123.0"/>
-<rect class="f-a" x="50" y="134" width="240" height="35" rx="6"/>
-<text class="" x="170" y="157.1">Realisation</text>
-<path class="f-line" d="M170.0,169.0 L170.0,190.0"/>
-<polygon class="f-head" points="170.0,199.0 164.0,188.0 176.0,188.0"/>
-<rect class="f-a" x="50" y="199" width="240" height="35" rx="6"/>
-<text class="" x="170" y="222.1">Implementation</text>
-<path class="f-line" d="M170.0,234.0 L170.0,255.0"/>
-<polygon class="f-head" points="170.0,264.0 164.0,253.0 176.0,253.0"/>
-<rect class="f-a" x="50" y="264" width="240" height="35" rx="6"/>
-<text class="" x="170" y="287.1">Support handover</text>
-<path class="f-line" d="M170.0,299.0 L170.0,320.0"/>
-<polygon class="f-head" points="170.0,329.0 164.0,318.0 176.0,318.0"/>
-<rect class="f-a" x="50" y="329" width="240" height="35" rx="6"/>
-<text class="" x="170" y="352.1">Review</text>
+<svg viewBox="0 0 340 328" role="img" aria-label="The six steps of a project">
+<rect class="f-a" x="44" y="4" width="292" height="46" rx="8"/>
+<circle class="f-a" cx="20" cy="27" r="15"/>
+<text class="f-b" x="20" y="33">1</text>
+<text class="f-b f-l" x="56" y="24">Pre-project, programming</text>
+<text class="f-xs f-l" x="56" y="42">request, framing note, budget, specs</text>
+<path class="f-conn" d="M20,42 L20,66"/>
+<rect class="f-a" x="44" y="58" width="292" height="46" rx="8"/>
+<circle class="f-a" cx="20" cy="81" r="15"/>
+<text class="f-b" x="20" y="87">2</text>
+<text class="f-b f-l" x="56" y="78">Launch</text>
+<text class="f-xs f-l" x="56" y="96">committee, team, plan, retro-planning</text>
+<path class="f-conn" d="M20,96 L20,120"/>
+<rect class="f-box" x="44" y="112" width="292" height="46" rx="8"/>
+<circle class="f-a" cx="20" cy="135" r="15"/>
+<text class="f-b" x="20" y="141">3</text>
+<text class="f-b f-l" x="56" y="132">Realisation</text>
+<text class="f-xs f-l" x="56" y="150">the planned actions are carried out</text>
+<path class="f-conn" d="M20,150 L20,174"/>
+<rect class="f-box" x="44" y="166" width="292" height="46" rx="8"/>
+<circle class="f-a" cx="20" cy="189" r="15"/>
+<text class="f-b" x="20" y="195">4</text>
+<text class="f-b f-l" x="56" y="186">Implementation</text>
+<text class="f-xs f-l" x="56" y="204">the chosen solutions go into use</text>
+<path class="f-conn" d="M20,204 L20,228"/>
+<rect class="f-box" x="44" y="220" width="292" height="46" rx="8"/>
+<circle class="f-a" cx="20" cy="243" r="15"/>
+<text class="f-b" x="20" y="249">5</text>
+<text class="f-b f-l" x="56" y="240">Support and handover</text>
+<text class="f-xs f-l" x="56" y="258">users are helped, result handed over</text>
+<path class="f-conn" d="M20,258 L20,282"/>
+<rect class="f-box" x="44" y="274" width="292" height="46" rx="8"/>
+<circle class="f-a" cx="20" cy="297" r="15"/>
+<text class="f-b" x="20" y="303">6</text>
+<text class="f-b f-l" x="56" y="294">Review</text>
+<text class="f-xs f-l" x="56" y="312">final evaluation of the project</text>
 </svg>
 </figure>
 <p class="caption">The six steps of the slide. Steps 1 and 2 are the ones the slide details, so learn what each one produces.</p>
@@ -408,6 +410,47 @@ Make known (faire savoir).
 6. **Review**: the final evaluation.
 
 A memory line: think first, organise, build, install, hand over, look back.
+
+<figure class="fig">
+<svg viewBox="0 0 340 328" role="img" aria-label="The six steps of a project">
+<rect class="f-a" x="44" y="4" width="292" height="46" rx="8"/>
+<circle class="f-a" cx="20" cy="27" r="15"/>
+<text class="f-b" x="20" y="33">1</text>
+<text class="f-b f-l" x="56" y="24">Pre-project, programming</text>
+<text class="f-xs f-l" x="56" y="42">request, framing note, budget, specs</text>
+<path class="f-conn" d="M20,42 L20,66"/>
+<rect class="f-a" x="44" y="58" width="292" height="46" rx="8"/>
+<circle class="f-a" cx="20" cy="81" r="15"/>
+<text class="f-b" x="20" y="87">2</text>
+<text class="f-b f-l" x="56" y="78">Launch</text>
+<text class="f-xs f-l" x="56" y="96">committee, team, plan, retro-planning</text>
+<path class="f-conn" d="M20,96 L20,120"/>
+<rect class="f-box" x="44" y="112" width="292" height="46" rx="8"/>
+<circle class="f-a" cx="20" cy="135" r="15"/>
+<text class="f-b" x="20" y="141">3</text>
+<text class="f-b f-l" x="56" y="132">Realisation</text>
+<text class="f-xs f-l" x="56" y="150">the planned actions are carried out</text>
+<path class="f-conn" d="M20,150 L20,174"/>
+<rect class="f-box" x="44" y="166" width="292" height="46" rx="8"/>
+<circle class="f-a" cx="20" cy="189" r="15"/>
+<text class="f-b" x="20" y="195">4</text>
+<text class="f-b f-l" x="56" y="186">Implementation</text>
+<text class="f-xs f-l" x="56" y="204">the chosen solutions go into use</text>
+<path class="f-conn" d="M20,204 L20,228"/>
+<rect class="f-box" x="44" y="220" width="292" height="46" rx="8"/>
+<circle class="f-a" cx="20" cy="243" r="15"/>
+<text class="f-b" x="20" y="249">5</text>
+<text class="f-b f-l" x="56" y="240">Support and handover</text>
+<text class="f-xs f-l" x="56" y="258">users are helped, result handed over</text>
+<path class="f-conn" d="M20,258 L20,282"/>
+<rect class="f-box" x="44" y="274" width="292" height="46" rx="8"/>
+<circle class="f-a" cx="20" cy="297" r="15"/>
+<text class="f-b" x="20" y="303">6</text>
+<text class="f-b f-l" x="56" y="294">Review</text>
+<text class="f-xs f-l" x="56" y="312">final evaluation of the project</text>
+</svg>
+</figure>
+<p class="caption">Steps 1 and 2 hold most of the documents: framing note, budget and specifications, then the committee, team and retro-planning.</p>
 
 <details><summary>Try it: in which step is the retro-planning made?</summary>
 

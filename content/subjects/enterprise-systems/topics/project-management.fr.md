@@ -57,42 +57,31 @@ Un projet a trois zones d'intervention :
 La vision simple « besoin → projet → produit » cache un chemin : l'idée, puis un **filtre**, puis l'avant-projet, puis le projet, puis le **livrable**.
 
 <figure class="fig">
-<svg viewBox="0 0 340 328" role="img" aria-label="Les six étapes d'un projet">
-<rect class="f-a" x="44" y="4" width="292" height="46" rx="8"/>
-<circle class="f-a" cx="20" cy="27" r="15"/>
-<text class="f-b" x="20" y="33">1</text>
-<text class="f-b f-l" x="56" y="24">Avant-projet, programmation</text>
-<text class="f-xs f-l" x="56" y="42">demande, note de cadrage, budget, CDC</text>
-<path class="f-conn" d="M20,42 L20,66"/>
-<rect class="f-a" x="44" y="58" width="292" height="46" rx="8"/>
-<circle class="f-a" cx="20" cy="81" r="15"/>
-<text class="f-b" x="20" y="87">2</text>
-<text class="f-b f-l" x="56" y="78">Lancement</text>
-<text class="f-xs f-l" x="56" y="96">comité, équipe, plan, rétroplanning</text>
-<path class="f-conn" d="M20,96 L20,120"/>
-<rect class="f-box" x="44" y="112" width="292" height="46" rx="8"/>
-<circle class="f-a" cx="20" cy="135" r="15"/>
-<text class="f-b" x="20" y="141">3</text>
-<text class="f-b f-l" x="56" y="132">Réalisation</text>
-<text class="f-xs f-l" x="56" y="150">exécution des actions prévues</text>
-<path class="f-conn" d="M20,150 L20,174"/>
-<rect class="f-box" x="44" y="166" width="292" height="46" rx="8"/>
-<circle class="f-a" cx="20" cy="189" r="15"/>
-<text class="f-b" x="20" y="195">4</text>
-<text class="f-b f-l" x="56" y="186">Mise en œuvre</text>
-<text class="f-xs f-l" x="56" y="204">les solutions retenues sont appliquées</text>
-<path class="f-conn" d="M20,204 L20,228"/>
-<rect class="f-box" x="44" y="220" width="292" height="46" rx="8"/>
-<circle class="f-a" cx="20" cy="243" r="15"/>
-<text class="f-b" x="20" y="249">5</text>
-<text class="f-b f-l" x="56" y="240">Accompagnement</text>
-<text class="f-xs f-l" x="56" y="258">aider les usagers, transmettre le résultat</text>
-<path class="f-conn" d="M20,258 L20,282"/>
-<rect class="f-box" x="44" y="274" width="292" height="46" rx="8"/>
-<circle class="f-a" cx="20" cy="297" r="15"/>
-<text class="f-b" x="20" y="303">6</text>
-<text class="f-b f-l" x="56" y="294">Bilan</text>
-<text class="f-xs f-l" x="56" y="312">évaluation finale du projet</text>
+<svg viewBox="0 0 340 330" role="img" aria-label="Le principe de la fusée">
+<rect class="f-box" x="40" y="262" width="130" height="40" rx="8"/>
+<text x="105" y="288">Idée</text>
+<text class="f-s f-l" x="186" y="288">beaucoup d'idées</text>
+<path class="f-line" d="M105,262 L105.0,252.0"/>
+<polygon class="f-head" points="105,242 110.5,252.0 99.5,252.0"/>
+<rect class="f-y" x="40" y="202" width="130" height="40" rx="8"/>
+<text class="f-b f-yt" x="105" y="228">Filtre</text>
+<text class="f-s f-l" x="186" y="228">garder ou rejeter</text>
+<path class="f-line" d="M105,202 L105.0,192.0"/>
+<polygon class="f-head" points="105,182 110.5,192.0 99.5,192.0"/>
+<rect class="f-a" x="40" y="142" width="130" height="40" rx="8"/>
+<text x="105" y="168">Avant-projet</text>
+<text class="f-s f-l" x="186" y="168">cadrage, budget</text>
+<path class="f-line" d="M105,142 L105.0,132.0"/>
+<polygon class="f-head" points="105,122 110.5,132.0 99.5,132.0"/>
+<rect class="f-a" x="40" y="82" width="130" height="40" rx="8"/>
+<text x="105" y="108">Projet</text>
+<text class="f-s f-l" x="186" y="108">réalisé</text>
+<path class="f-line" d="M105,82 L105.0,72.0"/>
+<polygon class="f-head" points="105,62 110.5,72.0 99.5,72.0"/>
+<rect class="f-g" x="40" y="22" width="130" height="40" rx="8"/>
+<text class="f-b" x="105" y="48">Livrable</text>
+<text class="f-s f-l" x="186" y="48">ce que reçoit le client</text>
+<text class="f-xs" x="170" y="324">Vision simpliste : besoin → projet → produit</text>
 </svg>
 </figure>
 <p class="caption">Lis-la depuis le bas. Le filtre ne garde que les idées qui méritent un avant-projet.</p>
@@ -171,30 +160,42 @@ Une **équipe projet** est constituée **spécifiquement** pour le projet et dir
 La diapo numérote six étapes, avec avant-projet et programmation dans une seule case. Le résumé questions-réponses du prof sépare cette case et donne sept étapes. Les deux viennent du prof, donc les deux comptes sont acceptés.
 
 <figure class="fig">
-<svg viewBox="0 0 340 387" role="img" aria-label="Les phases d'un projet">
-<rect class="f-a" x="50" y="4" width="240" height="54" rx="6"/>
-<text class="" x="170" y="27.1">Avant-projet</text>
-<text class="" x="170" y="46.1">programmation</text>
-<path class="f-line" d="M170.0,58.0 L170.0,79.0"/>
-<polygon class="f-head" points="170.0,88.0 164.0,77.0 176.0,77.0"/>
-<rect class="f-a" x="50" y="88" width="240" height="35" rx="6"/>
-<text class="" x="170" y="111.1">Lancement</text>
-<path class="f-line" d="M170.0,123.0 L170.0,144.0"/>
-<polygon class="f-head" points="170.0,153.0 164.0,142.0 176.0,142.0"/>
-<rect class="f-a" x="50" y="153" width="240" height="35" rx="6"/>
-<text class="" x="170" y="176.1">Réalisation</text>
-<path class="f-line" d="M170.0,188.0 L170.0,209.0"/>
-<polygon class="f-head" points="170.0,218.0 164.0,207.0 176.0,207.0"/>
-<rect class="f-a" x="50" y="218" width="240" height="35" rx="6"/>
-<text class="" x="170" y="241.1">Mise en œuvre</text>
-<path class="f-line" d="M170.0,253.0 L170.0,274.0"/>
-<polygon class="f-head" points="170.0,283.0 164.0,272.0 176.0,272.0"/>
-<rect class="f-a" x="50" y="283" width="240" height="35" rx="6"/>
-<text class="" x="170" y="306.1">Accompagnement transfert</text>
-<path class="f-line" d="M170.0,318.0 L170.0,339.0"/>
-<polygon class="f-head" points="170.0,348.0 164.0,337.0 176.0,337.0"/>
-<rect class="f-a" x="50" y="348" width="240" height="35" rx="6"/>
-<text class="" x="170" y="371.1">Bilan</text>
+<svg viewBox="0 0 340 328" role="img" aria-label="Les six étapes d'un projet">
+<rect class="f-a" x="44" y="4" width="292" height="46" rx="8"/>
+<circle class="f-a" cx="20" cy="27" r="15"/>
+<text class="f-b" x="20" y="33">1</text>
+<text class="f-b f-l" x="56" y="24">Avant-projet, programmation</text>
+<text class="f-xs f-l" x="56" y="42">demande, note de cadrage, budget, CDC</text>
+<path class="f-conn" d="M20,42 L20,66"/>
+<rect class="f-a" x="44" y="58" width="292" height="46" rx="8"/>
+<circle class="f-a" cx="20" cy="81" r="15"/>
+<text class="f-b" x="20" y="87">2</text>
+<text class="f-b f-l" x="56" y="78">Lancement</text>
+<text class="f-xs f-l" x="56" y="96">comité, équipe, plan, rétroplanning</text>
+<path class="f-conn" d="M20,96 L20,120"/>
+<rect class="f-box" x="44" y="112" width="292" height="46" rx="8"/>
+<circle class="f-a" cx="20" cy="135" r="15"/>
+<text class="f-b" x="20" y="141">3</text>
+<text class="f-b f-l" x="56" y="132">Réalisation</text>
+<text class="f-xs f-l" x="56" y="150">exécution des actions prévues</text>
+<path class="f-conn" d="M20,150 L20,174"/>
+<rect class="f-box" x="44" y="166" width="292" height="46" rx="8"/>
+<circle class="f-a" cx="20" cy="189" r="15"/>
+<text class="f-b" x="20" y="195">4</text>
+<text class="f-b f-l" x="56" y="186">Mise en œuvre</text>
+<text class="f-xs f-l" x="56" y="204">les solutions retenues sont appliquées</text>
+<path class="f-conn" d="M20,204 L20,228"/>
+<rect class="f-box" x="44" y="220" width="292" height="46" rx="8"/>
+<circle class="f-a" cx="20" cy="243" r="15"/>
+<text class="f-b" x="20" y="249">5</text>
+<text class="f-b f-l" x="56" y="240">Accompagnement</text>
+<text class="f-xs f-l" x="56" y="258">aider les usagers, transmettre le résultat</text>
+<path class="f-conn" d="M20,258 L20,282"/>
+<rect class="f-box" x="44" y="274" width="292" height="46" rx="8"/>
+<circle class="f-a" cx="20" cy="297" r="15"/>
+<text class="f-b" x="20" y="303">6</text>
+<text class="f-b f-l" x="56" y="294">Bilan</text>
+<text class="f-xs f-l" x="56" y="312">évaluation finale du projet</text>
 </svg>
 </figure>
 <p class="caption">Les six étapes de la diapo. Les étapes 1 et 2 sont détaillées sur la diapo, donc apprends ce que chacune produit.</p>
@@ -401,6 +402,47 @@ Faire savoir.
 6. **Bilan** : l'évaluation finale.
 
 Phrase mémo : réfléchir, organiser, construire, installer, transmettre, regarder en arrière.
+
+<figure class="fig">
+<svg viewBox="0 0 340 328" role="img" aria-label="Les six étapes d'un projet">
+<rect class="f-a" x="44" y="4" width="292" height="46" rx="8"/>
+<circle class="f-a" cx="20" cy="27" r="15"/>
+<text class="f-b" x="20" y="33">1</text>
+<text class="f-b f-l" x="56" y="24">Avant-projet, programmation</text>
+<text class="f-xs f-l" x="56" y="42">demande, note de cadrage, budget, CDC</text>
+<path class="f-conn" d="M20,42 L20,66"/>
+<rect class="f-a" x="44" y="58" width="292" height="46" rx="8"/>
+<circle class="f-a" cx="20" cy="81" r="15"/>
+<text class="f-b" x="20" y="87">2</text>
+<text class="f-b f-l" x="56" y="78">Lancement</text>
+<text class="f-xs f-l" x="56" y="96">comité, équipe, plan, rétroplanning</text>
+<path class="f-conn" d="M20,96 L20,120"/>
+<rect class="f-box" x="44" y="112" width="292" height="46" rx="8"/>
+<circle class="f-a" cx="20" cy="135" r="15"/>
+<text class="f-b" x="20" y="141">3</text>
+<text class="f-b f-l" x="56" y="132">Réalisation</text>
+<text class="f-xs f-l" x="56" y="150">exécution des actions prévues</text>
+<path class="f-conn" d="M20,150 L20,174"/>
+<rect class="f-box" x="44" y="166" width="292" height="46" rx="8"/>
+<circle class="f-a" cx="20" cy="189" r="15"/>
+<text class="f-b" x="20" y="195">4</text>
+<text class="f-b f-l" x="56" y="186">Mise en œuvre</text>
+<text class="f-xs f-l" x="56" y="204">les solutions retenues sont appliquées</text>
+<path class="f-conn" d="M20,204 L20,228"/>
+<rect class="f-box" x="44" y="220" width="292" height="46" rx="8"/>
+<circle class="f-a" cx="20" cy="243" r="15"/>
+<text class="f-b" x="20" y="249">5</text>
+<text class="f-b f-l" x="56" y="240">Accompagnement</text>
+<text class="f-xs f-l" x="56" y="258">aider les usagers, transmettre le résultat</text>
+<path class="f-conn" d="M20,258 L20,282"/>
+<rect class="f-box" x="44" y="274" width="292" height="46" rx="8"/>
+<circle class="f-a" cx="20" cy="297" r="15"/>
+<text class="f-b" x="20" y="303">6</text>
+<text class="f-b f-l" x="56" y="294">Bilan</text>
+<text class="f-xs f-l" x="56" y="312">évaluation finale du projet</text>
+</svg>
+</figure>
+<p class="caption">Les étapes 1 et 2 portent la plupart des documents : note de cadrage, budget et cahier des charges, puis le comité, l'équipe et le rétroplanning.</p>
 
 <details><summary>Essaie : à quelle étape fait-on le rétroplanning ?</summary>
 
