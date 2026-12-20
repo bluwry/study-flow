@@ -225,6 +225,15 @@ With 100 replications (seeds 1, 3, …, 199):
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Replications | 38 | 27 | 9 | 3 | 11 | 6 | 2 | 1 | 1 | 2 |
 
+```mermaid
+xychart-beta
+  title "Mean wait of 100 replications"
+  x-axis "mean wait (min)" ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9+"]
+  y-axis "Replications" 0 --> 40
+  bar [38, 27, 9, 3, 11, 6, 2, 1, 1, 2]
+```
+<p class="caption">Each bar is a 1-minute class (bar 0 is [0; 1[). Tall bars on the left, a long thin tail on the right: most mornings are calm, a few are very busy.</p>
+
 Most mornings are calm: 65 out of 100 have a mean wait under 2 min. But 12 out of 100 pass 5 min, and the worst reaches 11.8 min. The shape is **stretched to the right**: a few very busy mornings pull the mean up (2.20 min on these 100 replications).
 
 Optional: the **median** (1.51 min) splits the results in two halves and is not pulled by extreme mornings. The **90% quantile** (5.12 min) is the value under which 90% of results lie: a "reasonable bad case".

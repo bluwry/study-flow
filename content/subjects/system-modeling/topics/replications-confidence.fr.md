@@ -217,6 +217,15 @@ Avec 100 réplications (graines 1, 3, …, 199) :
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Réplications | 38 | 27 | 9 | 3 | 11 | 6 | 2 | 1 | 1 | 2 |
 
+```mermaid
+xychart-beta
+  title "Attente moyenne de 100 réplications"
+  x-axis "attente moyenne (min)" ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9+"]
+  y-axis "Réplications" 0 --> 40
+  bar [38, 27, 9, 3, 11, 6, 2, 1, 1, 2]
+```
+<p class="caption">Chaque barre est une classe de 1 min (la barre 0 est [0 ; 1[). De hautes barres à gauche, une longue queue fine à droite : la plupart des matinées sont calmes, quelques-unes très chargées.</p>
+
 La plupart des matinées sont calmes : 65 sur 100 ont une attente moyenne inférieure à 2 min. Mais 12 sur 100 dépassent 5 min, et la plus mauvaise atteint 11,8 min. La forme est **étalée vers la droite** : quelques matinées très chargées tirent la moyenne vers le haut (2,20 min sur ces 100 réplications).
 
 Optionnel : la **médiane** (1,51 min) partage les résultats en deux moitiés et n'est pas tirée par les matinées extrêmes. Le **quantile à 90 %** (5,12 min) est la valeur sous laquelle se trouvent 90 % des résultats : un « mauvais cas raisonnable ».
