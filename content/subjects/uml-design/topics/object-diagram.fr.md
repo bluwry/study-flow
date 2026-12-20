@@ -6,6 +6,8 @@ lang: fr
 
 ## Learn
 
+**Programme de l'examen.** Le diagramme d'objets ne fait pas partie des quatre chapitres de l'examen (liste du prof du 10 décembre : cas d'utilisation, classes, séquences et activités). Il valait 4 points au DS de mars 2026, donc cette courte leçon vaut une lecture rapide après le diagramme de classes.
+
 Un **diagramme de classes** modélise les **règles**. Un **diagramme d'objets** modélise des **faits** : des objets réels et leurs liens, figés à un instant. L'enseignant en demande un dans le DS après le diagramme de classes, à partir d'une courte histoire avec des noms et des valeurs.
 
 ### À quoi il sert
@@ -95,6 +97,8 @@ Un lien relie deux objets précis. Les multiplicités comptent combien d'objets 
 - Créer un lien qui n'a aucune association correspondante dans le diagramme de classes.
 
 ## Learn (beginner)
+
+**Programme de l'examen.** Pas un chapitre de l'examen cette année. Lis-le après le diagramme de classes, si tu as le temps.
 
 ### Les règles contre une photo
 

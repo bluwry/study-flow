@@ -14,6 +14,8 @@ sources:
 
 ## Learn
 
+**Exam scope.** Object diagrams are not one of the four exam chapters (teacher's list of 10 December: use case, class, sequence and activity diagrams). They were worth 4 points in the March 2026 DS, so this short lesson is worth a quick read after the class diagram.
+
 A **class diagram** models the **rules**. An **object diagram** models **facts**: real objects and their links, frozen at one moment. Your teacher asks for one in the DS after the class diagram, using a short story with names and values.
 
 ### What it is for
@@ -103,6 +105,8 @@ A link joins two specific objects. Multiplicities count how many objects **can**
 - Creating a link that has no matching association in the class diagram.
 
 ## Learn (beginner)
+
+**Exam scope.** Not one of this year's exam chapters. Read it after the class diagram, if you have time.
 
 ### Rules versus a photo
 
