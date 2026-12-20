@@ -26,7 +26,7 @@ choix :: choice
 caractéristiques :: characteristics
 
 ### Exercice 1 : Questions de cours
-topics: [erp-basics]
+topics: [erp-odoo, erp-basics]
 
 1. Définir un ERP.
 2. Citer quatre objectifs principaux d'un ERP.
@@ -92,7 +92,7 @@ The budget depends on the number of users and of modules.
 </details>
 
 ### Exercice 4 : Mise en œuvre
-topics: [erp-project]
+topics: [erp-project, erp-implementation-asap]
 
 8. Citer et expliquer brièvement trois stratégies de mise en œuvre d'un ERP.
 9. Que signifie l'approche Fit to Standard ?
@@ -125,7 +125,7 @@ topics: [erp-project]
 </details>
 
 ### Exercice 5 : Odoo
-topics: [erp-architecture]
+topics: [erp-odoo, erp-architecture]
 
 15. Donner quatre caractéristiques d'Odoo.
 16. Expliquer la structure d'un module Odoo.
