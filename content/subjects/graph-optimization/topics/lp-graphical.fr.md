@@ -154,6 +154,52 @@ La région n'est pas bornée et $Z$ grandit quand $x_1$ grandit, donc il n'y a p
 - Droites (3) et (4) : $x_2 = 2$ donne $x_1 = 1$.
 - La droite (4) coupe l'axe $x_2$ en $(0, 1)$.
 
+<figure class="fig">
+<svg viewBox="0 0 340 340" role="img" aria-label="Région admissible de max 5x1 + 4x2 avec ses six sommets ; le meilleur est (3 ; 1,5)">
+<polygon class="f-a" points="46.0,296.0 234.0,296.0 187.0,225.5 140.0,202.0 93.0,202.0 46.0,249.0"/>
+<path class="f-rule" d="M46.0,296.0 L328.0,296.0 M46.0,296.0 L46.0,14.0"/>
+<text class="f-xs" x="93.0" y="314.0">1</text>
+<text class="f-xs f-e" x="40.0" y="253.0">1</text>
+<text class="f-xs" x="140.0" y="314.0">2</text>
+<text class="f-xs f-e" x="40.0" y="206.0">2</text>
+<text class="f-xs" x="187.0" y="314.0">3</text>
+<text class="f-xs f-e" x="40.0" y="159.0">3</text>
+<text class="f-xs" x="234.0" y="314.0">4</text>
+<text class="f-xs f-e" x="40.0" y="112.0">4</text>
+<text class="f-xs" x="281.0" y="314.0">5</text>
+<text class="f-xs f-e" x="40.0" y="65.0">5</text>
+<text class="f-xs" x="328.0" y="314.0">6</text>
+<text class="f-xs f-e" x="40.0" y="18.0">6</text>
+<text class="f-xs" x="38.0" y="314.0">0</text>
+<text class="f-s f-e" x="330.0" y="288.0">x1</text>
+<text class="f-s f-l" x="54.0" y="24.0">x2</text>
+<path class="f-line" d="M46.0,14.0 L234.0,296.0"/>
+<text class="f-s f-halo" x="114.1" y="93.9">(1)</text>
+<path class="f-line" d="M46.0,155.0 L328.0,296.0"/>
+<text class="f-s f-halo" x="309.2" y="270.1">(2)</text>
+<path class="f-line" d="M46.0,202.0 L328.0,202.0"/>
+<text class="f-s f-halo" x="309.2" y="192.6">(3)</text>
+<path class="f-line" d="M46.0,249.0 L281.0,14.0"/>
+<text class="f-s f-halo" x="259.9" y="16.3">(4)</text>
+<path class="f-line-r f-dash" d="M46.0,49.2 L243.4,296.0"/>
+<text class="f-xs f-bad" x="251.4" y="332.0">Z = 21</text>
+<circle cx="46.0" cy="296.0" r="4.5" class="f-ink"/>
+<text class="f-xs f-halo f-l" x="54.0" y="288.0">(0, 0)</text>
+<circle cx="234.0" cy="296.0" r="4.5" class="f-ink"/>
+<text class="f-xs f-halo f-e" x="224.0" y="286.0">(4, 0)</text>
+<circle cx="140.0" cy="202.0" r="4.5" class="f-ink"/>
+<text class="f-xs f-halo " x="136.0" y="190.0">(2, 2)</text>
+<circle cx="93.0" cy="202.0" r="4.5" class="f-ink"/>
+<text class="f-xs f-halo f-e" x="85.0" y="194.0">(1, 2)</text>
+<circle cx="46.0" cy="249.0" r="4.5" class="f-ink"/>
+<text class="f-xs f-halo f-l" x="54.0" y="265.0">(0, 1)</text>
+<circle cx="187.0" cy="225.5" r="9" class="f-g"/>
+<circle cx="187.0" cy="225.5" r="4.5" class="f-ink"/>
+<text class="f-b f-halo f-l" x="199.0" y="229.5">(3 ; 1,5)</text>
+</svg>
+</figure>
+<p class="caption">La région bleue garde le côté autorisé des quatre droites. La droite rouge en pointillés est $Z = 21$ : elle ne touche la région qu'en $(3 ; 1{,}5)$.</p>
+
 **Étape 4 : comparer $Z$.**
 
 | Sommet | $Z = 5x_1 + 4x_2$ |
