@@ -116,6 +116,15 @@ Same arrivals, services of mean 3 min, averaged over 5000 mornings:
 | Uniform [1; 5] | 2.19 min |
 | Exponential | 2.97 min |
 
+```mermaid
+xychart-beta
+  title "Mean wait, same mean service of 3 min"
+  x-axis ["Constant", "Uniform [1;5]", "Exponential"]
+  y-axis "min" 0 --> 3.5
+  bar [2.03, 2.19, 2.97]
+```
+<p class="caption">Same arrivals, same mean service, three laws. The more spread the services, the longer the wait.</p>
+
 Exponential services give about 46% more wait than constant ones, with the same mean. One very long service blocks the queue, and the short ones after it do not catch up.
 
 ### Units checklist

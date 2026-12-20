@@ -106,6 +106,15 @@ Mêmes arrivées, services de moyenne 3 min, moyenne sur 5000 matinées :
 | Uniforme [1 ; 5] | 2,19 min |
 | Exponentielle | 2,97 min |
 
+```mermaid
+xychart-beta
+  title "Attente moyenne, même service moyen de 3 min"
+  x-axis ["Constante", "Uniforme [1;5]", "Exponentielle"]
+  y-axis "min" 0 --> 3.5
+  bar [2.03, 2.19, 2.97]
+```
+<p class="caption">Mêmes arrivées, même service moyen, trois lois. Plus les services sont dispersés, plus l'attente est longue.</p>
+
 Des services exponentiels donnent environ 46 % d'attente en plus que des services constants, avec la même moyenne. Un service très long bloque la file, et les courts qui suivent ne rattrapent pas le retard.
 
 ### Liste de contrôle des unités
