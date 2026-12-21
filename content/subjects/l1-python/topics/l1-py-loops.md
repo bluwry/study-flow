@@ -44,6 +44,50 @@ while b != 0:
 print(a)
 ```
 
+```steps
+step: Start: a = 38, b = 64. b is not 0, so the loop runs: a takes b, b takes a % b.
+
+| turn | a | b | a % b (next b) |
+| --- | --- | --- | --- |
+| 1 | <mark>38</mark> | <mark>64</mark> | <mark>38</mark> |
+
+step: Second turn: 64 % 38 is 26.
+
+| turn | a | b | a % b (next b) |
+| --- | --- | --- | --- |
+| 1 | 38 | 64 | 38 |
+| 2 | <mark>64</mark> | <mark>38</mark> | <mark>26</mark> |
+
+step: Third turn: 38 % 26 is 12.
+
+| turn | a | b | a % b (next b) |
+| --- | --- | --- | --- |
+| 1 | 38 | 64 | 38 |
+| 2 | 64 | 38 | 26 |
+| 3 | <mark>38</mark> | <mark>26</mark> | <mark>12</mark> |
+
+step: Fourth turn: 26 % 12 is 2.
+
+| turn | a | b | a % b (next b) |
+| --- | --- | --- | --- |
+| 1 | 38 | 64 | 38 |
+| 2 | 64 | 38 | 26 |
+| 3 | 38 | 26 | 12 |
+| 4 | <mark>26</mark> | <mark>12</mark> | <mark>2</mark> |
+
+step: Fifth turn: 12 % 2 is 0. Now b is 0, so the loop stops and `print(a)` shows **2**.
+
+| turn | a | b | a % b (next b) |
+| --- | --- | --- | --- |
+| 1 | 38 | 64 | 38 |
+| 2 | 64 | 38 | 26 |
+| 3 | 38 | 26 | 12 |
+| 4 | 26 | 12 | 2 |
+| 5 | <mark>12</mark> | <mark>2</mark> | <mark>0</mark> |
+| end | <mark>2</mark> | <mark>0</mark> | |
+
+```
+
 The course also computes the PGCD by differences: while `a != b`, replace the bigger one by the difference. For 27 and 15 this gives 3.
 
 ### break, continue, pass

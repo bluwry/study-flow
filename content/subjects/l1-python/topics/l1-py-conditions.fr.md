@@ -49,6 +49,19 @@ else:
 
 Le bloc sous chaque ligne qui finit par `:` est indenté. Python teste les conditions de haut en bas et n'exécute que la première vraie.
 
+```mermaid
+flowchart TD
+  A{"moy >= 16 ?"} -- oui --> T["Très bien"]
+  A -- non --> B{"moy >= 14 ?"}
+  B -- oui --> Bi["Bien"]
+  B -- non --> C{"moy >= 12 ?"}
+  C -- oui --> AB["Assez bien"]
+  C -- non --> D{"moy >= 10 ?"}
+  D -- oui --> P["Passable"]
+  D -- non --> Aj["Ajourné"]
+```
+<p class="caption">Python descend la chaîne et s'arrête au premier oui. Avec moy = 15 il affiche Bien et ne teste jamais moy >= 12.</p>
+
 ### match / case
 
 `match` compare une valeur à plusieurs motifs. `|` veut dire « ou », et `_` attrape tout le reste.

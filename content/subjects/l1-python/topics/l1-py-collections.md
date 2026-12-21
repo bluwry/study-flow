@@ -39,6 +39,39 @@ l.clear()        # empties the list
 
 Copying: `l2 = l` does **not** copy, both names point to the same list. Use `l.copy()`, `list(l)` or `l[:]`. `l1 + l2` builds a new list.
 
+<figure class="fig">
+<svg viewBox="0 0 340 166" role="img" aria-label="l2 = l gives one list two names; l.copy() makes a second list">
+<text class="f-c f-b" x="82" y="16">l2 = l</text>
+<text class="f-c f-b" x="258" y="16">l2 = l.copy()</text>
+<path class="f-conn f-dash" d="M170,28 V158"/>
+<rect class="f-box" x="6" y="40" width="32" height="28" rx="4"/>
+<text class="f-c" x="22" y="59">l</text>
+<rect class="f-box" x="6" y="100" width="32" height="28" rx="4"/>
+<text class="f-c" x="22" y="119">l2</text>
+<rect class="f-box" x="180" y="40" width="32" height="28" rx="4"/>
+<text class="f-c" x="196" y="59">l</text>
+<rect class="f-box" x="180" y="100" width="32" height="28" rx="4"/>
+<text class="f-c" x="196" y="119">l2</text>
+<rect class="f-a" x="72" y="69" width="90" height="28" rx="4"/>
+<text class="f-c" x="117" y="88">[1, 2, 3]</text>
+<rect class="f-a" x="246" y="40" width="90" height="28" rx="4"/>
+<text class="f-c" x="291" y="59">[1, 2, 3]</text>
+<rect class="f-a" x="246" y="100" width="90" height="28" rx="4"/>
+<text class="f-c" x="291" y="119">[1, 2, 3]</text>
+<path class="f-line" d="M38,54 L65.5,73.4"/>
+<polygon class="f-head" points="72.0,78.0 59.6,76.6 66.5,66.8"/>
+<path class="f-line" d="M38,114 L65.5,94.6"/>
+<polygon class="f-head" points="72.0,90.0 66.5,101.2 59.6,91.4"/>
+<path class="f-line" d="M212,54 L238.0,54.0"/>
+<polygon class="f-head" points="246.0,54.0 235.0,60.0 235.0,48.0"/>
+<path class="f-line" d="M212,114 L238.0,114.0"/>
+<polygon class="f-head" points="246.0,114.0 235.0,120.0 235.0,108.0"/>
+<text class="f-xs" x="84" y="156">one list, two names</text>
+<text class="f-xs" x="258" y="156">two separate lists</text>
+</svg>
+</figure>
+<p class="caption">After l2 = l, l2.append(4) changes l too: there is only one list. After l2 = l.copy(), l stays [1, 2, 3].</p>
+
 Unpacking: `a, b, c = [1, 2, 3]`.
 
 `zip` pairs two lists, and a comprehension builds a list in one line:
