@@ -327,6 +327,16 @@ static void verifierNote(double note) throws NoteInvalideException {
 
 Since exceptions are classes, they can form their own hierarchy. In TP 8, `NoteTropPetiteException` and `NoteTropGrandeException` both extend `NoteInvalideException`. A `catch (NoteInvalideException e)` catches all three, and the specific ones must come first.
 
+### Good practices from the course
+
+The chapter ends with five habits. They also make a good answer to a course question.
+
+1. **Catch precise types.** Prefer `catch (NumberFormatException e)` to a blanket `catch (Exception e)`.
+2. **Write clear messages.** `new IllegalArgumentException("La quantité doit être strictement positive.")` says what went wrong.
+3. **Never ignore an exception silently.** An empty `catch` hides the problem.
+4. **Create your own exception when it makes the problem clearer.** One class per situation is not needed.
+5. **Free resources properly.** For files, use try-with-resources, which closes them for you.
+
 ### Worked example: a bank account (TP 8)
 
 **Task.** Exercise 3 of TP 8: a `Compte` refuses a withdrawal that is not positive and a withdrawal larger than the balance. The second case uses a checked exception of our own. Then predict what `main` prints, and explain why each `throws` is needed.
@@ -894,6 +904,8 @@ No. It would be unchecked, and the compiler asks nothing for unchecked exception
 
 </details>
 
+**The course's good practices**, if a question asks for them: catch precise types, write clear messages, never leave a `catch` empty, create your own exception only when it makes things clearer, and close files with try-with-resources.
+
 ### Exam recipe: predict the exact output
 
 Follow the code with a pencil and these rules:
@@ -1067,6 +1079,9 @@ A: `RuntimeException`, which makes it unchecked.
 
 Q: Where do `Error`, `Exception` and `RuntimeException` sit in the hierarchy?
 A: `Error` and `Exception` extend `Throwable`. `RuntimeException` extends `Exception`.
+
+Q: Name three good practices the course gives for exceptions.
+A: Catch precise types, write clear messages, never leave a `catch` empty. The other two: create your own exception only when it helps, and close files with try-with-resources.
 
 ## Quiz
 

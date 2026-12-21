@@ -381,6 +381,7 @@ Les règles du cours :
 - Elle peut quand même avoir des attributs, des méthodes normales et des **constructeurs**. Les sous-classes les appellent avec `super(...)`.
 - Une sous-classe qui n'implémente pas toutes les méthodes abstraites doit être abstraite elle aussi.
 - Une méthode abstraite ne peut être ni `static`, ni `private`, ni `final`, car chacun de ces mots empêche la redéfinition. Une classe ne peut pas être à la fois `abstract` et `final`.
+- Une classe peut être `abstract` sans **aucune** méthode abstraite. Elle ne peut toujours pas être instanciée : il faut en hériter pour créer des objets. Une slide dit qu'une classe abstraite a au moins une méthode abstraite, mais une slide plus loin donne cette règle, et `javac` l'accepte.
 
 ### Les interfaces
 
@@ -1201,7 +1202,7 @@ abstract class Forme2D {
         this.nom = nom;
     }
 
-    public abstract double surface();    // no body
+    public abstract double surface();    // pas de corps
 }
 ```
 
@@ -1234,6 +1235,7 @@ Les règles :
 | elle peut quand même avoir des attributs, des méthodes normales et des constructeurs | les enfants appellent le constructeur avec `super(nom)` |
 | un enfant qui ne remplit pas toutes les cases doit être abstrait aussi | |
 | une méthode abstraite ne peut pas être `private`, `static` ou `final` | chacun empêche la redéfinition |
+| une classe peut être `abstract` sans méthode abstraite | `abstract class Outil { }` : `new Outil()` ne compile toujours pas |
 
 <details><summary>Essaie : vrai ou faux, « une classe abstraite ne peut pas avoir de constructeur » ?</summary>
 
@@ -1765,6 +1767,9 @@ A: Le compilateur regarde le type déclaré, `Vehicule`, qui n'a pas de `recharg
 
 Q: Une sous-classe déclare un attribut `solde` que son parent a déjà. Quel `solde` utilisent les méthodes du parent ?
 A: Celui du parent. Le nouvel attribut ne le masque que dans la sous-classe, où `super.solde` atteint encore celui du parent.
+
+Q: Une classe peut-elle être déclarée `abstract` sans aucune méthode abstraite ?
+A: Oui. Elle ne peut toujours pas être instanciée avec `new` ; une sous-classe doit en hériter.
 
 ## Quiz
 

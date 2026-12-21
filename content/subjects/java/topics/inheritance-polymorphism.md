@@ -400,6 +400,7 @@ The rules from the course:
 - It can still have fields, normal methods and **constructors**. Subclasses call them with `super(...)`.
 - A subclass that does not implement every abstract method must be abstract too.
 - An abstract method cannot be `static`, `private` or `final`, since each of those prevents overriding. A class cannot be both `abstract` and `final`.
+- A class can be `abstract` with **no** abstract method at all. It still cannot be instantiated: extend it to make objects. One slide says an abstract class has at least one abstract method, but a later slide gives this rule, and `javac` accepts it.
 
 ### Interfaces
 
@@ -1253,6 +1254,7 @@ The rules:
 | it can still have fields, normal methods and constructors | children call the constructor with `super(nom)` |
 | a child that does not fill every blank must be abstract too | |
 | an abstract method cannot be `private`, `static` or `final` | each of these prevents overriding |
+| a class can be `abstract` with no abstract method | `abstract class Outil { }`: `new Outil()` still does not compile |
 
 <details><summary>Try it: true or false, "an abstract class cannot have a constructor"?</summary>
 
@@ -1784,6 +1786,9 @@ A: The compiler checks the declared type, `Vehicule`, which has no `recharger()`
 
 Q: A subclass declares a field `solde` that its parent already has. Which `solde` do the parent's methods use?
 A: The parent's. The new field only hides it inside the subclass, where `super.solde` still reaches the parent's.
+
+Q: Can a class be declared `abstract` if it has no abstract method?
+A: Yes. It still cannot be instantiated with `new`; a subclass must extend it.
 
 ## Quiz
 

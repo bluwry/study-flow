@@ -319,6 +319,16 @@ static void verifierNote(double note) throws NoteInvalideException {
 
 Comme les exceptions sont des classes, elles peuvent former leur propre hiérarchie. Dans le TP 8, `NoteTropPetiteException` et `NoteTropGrandeException` héritent toutes deux de `NoteInvalideException`. Un `catch (NoteInvalideException e)` intercepte les trois, et les plus précises doivent venir d'abord.
 
+### Les bonnes pratiques du cours
+
+Le chapitre se termine par cinq habitudes. Elles font aussi une bonne réponse à une question de cours.
+
+1. **Intercepter des types précis.** Préfère `catch (NumberFormatException e)` à un `catch (Exception e)` fourre-tout.
+2. **Écrire des messages clairs.** `new IllegalArgumentException("La quantité doit être strictement positive.")` dit ce qui ne va pas.
+3. **Ne jamais ignorer une exception en silence.** Un `catch` vide cache le problème.
+4. **Créer sa propre exception quand elle rend le problème plus clair.** Pas besoin d'une classe par situation.
+5. **Libérer correctement les ressources.** Pour les fichiers, utilise le try-with-resources, qui les ferme pour toi.
+
 ### Exemple résolu : un compte bancaire (TP 8)
 
 **Énoncé.** Exercice 3 du TP 8 : un `Compte` refuse un retrait qui n'est pas positif et un retrait plus grand que le solde. Le second cas utilise une exception vérifiée à nous. Ensuite, prévoir ce qu'affiche `main` et expliquer pourquoi chaque `throws` est nécessaire.
@@ -886,6 +896,8 @@ Non. Elle serait non vérifiée, et le compilateur ne demande rien pour les exce
 
 </details>
 
+**Les bonnes pratiques du cours**, si une question les demande : intercepter des types précis, écrire des messages clairs, ne jamais laisser un `catch` vide, créer sa propre exception seulement si elle rend les choses plus claires, et fermer les fichiers avec le try-with-resources.
+
 ### Méthode pour l'examen : prévoir la sortie exacte
 
 Suis le code au crayon avec ces règles :
@@ -1059,6 +1071,9 @@ A: De `RuntimeException`, ce qui la rend non vérifiée.
 
 Q: Où se placent `Error`, `Exception` et `RuntimeException` dans la hiérarchie ?
 A: `Error` et `Exception` héritent de `Throwable`. `RuntimeException` hérite de `Exception`.
+
+Q: Cite trois bonnes pratiques du cours pour les exceptions.
+A: Intercepter des types précis, écrire des messages clairs, ne jamais laisser un `catch` vide. Les deux autres : créer sa propre exception seulement si elle aide, et fermer les fichiers avec le try-with-resources.
 
 ## Quiz
 
