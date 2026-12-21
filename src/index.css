@@ -103,7 +103,7 @@ h1, h2 { font-family: var(--font-display); line-height: 1.15; }
 .nav-link.active svg { color: var(--blue); }
 
 @media (min-width: 900px) {
-  .shell { display: grid; grid-template-columns: 232px 1fr; }
+  .shell { display: grid; grid-template-columns: 232px minmax(0, 1fr); }
   .nav {
     position: sticky; inset: 0 auto auto 0; height: 100dvh;
     flex-direction: column; gap: 4px; padding: 28px 16px;
@@ -1309,21 +1309,23 @@ a.today-subject { display: block; color: var(--ink); }
 .lesson .part { margin: 2.4em 0; }
 .lesson .part:first-child { margin-top: 0; }
 .lesson .part > h3:first-child { margin-top: 0; }
-.lesson .part:not(.part-worked, .part-recipe, .part-mistakes, .part-summary, .part-goals, .part-step) > h3 {
+.lesson .part-idea > h3, .lesson .part-check > h3 {
   padding-bottom: 0.3em; border-bottom: 2px solid var(--rule);
 }
 .lesson .part > :last-child { margin-bottom: 0; }
 
 /* Panels */
-.lesson .part-worked, .lesson .part-recipe, .lesson .part-mistakes, .lesson .part-summary, .lesson .part-goals {
+.lesson .part-worked, .lesson .part-recipe, .lesson .part-mistakes, .lesson .part-summary, .lesson .part-goals, .lesson .part-example, .lesson .part-definition {
   --part: var(--blue);
   padding: 18px 20px 20px; border: 1px solid color-mix(in srgb, var(--part) 30%, var(--rule)); border-left: 5px solid var(--part);
   border-radius: 6px 14px 14px 6px; background: color-mix(in srgb, var(--part) 6%, var(--surface));
 }
 .lesson .part-recipe, .lesson .part-goals { --part: var(--spine-language); }
 .lesson .part-mistakes { --part: var(--danger); }
+.lesson .part-definition { --part: var(--spine-stack); }
 .lesson .part-summary { --part: var(--highlight); background: color-mix(in srgb, var(--highlight) 16%, var(--surface)); border-color: color-mix(in srgb, var(--highlight) 60%, var(--rule)); border-left-color: var(--highlight); }
-.lesson .part-worked > h3, .lesson .part-recipe > h3, .lesson .part-mistakes > h3, .lesson .part-summary > h3, .lesson .part-goals > h3 {
+.lesson .part-worked > h3, .lesson .part-recipe > h3, .lesson .part-mistakes > h3, .lesson .part-summary > h3, .lesson .part-goals > h3,
+.lesson .part-example > h3, .lesson .part-definition > h3 {
   font-size: 1.2rem; margin-bottom: 0.7em;
 }
 /* Common mistakes get a small "Watch out" tag above the heading. Other panels already say what they are in their heading. */
@@ -1378,6 +1380,34 @@ a.today-subject { display: block; color: var(--ink); }
 }
 .lesson .part-mistakes li > strong:first-child, .lesson summary strong, .lesson th strong { background: none; }
 
+/* Lesson structure: each idea of a lesson is numbered, so a dozen sections read as a list you can keep your place in.
+   The number comes from core/lessonParts.ts (data-idea) and only shows in the lesson itself, not in exams. */
+.lesson-main .part-idea > h3 { position: relative; padding-left: 2.05em; }
+.lesson-main .part-idea > h3::before {
+  content: attr(data-idea); position: absolute; left: 0; top: 0.02em; width: 1.55em; height: 1.55em; border-radius: 0.4em;
+  display: grid; place-items: center; font-size: 0.84em; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums;
+  color: var(--blue); background: color-mix(in srgb, var(--blue) 12%, var(--surface)); border: 1.5px solid color-mix(in srgb, var(--blue) 35%, transparent);
+}
+/* A "Check yourself" part is a pause, not a new idea: a dashed box like the questions inside it. */
+.lesson .part-check { padding: 14px 18px 16px; border: 2px dashed color-mix(in srgb, var(--blue) 40%, var(--rule)); border-radius: 14px; }
+.lesson .part-check > h3 { font-size: 1.12rem; border-bottom: 0; padding-bottom: 0; margin-bottom: 0.5em; color: var(--blue); }
+.lesson .part-check details { border-style: solid; border-width: 1px; }
+/* A paragraph that defines a term: a purple edge and a small "Definition" tag, so definitions can be found by eye. */
+.lesson p.def {
+  position: relative; padding: 1.5em 14px 10px; border-left: 4px solid var(--spine-stack); border-radius: 0 10px 10px 0;
+  background: color-mix(in srgb, var(--spine-stack) 7%, var(--surface));
+}
+.lesson p.def::before {
+  content: var(--tag-definition, 'Definition'); position: absolute; top: 0.6em; left: 14px; line-height: 1;
+  font-family: var(--font-ui); font-size: 0.64rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--spine-stack) 85%, var(--ink));
+}
+.lesson p.def > strong:first-of-type { background: none; color: color-mix(in srgb, var(--spine-stack) 65%, var(--ink)); }
+:root[lang='fr'] { --tag-definition: 'Définition'; }
+/* Inside a panel or an answer the panel already frames the text, so a definition stays plain there. */
+:is(.part-definition, .part-mistakes, .part-summary, .part-worked, .part-example, .part-recipe, details, li, .key-points) p.def { padding: 0; border: 0; background: none; }
+:is(.part-definition, .part-mistakes, .part-summary, .part-worked, .part-example, .part-recipe, details, li, .key-points) p.def::before { content: none; }
+
 /* Exams: each exercise starts clearly, and a question reads as a question. */
 .exercise-title { scroll-margin-top: 72px; padding-bottom: 0.3em; border-bottom: 2px solid var(--rule); }
 .section-title { scroll-margin-top: 72px; }
@@ -1408,6 +1438,66 @@ a.today-subject { display: block; color: var(--ink); }
 @media (min-width: 900px) { .outline { margin: -24px -48px 32px; } .outline-toggle { padding: 10px 48px; } .outline-list { padding: 4px 40px 14px; } }
 @media (prefers-reduced-motion: no-preference) { .outline-progress > span { transition: transform 0.15s linear; } }
 
+/* Outline entries: an idea's number, or a coloured dot for the kind of part (the same colours as the panels). */
+.outline-link { display: flex; align-items: baseline; gap: 8px; }
+.outline-link > span:last-child { min-width: 0; }
+.outline-n, .map-n {
+  flex: none; display: inline-grid; place-items: center; min-width: 1.6em; height: 1.6em; padding: 0 0.25em; border-radius: 0.4em;
+  font-size: 0.78em; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums;
+  color: var(--blue); background: color-mix(in srgb, var(--blue) 12%, var(--surface)); border: 1px solid color-mix(in srgb, var(--blue) 30%, transparent);
+}
+.outline-toggle .outline-n { align-self: center; }
+.outline-dot, .map-dot { flex: none; width: 0.6em; height: 0.6em; margin: 0 0.5em 0 0.5em; border-radius: 50%; background: var(--blue); transform: translateY(-0.05em); }
+.outline-toggle .outline-dot { align-self: center; margin: 0; }
+.outline-dot-recipe, .outline-dot-goals, .map-kind-recipe .map-dot { background: var(--spine-language); }
+.outline-dot-mistakes, .map-kind-mistakes .map-dot { background: var(--danger); }
+.outline-dot-summary { background: var(--highlight); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 25%, transparent); }
+.outline-dot-definition { background: var(--spine-stack); }
+.outline-dot-check { background: none; border: 2px dashed var(--blue); }
+.outline-dot-step { background: color-mix(in srgb, var(--blue) 45%, var(--surface)); }
+.outline-after { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--rule); }
+
+/* The lesson map: main idea, the ideas in order, the exam parts and where you stopped. */
+.lesson-map {
+  margin: 8px 0 32px; padding: 16px 18px 18px; border: 1px solid var(--rule); border-radius: 16px; background: var(--surface);
+}
+.lesson-map .map-title { margin: 0 0 10px; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-family: var(--font-ui); }
+.map-label { margin: 14px 0 6px; font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+.map-big { overflow-x: auto; padding: 10px 14px; border-radius: 10px; background: color-mix(in srgb, var(--highlight) 22%, var(--surface)); border-left: 4px solid var(--highlight); }
+.map-big .map-label { margin: 0 0 2px; color: color-mix(in srgb, var(--ink) 70%, var(--paper)); }
+.map-big p { margin: 0; font-weight: 600; line-height: 1.5; }
+.map-big p + p { margin-top: 0.4em; }
+.map-ideas, .map-exam { list-style: none; margin: 0; padding: 0; }
+.map-link {
+  display: flex; align-items: baseline; gap: 10px; min-height: 38px; padding: 6px 8px; margin: 0 -8px; width: calc(100% + 16px);
+  border: 0; border-radius: 8px; background: none; color: var(--ink); font: inherit; font-size: 0.95rem; line-height: 1.4; text-align: left; cursor: pointer;
+}
+.map-link .map-n { align-self: flex-start; margin-top: 0.05em; }
+.map-text { display: block; min-width: 0; overflow-wrap: break-word; }
+.map-text::first-letter { text-transform: uppercase; }
+.map-text p { display: inline; margin: 0; }
+.map-exam .map-link { color: var(--ink); }
+.map-exam .map-dot, .map-dot-step { align-self: center; margin: 0 0.45em; }
+.map-dot-step { background: color-mix(in srgb, var(--blue) 45%, var(--surface)); }
+.map-more { margin-top: 4px; font-size: 0.9rem; }
+.map-resume {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; width: 100%; margin-top: 12px; padding: 10px 14px; border-radius: 10px;
+  border: 1.5px solid color-mix(in srgb, var(--blue) 45%, var(--rule)); background: color-mix(in srgb, var(--blue) 7%, var(--surface));
+  color: var(--ink); font: inherit; text-align: left; cursor: pointer;
+}
+.map-resume-label { flex-basis: 100%; font-size: 0.78rem; font-weight: 700; color: var(--blue); }
+.map-resume-title { flex: 1; min-width: 0; font-weight: 700; overflow-wrap: break-word; }
+.map-resume .menu-chevron { flex: none; color: var(--blue); }
+@media (hover: hover) { .map-link:hover { background: color-mix(in srgb, var(--highlight) 20%, transparent); } }
+.map-link:focus-visible, .map-resume:focus-visible { outline: 3px solid var(--blue); outline-offset: -2px; }
+@media (min-width: 700px) { .map-ideas { columns: 2; column-gap: 24px; } .map-ideas li { break-inside: avoid; } }
+/* Once the outline sits beside the text it already lists the ideas, so the map keeps only the main idea and the exam parts. */
+@media (min-width: 1260px) { :root:not([data-width='wide']) .lesson-map:has(.map-big, .map-exam) .map-order { display: none; } }
+@media (min-width: 1420px) { :root[data-width='wide'] .lesson-map:has(.map-big, .map-exam) .map-order { display: none; } }
+:root[data-theme='cahier'] .lesson-map { background: color-mix(in srgb, var(--blue) 3%, transparent); }
+:root[data-theme='mono'] .lesson-map { border-color: color-mix(in srgb, var(--blue) 45%, var(--rule)); }
+:root[data-contrast='high'] .lesson-map { border-width: 2px; border-color: var(--ink); }
+
 /* The list moves beside the text once there is room for both: the text keeps its usual width and the list takes 258px. */
 @media (min-width: 1260px) {
   :root:not([data-width='wide']) .page.reading:has(> .outline) { position: relative; max-width: calc(760px + 258px); padding-right: calc(48px + 258px); }
@@ -1434,18 +1524,19 @@ a.today-subject { display: block; color: var(--ink); }
 
 /* Themes */
 :root[data-theme='mono'] .lesson .part-worked, :root[data-theme='mono'] .lesson .part-recipe, :root[data-theme='mono'] .lesson .part-mistakes,
-:root[data-theme='mono'] .lesson .part-summary, :root[data-theme='mono'] .lesson .part-goals { border-left-width: 6px; }
+:root[data-theme='mono'] .lesson .part-summary, :root[data-theme='mono'] .lesson .part-goals, :root[data-theme='mono'] .lesson .part-example, :root[data-theme='mono'] .lesson .part-definition { border-left-width: 6px; }
 :root[data-theme='cahier'] .lesson .part-worked, :root[data-theme='cahier'] .lesson .part-recipe, :root[data-theme='cahier'] .lesson .part-mistakes,
-:root[data-theme='cahier'] .lesson .part-goals { background: color-mix(in srgb, var(--part) 5%, transparent); }
+:root[data-theme='cahier'] .lesson .part-goals, :root[data-theme='cahier'] .lesson .part-example, :root[data-theme='cahier'] .lesson .part-definition { background: color-mix(in srgb, var(--part) 5%, transparent); }
 :root[data-theme='cahier'] .lesson .part-summary { background: color-mix(in srgb, var(--highlight) 22%, transparent); }
 :root[data-contrast='high'] .lesson .part-worked, :root[data-contrast='high'] .lesson .part-recipe, :root[data-contrast='high'] .lesson .part-mistakes,
-:root[data-contrast='high'] .lesson .part-summary, :root[data-contrast='high'] .lesson .part-goals { border-color: var(--part); border-width: 2px; border-left-width: 6px; }
+:root[data-contrast='high'] .lesson .part-summary, :root[data-contrast='high'] .lesson .part-goals,
+:root[data-contrast='high'] .lesson .part-example, :root[data-contrast='high'] .lesson .part-definition { border-color: var(--part); border-width: 2px; border-left-width: 6px; }
 :root[data-contrast='high'] .lesson .part-summary { border-color: var(--ink); border-left-color: var(--ink); }
 :root[data-contrast='high'] .outline-link { color: var(--ink); }
 
 /* Narrow phones: panels use a little more of the width. */
 @media (max-width: 560px) {
-  .lesson .part-worked, .lesson .part-recipe, .lesson .part-mistakes, .lesson .part-summary, .lesson .part-goals { margin-left: -8px; margin-right: -8px; padding: 14px 14px 16px; }
+  .lesson .part-worked, .lesson .part-recipe, .lesson .part-mistakes, .lesson .part-summary, .lesson .part-goals, .lesson .part-example, .lesson .part-definition { margin-left: -8px; margin-right: -8px; padding: 14px 14px 16px; }
   .lesson .part-step { padding-left: 16px; }
   .lesson .part-step > h3::before { left: -25px; }
 }

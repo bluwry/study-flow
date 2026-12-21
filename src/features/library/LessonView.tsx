@@ -3,6 +3,7 @@ import { levels } from '../../core/config';
 import { RichText } from '../../core/RichText';
 import { useT } from '../../core/i18n';
 import type { Lesson } from '../../types';
+import { LessonMap } from './LessonMap';
 
 const STORAGE_KEY = 'study-flow:lesson-level';
 
@@ -10,7 +11,7 @@ const STORAGE_KEY = 'study-flow:lesson-level';
  * Shows a topic's lesson. A topic with a step-by-step version gets one small link to switch,
  * not a row of buttons. A topic with one version shows no link.
  */
-export function LessonView({ topic }: { topic: Lesson }) {
+export function LessonView({ topic, id }: { topic: Lesson; id: string }) {
   const t = useT();
   const available = levels.filter((l) => topic.levels[l.id]);
   // Levels a file defines that config doesn't list yet still show up, with their own name.
@@ -41,7 +42,8 @@ export function LessonView({ topic }: { topic: Lesson }) {
           ))}
         </p>
       )}
-      <div className="lesson">
+      <LessonMap key={level?.id} md={topic.levels[level?.id] ?? ''} topicId={id} level={level?.id ?? 'standard'} />
+      <div className="lesson lesson-main" data-level={level?.id}>
         <RichText>{topic.levels[level?.id] ?? ''}</RichText>
       </div>
     </>

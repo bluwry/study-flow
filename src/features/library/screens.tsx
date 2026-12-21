@@ -542,9 +542,9 @@ export function TopicScreen() {
         <li>{plural(t.cards.length, 'flashcard')}</li>
         <li>{plural(t.quiz.length, 'quiz question')}</li>
       </ul>
-      <Outline root={page} />
+      <Outline root={page} placeOf={t.id} />
       {lesson ? (
-        <LessonView topic={lesson} />
+        <LessonView topic={lesson} id={t.id} />
       ) : failed ? (
         <div className="empty">
           <p>{tr("This lesson couldn't load. Check your connection, then try again.")}</p>

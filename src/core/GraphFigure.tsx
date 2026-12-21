@@ -435,7 +435,8 @@ export function GraphFigure({ source, renderText }: { source: string; renderText
       count={spec.frames.length}
       label={label}
       render={(i) => ({
-        picture: <Picture spec={spec} frame={spec.frames[i]} before={i > 0 ? spec.frames[i - 1] : undefined} label={label} />,
+        // Same scroll frame as a still drawing, so a wide network scrolls inside the box on a small phone.
+        picture: <div className="graph-scroll"><Picture spec={spec} frame={spec.frames[i]} before={i > 0 ? spec.frames[i - 1] : undefined} label={label} /></div>,
         caption: <div className="stepper-text">{renderText(spec.frames[i].caption)}</div>,
       })}
     />
