@@ -271,6 +271,24 @@ int main(void) {
 
 **Step 3: the second `fork()` runs only in O.** O creates child C2. In O it returns a PID (true), so the test is true and O prints `P`. In C2 it returns 0 (false), so C2 prints `C`.
 
+```graph
+O at 1 0
+C1 at 0 1.4
+C2 at 2 1.4
+O -> C1 1st fork
+O -> C2 2nd fork
+step: **First fork.** O creates C1. C1 gets 0 (false), so its `&&` stops at once and it prints `C`.
+dim C2 O-C2
+focus O C1 O-C1
+note C1 0, prints C
+step: **Second fork, only in O.** O creates C2. O got two PIDs (true and true), so it prints `P`. C2 got 0, so it prints `C`.
+plain C2 O-C2 O C1 O-C1
+good O
+note O prints P
+note C2 0, prints C
+```
+<p class="caption">Three processes, three lines. The second fork hangs only under O, because C1's `&&` stopped before it.</p>
+
 **Check the result.** Three processes in total, so three lines: one `P` and two `C`. A real run printed:
 
 ```text
@@ -627,6 +645,32 @@ int main(void) {
 3. **A and the `||`.** The left side is false, so A runs the second `fork()` and creates C. In A it returns a PID (true). In C it returns 0 (false).
 4. **Who enters the `if`?** A's test is true, so A forks once more and creates D. C's test is false, so C skips it.
 5. **Count.** O, A, B, C and D: 5 processes reach `printf`.
+
+```graph
+O at 1.5 0
+A at 0.5 1.4
+B at 2.5 1.4
+C at 0 2.8
+D at 1.5 2.8
+O -> A 1st fork
+O -> B fork in if
+A -> C 2nd fork
+A -> D fork in if
+step: **First fork.** O creates A. O gets a PID (true), A gets 0 (false).
+dim B C D O-B A-C A-D
+focus O A O-A
+step: **O.** Its left side is true, so `||` stops. O enters the `if` and creates B.
+plain B O-B A O-A
+focus O O-B
+step: **A.** Its left side is false, so A runs the second fork and creates C. A gets a PID (true), C gets 0 (false).
+plain O O-B C A-C
+focus A A-C
+note C skips the if
+step: **A enters the `if`** and creates D. Five processes reach `printf`: `x` is printed 5 times.
+plain D A-D A A-C
+good O A B C D
+```
+<p class="caption">Each arrow is one fork. Count the circles at the end: every process prints one x.</p>
 
 **Answer:** `x` is printed 5 times. A real run printed 5 lines.
 
