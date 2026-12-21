@@ -155,6 +155,23 @@ Instructions proposées : `A x = a;`, `A x = b;`, `B x = a;`, `B x = b;`, `A x =
 
 **5.** Here `A` and `B` are related ($B$ is a subclass of $A$), and `C` is unrelated.
 
+```mermaid
+classDiagram
+  direction TB
+  class A {
+    +m()
+  }
+  class B {
+    +m()
+  }
+  class C {
+    +m()
+  }
+  A <|-- B
+```
+
+<p class="caption">B is an A. C has a method with the same name but no line to A or B, so no assignment or cast between C and the others compiles.</p>
+
 | Instruction | Result | Why |
 | --- | --- | --- |
 | `A x = a;` | OK | same type |
@@ -182,6 +199,23 @@ interface FormeGeometrique {
 
 La classe `Point` est implémentée conformément à la modélisation suivante : attributs privés `x` et `y` de type `double` ; constructeurs `Point()` et `Point(x, y)` ; méthodes `getX()`, `getY()`, `setX(x)`, `setY(y)` et `toString()`.
 
+```mermaid
+classDiagram
+  class Point {
+    -x : double
+    -y : double
+    +Point()
+    +Point(x : double, y : double)
+    +getX() double
+    +getY() double
+    +setX(x : double)
+    +setY(y : double)
+    +toString() String
+  }
+```
+
+<p class="caption">La classe Point telle que l'énoncé la décrit, dessinée en UML.</p>
+
 **Q1.** Écrire la classe `Cercle` qui possède un centre de type `Point` et un rayon de type `double`.
 
 *(The rest of this exercise is on pages that are missing from the scan.)*
@@ -189,6 +223,29 @@ La classe `Point` est implémentée conformément à la modélisation suivante :
 <details><summary>Solution</summary>
 
 `Cercle` must implement the interface, so it must give a body to both methods. The centre is a `Point` object (composition: a circle **has a** centre).
+
+```mermaid
+classDiagram
+  direction TB
+  class FormeGeometrique {
+    <<interface>>
+    +perimetre() double
+    +surface() double
+  }
+  class Cercle {
+    -rayon : double
+    +perimetre() double
+    +surface() double
+  }
+  class Point {
+    -x : double
+    -y : double
+  }
+  FormeGeometrique <|.. Cercle
+  Cercle --> "1" Point : centre
+```
+
+<p class="caption">The answer in UML. The dashed line with a triangle is implements. The arrow named centre becomes the field private Point centre.</p>
 
 ```java
 public class Cercle implements FormeGeometrique {

@@ -165,6 +165,20 @@ The output is `Début du traitement.`, `Une erreur est survenue.`, then `Fin du 
 
 `finally` even runs when the `try` block contains a `return`, and when no `catch` matches and the exception continues upward. In the second case, `finally` runs first, then the exception leaves the method.
 
+```mermaid
+flowchart TD
+  A[the try runs line by line] --> B{exception?}
+  B -- no --> F[finally runs]
+  B -- "yes: skip the rest of try" --> C{a catch matches?}
+  C -- yes --> D[the first matching catch runs]
+  D --> F
+  C -- no --> G[finally runs]
+  F --> H[the code after the try goes on]
+  G --> I[the exception leaves the method]
+```
+
+<p class="caption">Every path goes through finally. Only an exception that no catch matches skips the code after the try.</p>
+
 For files, the course recommends **try-with-resources**: you open the resource in parentheses after `try`, and Java closes it for you at the end.
 
 ```java
@@ -312,6 +326,16 @@ static void verifierNote(double note) throws NoteInvalideException {
 ```
 
 Since exceptions are classes, they can form their own hierarchy. In TP 8, `NoteTropPetiteException` and `NoteTropGrandeException` both extend `NoteInvalideException`. A `catch (NoteInvalideException e)` catches all three, and the specific ones must come first.
+
+### Good practices from the course
+
+The chapter ends with five habits. They also make a good answer to a course question.
+
+1. **Catch precise types.** Prefer `catch (NumberFormatException e)` to a blanket `catch (Exception e)`.
+2. **Write clear messages.** `new IllegalArgumentException("La quantité doit être strictement positive.")` says what went wrong.
+3. **Never ignore an exception silently.** An empty `catch` hides the problem.
+4. **Create your own exception when it makes the problem clearer.** One class per situation is not needed.
+5. **Free resources properly.** For files, use try-with-resources, which closes them for you.
 
 ### Worked example: a bank account (TP 8)
 
@@ -579,6 +603,20 @@ Two cases surprise students:
 | --- | --- |
 | the `try` contains a `return` | `finally` runs just before the method really returns |
 | no `catch` matches | `finally` runs, then the exception leaves the method |
+
+```mermaid
+flowchart TD
+  A[the try runs line by line] --> B{exception?}
+  B -- no --> F[finally runs]
+  B -- "yes: skip the rest of try" --> C{a catch matches?}
+  C -- yes --> D[the first matching catch runs]
+  D --> F
+  C -- no --> G[finally runs]
+  F --> H[the code after the try goes on]
+  G --> I[the exception leaves the method]
+```
+
+<p class="caption">In the A to F example, the division throws, so C is skipped, D runs, then E, then F.</p>
 
 <details><summary>Try it: with 5 / 1 instead of 5 / 0, what does the code above print?</summary>
 
@@ -866,6 +904,8 @@ No. It would be unchecked, and the compiler asks nothing for unchecked exception
 
 </details>
 
+**The course's good practices**, if a question asks for them: catch precise types, write clear messages, never leave a `catch` empty, create your own exception only when it makes things clearer, and close files with try-with-resources.
+
 ### Exam recipe: predict the exact output
 
 Follow the code with a pencil and these rules:
@@ -1039,6 +1079,9 @@ A: `RuntimeException`, which makes it unchecked.
 
 Q: Where do `Error`, `Exception` and `RuntimeException` sit in the hierarchy?
 A: `Error` and `Exception` extend `Throwable`. `RuntimeException` extends `Exception`.
+
+Q: Name three good practices the course gives for exceptions.
+A: Catch precise types, write clear messages, never leave a `catch` empty. The other two: create your own exception only when it helps, and close files with try-with-resources.
 
 ## Quiz
 

@@ -157,6 +157,20 @@ La sortie est `Début du traitement.`, `Une erreur est survenue.`, puis `Fin du 
 
 `finally` s'exécute même quand le bloc `try` contient un `return`, et quand aucun `catch` ne correspond et que l'exception continue vers le haut. Dans le second cas, `finally` s'exécute d'abord, puis l'exception quitte la méthode.
 
+```mermaid
+flowchart TD
+  A["le try s'exécute ligne par ligne"] --> B{exception ?}
+  B -- non --> F["finally s'exécute"]
+  B -- "oui : on saute la fin du try" --> C{un catch correspond ?}
+  C -- oui --> D["le premier catch qui correspond s'exécute"]
+  D --> F
+  C -- non --> G["finally s'exécute"]
+  F --> H[la suite après le try continue]
+  G --> I["l'exception quitte la méthode"]
+```
+
+<p class="caption">Tous les chemins passent par finally. Seule une exception qu'aucun catch n'attrape saute la suite après le try.</p>
+
 Pour les fichiers, le cours recommande le **try-with-resources** : tu ouvres la ressource entre parenthèses après `try`, et Java la ferme pour toi à la fin.
 
 ```java
@@ -304,6 +318,16 @@ static void verifierNote(double note) throws NoteInvalideException {
 ```
 
 Comme les exceptions sont des classes, elles peuvent former leur propre hiérarchie. Dans le TP 8, `NoteTropPetiteException` et `NoteTropGrandeException` héritent toutes deux de `NoteInvalideException`. Un `catch (NoteInvalideException e)` intercepte les trois, et les plus précises doivent venir d'abord.
+
+### Les bonnes pratiques du cours
+
+Le chapitre se termine par cinq habitudes. Elles font aussi une bonne réponse à une question de cours.
+
+1. **Intercepter des types précis.** Préfère `catch (NumberFormatException e)` à un `catch (Exception e)` fourre-tout.
+2. **Écrire des messages clairs.** `new IllegalArgumentException("La quantité doit être strictement positive.")` dit ce qui ne va pas.
+3. **Ne jamais ignorer une exception en silence.** Un `catch` vide cache le problème.
+4. **Créer sa propre exception quand elle rend le problème plus clair.** Pas besoin d'une classe par situation.
+5. **Libérer correctement les ressources.** Pour les fichiers, utilise le try-with-resources, qui les ferme pour toi.
 
 ### Exemple résolu : un compte bancaire (TP 8)
 
@@ -571,6 +595,20 @@ Deux cas surprennent les étudiants :
 | --- | --- |
 | le `try` contient un `return` | `finally` s'exécute juste avant que la méthode rende vraiment la main |
 | aucun `catch` ne correspond | `finally` s'exécute, puis l'exception sort de la méthode |
+
+```mermaid
+flowchart TD
+  A["le try s'exécute ligne par ligne"] --> B{exception ?}
+  B -- non --> F["finally s'exécute"]
+  B -- "oui : on saute la fin du try" --> C{un catch correspond ?}
+  C -- oui --> D["le premier catch qui correspond s'exécute"]
+  D --> F
+  C -- non --> G["finally s'exécute"]
+  F --> H[la suite après le try continue]
+  G --> I["l'exception quitte la méthode"]
+```
+
+<p class="caption">Dans l'exemple A à F, la division lève l'exception : C est sauté, D s'exécute, puis E, puis F.</p>
 
 <details><summary>Essaie : avec 5 / 1 au lieu de 5 / 0, qu'affiche le code ci-dessus ?</summary>
 
@@ -858,6 +896,8 @@ Non. Elle serait non vérifiée, et le compilateur ne demande rien pour les exce
 
 </details>
 
+**Les bonnes pratiques du cours**, si une question les demande : intercepter des types précis, écrire des messages clairs, ne jamais laisser un `catch` vide, créer sa propre exception seulement si elle rend les choses plus claires, et fermer les fichiers avec le try-with-resources.
+
 ### Méthode pour l'examen : prévoir la sortie exacte
 
 Suis le code au crayon avec ces règles :
@@ -1031,6 +1071,9 @@ A: De `RuntimeException`, ce qui la rend non vérifiée.
 
 Q: Où se placent `Error`, `Exception` et `RuntimeException` dans la hiérarchie ?
 A: `Error` et `Exception` héritent de `Throwable`. `RuntimeException` hérite de `Exception`.
+
+Q: Cite trois bonnes pratiques du cours pour les exceptions.
+A: Intercepter des types précis, écrire des messages clairs, ne jamais laisser un `catch` vide. Les deux autres : créer sa propre exception seulement si elle aide, et fermer les fichiers avec le try-with-resources.
 
 ## Quiz
 

@@ -166,6 +166,9 @@ Ne confonds pas ces deux mots proches :
 | Où | dans une sous-classe | dans la même classe (ou une sous-classe) |
 | Signature | la même | même nom, paramètres différents |
 | Choisie | à l'exécution, selon le type réel de l'objet | à la compilation, selon les arguments |
+| Type de retour | le même, ou une sous-classe de celui-ci | libre |
+
+Une slide dit qu'une surcharge dans une sous-classe garde le même type de retour. Java ne l'exige pas : avec des paramètres différents, `String f(String s)` dans `B` et `int f(int x)` dans `A` compilent tous les deux. Seule une redéfinition doit le garder, ou le restreindre à une sous-classe.
 
 **Les attributs masqués.** Une sous-classe peut aussi déclarer un attribut du même nom qu'un attribut de sa superclasse. Celui de la superclasse est alors masqué, et `super.x` l'atteint. `super.super.x` est une erreur de syntaxe : `super` ne remonte que d'un niveau. Le cast `((A) this).x` atteint un attribut plus haut. Un cast ne change jamais la méthode exécutée : `((B) this).m()` exécute toujours le `m()` de l'objet. Les attributs suivent le type déclaré ; les méthodes suivent le type réel.
 
@@ -236,6 +239,39 @@ Le compilateur ne connaît que le type déclaré. Il vérifie que la méthode ex
 Personne p = new Etudiant("Sami", 2);
 p.afficher();     // exécute afficher() de Etudiant si Etudiant la redéfinit
 ```
+
+<figure class="fig">
+<svg viewBox="0 0 340 250" role="img" aria-label="javac vérifie le type déclaré Personne ; à l'exécution Java part de Etudiant et exécute son afficher">
+<rect class="f-box" x="196" y="8" width="138" height="54" rx="8"/>
+<text class="f-c f-b" x="265" y="30">Object</text>
+<text class="f-c" x="265" y="52">toString()</text>
+<rect class="f-box" x="196" y="98" width="138" height="54" rx="8"/>
+<text class="f-c f-b" x="265" y="120">Personne</text>
+<text class="f-c" x="265" y="142">afficher()</text>
+<rect class="f-a" x="196" y="188" width="138" height="54" rx="8"/>
+<text class="f-c f-b" x="265" y="210">Etudiant</text>
+<text class="f-c" x="265" y="232">afficher()</text>
+<path class="f-line" d="M265,188 L265,164"/>
+<polygon class="f-hol" points="265,152 258,164 272,164"/>
+<path class="f-line" d="M265,98 L265,74"/>
+<polygon class="f-hol" points="265,62 258,74 272,74"/>
+<text class="f-c f-l" x="6" y="22">Personne p =</text>
+<text class="f-c f-l" x="6" y="42">new Etudiant(...);</text>
+<text class="f-c f-l" x="6" y="62">p.afficher();</text>
+<text class="f-xs f-l" x="6" y="108">1. javac regarde le</text>
+<text class="f-xs f-l" x="6" y="125">type déclaré</text>
+<text class="f-xs f-l" x="6" y="142">Personne : afficher()</text>
+<text class="f-xs f-l" x="6" y="159">existe, OK.</text>
+<path class="f-line f-dash" d="M166,125 L184.0,125.0"/>
+<polygon class="f-head" points="192.0,125.0 181.0,131.0 181.0,119.0"/>
+<text class="f-xs f-l" x="6" y="198">2. java part du type</text>
+<text class="f-xs f-l" x="6" y="215">réel Etudiant : son</text>
+<text class="f-xs f-l" x="6" y="232">afficher() s'exécute.</text>
+<path class="f-line" d="M166,215 L184.0,215.0"/>
+<polygon class="f-head" points="192.0,215.0 181.0,221.0 181.0,209.0"/>
+</svg>
+</figure>
+<p class="caption">Deux vérifications à deux moments. Le compilateur lit le type déclaré, Personne. À l'exécution, Java part de l'objet réel, un Etudiant, et ne remonte que si la méthode y manque.</p>
 
 La force de ce mécanisme : une seule boucle traite tous les genres d'objets de la même façon.
 
@@ -348,6 +384,7 @@ Les règles du cours :
 - Elle peut quand même avoir des attributs, des méthodes normales et des **constructeurs**. Les sous-classes les appellent avec `super(...)`.
 - Une sous-classe qui n'implémente pas toutes les méthodes abstraites doit être abstraite elle aussi.
 - Une méthode abstraite ne peut être ni `static`, ni `private`, ni `final`, car chacun de ces mots empêche la redéfinition. Une classe ne peut pas être à la fois `abstract` et `final`.
+- Une classe peut être `abstract` sans **aucune** méthode abstraite. Elle ne peut toujours pas être instanciée : il faut en hériter pour créer des objets. Une slide dit qu'une classe abstraite a au moins une méthode abstraite, mais une slide plus loin donne cette règle, et `javac` l'accepte.
 
 ### Les interfaces
 
@@ -592,6 +629,27 @@ public class Manager extends Employe {
 }
 ```
 
+```mermaid
+classDiagram
+  direction TB
+  class Employe {
+    #nom : String
+    #salaire : double
+    +Employe(nom, salaire)
+    +afficher()
+    +calculerPrime() double
+  }
+  class Manager {
+    -departement : String
+    +Manager(nom, salaire, departement)
+    +afficher()
+    +calculerPrime() double
+  }
+  Employe <|-- Manager
+```
+
+<p class="caption">L'UML du TP 6. Le triangle vide pointe vers le parent. # veut dire protected. Une méthode répétée dans Manager est une redéfinition.</p>
+
 **Étape 3 : tester à travers une variable de type Employe.**
 
 ```java
@@ -623,6 +681,39 @@ System.out.println(total);             // 700.0
 Le long exercice de l'examen 2026 (13 points) donne une interface `FormeGeometrique` avec `perimetre()` et `surface()`, et une classe `Point`. Il demande ensuite des formes construites dessus. Le scan s'arrête après la première question. Cet exemple couvre donc aussi les questions qui suivent d'habitude : une deuxième forme, et une classe qui range les formes dans un tableau.
 
 **Énoncé.** Avec `FormeGeometrique` et `Point` de l'examen, écris `Rectangle` : un coin `Point`, une largeur et une hauteur. Écris ensuite `Dessin`, qui contient jusqu'à 10 formes, avec `ajouter`, `surfaceTotale()`, `plusGrande()` et `nombreDeCercles()`. Teste avec un cercle de centre (1, 2) et de rayon 3, un rectangle 4 × 2,5 en (0, 0), et un cercle de centre (5, 5) et de rayon 0,5.
+
+```mermaid
+classDiagram
+  direction TB
+  class Dessin {
+    -nb : int
+    +ajouter(f : FormeGeometrique)
+    +surfaceTotale() double
+  }
+  class FormeGeometrique {
+    <<interface>>
+    +perimetre() double
+    +surface() double
+  }
+  class Cercle {
+    -rayon : double
+  }
+  class Rectangle {
+    -largeur : double
+    -hauteur : double
+  }
+  class Point {
+    -x : double
+    -y : double
+  }
+  Dessin o-- "0..10" FormeGeometrique : formes
+  FormeGeometrique <|.. Cercle
+  FormeGeometrique <|.. Rectangle
+  Cercle --> "1" Point : centre
+  Rectangle --> "1" Point : coin
+```
+
+<p class="caption">Tout l'exercice en UML. Les traits pointillés avec un triangle veulent dire implements. Chaque nom de rôle (formes, centre, coin) devient un attribut : un tableau pour 0..10, une seule référence pour 1.</p>
 
 **Étape 1 : la forme.** `implements FormeGeometrique` est une promesse : la classe écrit les deux méthodes, chacune `public`. Le coin est un attribut de type `Point`, car un rectangle **a un** coin.
 
@@ -946,6 +1037,7 @@ Ne confonds pas redéfinition et **surcharge** :
 | Où | dans une classe fille | en général dans la même classe |
 | Paramètres | les **mêmes** | **différents** |
 | Exemple | `parler()` dans `Animal` et dans `Chien` | `afficher()` et `afficher(int n)` |
+| Type de retour | le même | peut changer |
 
 <details><summary>Essaie : Animal a void parler(). Chien écrit void parler(String mot). Est-ce une redéfinition ?</summary>
 
@@ -976,11 +1068,46 @@ Deux personnes différentes le regardent :
 ```java
 Animal x = new Chien();
 x.parler();       // Ouaf
-x.rapporter();    // compile error: Animal has no rapporter()
+x.rapporter();    // erreur de compilation : Animal n'a pas de rapporter()
 ```
 
 - `x.parler()` compile, car `Animal` a `parler()`. Elle affiche `Ouaf`, car l'objet réel est un `Chien`.
 - `x.rapporter()` ne compile pas, même si l'objet est un chien. Le compilateur ne regarde qu'`Animal`.
+
+<figure class="fig">
+<svg viewBox="0 0 340 268" role="img" aria-label="Le compilateur vérifie Animal ; à l'exécution Java part de Chien et exécute son parler">
+<rect class="f-box" x="196" y="8" width="138" height="54" rx="8"/>
+<text class="f-c f-b" x="265" y="30">Object</text>
+<text class="f-c" x="265" y="52">toString()</text>
+<rect class="f-box" x="196" y="98" width="138" height="54" rx="8"/>
+<text class="f-c f-b" x="265" y="120">Animal</text>
+<text class="f-c" x="265" y="142">parler()</text>
+<rect class="f-a" x="196" y="188" width="138" height="76" rx="8"/>
+<text class="f-c f-b" x="265" y="210">Chien</text>
+<text class="f-c" x="265" y="232">parler()</text>
+<text class="f-c" x="265" y="254">rapporter()</text>
+<path class="f-line" d="M265,188 L265,164"/>
+<polygon class="f-hol" points="265,152 258,164 272,164"/>
+<path class="f-line" d="M265,98 L265,74"/>
+<polygon class="f-hol" points="265,62 258,74 272,74"/>
+<text class="f-c f-l" x="6" y="22">Animal x =</text>
+<text class="f-c f-l" x="6" y="42">new Chien();</text>
+<text class="f-c f-l" x="6" y="62">x.parler();</text>
+<text class="f-xs f-l" x="6" y="108">1. javac ne voit</text>
+<text class="f-xs f-l" x="6" y="125">qu'Animal : parler()</text>
+<text class="f-xs f-l" x="6" y="142">y est, rapporter()</text>
+<text class="f-xs f-l" x="6" y="159">non : erreur.</text>
+<path class="f-line f-dash" d="M166,125 L184.0,125.0"/>
+<polygon class="f-head" points="192.0,125.0 181.0,131.0 181.0,119.0"/>
+<text class="f-xs f-l" x="6" y="198">2. java part de l'objet</text>
+<text class="f-xs f-l" x="6" y="215">réel, un Chien : son</text>
+<text class="f-xs f-l" x="6" y="232">parler() affiche</text>
+<text class="f-xs f-l" x="6" y="249">Ouaf.</text>
+<path class="f-line" d="M166,215 L184.0,215.0"/>
+<polygon class="f-head" points="192.0,215.0 181.0,221.0 181.0,209.0"/>
+</svg>
+</figure>
+<p class="caption">Le compilateur ne regarde que la case Animal. Le programme qui tourne part de la case bleue, l'objet réel, et ne remonte les flèches que si une méthode manque.</p>
 
 Choisir la méthode selon l'objet réel s'appelle la **liaison dynamique**. C'est le cœur du **polymorphisme**.
 
@@ -1079,7 +1206,7 @@ abstract class Forme2D {
         this.nom = nom;
     }
 
-    public abstract double surface();    // no body
+    public abstract double surface();    // pas de corps
 }
 ```
 
@@ -1112,6 +1239,7 @@ Les règles :
 | elle peut quand même avoir des attributs, des méthodes normales et des constructeurs | les enfants appellent le constructeur avec `super(nom)` |
 | un enfant qui ne remplit pas toutes les cases doit être abstrait aussi | |
 | une méthode abstraite ne peut pas être `private`, `static` ou `final` | chacun empêche la redéfinition |
+| une classe peut être `abstract` sans méthode abstraite | `abstract class Outil { }` : `new Outil()` ne compile toujours pas |
 
 <details><summary>Essaie : vrai ou faux, « une classe abstraite ne peut pas avoir de constructeur » ?</summary>
 
@@ -1643,6 +1771,9 @@ A: Le compilateur regarde le type déclaré, `Vehicule`, qui n'a pas de `recharg
 
 Q: Une sous-classe déclare un attribut `solde` que son parent a déjà. Quel `solde` utilisent les méthodes du parent ?
 A: Celui du parent. Le nouvel attribut ne le masque que dans la sous-classe, où `super.solde` atteint encore celui du parent.
+
+Q: Une classe peut-elle être déclarée `abstract` sans aucune méthode abstraite ?
+A: Oui. Elle ne peut toujours pas être instanciée avec `new` ; une sous-classe doit en hériter.
 
 ## Quiz
 
