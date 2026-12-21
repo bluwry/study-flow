@@ -20,6 +20,8 @@ Ses rôles sont **économiques** (créer de la richesse, des emplois et de l'inn
   - **SARL** : créée par **deux personnes ou plus**, physiques ou morales, dirigée par un gérant. Les fondateurs sont des associés.
   - **SA** : formée de **sept personnes ou plus**. Les fondateurs sont des **actionnaires**. Elle est dirigée par un PDG.
 
+Dans les exercices, le cours choisit la forme d'après le nombre de fondateurs, et l'appli suit cette règle. En droit tunisien une SARL peut avoir jusqu'à 50 associés : le nombre seul est un raccourci du cours, pas une limite légale.
+
 Selon l'**activité** : agricole, industrielle, et commerciale ou de services.
 
 ### Capital, apports et parts sociales

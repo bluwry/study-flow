@@ -63,6 +63,15 @@ La **valeur comptable nette** (VCN) = valeur d'origine - amortissements cumulés
 | 2028 | 14 400 | 61 200 | 10 800 |
 | 2029 | 10 800 | 72 000 | 0 |
 
+```mermaid
+xychart-beta
+  title "VCN du camion au 31 décembre"
+  x-axis ["2024", "2025", "2026", "2027", "2028", "2029"]
+  y-axis "VCN (D)" 0 --> 72000
+  bar [68400, 54000, 39600, 25200, 10800, 0]
+```
+<p class="caption">La VCN baisse des mêmes 14 400 D chaque année complète. La première et la dernière marches sont plus petites, car 2024 et 2029 ne contiennent qu'une partie de l'année (3 + 9 = 12 mois).</p>
+
 La base d'amortissement est la **valeur HT**, parce que l'entreprise récupère la TVA. Un second exemple du cours : V0 = 50 000 HT acheté le 1/10/2024. Alors 2024 donne 2 500, chaque année complète donne 10 000, et 2029 donne 7 500.
 
 <details><summary>Vérifie-toi : une machine de 20 000 D HT est achetée le 1er juillet et amortie sur 5 ans. Amortissement de la première année ?</summary>

@@ -245,6 +245,35 @@ Exemple avec 23 500 D :
 - 20 000 à 23 500 : 3 500 * 30 % = 1 050.
 - IRPP annuel = 0 + 750 + 2 500 + 1 050 = **4 300 D**.
 
+<figure class="fig">
+<svg viewBox="0 0 340 172" role="img" aria-label="Un revenu net imposable de 23 500 D coupé en tranches taxées à 0, 15, 25 et 30 pour cent">
+<rect class="f-box" x="6" y="118" width="70" height="2"/>
+<text class="f-s" x="41" y="110">0 %</text>
+<rect class="f-a" x="76" y="90" width="70" height="30"/>
+<text class="f-s" x="111" y="82">15 %</text>
+<text class="f-m f-b" x="111" y="110">750</text>
+<rect class="f-a" x="146" y="70" width="140" height="50"/>
+<text class="f-s" x="216" y="62">25 %</text>
+<text class="f-m f-b" x="216" y="100">2 500</text>
+<rect class="f-g" x="286" y="60" width="49" height="60"/>
+<text class="f-s" x="310" y="52">30 %</text>
+<text class="f-m f-b" x="310" y="95">1 050</text>
+<path class="f-rule" d="M6,120 H335"/>
+<path class="f-rule" d="M6,120 V125"/>
+<text class="f-xs f-l" x="6" y="140">0</text>
+<path class="f-rule" d="M76,120 V125"/>
+<text class="f-xs" x="76" y="140">5 000</text>
+<path class="f-rule" d="M146,120 V125"/>
+<text class="f-xs" x="146" y="140">10 000</text>
+<path class="f-rule" d="M286,120 V125"/>
+<text class="f-xs f-e" x="290" y="140">20 000</text>
+<path class="f-rule" d="M335,120 V125"/>
+<text class="f-xs f-e" x="335" y="140">23 500</text>
+<text class="f-s" x="170" y="166">IRPP = 0 + 750 + 2 500 + 1 050 = 4 300 D</text>
+</svg>
+</figure>
+<p class="caption">Chaque marche est une tranche. Sa largeur est la part du revenu dans cette tranche, sa hauteur le taux, donc son aire est l'impôt qu'elle paie. Les 5 000 premiers dinars ne paient rien.</p>
+
 Remarque que seuls les 3 500 derniers dinars paient 30 %, pas les 23 500.
 
 <details><summary>Essaie : IRPP annuel pour un revenu net imposable de 15 193 D ?</summary>

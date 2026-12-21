@@ -23,6 +23,8 @@ Its roles are **economic** (creating wealth, jobs and innovation) and **social**
   - **SARL**: created by **two or more** natural or legal persons, run by a manager. The founders are partners (associes).
   - **SA**: made of **seven persons or more**. The founders are **shareholders** (actionnaires). It is run by a PDG.
 
+In exercises, the course picks the form from the number of founders, and this app follows that rule. In Tunisian law a SARL may have up to 50 partners, so the number alone is a course shortcut, not a legal limit.
+
 By **activity**: agricultural, industrial, and commercial or services.
 
 ### Capital, contributions and shares
