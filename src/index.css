@@ -1275,7 +1275,7 @@ a.today-subject { display: block; color: var(--ink); }
    and a line of maths that still can't fit scrolls inside its own paragraph. */
 .lesson :not(pre) > code, .lesson a { overflow-wrap: anywhere; }
 .topic-title { overflow-wrap: break-word; hyphens: auto; }
-.lesson p:has(.katex), .lesson li:has(.katex) { overflow-x: auto; overflow-y: hidden; }
+.lesson p:has(.katex), .lesson .li-maths { overflow-x: auto; overflow-y: hidden; }
 
 /* Reading choices from Settings > Appearance (prefs.ts puts them on <html>).
    Line spacing and line length only touch lesson and exam text; contrast and motion touch the whole app. */
