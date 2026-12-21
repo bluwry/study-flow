@@ -25,6 +25,53 @@ Les états et les opérateurs forment un **graphe d'états** (ou un arbre si on 
 
 Il faut toujours garder une liste des états visités pour éviter les cycles.
 
+Le même petit arbre, parcouru des deux façons. Le nombre à côté de chaque nœud est l'ordre de visite.
+
+```graph
+A at 1.5 0
+B at 0.5 1
+C at 2.5 1
+D at 0 2
+E at 1 2
+F at 2 2
+G at 3 2
+A - B
+A - C
+B - D
+B - E
+C - F
+C - G
+step: **BFS** commence avec A dans la file.
+done A
+note A 1
+step: Puis tout le niveau 1 : B, C (file : B, C).
+done B C A-B A-C
+note B 2
+note C 3
+step: Puis tout le niveau 2 : D, E, F, G. BFS avance anneau par anneau.
+done D E F G B-D B-E C-F C-G
+note D 4
+note E 5
+note F 6
+note G 7
+step: **DFS** repart de A et plonge : A, B, D (pile). D est une feuille, donc il revient à B pour E.
+plain A B C D E F G A-B A-C B-D B-E C-F C-G
+good A B D E A-B B-D B-E
+note A 1
+note B 2
+note D 3
+note E 4
+note C
+note F
+note G
+step: Ensuite seulement il remonte à A et prend l'autre branche : C, F, G.
+good C F G A-C C-F C-G
+note C 5
+note F 6
+note G 7
+```
+<p class="caption">Même arbre, deux ordres : BFS visite A B C D E F G (niveau par niveau), DFS visite A B D E C F G (une branche jusqu'en bas d'abord).</p>
+
 ### Exemple : missionnaires et cannibales
 
 Trois missionnaires et trois cannibales doivent traverser une rivière dans un bateau de deux places. Sur chaque rive où il y a des missionnaires, les cannibales ne doivent pas être plus nombreux.

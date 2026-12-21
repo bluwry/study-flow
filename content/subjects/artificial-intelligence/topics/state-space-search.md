@@ -28,6 +28,53 @@ The states and operators form a **state graph** (or a tree if we unfold it). A *
 
 Always keep a list of visited states to avoid cycles.
 
+The same small tree, explored both ways. The number next to each node is the order of the visit.
+
+```graph
+A at 1.5 0
+B at 0.5 1
+C at 2.5 1
+D at 0 2
+E at 1 2
+F at 2 2
+G at 3 2
+A - B
+A - C
+B - D
+B - E
+C - F
+C - G
+step: **BFS** starts with A in the queue.
+done A
+note A 1
+step: Then the whole level 1: B, C (queue: B, C).
+done B C A-B A-C
+note B 2
+note C 3
+step: Then the whole level 2: D, E, F, G. BFS goes ring by ring.
+done D E F G B-D B-E C-F C-G
+note D 4
+note E 5
+note F 6
+note G 7
+step: **DFS** starts again from A and dives: A, B, D (stack). D is a leaf, so it goes back to B for E.
+plain A B C D E F G A-B A-C B-D B-E C-F C-G
+good A B D E A-B B-D B-E
+note A 1
+note B 2
+note D 3
+note E 4
+note C
+note F
+note G
+step: Only then does it go back up to A and take the other branch: C, F, G.
+good C F G A-C C-F C-G
+note C 5
+note F 6
+note G 7
+```
+<p class="caption">Same tree, two orders: BFS visits A B C D E F G (level by level), DFS visits A B D E C F G (one branch to the bottom first).</p>
+
 ### Example: missionaries and cannibals
 
 Three missionaries and three cannibals must cross a river in a boat holding two people. On each bank that has missionaries, cannibals must not outnumber them.

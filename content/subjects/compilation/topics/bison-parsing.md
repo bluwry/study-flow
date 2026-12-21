@@ -82,7 +82,7 @@ By default all values are `int`. To carry other types, declare a union and attac
 %type <num> expr
 ```
 
-In the Flex file, set the value before returning the token, for example `{entier} { yylval = atoi(yytext); return NB; }`.
+In the Flex file, set the value before returning the token, for example `{entier} { yylval = atoi(yytext); return NB; }`. With the `%union` above, write `yylval.num` instead of `yylval`.
 
 ### Flex and Bison together: TP6 example
 

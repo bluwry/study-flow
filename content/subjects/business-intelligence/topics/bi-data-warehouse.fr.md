@@ -64,6 +64,40 @@ Un **data mart** (magasin de données) est un sous-ensemble de l'entrepôt pour 
 | Flocon | 1 table de faits | Normalisées en sous-tables | Moins de redondance, plus de jointures |
 | Constellation | Plusieurs tables de faits | Dimensions partagées | Plusieurs processus métier, complexe |
 
+<figure class="fig">
+<svg viewBox="0 0 340 446" role="img" aria-label="Les mêmes ventes en schéma en étoile et en schéma en flocon">
+<path class="f-line" d="M78,86 L130,110 M262,86 L210,110 M78,278 V302 M262,278 V302 M78,358 L130,382 M262,358 L210,382"/>
+<text class="f-b f-acc" x="170" y="18">Étoile</text>
+<rect class="f-a" x="6" y="30" width="144" height="56" rx="6"/>
+<text class="f-b" x="78" y="53">Dim_Produit</text>
+<text class="f-xs f-ink" x="78" y="73">nom, categorie</text>
+<rect class="f-a" x="190" y="30" width="144" height="56" rx="6"/>
+<text class="f-b" x="262" y="53">Dim_Temps</text>
+<text class="f-xs f-ink" x="262" y="73">jour, mois, annee</text>
+<rect class="f-g" x="85" y="110" width="170" height="56" rx="6"/>
+<text class="f-b" x="170" y="133">Fait_Ventes</text>
+<text class="f-xs f-ink" x="170" y="153">montant, quantite</text>
+<path class="f-tree" d="M6,186 H334"/>
+<text class="f-b f-acc" x="170" y="210">Flocon</text>
+<rect class="f-p" x="6" y="222" width="144" height="56" rx="6"/>
+<text class="f-b" x="78" y="245">Categorie</text>
+<text class="f-xs f-ink" x="78" y="265">id_cat, libelle</text>
+<rect class="f-p" x="190" y="222" width="144" height="56" rx="6"/>
+<text class="f-b" x="262" y="245">Mois</text>
+<text class="f-xs f-ink" x="262" y="265">mois, annee</text>
+<rect class="f-a" x="6" y="302" width="144" height="56" rx="6"/>
+<text class="f-b" x="78" y="325">Dim_Produit</text>
+<text class="f-xs f-ink" x="78" y="345">nom, id_cat</text>
+<rect class="f-a" x="190" y="302" width="144" height="56" rx="6"/>
+<text class="f-b" x="262" y="325">Dim_Temps</text>
+<text class="f-xs f-ink" x="262" y="345">jour, id_mois</text>
+<rect class="f-g" x="85" y="382" width="170" height="56" rx="6"/>
+<text class="f-b" x="170" y="405">Fait_Ventes</text>
+<text class="f-xs f-ink" x="170" y="425">montant, quantite</text>
+</svg>
+</figure>
+<p class="caption">Étoile : chaque dimension est une seule table plate reliée directement aux faits. Flocon : la hiérarchie est découpée en tables en plus (la rangée du haut), produit → catégorie et jour → mois. Moins de répétition, mais une jointure de plus par niveau.</p>
+
 ```sql
 CREATE TABLE Dim_Temps (id_temps INT PRIMARY KEY, jour INT, mois INT, annee INT);
 CREATE TABLE Fait_Ventes (

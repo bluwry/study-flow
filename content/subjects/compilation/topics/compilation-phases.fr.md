@@ -45,6 +45,23 @@ Pour `area = width * length / 2` :
 3. L'analyse sémantique vérifie que les trois identificateurs ont été déclarés et que leurs types permettent `*` et `/`.
 4. Le code intermédiaire ressemble à `t1 = width * length`, `t2 = t1 / 2`, `area = t2`.
 
+```graph
+eq as "=" at 1 0
+area at 0 1
+div as "/" at 2 1
+mul as "*" at 1.5 2
+two as "2" at 2.5 2
+width at 1 3
+length at 2 3
+eq - area
+eq - div
+div - mul
+div - two
+mul - width
+mul - length
+```
+<p class="caption">L'arbre syntaxique de area = width * length / 2. * est sous /, donc il est calculé en premier (t1), puis / (t2), puis l'affectation à la racine.</p>
+
 ## Learn (beginner)
 
 ### Traduire un livre

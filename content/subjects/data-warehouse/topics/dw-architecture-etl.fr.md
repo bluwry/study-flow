@@ -57,6 +57,18 @@ Les données circulent à travers trois zones :
 
 Flux entrant : extraire, transformer, charger. Flux sortant : mettre les données à disposition des utilisateurs finaux. Les métadonnées (un référentiel) stockent les règles.
 
+```mermaid
+flowchart TD
+  S["Sources : bases OLTP, fichiers"] -->|extraire| P["Zone de préparation : nettoyer, standardiser"]
+  P -->|charger| W["Entrepôt"]
+  W --> M["Data marts : ventes, RH..."]
+  W --> R["Présentation : requêtes, rapports, fouille"]
+  M --> R
+  D[("Métadonnées : les règles")] -.- P
+  D -.- W
+```
+<p class="caption">Les données avancent dans un seul sens : sources, puis préparation (là où se fait la transformation), puis l'entrepôt et ses data marts, puis les utilisateurs. Les métadonnées décrivent chaque étape.</p>
+
 ### Le processus ETL
 
 Le principe est de rassembler des sources hétérogènes et de les rendre homogènes. Un système ETL trouve et extrait les données de sources hétérogènes, les nettoie et les standardise selon des règles métier, et les charge dans l'entrepôt et les data marts. Quatre étapes :
