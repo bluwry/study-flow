@@ -107,6 +107,12 @@ Mêmes arrivées, services de moyenne 3 min, moyenne sur 5000 matinées :
 | Exponentielle | 2,97 min |
 
 ```mermaid
+---
+config:
+  xyChart:
+    width: 340
+    height: 300
+---
 xychart-beta
   title "Attente moyenne, même service moyen de 3 min"
   x-axis ["Constante", "Uniforme [1;5]", "Exponentielle"]

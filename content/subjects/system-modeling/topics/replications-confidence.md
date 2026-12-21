@@ -226,6 +226,12 @@ With 100 replications (seeds 1, 3, …, 199):
 | Replications | 38 | 27 | 9 | 3 | 11 | 6 | 2 | 1 | 1 | 2 |
 
 ```mermaid
+---
+config:
+  xyChart:
+    width: 340
+    height: 300
+---
 xychart-beta
   title "Mean wait of 100 replications"
   x-axis "mean wait (min)" ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9+"]

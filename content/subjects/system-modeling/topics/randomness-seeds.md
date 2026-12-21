@@ -117,6 +117,12 @@ Same arrivals, services of mean 3 min, averaged over 5000 mornings:
 | Exponential | 2.97 min |
 
 ```mermaid
+---
+config:
+  xyChart:
+    width: 340
+    height: 300
+---
 xychart-beta
   title "Mean wait, same mean service of 3 min"
   x-axis ["Constant", "Uniform [1;5]", "Exponential"]
