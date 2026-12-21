@@ -157,6 +157,20 @@ La sortie est `Début du traitement.`, `Une erreur est survenue.`, puis `Fin du 
 
 `finally` s'exécute même quand le bloc `try` contient un `return`, et quand aucun `catch` ne correspond et que l'exception continue vers le haut. Dans le second cas, `finally` s'exécute d'abord, puis l'exception quitte la méthode.
 
+```mermaid
+flowchart TD
+  A["le try s'exécute ligne par ligne"] --> B{exception ?}
+  B -- non --> F["finally s'exécute"]
+  B -- "oui : on saute la fin du try" --> C{un catch correspond ?}
+  C -- oui --> D["le premier catch qui correspond s'exécute"]
+  D --> F
+  C -- non --> G["finally s'exécute"]
+  F --> H[la suite après le try continue]
+  G --> I["l'exception quitte la méthode"]
+```
+
+<p class="caption">Tous les chemins passent par finally. Seule une exception qu'aucun catch n'attrape saute la suite après le try.</p>
+
 Pour les fichiers, le cours recommande le **try-with-resources** : tu ouvres la ressource entre parenthèses après `try`, et Java la ferme pour toi à la fin.
 
 ```java
@@ -571,6 +585,20 @@ Deux cas surprennent les étudiants :
 | --- | --- |
 | le `try` contient un `return` | `finally` s'exécute juste avant que la méthode rende vraiment la main |
 | aucun `catch` ne correspond | `finally` s'exécute, puis l'exception sort de la méthode |
+
+```mermaid
+flowchart TD
+  A["le try s'exécute ligne par ligne"] --> B{exception ?}
+  B -- non --> F["finally s'exécute"]
+  B -- "oui : on saute la fin du try" --> C{un catch correspond ?}
+  C -- oui --> D["le premier catch qui correspond s'exécute"]
+  D --> F
+  C -- non --> G["finally s'exécute"]
+  F --> H[la suite après le try continue]
+  G --> I["l'exception quitte la méthode"]
+```
+
+<p class="caption">Dans l'exemple A à F, la division lève l'exception : C est sauté, D s'exécute, puis E, puis F.</p>
 
 <details><summary>Essaie : avec 5 / 1 au lieu de 5 / 0, qu'affiche le code ci-dessus ?</summary>
 

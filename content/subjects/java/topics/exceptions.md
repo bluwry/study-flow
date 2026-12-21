@@ -165,6 +165,20 @@ The output is `Début du traitement.`, `Une erreur est survenue.`, then `Fin du 
 
 `finally` even runs when the `try` block contains a `return`, and when no `catch` matches and the exception continues upward. In the second case, `finally` runs first, then the exception leaves the method.
 
+```mermaid
+flowchart TD
+  A[the try runs line by line] --> B{exception?}
+  B -- no --> F[finally runs]
+  B -- "yes: skip the rest of try" --> C{a catch matches?}
+  C -- yes --> D[the first matching catch runs]
+  D --> F
+  C -- no --> G[finally runs]
+  F --> H[the code after the try goes on]
+  G --> I[the exception leaves the method]
+```
+
+<p class="caption">Every path goes through finally. Only an exception that no catch matches skips the code after the try.</p>
+
 For files, the course recommends **try-with-resources**: you open the resource in parentheses after `try`, and Java closes it for you at the end.
 
 ```java
@@ -579,6 +593,20 @@ Two cases surprise students:
 | --- | --- |
 | the `try` contains a `return` | `finally` runs just before the method really returns |
 | no `catch` matches | `finally` runs, then the exception leaves the method |
+
+```mermaid
+flowchart TD
+  A[the try runs line by line] --> B{exception?}
+  B -- no --> F[finally runs]
+  B -- "yes: skip the rest of try" --> C{a catch matches?}
+  C -- yes --> D[the first matching catch runs]
+  D --> F
+  C -- no --> G[finally runs]
+  F --> H[the code after the try goes on]
+  G --> I[the exception leaves the method]
+```
+
+<p class="caption">In the A to F example, the division throws, so C is skipped, D runs, then E, then F.</p>
 
 <details><summary>Try it: with 5 / 1 instead of 5 / 0, what does the code above print?</summary>
 

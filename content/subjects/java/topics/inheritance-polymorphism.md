@@ -257,6 +257,38 @@ Person p = new Student("Sami", 2);
 p.display();     // runs Student's display() if Student overrides it
 ```
 
+<figure class="fig">
+<svg viewBox="0 0 340 250" role="img" aria-label="javac checks the declared type Person; at run time Java starts at Student and runs its display">
+<rect class="f-box" x="196" y="8" width="138" height="54" rx="8"/>
+<text class="f-c f-b" x="265" y="30">Object</text>
+<text class="f-c" x="265" y="52">toString()</text>
+<rect class="f-box" x="196" y="98" width="138" height="54" rx="8"/>
+<text class="f-c f-b" x="265" y="120">Person</text>
+<text class="f-c" x="265" y="142">display()</text>
+<rect class="f-a" x="196" y="188" width="138" height="54" rx="8"/>
+<text class="f-c f-b" x="265" y="210">Student</text>
+<text class="f-c" x="265" y="232">display()</text>
+<path class="f-line" d="M265,188 L265,164"/>
+<polygon class="f-hol" points="265,152 258,164 272,164"/>
+<path class="f-line" d="M265,98 L265,74"/>
+<polygon class="f-hol" points="265,62 258,74 272,74"/>
+<text class="f-c f-l" x="6" y="22">Person p =</text>
+<text class="f-c f-l" x="6" y="42">new Student(...);</text>
+<text class="f-c f-l" x="6" y="62">p.display();</text>
+<text class="f-xs f-l" x="6" y="108">1. javac looks at the</text>
+<text class="f-xs f-l" x="6" y="125">declared type Person:</text>
+<text class="f-xs f-l" x="6" y="142">display() exists, OK.</text>
+<path class="f-line f-dash" d="M166,125 L184.0,125.0"/>
+<polygon class="f-head" points="192.0,125.0 181.0,131.0 181.0,119.0"/>
+<text class="f-xs f-l" x="6" y="198">2. java starts at the</text>
+<text class="f-xs f-l" x="6" y="215">real type Student:</text>
+<text class="f-xs f-l" x="6" y="232">its display() runs.</text>
+<path class="f-line" d="M166,215 L184.0,215.0"/>
+<polygon class="f-head" points="192.0,215.0 181.0,221.0 181.0,209.0"/>
+</svg>
+</figure>
+<p class="caption">Two checks at two moments. The compiler reads the declared type, Person. At run time Java starts at the real object, a Student, and climbs up only if the method is missing there.</p>
+
 The power of this: one loop handles every kind of object the same way.
 
 ```java
@@ -612,6 +644,27 @@ public class Manager extends Employe {
 }
 ```
 
+```mermaid
+classDiagram
+  direction TB
+  class Employe {
+    #nom : String
+    #salaire : double
+    +Employe(nom, salaire)
+    +afficher()
+    +calculerPrime() double
+  }
+  class Manager {
+    -departement : String
+    +Manager(nom, salaire, departement)
+    +afficher()
+    +calculerPrime() double
+  }
+  Employe <|-- Manager
+```
+
+<p class="caption">The UML for TP 6. The empty triangle points to the parent. # means protected. A method listed again in Manager is an override.</p>
+
 **Step 3: test through a variable of type Employe.**
 
 ```java
@@ -643,6 +696,39 @@ System.out.println(total);             // 700.0
 The long exercise of the 2026 exam (13 points) gives an interface `FormeGeometrique` with `perimetre()` and `surface()`, and a class `Point`. It then asks for shapes built on them. The scan stops after the first question. So this example also covers the follow-up questions such exercises usually ask: a second shape, and a class that stores shapes in an array.
 
 **Task.** With the exam's `FormeGeometrique` and `Point`, write `Rectangle`: a corner `Point`, a width and a height. Then write `Dessin`, which holds up to 10 shapes, with `ajouter`, `surfaceTotale()`, `plusGrande()` and `nombreDeCercles()`. Test it with a circle of centre (1, 2) and radius 3, a 4 × 2.5 rectangle at (0, 0), and a circle of centre (5, 5) and radius 0.5.
+
+```mermaid
+classDiagram
+  direction TB
+  class Dessin {
+    -nb : int
+    +ajouter(f : FormeGeometrique)
+    +surfaceTotale() double
+  }
+  class FormeGeometrique {
+    <<interface>>
+    +perimetre() double
+    +surface() double
+  }
+  class Cercle {
+    -rayon : double
+  }
+  class Rectangle {
+    -largeur : double
+    -hauteur : double
+  }
+  class Point {
+    -x : double
+    -y : double
+  }
+  Dessin o-- "0..10" FormeGeometrique : formes
+  FormeGeometrique <|.. Cercle
+  FormeGeometrique <|.. Rectangle
+  Cercle --> "1" Point : centre
+  Rectangle --> "1" Point : coin
+```
+
+<p class="caption">The whole exercise in UML. Dashed lines with a triangle mean implements. Each role name (formes, centre, coin) becomes a field: an array for 0..10, one reference for 1.</p>
 
 **Step 1: the shape.** `implements FormeGeometrique` is a promise: the class writes both methods, each `public`. The corner is a field of type `Point`, because a rectangle **has** a corner.
 
@@ -1001,6 +1087,41 @@ x.rapporter();    // compile error: Animal has no rapporter()
 
 - `x.parler()` compiles, because `Animal` has `parler()`. It prints `Ouaf`, because the real object is a `Chien`.
 - `x.rapporter()` does not compile, even though the object is a dog. The compiler only looks at `Animal`.
+
+<figure class="fig">
+<svg viewBox="0 0 340 268" role="img" aria-label="The compiler checks Animal; at run time Java starts at Chien and runs its parler">
+<rect class="f-box" x="196" y="8" width="138" height="54" rx="8"/>
+<text class="f-c f-b" x="265" y="30">Object</text>
+<text class="f-c" x="265" y="52">toString()</text>
+<rect class="f-box" x="196" y="98" width="138" height="54" rx="8"/>
+<text class="f-c f-b" x="265" y="120">Animal</text>
+<text class="f-c" x="265" y="142">parler()</text>
+<rect class="f-a" x="196" y="188" width="138" height="76" rx="8"/>
+<text class="f-c f-b" x="265" y="210">Chien</text>
+<text class="f-c" x="265" y="232">parler()</text>
+<text class="f-c" x="265" y="254">rapporter()</text>
+<path class="f-line" d="M265,188 L265,164"/>
+<polygon class="f-hol" points="265,152 258,164 272,164"/>
+<path class="f-line" d="M265,98 L265,74"/>
+<polygon class="f-hol" points="265,62 258,74 272,74"/>
+<text class="f-c f-l" x="6" y="22">Animal x =</text>
+<text class="f-c f-l" x="6" y="42">new Chien();</text>
+<text class="f-c f-l" x="6" y="62">x.parler();</text>
+<text class="f-xs f-l" x="6" y="108">1. javac sees only</text>
+<text class="f-xs f-l" x="6" y="125">Animal: parler() is</text>
+<text class="f-xs f-l" x="6" y="142">there, rapporter() is</text>
+<text class="f-xs f-l" x="6" y="159">not (compile error).</text>
+<path class="f-line f-dash" d="M166,125 L184.0,125.0"/>
+<polygon class="f-head" points="192.0,125.0 181.0,131.0 181.0,119.0"/>
+<text class="f-xs f-l" x="6" y="198">2. java starts at the</text>
+<text class="f-xs f-l" x="6" y="215">real object, a Chien:</text>
+<text class="f-xs f-l" x="6" y="232">its parler() prints</text>
+<text class="f-xs f-l" x="6" y="249">Ouaf.</text>
+<path class="f-line" d="M166,215 L184.0,215.0"/>
+<polygon class="f-head" points="192.0,215.0 181.0,221.0 181.0,209.0"/>
+</svg>
+</figure>
+<p class="caption">The compiler looks only at the Animal box. The running program starts at the blue box, the real object, and climbs the arrows only if a method is missing.</p>
 
 Choosing the method from the real object is called **dynamic binding**. It is the heart of **polymorphism**.
 

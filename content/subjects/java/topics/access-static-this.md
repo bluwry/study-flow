@@ -647,6 +647,36 @@ After these lines:
 | `c2.solde` | 50 | only `c2` received 50 |
 | `BankAccount.soldePrim` | 150 | both deposits went to the same shared box |
 
+<figure class="fig">
+<svg viewBox="0 0 340 236" role="img" aria-label="c1 and c2 point to two objects, each with its own solde; both objects share the one static soldePrim stored with the class">
+<rect class="f-a" x="110" y="4" width="224" height="70" rx="10"/>
+<text class="f-c f-b" x="222" y="31">class BankAccount</text>
+<text class="f-c" x="222" y="57">static soldePrim = 150</text>
+<text class="f-xs f-l" x="6" y="24">loaded</text>
+<text class="f-xs f-l" x="6" y="41">once,</text>
+<text class="f-xs f-l" x="6" y="58">one copy</text>
+<text class="f-xs" x="45" y="98">stack</text>
+<text class="f-xs" x="205" y="98">heap</text>
+<rect class="f-box" x="10" y="110" width="70" height="40" rx="8"/>
+<text class="f-c f-b" x="45" y="135">c1</text>
+<rect class="f-box" x="10" y="184" width="70" height="40" rx="8"/>
+<text class="f-c f-b" x="45" y="209">c2</text>
+<rect class="f-box" x="130" y="104" width="150" height="52" rx="10"/>
+<text class="f-c" x="205" y="135">solde = 100</text>
+<rect class="f-box" x="130" y="178" width="150" height="52" rx="10"/>
+<text class="f-c" x="205" y="209">solde = 50</text>
+<path class="f-line" d="M80,130 L118,130"/>
+<polygon class="f-head" points="128,130 116,136 116,124"/>
+<path class="f-line" d="M80,204 L118,204"/>
+<polygon class="f-head" points="128,204 116,210 116,198"/>
+<path class="f-line f-dash" d="M280,130 L300,130 L300,88"/>
+<polygon class="f-head" points="300,77 294,89 306,89"/>
+<path class="f-line f-dash" d="M280,204 L320,204 L320,88"/>
+<polygon class="f-head" points="320,77 314,89 326,89"/>
+</svg>
+</figure>
+<p class="caption">Each object has its own solde. The dashed arrows lead to the one soldePrim, kept with the class and not inside any object.</p>
+
 Use a static field with the **class name**: `BankAccount.soldePrim`. It exists as soon as Java loads the class, even before any object is created.
 
 The most common use is a counter of objects:

@@ -635,6 +635,36 @@ Après ces lignes :
 | `c2.solde` | 50 | seul `c2` a reçu 50 |
 | `BankAccount.soldePrim` | 150 | les deux dépôts vont dans la même case partagée |
 
+<figure class="fig">
+<svg viewBox="0 0 340 236" role="img" aria-label="c1 et c2 pointent vers deux objets, chacun avec son solde ; les deux partagent l'unique soldePrim static rangé avec la classe">
+<rect class="f-a" x="110" y="4" width="224" height="70" rx="10"/>
+<text class="f-c f-b" x="222" y="31">class BankAccount</text>
+<text class="f-c" x="222" y="57">static soldePrim = 150</text>
+<text class="f-xs f-l" x="6" y="24">chargée</text>
+<text class="f-xs f-l" x="6" y="41">une fois,</text>
+<text class="f-xs f-l" x="6" y="58">1 exemplaire</text>
+<text class="f-xs" x="45" y="98">pile</text>
+<text class="f-xs" x="205" y="98">tas</text>
+<rect class="f-box" x="10" y="110" width="70" height="40" rx="8"/>
+<text class="f-c f-b" x="45" y="135">c1</text>
+<rect class="f-box" x="10" y="184" width="70" height="40" rx="8"/>
+<text class="f-c f-b" x="45" y="209">c2</text>
+<rect class="f-box" x="130" y="104" width="150" height="52" rx="10"/>
+<text class="f-c" x="205" y="135">solde = 100</text>
+<rect class="f-box" x="130" y="178" width="150" height="52" rx="10"/>
+<text class="f-c" x="205" y="209">solde = 50</text>
+<path class="f-line" d="M80,130 L118,130"/>
+<polygon class="f-head" points="128,130 116,136 116,124"/>
+<path class="f-line" d="M80,204 L118,204"/>
+<polygon class="f-head" points="128,204 116,210 116,198"/>
+<path class="f-line f-dash" d="M280,130 L300,130 L300,88"/>
+<polygon class="f-head" points="300,77 294,89 306,89"/>
+<path class="f-line f-dash" d="M280,204 L320,204 L320,88"/>
+<polygon class="f-head" points="320,77 314,89 326,89"/>
+</svg>
+</figure>
+<p class="caption">Chaque objet a son propre solde. Les flèches pointillées mènent à l'unique soldePrim, rangé avec la classe et dans aucun objet.</p>
+
 On utilise un attribut static avec le **nom de la classe** : `BankAccount.soldePrim`. Il existe dès que Java charge la classe, même avant qu'un objet soit créé.
 
 L'usage le plus courant est un compteur d'objets :
