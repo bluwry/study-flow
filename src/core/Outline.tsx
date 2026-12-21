@@ -22,6 +22,10 @@ export function Outline({ root, placeOf }: { root: RefObject<HTMLElement | null>
   const [progress, setProgress] = useState(0);
   const [open, setOpen] = useState(false);
   const heads = useRef<HTMLElement[]>([]);
+  // When this page opened. A place is only remembered after a few seconds, so the scroll left over from the
+  // page before, or a quick look, does not count as reading.
+  const opened = useRef(0);
+  useEffect(() => { opened.current = Date.now(); }, [placeOf]);
 
   // Collect the headings now and again whenever the page content changes (lesson loads, level switch).
   useEffect(() => {
@@ -64,7 +68,7 @@ export function Outline({ root, placeOf }: { root: RefObject<HTMLElement | null>
       const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
       setProgress(p);
       // Remember the part you reached, so the lesson map can offer to take you back. The end of the page clears it.
-      if (placeOf && heads.current.length) {
+      if (placeOf && heads.current.length && Date.now() - opened.current > 3000) {
         const level = root.current?.querySelector<HTMLElement>('.lesson-main')?.dataset.level ?? 'standard';
         if (p >= 0.96) savePlace(placeOf, level, undefined);
         else if (i > 0) savePlace(placeOf, level, heads.current[i].textContent?.trim());

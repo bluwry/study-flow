@@ -103,7 +103,7 @@ h1, h2 { font-family: var(--font-display); line-height: 1.15; }
 .nav-link.active svg { color: var(--blue); }
 
 @media (min-width: 900px) {
-  .shell { display: grid; grid-template-columns: 232px 1fr; }
+  .shell { display: grid; grid-template-columns: 232px minmax(0, 1fr); }
   .nav {
     position: sticky; inset: 0 auto auto 0; height: 100dvh;
     flex-direction: column; gap: 4px; padding: 28px 16px;
@@ -1463,7 +1463,7 @@ a.today-subject { display: block; color: var(--ink); }
 }
 .lesson-map .map-title { margin: 0 0 10px; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-family: var(--font-ui); }
 .map-label { margin: 14px 0 6px; font-size: 0.8rem; font-weight: 700; color: var(--muted); }
-.map-big { padding: 10px 14px; border-radius: 10px; background: color-mix(in srgb, var(--highlight) 22%, var(--surface)); border-left: 4px solid var(--highlight); }
+.map-big { overflow-x: auto; padding: 10px 14px; border-radius: 10px; background: color-mix(in srgb, var(--highlight) 22%, var(--surface)); border-left: 4px solid var(--highlight); }
 .map-big .map-label { margin: 0 0 2px; color: color-mix(in srgb, var(--ink) 70%, var(--paper)); }
 .map-big p { margin: 0; font-weight: 600; line-height: 1.5; }
 .map-big p + p { margin-top: 0.4em; }
