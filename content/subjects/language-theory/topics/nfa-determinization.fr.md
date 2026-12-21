@@ -47,7 +47,7 @@ s5 -> s5 b
 s6 -> s6 a
 s6 -> s2 a
 ```
-<p class="caption">Depuis $s_0$, la lettre $a$ a deux flèches, et $s_1$ n'en a aucune. Les deux sont permis dans un AFN.</p>
+<p class="caption">Depuis s₀, la lettre a a deux flèches, et s₁ n'en a aucune. Les deux sont permis dans un AFN.</p>
 
 Le premier dessin du chapitre n'a pas de flèche de $s_6$ vers $s_2$. L'exemple d'acceptation utilise $M$, avec cette flèche, donc cette leçon utilise $M$ partout.
 
@@ -153,7 +153,7 @@ S2 -> S3 b
 S3 -> S3 c
 S3 -> S4 c
 ```
-<p class="caption">L'AFN du cours. $S_1$ a deux flèches $a$, $S_2$ deux flèches $b$, $S_3$ deux flèches $c$.</p>
+<p class="caption">L'AFN du cours. S₁ a deux flèches a, S₂ deux flèches b, S₃ deux flèches c.</p>
 
 La définition permet un seul état initial, mais cet exemple en a deux. La méthode ne change pas : l'AFD part de l'ensemble de tous les états initiaux.
 
@@ -211,7 +211,7 @@ B -> D c
 C -> D c
 D -> D c
 ```
-<p class="caption">L'AFD. Chaque flèche manquante va vers le puits $\emptyset$, omis pour alléger le dessin.</p>
+<p class="caption">L'AFD. Chaque flèche manquante va vers le puits ∅, omis pour alléger le dessin.</p>
 
 **Vérification.** Teste $aac$ sur les deux machines. Dans l'AFN, $S_1 \xrightarrow{a} S_1 \xrightarrow{a} S_3 \xrightarrow{c} S_4$ est un chemin acceptant. Dans l'AFD, $A \xrightarrow{a} B \xrightarrow{a} B \xrightarrow{c} D$, final. Les deux acceptent. Le mot $ab$ fait $A \to B \to \emptyset$, rejeté dans les deux.
 
@@ -279,7 +279,7 @@ s5 -> s5 b
 s6 -> s6 a
 s6 -> s2 a
 ```
-<p class="caption">L'automate $M$ du cours. Les états finaux ont un double cercle : $s_1$, $s_4$ et $s_6$.</p>
+<p class="caption">L'automate M du cours. Les états finaux ont un double cercle : s₁, s₄ et s₆.</p>
 
 Le cours écrit chaque flèche comme un **triplet** $(s, a, t)$ : « depuis $s$, en lisant $a$, tu peux aller en $t$ ». L'ensemble de tous les triplets s'appelle $\rho$. Donc $(s_0, a, s_1)$ et $(s_0, a, s_2)$ sont tous les deux dans $\rho$.
 
@@ -441,7 +441,7 @@ q0 -> q0 a,b
 q0 -> q1 a
 q1 -> q2 b
 ```
-<p class="caption">L'AFN de l'exercice. Depuis $q_0$, la lettre $a$ a deux flèches.</p>
+<p class="caption">L'AFN de l'exercice. Depuis q₀, la lettre a a deux flèches.</p>
 
 **1. Pas déterministe.** Depuis $q_0$, $a$ mène à $q_0$ et à $q_1$ : c'est ambigu. De plus, $q_1$ n'a pas de flèche $a$ et $q_2$ n'a aucune flèche : il n'est pas complet. Une raison suffit, mais donne les deux.
 
@@ -592,6 +592,18 @@ A: $\{q_0\}$ : $a \to \{q_0,q_1\}$, $b \to \{q_0\}$. $\{q_0,q_1\}$ : $a \to$ lui
 2. Sur $\{a, b\}$, un AFN a $q_0$ initial, $q_2$ final, et les flèches $q_0 \xrightarrow{a,b} q_0$, $q_0 \xrightarrow{a} q_1$, $q_1 \xrightarrow{a} q_2$, $q_2 \xrightarrow{a,b} q_2$. Déterminise-le et donne son langage.
    <details><summary>Solution</summary>
 
+   ```graph
+   N0 as "q0" at 0 0
+   N1 as "q1" at 1.8 0
+   N2 as "q2" at 3.6 0
+   start N0
+   final N2
+   N0 -> N0 a,b
+   N0 -> N1 a
+   N1 -> N2 a
+   N2 -> N2 a,b
+   ```
+
    | État AFD | a | b |
    | --- | --- | --- |
    | $\to A = \{q_0\}$ | $B = \{q_0, q_1\}$ | $A$ |
@@ -601,9 +613,37 @@ A: $\{q_0\}$ : $a \to \{q_0,q_1\}$, $b \to \{q_0\}$. $\{q_0,q_1\}$ : $a \to$ lui
 
    Ligne $B$ sur $b$ : $q_0$ donne $q_0$ et $q_1$ n'a pas de flèche $b$, donc $\{q_0\} = A$. $C$ et $D$ contiennent $q_2$, donc ils sont finaux. Le langage est celui des mots qui contiennent $aa$. $C$ et $D$ se comportent pareil, donc la minimisation les fusionnerait en un seul état final.
 
+   ```graph
+   A as "{q0}" at 0 0
+   B as "{q0,q1}" at 1.8 0
+   C as "{q0,q1,q2}" at 3.6 0
+   D as "{q0,q2}" at 3.6 1.6
+   start A
+   final C D
+   A -> A b
+   A -> B a
+   B -> A b
+   B -> C a
+   C -> C a
+   C -> D b
+   D -> C a
+   D -> D b
+   ```
+
    </details>
 3. Sur $\{0, 1\}$, un AFN a $p_0$ initial, $p_2$ final, et les flèches $p_0 \xrightarrow{0,1} p_0$, $p_0 \xrightarrow{1} p_1$, $p_1 \xrightarrow{0,1} p_2$. Déterminise-le. Quels mots accepte-t-il ?
    <details><summary>Solution</summary>
+
+   ```graph
+   N0 as "p0" at 0 0
+   N1 as "p1" at 1.8 0
+   N2 as "p2" at 3.6 0
+   start N0
+   final N2
+   N0 -> N0 0,1
+   N0 -> N1 1
+   N1 -> N2 0,1
+   ```
 
    | État AFD | 0 | 1 |
    | --- | --- | --- |
@@ -614,9 +654,38 @@ A: $\{q_0\}$ : $a \to \{q_0,q_1\}$, $b \to \{q_0\}$. $\{q_0,q_1\}$ : $a \to$ lui
 
    $p_2$ n'a aucune flèche, donc il n'ajoute rien à une union. Les finaux sont $C$ et $D$. L'AFN accepte les mots dont l'avant-dernière lettre est $1$, comme $10$ et $0111$.
 
+   ```graph
+   A as "{p0}" at 0 0
+   B as "{p0,p1}" at 2.4 0
+   C as "{p0,p2}" at 0 1.8
+   D as "{p0,p1,p2}" at 2.4 1.8
+   start A
+   final C D
+   A -> A 0
+   A -> B 1
+   B -> C 0
+   B -> D 1
+   C -> A 0
+   C -> B 1
+   D -> C 0
+   D -> D 1
+   ```
+   <p class="caption">L'AFD retient les deux dernières lettres : C veut dire « l'avant-dernière était 1, la dernière 0 », D « les deux dernières étaient 1 ».</p>
+
    </details>
 4. Un AFN sur $\{a, b\}$ a $1$ initial, $3$ final, et les flèches $1 \xrightarrow{a} 2$, $1 \xrightarrow{a} 3$, $2 \xrightarrow{b} 1$. Déterminise-le, avec le puits.
    <details><summary>Solution</summary>
+
+   ```graph
+   N1 as "1" at 0 0
+   N2 as "2" at 1.8 0
+   N3 as "3" at 0 1.6
+   start N1
+   final N3
+   N1 -> N2 a
+   N1 -> N3 a
+   N2 -> N1 b
+   ```
 
    | État AFD | a | b |
    | --- | --- | --- |
@@ -625,6 +694,19 @@ A: $\{q_0\}$ : $a \to \{q_0,q_1\}$, $b \to \{q_0\}$. $\{q_0,q_1\}$ : $a \to$ lui
    | $\emptyset$ | $\emptyset$ | $\emptyset$ |
 
    Depuis $\{2, 3\}$, seul 2 lit $b$, pour revenir en 1. $B$ contient 3, donc il est final. Le langage est $(ab)^*a$ : $a$, $aba$, $ababa$, et ainsi de suite.
+
+   ```graph
+   A as "{1}" at 0 0
+   B as "{2,3}" at 2.2 0
+   E as "∅" at 1.1 1.5
+   start A
+   final B
+   A -> B a
+   B -> A b
+   A -> E b
+   B -> E a
+   E -> E a,b
+   ```
 
    </details>
 5. (TD 3, exercice 3.) Un AFN $M$ sur $\{a, b\}$ a $q_0$ initial et $q_2$ final. Transitions : $\delta(q_0, a) = \{q_0, q_1\}$, $\delta(q_0, b) = \{q_0\}$, $\delta(q_1, b) = \{q_2\}$, $\delta(q_2, a) = \{q_2\}$, les autres vides. Calcule les ensembles d'états atteints pendant la lecture de $aab$, puis teste $bbb$.

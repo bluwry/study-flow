@@ -171,7 +171,7 @@ Q1 -> Q1 0
 Q1 -> Q2 1
 Q2 -> Q2 0
 ```
-<p class="caption">First diagram. No arrow labelled 1 leaves $q_2$.</p>
+<p class="caption">First diagram. No arrow labelled 1 leaves q₂.</p>
 
 **4.** The diagram is **unambiguous**: no state has two arrows with the same label. It is **not complete**: $q_2$ has no arrow for 1. So it is not yet deterministic in the course's sense.
 
@@ -446,7 +446,7 @@ Q2 -> Q3 a
 Q2 -> Q0 b
 Q3 -> Q3 a,b
 ```
-<p class="caption">The minimal DFA. $q_1$ means "just read a", $q_2$ "just read ab", $q_3$ "aba has been seen".</p>
+<p class="caption">The minimal DFA. q₁ means "just read a", q₂ "just read ab", q₃ "aba has been seen".</p>
 
 **7. Tests** (the teacher's correction, on the minimal DFA):
 

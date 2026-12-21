@@ -53,7 +53,7 @@ s5 -> s5 b
 s6 -> s6 a
 s6 -> s2 a
 ```
-<p class="caption">From $s_0$, the letter $a$ has two arrows, and $s_1$ has none at all. Both are allowed in an NFA.</p>
+<p class="caption">From s₀, the letter a has two arrows, and s₁ has none at all. Both are allowed in an NFA.</p>
 
 The first drawing of the chapter has no arrow from $s_6$ to $s_2$. The acceptance example uses $M$, with that arrow, so this lesson uses $M$ everywhere.
 
@@ -159,7 +159,7 @@ S2 -> S3 b
 S3 -> S3 c
 S3 -> S4 c
 ```
-<p class="caption">The course NFA. $S_1$ has two $a$ arrows, $S_2$ two $b$ arrows, $S_3$ two $c$ arrows.</p>
+<p class="caption">The course NFA. S₁ has two a arrows, S₂ two b arrows, S₃ two c arrows.</p>
 
 The definition allows one initial state, but this example has two. The method does not change: the DFA starts from the set of all initial states.
 
@@ -217,7 +217,7 @@ B -> D c
 C -> D c
 D -> D c
 ```
-<p class="caption">The DFA. Every missing arrow goes to the sink $\emptyset$, left out to keep the drawing light.</p>
+<p class="caption">The DFA. Every missing arrow goes to the sink ∅, left out to keep the drawing light.</p>
 
 **Check the result.** Test $aac$ on both machines. In the NFA, $S_1 \xrightarrow{a} S_1 \xrightarrow{a} S_3 \xrightarrow{c} S_4$ is an accepting path. In the DFA, $A \xrightarrow{a} B \xrightarrow{a} B \xrightarrow{c} D$, final. Both accept. The word $ab$ goes $A \to B \to \emptyset$, rejected in both.
 
@@ -285,7 +285,7 @@ s5 -> s5 b
 s6 -> s6 a
 s6 -> s2 a
 ```
-<p class="caption">The automaton $M$ of the course. Final states have a double circle: $s_1$, $s_4$ and $s_6$.</p>
+<p class="caption">The automaton M of the course. Final states have a double circle: s₁, s₄ and s₆.</p>
 
 The course writes each arrow as a **triplet** $(s, a, t)$: "from $s$, reading $a$, you can go to $t$". The set of all triplets is called $\rho$. So $(s_0, a, s_1)$ and $(s_0, a, s_2)$ are both in $\rho$.
 
@@ -447,7 +447,7 @@ q0 -> q0 a,b
 q0 -> q1 a
 q1 -> q2 b
 ```
-<p class="caption">The NFA of the exercise. From $q_0$, the letter $a$ has two arrows.</p>
+<p class="caption">The NFA of the exercise. From q₀, the letter a has two arrows.</p>
 
 **1. Not deterministic.** From $q_0$, $a$ leads to $q_0$ and to $q_1$: it is ambiguous. Also, $q_1$ has no $a$ arrow and $q_2$ has no arrow at all: it is not complete. One reason is enough, but give both.
 
@@ -598,6 +598,18 @@ A: $\{q_0\}$: $a \to \{q_0,q_1\}$, $b \to \{q_0\}$. $\{q_0,q_1\}$: $a \to$ itsel
 2. Over $\{a, b\}$, an NFA has $q_0$ initial, $q_2$ final, and the arrows $q_0 \xrightarrow{a,b} q_0$, $q_0 \xrightarrow{a} q_1$, $q_1 \xrightarrow{a} q_2$, $q_2 \xrightarrow{a,b} q_2$. Determinise it and give its language.
    <details><summary>Solution</summary>
 
+   ```graph
+   N0 as "q0" at 0 0
+   N1 as "q1" at 1.8 0
+   N2 as "q2" at 3.6 0
+   start N0
+   final N2
+   N0 -> N0 a,b
+   N0 -> N1 a
+   N1 -> N2 a
+   N2 -> N2 a,b
+   ```
+
    | DFA state | a | b |
    | --- | --- | --- |
    | $\to A = \{q_0\}$ | $B = \{q_0, q_1\}$ | $A$ |
@@ -607,9 +619,37 @@ A: $\{q_0\}$: $a \to \{q_0,q_1\}$, $b \to \{q_0\}$. $\{q_0,q_1\}$: $a \to$ itsel
 
    Row $B$ on $b$: $q_0$ gives $q_0$ and $q_1$ has no $b$ arrow, so $\{q_0\} = A$. $C$ and $D$ hold $q_2$, so they are final. The language is the words that contain $aa$. $C$ and $D$ behave the same, so minimising would merge them into one final state.
 
+   ```graph
+   A as "{q0}" at 0 0
+   B as "{q0,q1}" at 1.8 0
+   C as "{q0,q1,q2}" at 3.6 0
+   D as "{q0,q2}" at 3.6 1.6
+   start A
+   final C D
+   A -> A b
+   A -> B a
+   B -> A b
+   B -> C a
+   C -> C a
+   C -> D b
+   D -> C a
+   D -> D b
+   ```
+
    </details>
 3. Over $\{0, 1\}$, an NFA has $p_0$ initial, $p_2$ final, and the arrows $p_0 \xrightarrow{0,1} p_0$, $p_0 \xrightarrow{1} p_1$, $p_1 \xrightarrow{0,1} p_2$. Determinise it. Which words does it accept?
    <details><summary>Solution</summary>
+
+   ```graph
+   N0 as "p0" at 0 0
+   N1 as "p1" at 1.8 0
+   N2 as "p2" at 3.6 0
+   start N0
+   final N2
+   N0 -> N0 0,1
+   N0 -> N1 1
+   N1 -> N2 0,1
+   ```
 
    | DFA state | 0 | 1 |
    | --- | --- | --- |
@@ -620,9 +660,38 @@ A: $\{q_0\}$: $a \to \{q_0,q_1\}$, $b \to \{q_0\}$. $\{q_0,q_1\}$: $a \to$ itsel
 
    $p_2$ has no arrow, so it adds nothing to a union. The finals are $C$ and $D$. The NFA accepts the words whose second letter from the end is $1$, like $10$ and $0111$.
 
+   ```graph
+   A as "{p0}" at 0 0
+   B as "{p0,p1}" at 2.4 0
+   C as "{p0,p2}" at 0 1.8
+   D as "{p0,p1,p2}" at 2.4 1.8
+   start A
+   final C D
+   A -> A 0
+   A -> B 1
+   B -> C 0
+   B -> D 1
+   C -> A 0
+   C -> B 1
+   D -> C 0
+   D -> D 1
+   ```
+   <p class="caption">The DFA remembers the last two letters: C means "the second last letter was 1, the last was 0", D "the last two were 1".</p>
+
    </details>
 4. An NFA over $\{a, b\}$ has $1$ initial, $3$ final, and the arrows $1 \xrightarrow{a} 2$, $1 \xrightarrow{a} 3$, $2 \xrightarrow{b} 1$. Determinise it, with the sink.
    <details><summary>Solution</summary>
+
+   ```graph
+   N1 as "1" at 0 0
+   N2 as "2" at 1.8 0
+   N3 as "3" at 0 1.6
+   start N1
+   final N3
+   N1 -> N2 a
+   N1 -> N3 a
+   N2 -> N1 b
+   ```
 
    | DFA state | a | b |
    | --- | --- | --- |
@@ -631,6 +700,19 @@ A: $\{q_0\}$: $a \to \{q_0,q_1\}$, $b \to \{q_0\}$. $\{q_0,q_1\}$: $a \to$ itsel
    | $\emptyset$ | $\emptyset$ | $\emptyset$ |
 
    From $\{2, 3\}$, only 2 reads $b$, back to 1. $B$ holds 3, so it is final. The language is $(ab)^*a$: $a$, $aba$, $ababa$, and so on.
+
+   ```graph
+   A as "{1}" at 0 0
+   B as "{2,3}" at 2.2 0
+   E as "∅" at 1.1 1.5
+   start A
+   final B
+   A -> B a
+   B -> A b
+   A -> E b
+   B -> E a
+   E -> E a,b
+   ```
 
    </details>
 5. (TD 3, exercise 3.) An NFA $M$ over $\{a, b\}$ has $q_0$ initial and $q_2$ final. Moves: $\delta(q_0, a) = \{q_0, q_1\}$, $\delta(q_0, b) = \{q_0\}$, $\delta(q_1, b) = \{q_2\}$, $\delta(q_2, a) = \{q_2\}$, the others empty. Compute the sets of states reached while reading $aab$, then test $bbb$.

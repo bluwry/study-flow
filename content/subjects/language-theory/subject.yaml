@@ -17,4 +17,15 @@ sources:
     url: https://drive.google.com/file/d/1OunAaQbfR3PbZeJR0aPYH_fS-r6EeGZD/view
   - title: THL chapitre 5, grammaires formelles
     url: https://drive.google.com/file/d/1WJ28Z8UfwBCwRckrfkjHHsbkfkWzB5OB/view
+exam_scope:
+  en:
+    - "Everything: all five chapters (words and languages, regular expressions and the pumping lemma, DFAs, NFAs with determinisation and minimisation, grammars and the Chomsky hierarchy)."
+    - "Practise with TD 1, TD 2, TD 3, last year's revision sheet and the November 2025 DS. The DS mixes regular expressions, a grammar (derivations, language, type) and automata."
+    - "Justify every answer: a derivation to show a word is in L(G), a property every rule keeps to show it is not, and each iteration of a minimisation."
+  fr:
+    - "Tout : les cinq chapitres (mots et langages, expressions régulières et lemme de l'étoile, AFD, AFN avec déterminisation et minimisation, grammaires et hiérarchie de Chomsky)."
+    - "Entraîne-toi avec le TD 1, le TD 2, le TD 3, la fiche de révision de l'an dernier et le DS de novembre 2025. Le DS mélange expressions régulières, une grammaire (dérivations, langage, type) et des automates."
+    - "Justifie chaque réponse : une dérivation pour montrer qu'un mot est dans L(G), une propriété que chaque règle garde pour montrer qu'il n'y est pas, et chaque itération d'une minimisation."
+  note_en: "The scope comes from a student's message (everything is on the exam), not from the teacher. Arden's rule and the machine column of the Chomsky table go beyond this year's slides; the lessons mark them."
+  note_fr: "Le programme vient du message d'un étudiant (tout est à l'examen), pas de l'enseignant. La règle d'Arden et la colonne des machines du tableau de Chomsky dépassent les diapos de cette année ; les leçons le signalent."
 topics: [words-and-languages, regular-expressions, finite-automata, nfa-determinization, dfa-minimization, grammars]

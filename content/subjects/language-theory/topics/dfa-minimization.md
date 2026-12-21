@@ -107,6 +107,8 @@ B -> A b
 
 <p class="caption">Seven states became three: one was unreachable, and the other six merge into three classes. The language is unchanged.</p>
 
+**Which language?** On the minimal DFA, $a$ never changes the state, and $b$ turns $A \to C \to B \to A$. So the word is accepted when its number of $b$ is a multiple of 3: $\varepsilon$, $a$, $bbb$, $babab$. The course does not ask for it, but finding the language is a good way to check the result: the original DFA accepts exactly the same words.
+
 <details><summary>Check yourself: in a DFA with finals {2,3}, states 2 and 3 both go to 3 on a and to 2 on b. Can they be merged?</summary>
 
 Yes. They are both final and behave the same on every symbol, so they are equivalent.
@@ -144,6 +146,52 @@ In $F$, states 3 and 4 give the same pair $(N, F)$, so $F$ stays. In $N$, state 
 
 **Iteration 2.** State 1 goes to $(Q, F)$ and state 2 goes to $(Q, F)$. States 3 and 4 both go to $(Q, F)$. No class splits, so we stop.
 
+```graph
+N5 as "5" at 1.6 0
+N1 as "1" at 1.6 1.4
+N3 as "3" at 3.2 1.4
+N0 as "0" at 0 2.4
+N2 as "2" at 1.6 3.4
+N4 as "4" at 3.2 3.4
+start N0
+final N3 N4
+N0 -> N1 a
+N0 -> N2 b
+N1 -> N1 a
+N1 -> N3 b
+N2 -> N1 a
+N2 -> N4 b
+N3 -> N1 a
+N3 -> N4 b
+N4 -> N1 a
+N4 -> N4 b
+N5 -> N3 a
+N5 -> N0 b
+step: The DFA of the task. Arrows leave 5, but none enters it: 5 is unreachable, cross it out.
+bad N5 N5-N3 N5-N0
+step: **Start.** Two classes: $F = \{3, 4\}$ (final) and $N = \{0, 1, 2\}$.
+dim N5 N5-N3 N5-N0
+note N0 N
+note N1 N
+note N2 N
+note N3 F
+note N4 F
+step: **Iteration 1.** On $b$, 1 and 2 go into $F$ (to 3 and 4), but 0 stays in $N$ (it goes to 2).
+focus N1-N3 N2-N4 N0-N2
+step: Split $N$: $P = \{0\}$ and $Q = \{1, 2\}$.
+plain N1-N3 N2-N4 N0-N2
+note N0 P
+note N1 Q
+note N2 Q
+focus N0
+step: **Iteration 2.** 1 and 2 give $(Q, F)$, 3 and 4 give $(Q, F)$. Nothing splits: three classes, one colour each.
+plain N0
+good N3 N4
+done N1 N2
+seen N0
+```
+<p class="caption">Each colour is one class: P = {0}, Q = {1, 2} and F = {3, 4}. State 5 never counts.</p>
+
 | State | a | b |
 | --- | --- | --- |
 | $P$ (initial) | $Q$ | $Q$ |
@@ -151,6 +199,20 @@ In $F$, states 3 and 4 give the same pair $(N, F)$, so $F$ stays. In $N$, state 
 | $F$ (final) | $Q$ | $F$ |
 
 Six states became three. The language is the words of length at least 2 that end with $b$.
+
+```graph
+P at 0 0
+Q at 1.8 0
+F at 3.6 0
+start P
+final F
+P -> Q a,b
+Q -> Q a
+Q -> F b
+F -> Q a
+F -> F b
+```
+<p class="caption">The minimal DFA. P means "nothing read yet". F means "at least 2 letters, and the last one is b". Q holds every other non-empty word.</p>
 
 <details><summary>Check yourself: why can't P and Q be merged, even though neither is final?</summary>
 
@@ -373,6 +435,8 @@ B -> A b
 ```
 <p class="caption">The minimal DFA of the course: three states instead of seven.</p>
 
+Read the drawing: $a$ loops on every state, and $b$ walks around the triangle $A \to C \to B \to A$. After three $b$ you are back on $A$. So this DFA accepts the words whose number of $b$ is a multiple of 3.
+
 <details><summary>Try it: test the word bbb on the minimal DFA. Accepted?</summary>
 
 $A \xrightarrow{b} C \xrightarrow{b} B \xrightarrow{b} A$. It ends in $A$, which is final, so $bbb$ is accepted. In the original DFA, $1 \to 5 \to 6 \to 1$ also ends on a final state.
@@ -489,6 +553,9 @@ A: Like $2 \in A$: the arrival is state 2, which belongs to class $A$.
 Q: Minimal DFA of the course example (finals 1 and 2)?
 A: $A=\{1,2\}$ initial and final: $a \to A$, $b \to C$. $B=\{3,6\}$: $a \to B$, $b \to A$. $C=\{4,5\}$: $a \to C$, $b \to B$.
 
+Q: Which language does the minimal DFA of the course example recognise?
+A: The words whose number of $b$ is a multiple of 3. $a$ never changes the state, and $b$ turns $A \to C \to B \to A$.
+
 ## Quiz
 
 ### How does the algorithm start?
@@ -522,6 +589,19 @@ A: $A=\{1,2\}$ initial and final: $a \to A$, $b \to C$. $B=\{3,6\}$: $a \to B$, 
 
    The minimal DFA has 3 states: $\{0\}$ (start), $\{1\}$ and $\{2,3\}$ (final). States 2 and 3 are merged. It recognises the words that contain $ab$.
 
+   ```graph
+   S0 as "{0}" at 0 0
+   S1 as "{1}" at 1.8 0
+   S2 as "{2,3}" at 3.6 0
+   start S0
+   final S2
+   S0 -> S0 b
+   S0 -> S1 a
+   S1 -> S1 a
+   S1 -> S2 b
+   S2 -> S2 a,b
+   ```
+
    </details>
 2. A DFA over $\{a, b\}$ has states 0 to 5, initial 0 and finals $\{0, 3\}$. From state $i$, both $a$ and $b$ go to state $i + 1$, and state 5 goes back to 0. Minimise it and give the language.
    <details><summary>Solution</summary>
@@ -536,6 +616,17 @@ A: $A=\{1,2\}$ initial and final: $a \to A$, $b \to C$. $B=\{3,6\}$: $a \to B$, 
 
    The minimal DFA has 3 states in a cycle: $\{0, 3\} \to \{1, 4\} \to \{2, 5\} \to \{0, 3\}$, on both letters. The language is the words whose length is a multiple of 3.
 
+   ```graph
+   X as "{0,3}" at 0 0
+   Y as "{1,4}" at 2.4 0
+   Z as "{2,5}" at 1.2 1.6
+   start X
+   final X
+   X -> Y a,b
+   Y -> Z a,b
+   Z -> X a,b
+   ```
+
    </details>
 3. A DFA over $\{a, b\}$ has initial state A and finals $\{C, D\}$. Moves on $a$: A to B, B to C, C to D, D to C, E to B. Moves on $b$: A to A, B to E, C to C, D to D, E to A. Minimise it.
    <details><summary>Solution</summary>
@@ -549,6 +640,19 @@ A: $A=\{1,2\}$ initial and final: $a \to A$, $b \to C$. $B=\{3,6\}$: $a \to B$, 
    Iteration 2: A and E both go to $\{B\}$ on $a$ and to $\{A, E\}$ on $b$. Nothing splits.
 
    The minimal DFA has 3 states: $\{A, E\}$ (start), $\{B\}$ and $\{C, D\}$ (final). It recognises the words that contain $aa$.
+
+   ```graph
+   X as "{A,E}" at 0 0
+   Y as "{B}" at 1.8 0
+   Z as "{C,D}" at 3.6 0
+   start X
+   final Z
+   X -> X b
+   X -> Y a
+   Y -> X b
+   Y -> Z a
+   Z -> Z a,b
+   ```
 
    </details>
 4. (TD 3, exercise 4.) The subset construction for "contains $aba$" gave this DFA over $\{a, b\}$, with A initial and D, E, G final. A: a→B, b→A. B: a→B, b→C. C: a→D, b→A. D: a→D, b→E. E: a→D, b→G. G: a→D, b→G. Minimise it.

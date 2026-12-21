@@ -32,6 +32,31 @@ Exemple du cours : un **identificateur** est une lettre suivie de lettres ou de 
 
 `x25` est accepté ($1 \to 3 \to 3 \to 3$). `2x` est rejeté (il commence par un chiffre).
 
+```graph
+S1 as "1" at 0 0
+S3 as "3" at 2.2 0
+S2 as "2" at 0 1.6
+start S1
+final S3
+S1 -> S3 lettre
+S1 -> S2 chiffre
+S3 -> S3 lettre,chiffre
+step: Lis `x25`. Départ en 1.
+focus S1
+step: `x` est une lettre : 1 va en 3.
+plain S1
+done S1-S3
+focus S3
+step: `2` et `5` sont des chiffres : la boucle garde la machine en 3, qui est final. **Accepté.**
+done S3-S3
+good S3
+step: Maintenant `2x` : le chiffre `2` envoie 1 en 2. Aucune flèche ne sort de 2, donc la table écrit ERREUR. **Refusé.**
+plain S1-S3 S3-S3 S3
+done S1-S2
+bad S2
+```
+<p class="caption">Le diagramme des identificateurs du cours. Aucune flèche ne sort de l'état 2 : chaque case de sa ligne dit ERREUR.</p>
+
 ### Complet, non ambigu, déterministe
 
 | Propriété | Signification, pour tout état $e$ et tout symbole $s$ |
@@ -100,6 +125,24 @@ Exemple du cours : $(\{A, B, C\}, \{a, b, c\}, \delta, A, \{A, B\})$. Ses transi
 | C | A | B | C |
 
 On peut aussi écrire $\delta$ comme un ensemble de couples : $\{((A, a), B), ((A, b), C), \dots\}$.
+
+```graph
+A at 0 0
+B at 2.4 0
+C at 1.2 1.8
+start A
+final A B
+A -> A c
+A -> B a
+B -> A a
+A -> C b
+C -> A a
+B -> B b
+B -> C c
+C -> B b
+C -> C c
+```
+<p class="caption">L'AFD du cours dessiné à partir de sa table. Neuf cases donnent neuf flèches : exactement une par état et par lettre. A et B sont finaux.</p>
 
 ### Accepter un mot
 
@@ -188,19 +231,55 @@ Le mot $b$ seul est dans $L_1$, avec $n = m = 0$ : c'est pour cela que $p_1$ est
 
 **Étape 2 : $L_2$.** L'état $q_0$ est le départ, et $q_1$ veut dire « le premier $a$ est lu ». Flèches : $q_0 \xrightarrow{a} q_1$ et $q_1 \xrightarrow{b} q_1$. Seul $q_1$ est final. Un $b$ depuis $q_0$, ou un $a$ depuis $q_1$, mène à la poubelle.
 
-```mermaid
-flowchart LR
-  p0((p0)) -- a --> p2((p2))
-  p0 -- b --> p1(((p1)))
-  p1 -- b --> p1
-  p1 -- a --> p2
-  p2 -- a --> p2
-  p2 -- b --> p3(((p3)))
-  q0((q0)) -- a --> q1(((q1)))
-  q1 -- b --> q1
+```graph
+P0 as "p0" at 0 1
+P1 as "p1" at 1.6 0
+P2 as "p2" at 1.6 2
+P3 as "p3" at 3.2 2
+P4 as "p4" at 3.2 0
+start P0
+final P1 P3
+P0 -> P1 b
+P0 -> P2 a
+P1 -> P1 b
+P1 -> P2 a
+P2 -> P2 a
+P2 -> P3 b
+P3 -> P4 a,b
+P4 -> P4 a,b
+step: L'AFD de $L_1$. Teste $bab$ : départ en $p_0$.
+focus P0
+step: $b$ : $p_0$ va en $p_1$, « seulement des $b$ pour l'instant ».
+plain P0
+done P0-P1
+focus P1
+step: $a$ : $p_1$ va en $p_2$, « on attend le dernier $b$ ».
+plain P1
+done P1-P2
+focus P2
+step: $b$ : $p_2$ va en $p_3$, qui est final. $bab$ est **accepté**.
+plain P2
+done P2-P3
+good P3
+step: $babb$ va un pas plus loin, dans la poubelle $p_4$. **Refusé** : rien ne peut suivre le dernier $b$.
+done P3-P4
+bad P4
 ```
+<p class="caption">L₁ = b*a*b. Deux états finaux : p₁ pour le mot b seul, p₃ pour un dernier b après le bloc de a. p₄ est la poubelle.</p>
 
-<p class="caption">Les doubles cercles sont finaux. La poubelle et ses flèches sont omises pour garder le dessin petit.</p>
+```graph
+Q0 as "q0" at 0 0
+Q1 as "q1" at 2.2 0
+S as "poubelle" at 1.1 1.6
+start Q0
+final Q1
+Q0 -> Q1 a
+Q1 -> Q1 b
+Q0 -> S b
+Q1 -> S a
+S -> S a,b
+```
+<p class="caption">L₂ = ab*. La première lettre doit être a ; après elle, seuls des b peuvent venir.</p>
 
 **Étape 3 : l'union.** $L_3$ est l'ensemble des mots $b^n a^m b$, avec les mots $ab^n$. En expression : $b^*a^*b + ab^*$. Le mot $ab$ est dans les deux langages. $L_3$ est régulier, car l'union de deux langages réguliers est régulière.
 
@@ -251,6 +330,34 @@ Pour tester un mot, pose ton doigt sur l'état initial. Suis une flèche par let
 
 Exemple : les états $\alpha$ (départ), $\beta$, $\gamma$ (final), avec $\alpha \xrightarrow{b} \beta$, $\beta \xrightarrow{b} \beta$, $\beta \xrightarrow{a} \gamma$ et $\gamma \xrightarrow{b} \gamma$. Pour $bbab$ : $\alpha \to \beta \to \beta \to \gamma \to \gamma$. Il finit en $\gamma$, donc il est accepté.
 
+```graph
+AL as "α" at 0 0
+BE as "β" at 1.8 0
+GA as "γ" at 3.6 0
+start AL
+final GA
+AL -> BE b
+BE -> BE b
+BE -> GA a
+GA -> GA b
+step: Pose ton doigt sur $\alpha$, le départ. Le mot est $bbab$.
+focus AL
+step: Premier $b$ : de $\alpha$ vers $\beta$.
+plain AL
+done AL-BE
+focus BE
+step: Deuxième $b$ : la boucle te garde sur $\beta$.
+done BE-BE
+step: $a$ : de $\beta$ vers $\gamma$.
+plain BE
+done BE-GA
+focus GA
+step: Dernier $b$ : la boucle te garde sur $\gamma$. Le mot est fini et $\gamma$ est final : **accepté**.
+done GA-GA
+good GA
+```
+<p class="caption">L'automate du cours « un ou plusieurs b, puis un a, puis des b ». Appuie sur Suivant pour suivre le doigt.</p>
+
 <details><summary>Essaie : bba est-il accepté ? Et bb ?</summary>
 
 $bba$ : $\alpha \to \beta \to \beta \to \gamma$, final, donc accepté. $bb$ : $\alpha \to \beta \to \beta$. Le mot finit en $\beta$, qui n'est pas final, donc il est refusé. Passer près d'un état final ne compte pas.
@@ -270,6 +377,23 @@ Une table est plus facile à vérifier qu'un dessin. Chaque ligne est un état, 
 
 La ligne $\alpha$ dit : lire $a$ mène à $\delta$, lire $b$ mène à $\beta$. Ici $\delta$ est un état poubelle, expliqué à l'étape suivante.
 
+```graph
+AL as "α" at 0 0
+BE as "β" at 1.8 0
+GA as "γ" at 3.6 0
+DE as "δ" at 1.8 1.6
+start AL
+final GA
+AL -> BE b
+BE -> BE b
+BE -> GA a
+GA -> GA b
+AL -> DE a
+GA -> DE a
+DE -> DE a,b
+```
+<p class="caption">La table dessinée en diagramme : une flèche par case. Chaque mouvement qui casse le modèle finit en δ, qui ne se quitte jamais.</p>
+
 <details><summary>Essaie : avec la table, où finit ab ?</summary>
 
 En $\delta$. Depuis $\alpha$, $a$ mène à $\delta$, et $\delta$ reste sur lui-même avec $b$. La case FIN de $\delta$ est ERREUR, donc $ab$ est refusé.
@@ -286,7 +410,7 @@ Pour une machine qui n'hésite jamais, chaque état a besoin d'**exactement une*
 
 Pour remplir les flèches manquantes, ajoute un **état poubelle**. Il n'est pas final, et il boucle sur chaque lettre. Chaque flèche manquante y va, et une fois là, le mot est refusé.
 
-La prof appelle **absorbant** un état dont on ne peut plus sortir. La poubelle est absorbante. Un état final peut l'être aussi : dans l'automate de « contient $aba$ », le dernier état boucle sur $a$ et $b$, donc une fois $aba$ lu, le mot est accepté quoi qu'il arrive ensuite.
+La prof appelle **absorbant** un état dont on ne peut plus sortir. La poubelle est absorbante. Un état final peut l'être aussi. Dans l'automate de « contient $aba$ », le dernier état boucle sur $a$ et $b$ : une fois $aba$ lu, le mot est accepté quoi qu'il arrive ensuite.
 
 <details><summary>Essaie : un état n'a pas de flèche pour b, et un autre a deux flèches pour a. Qu'est-ce qui ne va pas ?</summary>
 
@@ -303,13 +427,17 @@ Donne à chaque état une seule chose à retenir. Prends « exactement un $b$ »
 3. En $q_1$, d'autres $a$ ne changent rien : $q_1 \xrightarrow{a} q_1$. Le mot peut s'arrêter ici, donc $q_1$ est final.
 4. Un deuxième $b$ casse la règle : $q_1 \xrightarrow{b}$ poubelle.
 
-```mermaid
-flowchart LR
-  q0((q0)) -- a --> q0
-  q0 -- b --> q1(((q1)))
-  q1 -- a --> q1
-  q1 -- b --> s((poubelle))
-  s -- a, b --> s
+```graph
+Q0 as "q0" at 0 0
+Q1 as "q1" at 1.8 0
+S as "poubelle" at 3.6 0
+start Q0
+final Q1
+Q0 -> Q0 a
+Q0 -> Q1 b
+Q1 -> Q1 a
+Q1 -> S b
+S -> S a,b
 ```
 
 <p class="caption">Chaque état est un seul fait : « pas encore de b », « un b », ou « trop de b ».</p>
@@ -541,6 +669,18 @@ A: Un état dont l'automate ne peut plus sortir : toutes ses flèches reviennent
 
    $(\{E, O\}, \{a, b\}, \delta, E, \{E\})$ avec $\delta(E, a) = E$, $\delta(E, b) = O$, $\delta(O, a) = O$, $\delta(O, b) = E$. Un $a$ ne change rien ; un $b$ inverse la parité. Il est complet et non ambigu, donc déterministe.
 
+   ```graph
+   E at 0 0
+   O at 2.2 0
+   start E
+   final E
+   E -> E a
+   E -> O b
+   O -> E b
+   O -> O a
+   ```
+   <p class="caption">E veut dire « nombre pair de b jusqu'ici », O « impair ». E est le départ et le seul état final, donc ε est accepté.</p>
+
    </details>
 
 2. Écris la table de transition (avec FIN) de l'automate « un ou plusieurs b, puis un a, puis des b ».
@@ -573,6 +713,22 @@ A: Un état dont l'automate ne peut plus sortir : toutes ses flèches reviennent
    | 2 (final) | poubelle | 2 | ACCEPTE |
    | poubelle | poubelle | poubelle | ERREUR |
 
+   ```graph
+   Q0 as "0" at 0 0
+   Q1 as "1" at 1.8 0
+   Q2 as "2" at 3.6 0
+   S as "poubelle" at 1.8 1.6
+   start Q0
+   final Q2
+   Q0 -> Q1 a
+   Q1 -> Q1 a
+   Q1 -> Q2 b
+   Q2 -> Q2 b
+   Q0 -> S b
+   Q2 -> S a
+   S -> S a,b
+   ```
+
    </details>
 5. Construis un seul AFD pour $b^*a^*b + ab^*$, l'union de l'exemple résolu.
    <details><summary>Solution</summary>
@@ -591,6 +747,29 @@ A: Un état dont l'automate ne peut plus sortir : toutes ses flèches reviennent
    | $\emptyset$ | $\emptyset$ | $\emptyset$ | non |
 
    L'ensemble vide est la poubelle. $\{p_2, q_1\}$ est final car le mot $a$ est dans $L_2$.
+
+   ```graph
+   S as "{s}" at 0 0
+   X as "{p2,q1}" at 1.8 0
+   Y as "{p3,q1}" at 3.6 0
+   Q1 as "{q1}" at 3.6 1.5
+   P1 as "{p1}" at 0 1.6
+   P2 as "{p2}" at 1.8 1.6
+   P3 as "{p3}" at 1.8 3
+   start S
+   final X Y Q1 P1 P3
+   S -> X a
+   S -> P1 b
+   X -> Y b
+   X -> P2 a
+   Y -> Q1 b
+   Q1 -> Q1 b
+   P1 -> P1 b
+   P1 -> P2 a
+   P2 -> P2 a
+   P2 -> P3 b
+   ```
+   <p class="caption">L'AFD de l'union. Chaque flèche manquante va vers la poubelle ∅, omise pour alléger le dessin. Seuls {s} et {p₂ ne sont pas finaux.</p>
 
    </details>
 6. (Diapos du chapitre 3, exemple.) L'AFD $M$ ci-dessous lit des nombres. Son alphabet est $\{0, 1, \dots, 9, .\}$, et l'étiquette C remplace n'importe quel chiffre. Ses états finaux sont 1 et 3. Fais tourner $M$ sur $123.45$ et sur $88.0.$, et dis quel mot il accepte. Puis décris son langage avec des mots.
@@ -646,6 +825,24 @@ A: Un état dont l'automate ne peut plus sortir : toutes ses flèches reviennent
    | $101$ | A, C, D, D | accepté |
    | $1101$ | A, C, C, D, D | accepté |
    | $\varepsilon$ | A, non final | rejeté |
+
+   ```graph
+   A at 0 0
+   B at 2.4 0
+   C at 0 2
+   D at 2.4 2
+   start A
+   final D
+   A -> B 0
+   B -> A 0
+   A -> C 1
+   B -> D 1
+   C -> D 0
+   D -> C 0
+   C -> C 1
+   D -> D 1
+   ```
+   <p class="caption">Un 0 fait aller à gauche ou à droite (il change la parité des 0). Un 1 fait descendre (un 1 a été lu). Seul D est final.</p>
 
    Chaque état retient deux choses : le nombre de 0 est-il impair, et a-t-on lu un 1 ? A vaut (pair, non), B (impair, non), C (pair, oui), D (impair, oui). Donc $L = \{ w \in \{0,1\}^* \mid \lvert w\rvert_0 \text{ est impair et } \lvert w\rvert_1 \ge 1 \}$, comme dans la correction de la prof. L'exercice complet est sur la page du TD 3.
 

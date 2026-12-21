@@ -158,7 +158,7 @@ I4 - Z2
 I5 - B1
 good A1 M1 P1 A2 PL B1 Z2 Z1 P2
 ```
-<p class="caption">The leaves, in green, read $a * ( a + b 0 0 )$ from left to right. The chain $I \to I0 \to I00 \to b00$ builds the name $b00$.</p>
+<p class="caption">The leaves, in green, read a * ( a + b 0 0 ) from left to right. The chain I → I0 → I00 → b00 builds the name b00.</p>
 
 The course gives this derivation for the tree:
 
@@ -178,6 +178,46 @@ Course example, the word $a*(b+a0)$:
 - Rightmost: $E \Rightarrow E*E \Rightarrow E*(E) \Rightarrow E*(E+E) \Rightarrow E*(E+I) \Rightarrow E*(E+I0) \Rightarrow E*(E+a0) \Rightarrow E*(I+a0) \Rightarrow E*(b+a0) \Rightarrow I*(b+a0) \Rightarrow a*(b+a0)$.
 
 The two derivations use the same rules in a different order, so they give the **same tree**. When every line has only one non-terminal, the leftmost and the rightmost derivations are identical.
+
+```graph
+E0 as "E" at 2.1 0
+E1 as "E" at 0 0.75
+M1 as "*" at 0.9 0.75
+E2 as "E" at 3.5 0.75
+I1 as "I" at 0 1.5
+P1 as "(" at 2.4 1.5
+E3 as "E" at 3.5 1.5
+P2 as ")" at 5 1.5
+A1 as "a" at 0 2.25
+E4 as "E" at 2.8 2.25
+PL as "+" at 3.5 2.25
+E5 as "E" at 4.2 2.25
+I2 as "I" at 2.8 3
+I3 as "I" at 4.2 3
+B1 as "b" at 2.8 3.75
+I4 as "I" at 3.8 3.75
+Z1 as "0" at 4.6 3.75
+A2 as "a" at 3.8 4.5
+E0 - E1
+E0 - M1
+E0 - E2
+E1 - I1
+I1 - A1
+E2 - P1
+E2 - E3
+E2 - P2
+E3 - E4
+E3 - PL
+E3 - E5
+E4 - I2
+I2 - B1
+E5 - I3
+I3 - I4
+I3 - Z1
+I4 - A2
+good A1 M1 P1 B1 PL A2 Z1 P2
+```
+<p class="caption">The one tree of a*(b+a0). Both derivations above build it; only the order of the steps differs. The chain I → I0 → a0 builds the name a0.</p>
 
 <details><summary>Check yourself: in the rightmost derivation above, why does E*E become E*(E) and not I*E?</summary>
 
@@ -224,7 +264,7 @@ dim N1 N2 N3
 note R1 tree 1
 note R2 tree 2
 ```
-<p class="caption">Two different trees for the same word $ab$, so the grammar is ambiguous. The $\varepsilon$ leaves add nothing to the word.</p>
+<p class="caption">Two different trees for the same word ab, so the grammar is ambiguous. The ε leaves add nothing to the word.</p>
 
 One word with two trees is enough. To prove a grammar is ambiguous, give the word and draw both trees, or write both leftmost derivations.
 
@@ -290,7 +330,9 @@ No. $S \to aA$ puts the non-terminal on the right, and $A \to Ab$ puts it on the
 
 A **type 1** (monotone) rule never shrinks: $|\alpha| \le |\beta|$. Its left side can hold several symbols, like $CB \to BC$. The axiom alone may still go to $\varepsilon$.
 
-A rule $A \to \varepsilon$ on any other non-terminal shrinks, so it breaks type 1. This gives a trap: $S \to bA$, $A \to aA \mid \varepsilon$ is type 3 by its form, but not type 1. Its language $ba^*$ is still type 1, because $S \to bA \mid b$, $A \to aA \mid a$ generates it with no $\varepsilon$ rule. The inclusion type 3 $\subset$ type 1 always holds for languages. Last year's revision sheet asks exactly this (exercise 4 b).
+A rule $A \to \varepsilon$ on any other non-terminal shrinks, so it breaks type 1. This gives a trap: $S \to bA$, $A \to aA \mid \varepsilon$ is type 3 by its form, but not type 1.
+
+Its language $ba^*$ is still type 1, because $S \to bA \mid b$, $A \to aA \mid a$ generates it with no $\varepsilon$ rule. The inclusion type 3 $\subset$ type 1 always holds for languages. Last year's revision sheet asks exactly this (exercise 4 b).
 
 A **type 0** grammar allows any rule, as long as the left side holds at least one non-terminal. A rule like $AB \to A$, which shrinks the word, makes a grammar type 0.
 
@@ -326,6 +368,26 @@ $S \to 0S0 \mid 1$. Each step adds one 0 on each side, and the rule $S \to 1$ en
 3. Give the type of $G$ and of $L(G)$.
 
 **Step 1: $abcba$.** $S \Rightarrow aSa \Rightarrow abSba \Rightarrow abcba$. The derivation reaches the word, so $abcba \in L(G)$.
+
+```graph
+S0 as "S" at 1.6 0
+A1 as "a" at 0.4 0.8
+S1 as "S" at 1.6 0.8
+A2 as "a" at 2.8 0.8
+B1 as "b" at 0.9 1.6
+S2 as "S" at 1.6 1.6
+B2 as "b" at 2.3 1.6
+C1 as "c" at 1.6 2.4
+S0 - A1
+S0 - S1
+S0 - A2
+S1 - B1
+S1 - S2
+S1 - B2
+S2 - C1
+good A1 B1 C1 B2 A2
+```
+<p class="caption">The tree of abcba. Each level adds the same letter on both sides, and the c sits alone in the middle.</p>
 
 **Step 2: $acb$.** Each rule puts the same letter at both ends, or is the single $c$. So every word longer than one letter starts and ends with the same letter. The word $acb$ starts with $a$ and ends with $b$, so $acb \notin L(G)$.
 
@@ -549,6 +611,38 @@ Take $S \to aSb \mid SS \mid \varepsilon$ and the derivation $S \Rightarrow aSb 
 
 Read the leaves from left to right and skip the $\varepsilon$: $a\,a\,b\,b$. The leaves always spell the word.
 
+```graph
+S0 as "S" at 1.2 0
+A1 as "a" at 0.2 0.8
+S1 as "S" at 1.2 0.8
+B1 as "b" at 2.2 0.8
+A2 as "a" at 0.7 1.6
+S2 as "S" at 1.2 1.6
+B2 as "b" at 1.7 1.6
+N1 as "ε" at 1.2 2.4
+S0 - A1
+S0 - S1
+S0 - B1
+S1 - A2
+S1 - S2
+S1 - B2
+S2 - N1
+good A1 A2 B2 B1
+dim N1
+step: The root is the axiom $S$.
+focus S0
+step: $S \to aSb$ hangs three children under the root.
+plain S0
+focus A1 S1 B1
+step: The middle $S$ gets three children by $S \to aSb$ again.
+plain A1 S1 B1
+focus A2 S2 B2
+step: The last $S$ gets one child, $\varepsilon$. The leaves read $a\,a\,b\,b$.
+plain A2 S2 B2
+focus N1
+```
+<p class="caption">The tree of aabb, built one rule at a time. The green leaves spell the word.</p>
+
 <details><summary>Try it: in a derivation tree, which symbols can be leaves, and which are inside?</summary>
 
 Leaves are terminals, like $a$ and $b$, or $\varepsilon$. Inside nodes are non-terminals, because each one was rewritten by a rule.
@@ -611,7 +705,7 @@ dim N1 N2 N3
 note R1 tree 1
 note R2 tree 2
 ```
-<p class="caption">Same word $ab$, two different trees: the grammar is ambiguous.</p>
+<p class="caption">Same word ab, two different trees: the grammar is ambiguous.</p>
 
 A leftmost and a rightmost derivation of the same tree are **not** two trees. To prove ambiguity, the trees themselves must differ, or you need two different leftmost derivations.
 
@@ -718,7 +812,7 @@ S5 - N2
 good A1 A2 B2 B1 A3 B3
 dim N1 N2
 ```
-<p class="caption">The tree of $aabbab$. The green leaves, read from left to right, spell $a\,a\,b\,b\,a\,b$.</p>
+<p class="caption">The tree of aabbab. The green leaves, read from left to right, spell a a b b a b.</p>
 
 **4. Three words.** Look at what the rules keep: $a$ and $b$ are always added together, with the $a$ on the left. So every word has as many $a$ as $b$, and no **prefix** (beginning of the word) has more $b$ than $a$. Think of brackets: $a$ opens, $b$ closes.
 
@@ -908,7 +1002,33 @@ A: Yes. $S \to SS \mid a$ is type 2 and generates $a^+$, which is regular. (The 
 
    In $G_1$, $S$ makes $n \ge 1$ letters $a$, then $B$ makes $m$ nested pairs $b \dots c$. In $G_2$, $A$ makes $m - 1$ pairs with $bAc$, then $bC$ and $C \to c$ give the last pair. So $L(G_1) = L(G_2) = L$, and the grammars are equivalent.
 
-   With $G_1$: $S \Rightarrow aS \Rightarrow aaB \Rightarrow aabBc \Rightarrow aabbcc$. Each line holds one non-terminal, so the leftmost and rightmost derivations are the same. Both grammars are type 2: one non-terminal on the left, and $B$ in the middle of $bBc$.
+   With $G_1$: $S \Rightarrow aS \Rightarrow aaB \Rightarrow aabBc \Rightarrow aabbcc$. Each line holds one non-terminal, so the leftmost and rightmost derivations are the same.
+
+   ```graph
+   S0 as "S" at 0.6 0
+   A1 as "a" at 0 0.8
+   S1 as "S" at 1.2 0.8
+   A2 as "a" at 0.6 1.6
+   B1 as "B" at 1.8 1.6
+   B3 as "b" at 1.2 2.4
+   B2 as "B" at 1.8 2.4
+   C2 as "c" at 2.4 2.4
+   B4 as "b" at 1.5 3.2
+   C1 as "c" at 2.1 3.2
+   S0 - A1
+   S0 - S1
+   S1 - A2
+   S1 - B1
+   B1 - B3
+   B1 - B2
+   B1 - C2
+   B2 - B4
+   B2 - C1
+   good A1 A2 B3 B4 C1 C2
+   ```
+   <p class="caption">The tree of aabbcc with G₁. S hangs the a on the left; B nests the pairs b … c.</p>
+
+   Both grammars are type 2: one non-terminal on the left, and $B$ in the middle of $bBc$.
 
    </details>
 8. $G$: $S \to aS \mid aA$ and $A \to bA \mid b$. Are $aab$, $aba$, $ba$ and $abbb$ in $L(G)$? Describe $L(G)$ and give the types.

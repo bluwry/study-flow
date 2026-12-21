@@ -153,7 +153,7 @@ I4 - Z2
 I5 - B1
 good A1 M1 P1 A2 PL B1 Z2 Z1 P2
 ```
-<p class="caption">Les feuilles, en vert, se lisent $a * ( a + b 0 0 )$ de gauche à droite. La chaîne $I \to I0 \to I00 \to b00$ construit le nom $b00$.</p>
+<p class="caption">Les feuilles, en vert, se lisent a * ( a + b 0 0 ) de gauche à droite. La chaîne I → I0 → I00 → b00 construit le nom b00.</p>
 
 Le cours donne cette dérivation pour l'arbre :
 
@@ -173,6 +173,46 @@ Exemple du cours, le mot $a*(b+a0)$ :
 - À droite : $E \Rightarrow E*E \Rightarrow E*(E) \Rightarrow E*(E+E) \Rightarrow E*(E+I) \Rightarrow E*(E+I0) \Rightarrow E*(E+a0) \Rightarrow E*(I+a0) \Rightarrow E*(b+a0) \Rightarrow I*(b+a0) \Rightarrow a*(b+a0)$.
 
 Les deux dérivations utilisent les mêmes règles dans un ordre différent, donc elles donnent le **même arbre**. Quand chaque ligne n'a qu'un seul non-terminal, les dérivations à gauche et à droite sont identiques.
+
+```graph
+E0 as "E" at 2.1 0
+E1 as "E" at 0 0.75
+M1 as "*" at 0.9 0.75
+E2 as "E" at 3.5 0.75
+I1 as "I" at 0 1.5
+P1 as "(" at 2.4 1.5
+E3 as "E" at 3.5 1.5
+P2 as ")" at 5 1.5
+A1 as "a" at 0 2.25
+E4 as "E" at 2.8 2.25
+PL as "+" at 3.5 2.25
+E5 as "E" at 4.2 2.25
+I2 as "I" at 2.8 3
+I3 as "I" at 4.2 3
+B1 as "b" at 2.8 3.75
+I4 as "I" at 3.8 3.75
+Z1 as "0" at 4.6 3.75
+A2 as "a" at 3.8 4.5
+E0 - E1
+E0 - M1
+E0 - E2
+E1 - I1
+I1 - A1
+E2 - P1
+E2 - E3
+E2 - P2
+E3 - E4
+E3 - PL
+E3 - E5
+E4 - I2
+I2 - B1
+E5 - I3
+I3 - I4
+I3 - Z1
+I4 - A2
+good A1 M1 P1 B1 PL A2 Z1 P2
+```
+<p class="caption">L'unique arbre de a*(b+a0). Les deux dérivations ci-dessus le construisent ; seul l'ordre des étapes change. La chaîne I → I0 → a0 construit le nom a0.</p>
 
 <details><summary>Vérifie : dans la dérivation à droite ci-dessus, pourquoi E*E devient E*(E) et pas I*E ?</summary>
 
@@ -219,7 +259,7 @@ dim N1 N2 N3
 note R1 arbre 1
 note R2 arbre 2
 ```
-<p class="caption">Deux arbres différents pour le même mot $ab$, donc la grammaire est ambiguë. Les feuilles $\varepsilon$ n'ajoutent rien au mot.</p>
+<p class="caption">Deux arbres différents pour le même mot ab, donc la grammaire est ambiguë. Les feuilles ε n'ajoutent rien au mot.</p>
 
 Un seul mot avec deux arbres suffit. Pour prouver qu'une grammaire est ambiguë, donne le mot et dessine les deux arbres, ou écris les deux dérivations à gauche.
 
@@ -285,7 +325,9 @@ Non. $S \to aA$ met le non-terminal à droite, et $A \to Ab$ le met à gauche. L
 
 Une règle de **type 1** (monotone) ne raccourcit jamais : $|\alpha| \le |\beta|$. Sa partie gauche peut contenir plusieurs symboles, comme $CB \to BC$. L'axiome seul peut quand même donner $\varepsilon$.
 
-Une règle $A \to \varepsilon$ sur un autre non-terminal raccourcit, donc elle casse le type 1. D'où un piège : $S \to bA$, $A \to aA \mid \varepsilon$ est de type 3 par sa forme, mais pas de type 1. Son langage $ba^*$ reste de type 1, car $S \to bA \mid b$, $A \to aA \mid a$ l'engendre sans règle $\varepsilon$. L'inclusion type 3 $\subset$ type 1 est toujours vraie pour les langages. La série de révision de l'an dernier pose exactement cette question (exercice 4 b).
+Une règle $A \to \varepsilon$ sur un autre non-terminal raccourcit, donc elle casse le type 1. D'où un piège : $S \to bA$, $A \to aA \mid \varepsilon$ est de type 3 par sa forme, mais pas de type 1.
+
+Son langage $ba^*$ reste de type 1, car $S \to bA \mid b$, $A \to aA \mid a$ l'engendre sans règle $\varepsilon$. L'inclusion type 3 $\subset$ type 1 est toujours vraie pour les langages. La série de révision de l'an dernier pose exactement cette question (exercice 4 b).
 
 Une grammaire de **type 0** accepte n'importe quelle règle, tant que la partie gauche contient au moins un non-terminal. Une règle comme $AB \to A$, qui raccourcit le mot, rend la grammaire de type 0.
 
@@ -321,6 +363,26 @@ $S \to 0S0 \mid 1$. Chaque étape ajoute un 0 de chaque côté, et la règle $S 
 3. Donner le type de $G$ et de $L(G)$.
 
 **Étape 1 : $abcba$.** $S \Rightarrow aSa \Rightarrow abSba \Rightarrow abcba$. La dérivation atteint le mot, donc $abcba \in L(G)$.
+
+```graph
+S0 as "S" at 1.6 0
+A1 as "a" at 0.4 0.8
+S1 as "S" at 1.6 0.8
+A2 as "a" at 2.8 0.8
+B1 as "b" at 0.9 1.6
+S2 as "S" at 1.6 1.6
+B2 as "b" at 2.3 1.6
+C1 as "c" at 1.6 2.4
+S0 - A1
+S0 - S1
+S0 - A2
+S1 - B1
+S1 - S2
+S1 - B2
+S2 - C1
+good A1 B1 C1 B2 A2
+```
+<p class="caption">L'arbre de abcba. Chaque niveau ajoute la même lettre des deux côtés, et le c est seul au milieu.</p>
 
 **Étape 2 : $acb$.** Chaque règle met la même lettre aux deux bouts, ou bien c'est le seul $c$. Donc tout mot de plus d'une lettre commence et finit par la même lettre. Le mot $acb$ commence par $a$ et finit par $b$, donc $acb \notin L(G)$.
 
@@ -544,6 +606,38 @@ Prends $S \to aSb \mid SS \mid \varepsilon$ et la dérivation $S \Rightarrow aSb
 
 Lis les feuilles de gauche à droite en sautant les $\varepsilon$ : $a\,a\,b\,b$. Les feuilles écrivent toujours le mot.
 
+```graph
+S0 as "S" at 1.2 0
+A1 as "a" at 0.2 0.8
+S1 as "S" at 1.2 0.8
+B1 as "b" at 2.2 0.8
+A2 as "a" at 0.7 1.6
+S2 as "S" at 1.2 1.6
+B2 as "b" at 1.7 1.6
+N1 as "ε" at 1.2 2.4
+S0 - A1
+S0 - S1
+S0 - B1
+S1 - A2
+S1 - S2
+S1 - B2
+S2 - N1
+good A1 A2 B2 B1
+dim N1
+step: La racine est l'axiome $S$.
+focus S0
+step: $S \to aSb$ accroche trois fils sous la racine.
+plain S0
+focus A1 S1 B1
+step: Le $S$ du milieu reçoit trois fils, encore par $S \to aSb$.
+plain A1 S1 B1
+focus A2 S2 B2
+step: Le dernier $S$ reçoit un seul fils, $\varepsilon$. Les feuilles se lisent $a\,a\,b\,b$.
+plain A2 S2 B2
+focus N1
+```
+<p class="caption">L'arbre de aabb, construit une règle à la fois. Les feuilles vertes écrivent le mot.</p>
+
 <details><summary>Essaie : dans un arbre de dérivation, quels symboles peuvent être des feuilles, et lesquels sont à l'intérieur ?</summary>
 
 Les feuilles sont des terminaux, comme $a$ et $b$, ou $\varepsilon$. Les nœuds intérieurs sont des non-terminaux, car chacun a été réécrit par une règle.
@@ -606,7 +700,7 @@ dim N1 N2 N3
 note R1 arbre 1
 note R2 arbre 2
 ```
-<p class="caption">Même mot $ab$, deux arbres différents : la grammaire est ambiguë.</p>
+<p class="caption">Même mot ab, deux arbres différents : la grammaire est ambiguë.</p>
 
 Une dérivation à gauche et une dérivation à droite du même arbre ne sont **pas** deux arbres. Pour prouver l'ambiguïté, il faut que les arbres eux-mêmes diffèrent, ou deux dérivations à gauche différentes.
 
@@ -713,7 +807,7 @@ S5 - N2
 good A1 A2 B2 B1 A3 B3
 dim N1 N2
 ```
-<p class="caption">L'arbre de $aabbab$. Les feuilles vertes, lues de gauche à droite, écrivent $a\,a\,b\,b\,a\,b$.</p>
+<p class="caption">L'arbre de aabbab. Les feuilles vertes, lues de gauche à droite, écrivent a a b b a b.</p>
 
 **4. Trois mots.** Regarde ce que les règles conservent : $a$ et $b$ sont toujours ajoutés ensemble, le $a$ à gauche. Donc chaque mot a autant de $a$ que de $b$, et aucun **préfixe** (début du mot) n'a plus de $b$ que de $a$. Pense aux parenthèses : $a$ ouvre, $b$ ferme.
 
@@ -903,7 +997,33 @@ A: Oui. $S \to SS \mid a$ est de type 2 et engendre $a^+$, qui est régulier. (L
 
    Dans $G_1$, $S$ fait $n \ge 1$ lettres $a$, puis $B$ fait $m$ paires imbriquées $b \dots c$. Dans $G_2$, $A$ fait $m - 1$ paires avec $bAc$, puis $bC$ et $C \to c$ donnent la dernière paire. Donc $L(G_1) = L(G_2) = L$, et les grammaires sont équivalentes.
 
-   Avec $G_1$ : $S \Rightarrow aS \Rightarrow aaB \Rightarrow aabBc \Rightarrow aabbcc$. Chaque ligne a un seul non-terminal, donc les dérivations à gauche et à droite sont les mêmes. Les deux grammaires sont de type 2 : un seul non-terminal à gauche, et $B$ au milieu de $bBc$.
+   Avec $G_1$ : $S \Rightarrow aS \Rightarrow aaB \Rightarrow aabBc \Rightarrow aabbcc$. Chaque ligne a un seul non-terminal, donc les dérivations à gauche et à droite sont les mêmes.
+
+   ```graph
+   S0 as "S" at 0.6 0
+   A1 as "a" at 0 0.8
+   S1 as "S" at 1.2 0.8
+   A2 as "a" at 0.6 1.6
+   B1 as "B" at 1.8 1.6
+   B3 as "b" at 1.2 2.4
+   B2 as "B" at 1.8 2.4
+   C2 as "c" at 2.4 2.4
+   B4 as "b" at 1.5 3.2
+   C1 as "c" at 2.1 3.2
+   S0 - A1
+   S0 - S1
+   S1 - A2
+   S1 - B1
+   B1 - B3
+   B1 - B2
+   B1 - C2
+   B2 - B4
+   B2 - C1
+   good A1 A2 B3 B4 C1 C2
+   ```
+   <p class="caption">L'arbre de aabbcc avec G₁. S accroche les a à gauche ; B emboîte les paires b … c.</p>
+
+   Les deux grammaires sont de type 2 : un seul non-terminal à gauche, et $B$ au milieu de $bBc$.
 
    </details>
 8. $G$ : $S \to aS \mid aA$ et $A \to bA \mid b$. Les mots $aab$, $aba$, $ba$ et $abbb$ sont-ils dans $L(G)$ ? Décrire $L(G)$ et donner les types.
