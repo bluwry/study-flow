@@ -65,7 +65,9 @@ Critères : la pérennité (systèmes leaders contre émergents), les interfaces
 
 SVN est l'un des SGV les plus utilisés et il est **centralisé**. Sous Windows on utilise souvent **TortoiseSVN**, qui s'intègre à l'explorateur de fichiers. Il est proposé dans les forges et intégré dans des IDE comme Eclipse.
 
-SVN travaille sur des **fichiers texte** (.txt, .java, .c) et non sur des fichiers binaires comme les documents Word. Les développeurs ne doivent pas modifier la même partie du même fichier. SVN fusionne deux modifications si elles touchent des parties différentes d'un fichier, sinon il détecte un conflit que les développeurs règlent ensemble.
+SVN est fait pour les **fichiers texte** (.txt, .java, .c) : il les fusionne ligne par ligne. Il stocke aussi les fichiers binaires comme les documents Word, mais ne sait pas les fusionner. Donc une seule personne à la fois modifie un tel fichier (SVN peut le verrouiller).
+
+Les développeurs ne doivent pas modifier la même partie du même fichier. SVN fusionne deux modifications si elles touchent des parties différentes d'un fichier, sinon il détecte un conflit que les développeurs règlent ensemble.
 
 ### L'arborescence SVN
 
@@ -154,7 +156,7 @@ Q: Dans SVN, peut-on modifier des fichiers dans tags ?
 A: Non. Un tag est une version figée et ne doit pas être modifié.
 
 Q: Avec quel genre de fichiers SVN travaille-t-il ?
-A: Des fichiers texte et source (.txt, .java, .c), pas des documents Word.
+A: Des fichiers texte et source (.txt, .java, .c), qu'il fusionne ligne par ligne. Il stocke aussi les documents Word, mais ne sait pas les fusionner.
 
 Q: Quel est le port par défaut du protocole natif de SVN ?
 A: 3690.

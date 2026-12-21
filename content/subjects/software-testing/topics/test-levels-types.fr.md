@@ -14,6 +14,50 @@ Un modèle de cycle de vie du développement logiciel (SDLC) décrit les activit
 - **Modèles itératifs et incrémentaux** (spirale, prototypage, Processus Unifié, agile) : le système grandit par morceaux. Chaque itération peut avoir des tests statiques et dynamiques à tous les niveaux. Les livraisons fréquentes demandent un retour rapide et de solides **tests de régression**.
 - **Agile** (Scrum, Kanban, XP) : des sprints courts de 1 à 4 semaines, une documentation légère, beaucoup d'automatisation des tests, et surtout du test manuel basé sur l'expérience comme le test exploratoire.
 
+<figure class="fig">
+<svg viewBox="0 0 340 284" role="img" aria-label="Cycle en V : chaque phase de conception à gauche est reliée à un niveau de test à droite">
+<path class="f-line f-dash" d="M116,26 L224,26"/>
+<path class="f-line f-dash" d="M128,84 L212,84"/>
+<path class="f-line f-dash" d="M140,142 L200,142"/>
+<path class="f-line f-dash" d="M152,200 L188,200"/>
+<rect class="f-a" x="4" y="8" width="112" height="36" rx="8"/>
+<text class="f-m" x="60" y="31">Exigences</text>
+<rect class="f-p" x="224" y="8" width="112" height="36" rx="8"/>
+<text class="f-m" x="280" y="31">Acceptation</text>
+<path class="f-line" d="M60.0,44.0 L67.7,58.1"/>
+<polygon class="f-head" points="72.0,66.0 62.4,59.9 72.0,54.6"/>
+<path class="f-line" d="M268.0,66.0 L275.7,51.9"/>
+<polygon class="f-head" points="280.0,44.0 280.0,55.4 270.4,50.1"/>
+<rect class="f-a" x="16" y="66" width="112" height="36" rx="8"/>
+<text class="f-m" x="72" y="89">Conception</text>
+<rect class="f-p" x="212" y="66" width="112" height="36" rx="8"/>
+<text class="f-m" x="268" y="89">Test système</text>
+<path class="f-line" d="M72.0,102.0 L79.7,116.1"/>
+<polygon class="f-head" points="84.0,124.0 74.4,117.9 84.0,112.6"/>
+<path class="f-line" d="M256.0,124.0 L263.7,109.9"/>
+<polygon class="f-head" points="268.0,102.0 268.0,113.4 258.4,108.1"/>
+<rect class="f-a" x="28" y="124" width="112" height="36" rx="8"/>
+<text class="f-m" x="84" y="147">Architecture</text>
+<rect class="f-p" x="200" y="124" width="112" height="36" rx="8"/>
+<text class="f-m" x="256" y="147">Intégration</text>
+<path class="f-line" d="M84.0,160.0 L91.7,174.1"/>
+<polygon class="f-head" points="96.0,182.0 86.4,175.9 96.0,170.6"/>
+<path class="f-line" d="M244.0,182.0 L251.7,167.9"/>
+<polygon class="f-head" points="256.0,160.0 256.0,171.4 246.4,166.1"/>
+<rect class="f-a" x="40" y="182" width="112" height="36" rx="8"/>
+<text class="f-m" x="96" y="205">Conception fine</text>
+<rect class="f-p" x="188" y="182" width="112" height="36" rx="8"/>
+<text class="f-m" x="244" y="205">Composant</text>
+<rect class="f-g" x="120" y="240" width="100" height="36" rx="8"/>
+<text class="f-m f-b" x="170" y="263">Code</text>
+<path class="f-line" d="M96.0,218.0 L132.0,236.0"/>
+<polygon class="f-head" points="140.0,240.0 128.6,240.4 133.5,230.6"/>
+<path class="f-line" d="M200.0,240.0 L236.0,222.0"/>
+<polygon class="f-head" points="244.0,218.0 237.5,227.4 232.6,217.6"/>
+</svg>
+</figure>
+<p class="caption">Lis le V en travers : chaque phase de conception à gauche a son niveau de test à droite. Les tests d'un niveau sont conçus pendant sa phase, bien avant que le code existe.</p>
+
 ### Le test comme moteur du développement
 
 Les trois approches définissent les tests **avant** le code (l'idée du « shift left »).

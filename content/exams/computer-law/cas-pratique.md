@@ -47,7 +47,7 @@ Une entreprise de e-commerce installe un système d'intelligence artificielle po
 **3. Responsibility.**
 
 - **Civil (tort):** a fault, a moral and material damage and a causal link give the victim a right to damages, set by the judges (COC arts. 82 and 83).
-- **Penal:** the 2004 law punishes illegal processing and transfers without authorisation with prison and fines (arts. 86 to 88).
+- **Penal:** processing without consent gives 2 years in prison and a 10,000-dinar fine (art. 87). A transfer abroad without INPDP authorisation gives 1 year and 5,000 dinars (art. 90), and 2 to 5 years if it harms public security or Tunisia's vital interests (art. 86).
 - **Administrative:** the INPDP can order suspension of the processing and deletion of the data.
 
 </details>

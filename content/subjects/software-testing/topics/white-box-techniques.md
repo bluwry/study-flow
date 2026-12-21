@@ -50,7 +50,7 @@ A **path** is a sequence of nodes from start to end. Loops can create many paths
 
 V = E - N + 2, or V = number of decisions + 1
 
-It is a lower bound on the number of tests needed for full branch coverage and an indicator of how complex (and risky) a function is.
+It is the number of tests needed to cover a set of independent paths (basis path testing). It is an upper bound for full branch coverage, not a lower one: the bubble sort below has V = 4 but 2 tests already cover every branch. It also shows how complex (and risky) a function is.
 
 ### Worked example: bubble sort (2022/2023 exam)
 

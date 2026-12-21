@@ -20,8 +20,7 @@ The word comes from rugby and means a scrum (a huddle). Scrum is an **iterative*
 
 History in short:
 
-- 1995: Jeff Sutherland and Ken Schwaber create Scrum. Mike Beedle strengthens it and combines it with Extreme Programming.
-- 1996: Scrum is introduced at the OOPSLA conference.
+- 1995: Jeff Sutherland and Ken Schwaber create Scrum and present it at the OOPSLA conference (the slide says 1996, but the OOPSLA talk was in 1995). Mike Beedle strengthens it and combines it with Extreme Programming.
 - 2001: book "Agile Software Development with Scrum" by Schwaber and Beedle.
 
 Characteristics: iterative, teamwork, great adaptability, control of chaos, more communication and cooperation, protection of the team, higher productivity.
@@ -42,6 +41,21 @@ Requirements: a responsible self-organising team, progress through a series of *
 - **Retrospective:** at the end of each sprint, 15 to 30 minutes. What works and what does not. A common format is **Start / Stop / Continue**.
 
 The sprint itself lasts about 30 days in the general diagram. In the practical case of the course it lasts two weeks.
+
+```mermaid
+flowchart TD
+  PB["Product backlog, ordered by the Product Owner"] --> SP["Sprint planning"]
+  SP --> SB["Sprint backlog"]
+  SB --> S["Sprint: 2 weeks to about 30 days"]
+  S -- every day --> D["Daily scrum"]
+  D --> S
+  S --> I["Increment: working software"]
+  I --> R["Sprint review: demo"]
+  R --> RE["Retrospective: Start / Stop / Continue"]
+  R -- feedback --> PB
+  RE -- next sprint --> SP
+```
+<p class="caption">One sprint, start to end. The review feeds the product backlog, and the retrospective improves the way the next sprint is run.</p>
 
 ### Artefacts
 

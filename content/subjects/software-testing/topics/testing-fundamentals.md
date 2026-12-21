@@ -44,6 +44,15 @@ Testing is one form of quality control.
 2. The error puts a **defect** (fault, bug) in the code or in another work product.
 3. If the defect is executed, it may cause a **failure**: behaviour different from what was expected.
 
+```mermaid
+flowchart TD
+  E["Error: a person makes a mistake"] --> D["Defect: the mistake is now in the code"]
+  D --> X{"Is the defect executed, with an input that triggers it?"}
+  X -- no --> S["No failure: the defect sleeps"]
+  X -- yes --> F["Failure: the program behaves wrongly"]
+```
+<p class="caption">Testing can only see the failure box. A defect that is never triggered stays hidden, which is why test data matters.</p>
+
 Not every defect causes a failure. Some need very specific inputs.
 
 ```python

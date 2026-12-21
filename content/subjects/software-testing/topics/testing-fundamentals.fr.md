@@ -42,6 +42,15 @@ Le test est une forme de contrôle qualité.
 2. L'erreur introduit un **défaut** (faute, bogue) dans le code ou dans un autre produit d'activité.
 3. Si le défaut est exécuté, il peut causer une **défaillance** : un comportement différent de celui attendu.
 
+```mermaid
+flowchart TD
+  E["Erreur : une personne se trompe"] --> D["Défaut : l'erreur est maintenant dans le code"]
+  D --> X{"Le défaut est-il exécuté, avec une entrée qui le déclenche ?"}
+  X -- non --> S["Pas de défaillance : le défaut dort"]
+  X -- oui --> F["Défaillance : le programme se comporte mal"]
+```
+<p class="caption">Le test ne voit que la case de la défaillance. Un défaut jamais déclenché reste caché : c'est pour ça que les données de test comptent.</p>
+
 Tous les défauts ne causent pas une défaillance. Certains demandent des entrées très précises.
 
 ```python

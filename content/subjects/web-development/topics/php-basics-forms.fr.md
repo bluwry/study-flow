@@ -10,6 +10,19 @@ lang: fr
 
 **PHP (Hypertext Preprocessor)** est un langage **côté serveur** pour les sites web dynamiques. JavaScript s'exécute dans le navigateur, mais PHP s'exécute **sur le serveur**. Le serveur exécute le code et n'envoie au navigateur que du HTML simple. PHP génère du HTML de façon dynamique. Il est gratuit et libre, et il se couple facilement avec les bases de données.
 
+```mermaid
+sequenceDiagram
+  participant B as Navigateur
+  participant S as Serveur (Apache + PHP)
+  participant D as MySQL
+  B->>S: GET page.php?nom=Ali
+  S->>S: exécute le PHP, lit $_GET
+  S->>D: requête SQL (PDO)
+  D-->>S: lignes
+  S-->>B: du HTML seulement
+```
+<p class="caption">Le code PHP ne quitte jamais le serveur. Le navigateur reçoit seulement le HTML que le code a affiché.</p>
+
 Le navigateur ne peut pas lire un fichier `.php` depuis ton disque. Il te faut une pile serveur locale qui installe Apache, PHP et MySQL : **XAMPP** (Windows, Linux, Mac) ou **WAMP** (Windows seulement). Démarre Apache et MySQL, mets les fichiers dans le dossier `htdocs` et ouvre `http://localhost/monprojet/test.php`.
 
 ### Syntaxe

@@ -12,6 +12,19 @@ tags: [php, server-side, arrays, functions, get-post]
 
 **PHP (Hypertext Preprocessor)** is a **server-side** language for dynamic websites. JavaScript runs in the browser, but PHP runs **on the server**. The server runs the code and sends only plain HTML to the browser. PHP generates HTML dynamically. It is free and open source, and it couples easily with databases.
 
+```mermaid
+sequenceDiagram
+  participant B as Browser
+  participant S as Server (Apache + PHP)
+  participant D as MySQL
+  B->>S: GET page.php?nom=Ali
+  S->>S: runs the PHP, reads $_GET
+  S->>D: SQL query (PDO)
+  D-->>S: rows
+  S-->>B: plain HTML only
+```
+<p class="caption">The PHP code never leaves the server. The browser only receives the HTML that the code printed.</p>
+
 The browser cannot read a `.php` file from your disk. You need a local server stack that installs Apache, PHP and MySQL: **XAMPP** (Windows, Linux, Mac) or **WAMP** (Windows only). Start Apache and MySQL, put the files in the `htdocs` folder and open `http://localhost/monprojet/test.php`.
 
 ### Syntax

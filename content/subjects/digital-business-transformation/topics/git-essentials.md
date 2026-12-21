@@ -83,6 +83,58 @@ If the same part was changed on both sides the merge pauses and **no merge commi
 
 `git rebase <branch>` replays the commits of your current branch on top of the other branch. Git goes to the common ancestor and saves the changes each of your commits introduced. It then points your branch at the same commit as `<branch>` and re-applies the changes one by one. The result is a straight history instead of a merge commit.
 
+<figure class="fig">
+<svg viewBox="0 0 340 296" role="img" aria-label="Merge and rebase of the same two branches">
+<text class="f-s f-l f-b" x="4" y="16">Before</text>
+<path class="f-line" d="M40,42 L100,42"/>
+<path class="f-line" d="M100,42 L160,42"/>
+<path class="f-line" d="M100,42 L160,78"/>
+<circle class="f-a" cx="40" cy="42" r="16"/>
+<text class="f-m" x="40" y="47">C1</text>
+<circle class="f-a" cx="100" cy="42" r="16"/>
+<text class="f-m" x="100" y="47">C2</text>
+<circle class="f-a" cx="160" cy="42" r="16"/>
+<text class="f-m" x="160" y="47">C3</text>
+<circle class="f-a" cx="160" cy="78" r="16"/>
+<text class="f-m" x="160" y="83">C4</text>
+<text class="f-xs f-l" x="184" y="47">master</text>
+<text class="f-xs f-l" x="184" y="83">feature</text>
+<text class="f-s f-l f-b" x="4" y="118">git merge feature (on master)</text>
+<path class="f-line" d="M40,144 L100,144"/>
+<path class="f-line" d="M100,144 L160,144"/>
+<path class="f-line" d="M100,144 L160,180"/>
+<path class="f-line" d="M160,144 L230,144"/>
+<path class="f-line" d="M160,180 L230,144"/>
+<circle class="f-a" cx="40" cy="144" r="16"/>
+<text class="f-m" x="40" y="149">C1</text>
+<circle class="f-a" cx="100" cy="144" r="16"/>
+<text class="f-m" x="100" y="149">C2</text>
+<circle class="f-a" cx="160" cy="144" r="16"/>
+<text class="f-m" x="160" y="149">C3</text>
+<circle class="f-a" cx="160" cy="180" r="16"/>
+<text class="f-m" x="160" y="185">C4</text>
+<circle class="f-g" cx="230" cy="144" r="16"/>
+<text class="f-m" x="230" y="149">M</text>
+<text class="f-xs f-l" x="254" y="149">master</text>
+<text class="f-xs f-l" x="184" y="185">feature</text>
+<text class="f-s f-l f-b" x="4" y="220">git rebase master (on feature)</text>
+<path class="f-line" d="M40,246 L100,246"/>
+<path class="f-line" d="M100,246 L160,246"/>
+<path class="f-line" d="M160,246 L230,246"/>
+<circle class="f-a" cx="40" cy="246" r="16"/>
+<text class="f-m" x="40" y="251">C1</text>
+<circle class="f-a" cx="100" cy="246" r="16"/>
+<text class="f-m" x="100" y="251">C2</text>
+<circle class="f-a" cx="160" cy="246" r="16"/>
+<text class="f-m" x="160" y="251">C3</text>
+<circle class="f-g" cx="230" cy="246" r="16"/>
+<text class="f-m" x="230" y="251">C4′</text>
+<text class="f-xs" x="160" y="284">master</text>
+<text class="f-xs f-l" x="254" y="251">feature</text>
+</svg>
+</figure>
+<p class="caption">Same start, two endings. Merge keeps both lines and adds a merge commit M, whose parents are C3 and C4. Rebase copies C4 on top of C3 as a new commit C4′, so the history is one line.</p>
+
 ### Remote repositories
 
 Remote data (commits and snapshots) is fully copied into your local repository. For each remote branch Git keeps a read-only local branch `<remote>/<branch>` that shows where it is.

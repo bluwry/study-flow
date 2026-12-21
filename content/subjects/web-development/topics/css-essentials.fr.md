@@ -41,6 +41,20 @@ Un id est unique. Une classe peut être réutilisée.
 
 Chaque élément est une boîte : le contenu, puis le `padding` (marge intérieure), puis la `border` (bordure), puis la `margin` (marge extérieure) à l'extérieur.
 
+<figure class="fig">
+<svg viewBox="0 0 340 220" role="img" aria-label="Modèle de boîte CSS : le contenu dans le padding, dans la bordure, dans la marge">
+<rect class="f-box f-dash" x="4" y="4" width="332" height="212" rx="6"/>
+<text class="f-xs f-l" x="12" y="24">margin 20px</text>
+<rect class="f-p" x="30" y="34" width="280" height="156" rx="4"/>
+<text class="f-xs f-l" x="38" y="54">border 2px</text>
+<rect class="f-a" x="52" y="64" width="236" height="100" rx="4"/>
+<text class="f-xs f-l" x="60" y="84">padding 10px</text>
+<rect class="f-g" x="90" y="94" width="160" height="50" rx="4"/>
+<text class="f-m" x="170" y="124">contenu 200 × 50</text>
+</svg>
+</figure>
+<p class="caption">Avec box-sizing: content-box (par défaut), width: 200px ne fixe que le contenu. La boîte visible fait 200 + 2 × 10 + 2 × 2 = 224 px de large. Avec ses marges, elle occupe 224 + 2 × 20 = 264 px.</p>
+
 ### Le positionnement
 
 - `static` : flux normal (par défaut).
