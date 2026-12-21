@@ -103,6 +103,46 @@ Le cours résout l'énigme du passeur ainsi. Chaque **état** de l'énigme est u
 
 La rive vide est au niveau 7 : il faut au moins **7 traversées**, comme le dit la diapo. Le niveau 3 a deux états, donc il y a deux solutions les plus courtes.
 
+```graph
+S0 as "PLCX" at 1 0
+S1 as "LX" at 1 0.8
+S2 as "PLX" at 1 1.6
+S3 as "L" at 0 2.4
+S4 as "X" at 2 2.4
+S5 as "PLC" at 0 3.2
+S6 as "PCX" at 2 3.2
+S7 as "C" at 1 4
+S8 as "PC" at 1 4.8
+S9 as "∅" at 1 5.6
+S0 - S1 chèvre
+S1 - S2 seul
+S2 - S3 chou
+S2 - S4 loup
+S3 - S5 chèvre
+S4 - S6 chèvre
+S5 - S7 loup
+S6 - S7 chou
+S7 - S8 seul
+S8 - S9 chèvre
+note S0 0
+note S1 1
+note S2 2
+note S3 3
+note S4 3
+note S5 4
+note S6 4
+note S7 5
+note S8 6
+note S9 7
+step: Le graphe des états sans danger. Seules 10 des 16 rives possibles sont sans danger.
+step: **Une solution la plus courte :** 7 arêtes de PLCX à la rive vide $\emptyset$, donc 7 traversées.
+good S0 S9 S0-S1 S1-S2 S2-S3 S3-S5 S5-S7 S7-S8 S8-S9
+step: **L'autre** passe par X et PCX au lieu de L et PLC. Les deux branches se rejoignent en C, au niveau 5.
+seen S4 S6
+good S2-S4 S4-S6 S6-S7
+```
+<p class="caption">Chaque pastille est un état de la rive de départ, chaque arête une traversée, avec ce que porte la barque. Le nombre à côté d'un état est son niveau dans le BFS.</p>
+
 **Les récipients (TD 4, exercice 3).** Tu veux 4 litres avec deux récipients sans graduation de 5 L et 3 L. Un état $(a, b)$ donne les litres dans chacun. Un coup remplit l'un au tonneau, en vide un, ou verse l'un dans l'autre jusqu'à ce que le premier soit vide ou le second plein.
 
 | Niveau | États atteints pour la première fois |
@@ -188,6 +228,32 @@ La règle de « l'arête dans un niveau » et le cycle impair sont des résultat
 
 **Exemple : le cycle $C_6$** (1–2–3–4–5–6–1). Le BFS depuis 1 donne les niveaux 0 : $\{1\}$, 1 : $\{2, 6\}$, 2 : $\{3, 5\}$, 3 : $\{4\}$. Aucune arête ne relie deux sommets du même niveau. Niveaux pairs $\{1, 3, 5\}$, impairs $\{2, 4, 6\}$ : biparti.
 
+```graph
+1 at 1 0
+2 at 2 0.6
+3 at 2 1.8
+4 at 1 2.4
+5 at 0 1.8
+6 at 0 0.6
+1 - 2
+2 - 3
+3 - 4
+4 - 5
+5 - 6
+6 - 1
+note 1 0
+note 2 1
+note 6 1
+note 3 2
+note 5 2
+note 4 3
+step: BFS depuis 1. Le nombre à côté d'un sommet est son niveau.
+step: Niveaux pairs en bleu, impairs en vert. Chaque arête relie un sommet bleu à un vert : biparti.
+done 1 3 5
+good 2 4 6
+```
+<p class="caption">Le cycle C₆ : niveaux 0 à 3, et aucune arête dans un même niveau.</p>
+
 **Exemple : $C_1$ de la diapo des composantes.** Le BFS depuis 1 donne les niveaux 0 : $\{1\}$, 1 : $\{2, 3\}$, 2 : $\{4\}$. L'arête $\{2, 3\}$ est dans le niveau 1, donc $C_1$ n'est pas biparti. Le cycle impair est le triangle $1, 2, 3$.
 
 <details><summary>Vérifie-toi : C6 plus l'arête {1, 4}. Biparti ?</summary>
@@ -218,6 +284,47 @@ Oui. Avec $\{1, 4\}$, le BFS depuis 1 met 4 au niveau 1 avec 2 et 6, puis 3 et 5
 | $\pi$ | – | 1 | 2 | 1 | 2 | 3 |
 
 **Étape 7 : le chemin.** $\pi[6] = 3$, $\pi[3] = 2$, $\pi[2] = 1$. Donc $1 \to 2 \to 3 \to 6$, de longueur 3.
+
+```graph
+1 at 0 0
+2 at 1.5 0
+3 at 3 0
+4 at 0 1.5
+5 at 1.5 1.5
+6 at 3 1.5
+1 -> 2
+1 -> 4
+2 -> 3
+2 -> 5
+3 -> 6
+4 -> 1
+5 -> 4
+6 -> 5
+step: Départ : $d[1] = 0$, file $(1)$. Le nombre à côté d'un sommet est $d$.
+seen 1
+note 1 0
+step: **On défile 1.** 2 et 4 reçoivent $d = 1$, père 1. File $(2, 4)$.
+done 1 1-2 1-4
+seen 2 4
+note 2 1
+note 4 1
+step: **On défile 2.** 3 et 5 reçoivent $d = 2$, père 2. File $(4, 3, 5)$.
+done 2 2-3 2-5
+seen 3 5
+note 3 2
+note 5 2
+step: **On défile 4.** Son seul successeur, 1, est déjà noir. File $(3, 5)$.
+done 4
+step: **On défile 3.** 6 reçoit $d = 3$, père 3. File $(5, 6)$.
+done 3 3-6
+seen 6
+note 6 3
+step: **On défile 5, puis 6.** Leurs successeurs 4 et 5 sont déjà colorés. La file est vide. On remonte depuis 6 : 3, 2, 1. Le chemin $1 \to 2 \to 3 \to 6$ est en vert.
+done 5 6
+dim 5-4 6-5
+good 1-2 2-3 3-6
+```
+<p class="caption">Les arcs bleus forment l'arbre du BFS. Entre 1 et 4 il y a deux arcs : seul 1 → 4 est dans l'arbre, 4 → 1 trouve 1 déjà noir.</p>
 
 **Vérifie le résultat.** Le tableau est celui du corrigé du cours. Chaque arc va d'un niveau $k$ vers un niveau au plus $k + 1$, comme il se doit dans un BFS.
 
@@ -370,7 +477,23 @@ D - F
 E - G
 F - G
 F - H
+step: Le graphe de l'exercice.
+step: L'arbre du BFS depuis $A$ en bleu, avec $d$ à côté de chaque sommet. $C$–$D$ et $F$–$G$ ont trouvé un sommet déjà gris.
+done A B C D E F G H A-B A-C B-D C-E D-F E-G F-H
+dim C-D
+note A 0
+note B 1
+note C 1
+note D 2
+note E 2
+note F 3
+note G 3
+note H 4
+step: En vert : le plus court chemin $A \to B \to D \to F \to H$. En rouge : $F$–$G$ relie deux sommets du niveau 3, donc le graphe n'est pas biparti.
+good A-B B-D D-F F-H
+bad F-G
 ```
+<p class="caption">En bleu : l'arbre du BFS. En vert : le chemin vers H. En rouge : l'arête dans le niveau 3.</p>
 
 **Étape 1.** Départ : $d[A] = 0$, $F = (A)$. Tous les autres $d$ valent $\infty$.
 

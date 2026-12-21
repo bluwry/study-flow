@@ -56,7 +56,7 @@ But the values 0 and n-1 cannot both appear. A vertex of degree n-1 is linked to
 </details>
 
 ### Exercice 3 : Prélever 4 litres
-topics: [graph-basics]
+topics: [graph-basics, bfs-applications]
 
 On souhaite prélever 4 litres de liquide dans un tonneau, avec deux récipients non gradués, l'un de 5 litres, l'autre de 3 litres. Comment faire ?
 
@@ -127,7 +127,7 @@ So C has exactly **one vertex of odd degree**, and the sum of the degrees in C i
 </details>
 
 ### Exercice 6 : Composantes fortement connexes
-topics: [graph-basics]
+topics: [graph-basics, graph-traversal]
 
 Soit G le graphe à 8 sommets donné par ses listes de successeurs : A : F ; B : A, C, E, F, G ; C : E ; D : H ; E : A, B, F, H ; F : H ; G : C, D, E ; H : D. (1) Tracer le graphe G. (2) G est-il fortement connexe ? Sinon, déterminer ses composantes fortement connexes.
 
@@ -182,5 +182,21 @@ To find the components we compute which vertices each vertex reaches:
 - F reaches H and D only: **{F}** alone.
 
 So the strongly connected components are **{A}, {F}, {D, H} and {B, C, E, G}**. In the condensed graph, {B, C, E, G} points to A, F and {D, H}, and A points to F, which points to {D, H}.
+
+```graph
+K1 as "BCEG" at 0 0
+A at 1.6 0
+F at 1.6 1.5
+K2 as "DH" at 0 1.5
+K1 -> A
+K1 -> F
+K1 -> K2
+A -> F
+F -> K2
+done K1
+good K2
+seen A F
+```
+<p class="caption">The reduced graph: one vertex per component. It has no circuit, so B, C, E, G come first and D, H last.</p>
 
 </details>

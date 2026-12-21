@@ -586,6 +586,32 @@ A: Relancer le BFS depuis chaque sommet blanc ; le nombre de relances est le nom
 
    La visite va $1 \to 2 \to 3 \to 6 \to 5 \to 4$. Dates : $dec = (1, 2, 3, 6, 5, 4)$ et $fin = (12, 11, 10, 7, 8, 9)$ pour les sommets 1 à 6. L'arc $4 \to 1$ atteint un sommet gris : circuit $1 \to 2 \to 3 \to 6 \to 5 \to 4 \to 1$. Ce circuit passe par les six sommets, donc le graphe est fortement connexe (une seule CFC).
 
+   ```graph
+   1 at 0 0
+   2 at 1.5 0
+   3 at 3 0
+   4 at 0 1.5
+   5 at 1.5 1.5
+   6 at 3 1.5
+   1 -> 2
+   1 -> 4
+   2 -> 3
+   2 -> 5
+   3 -> 6
+   4 -> 1
+   5 -> 4
+   6 -> 5
+   done 1 2 3 4 5 6 1-2 2-3 3-6 6-5 5-4
+   dim 2-5
+   note 1 1/12
+   note 2 2/11
+   note 3 3/10
+   note 6 4/9
+   note 5 5/8
+   note 4 6/7
+   ```
+   <p class="caption">En bleu : l'arbre du DFS, avec dec/fin à côté de chaque sommet. Entre 1 et 4 il y a deux arcs. 4 → 1 trouve 1 encore gris : un arc arrière, donc il y a un circuit. 1 → 4 et l'arc pâle 2 → 5 atteignent un sommet déjà fini et découvert plus tard : des arcs avant.</p>
+
    </details>
 
 3. Donne un ordre topologique de : Maths → PL, Maths → Graphes, Algo 1 → Algo 2, Algo 2 → Graphes, PL → Optim, Graphes → Optim.

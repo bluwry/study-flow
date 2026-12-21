@@ -592,6 +592,32 @@ A: Restart BFS from each white vertex; the number of restarts is the number of c
 
    The visit goes $1 \to 2 \to 3 \to 6 \to 5 \to 4$. Dates: $dec = (1, 2, 3, 6, 5, 4)$ and $fin = (12, 11, 10, 7, 8, 9)$ for vertices 1 to 6. The arc $4 \to 1$ reaches a grey vertex: circuit $1 \to 2 \to 3 \to 6 \to 5 \to 4 \to 1$. This circuit goes through all six vertices, so the graph is strongly connected (one SCC).
 
+   ```graph
+   1 at 0 0
+   2 at 1.5 0
+   3 at 3 0
+   4 at 0 1.5
+   5 at 1.5 1.5
+   6 at 3 1.5
+   1 -> 2
+   1 -> 4
+   2 -> 3
+   2 -> 5
+   3 -> 6
+   4 -> 1
+   5 -> 4
+   6 -> 5
+   done 1 2 3 4 5 6 1-2 2-3 3-6 6-5 5-4
+   dim 2-5
+   note 1 1/12
+   note 2 2/11
+   note 3 3/10
+   note 6 4/9
+   note 5 5/8
+   note 4 6/7
+   ```
+   <p class="caption">Blue: the DFS tree, with dec/fin next to each vertex. Between 1 and 4 there are two arcs. 4 → 1 meets 1 still grey: a back arc, so there is a circuit. 1 → 4 and the faded 2 → 5 reach a vertex that is already finished and was discovered later: forward arcs.</p>
+
    </details>
 
 3. Give a topological order of: Maths → LP, Maths → Graphs, Algo 1 → Algo 2, Algo 2 → Graphs, LP → Optim, Graphs → Optim.

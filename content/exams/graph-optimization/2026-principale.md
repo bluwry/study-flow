@@ -133,7 +133,7 @@ Meaning: one more unit of resource (1) is worth about 1.14, and one more unit of
 </details>
 
 ### Exercice 2 : Graphe non orienté, parcours en largeur
-topics: [graph-basics]
+topics: [graph-basics, graph-traversal, bfs-applications]
 
 Soit le graphe non orienté $G = (V, E)$ avec $V = \{A, B, C, D, E, F, G, H\}$ et les arêtes $E = \{(A,B), (A,C), (B,C), (C,D),$ $(E,F), (F,G), (G,E), (G,H)\}$.
 

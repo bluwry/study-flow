@@ -111,6 +111,46 @@ The course solves the ferryman puzzle this way. Each **state** of the puzzle is 
 
 The empty bank is at level 7: the puzzle needs **7 crossings** at least, as the slide says. Level 3 has two states, so there are two shortest solutions.
 
+```graph
+S0 as "PLCX" at 1 0
+S1 as "LX" at 1 0.8
+S2 as "PLX" at 1 1.6
+S3 as "L" at 0 2.4
+S4 as "X" at 2 2.4
+S5 as "PLC" at 0 3.2
+S6 as "PCX" at 2 3.2
+S7 as "C" at 1 4
+S8 as "PC" at 1 4.8
+S9 as "∅" at 1 5.6
+S0 - S1 goat
+S1 - S2 alone
+S2 - S3 cabbage
+S2 - S4 wolf
+S3 - S5 goat
+S4 - S6 goat
+S5 - S7 wolf
+S6 - S7 cabbage
+S7 - S8 alone
+S8 - S9 goat
+note S0 0
+note S1 1
+note S2 2
+note S3 3
+note S4 3
+note S5 4
+note S6 4
+note S7 5
+note S8 6
+note S9 7
+step: The graph of safe states. Only 10 of the 16 possible banks are safe.
+step: **One shortest solution:** 7 edges from PLCX to the empty bank $\emptyset$, so 7 crossings.
+good S0 S9 S0-S1 S1-S2 S2-S3 S3-S5 S5-S7 S7-S8 S8-S9
+step: **The other one** goes through X and PCX instead of L and PLC. Both branches meet again at C, level 5.
+seen S4 S6
+good S2-S4 S4-S6 S6-S7
+```
+<p class="caption">Each pill is a state of the start bank, each edge one crossing, labelled with what the boat carries. The number next to a state is its BFS level.</p>
+
 **Containers (TD 4, exercise 3).** You want 4 litres with two unmarked containers of 5 L and 3 L. A state $(a, b)$ gives the litres in each. A move fills one from the barrel, empties one, or pours one into the other until the first is empty or the second is full.
 
 | Level | States reached for the first time |
@@ -196,6 +236,32 @@ The "edge inside a level" rule and the odd cycle are standard results, added her
 
 **Example: the cycle $C_6$** (1–2–3–4–5–6–1). BFS from 1 gives levels 0: $\{1\}$, 1: $\{2, 6\}$, 2: $\{3, 5\}$, 3: $\{4\}$. No edge joins two vertices of the same level. Even levels $\{1, 3, 5\}$, odd levels $\{2, 4, 6\}$: bipartite.
 
+```graph
+1 at 1 0
+2 at 2 0.6
+3 at 2 1.8
+4 at 1 2.4
+5 at 0 1.8
+6 at 0 0.6
+1 - 2
+2 - 3
+3 - 4
+4 - 5
+5 - 6
+6 - 1
+note 1 0
+note 2 1
+note 6 1
+note 3 2
+note 5 2
+note 4 3
+step: BFS from 1. The number next to a vertex is its level.
+step: Even levels in blue, odd levels in green. Every edge joins a blue vertex to a green one: bipartite.
+done 1 3 5
+good 2 4 6
+```
+<p class="caption">The cycle C₆: levels 0 to 3, and no edge inside a level.</p>
+
 **Example: $C_1$ from the components slide.** BFS from 1 gives levels 0: $\{1\}$, 1: $\{2, 3\}$, 2: $\{4\}$. The edge $\{2, 3\}$ is inside level 1, so $C_1$ is not bipartite. The odd cycle is the triangle $1, 2, 3$.
 
 <details><summary>Check yourself: C6 plus the edge {1, 4}. Bipartite?</summary>
@@ -226,6 +292,47 @@ Yes. With $\{1, 4\}$, BFS from 1 puts 4 at level 1 with 2 and 6, then 3 and 5 at
 | $\pi$ | – | 1 | 2 | 1 | 2 | 3 |
 
 **Step 7: the path.** $\pi[6] = 3$, $\pi[3] = 2$, $\pi[2] = 1$. So $1 \to 2 \to 3 \to 6$, length 3.
+
+```graph
+1 at 0 0
+2 at 1.5 0
+3 at 3 0
+4 at 0 1.5
+5 at 1.5 1.5
+6 at 3 1.5
+1 -> 2
+1 -> 4
+2 -> 3
+2 -> 5
+3 -> 6
+4 -> 1
+5 -> 4
+6 -> 5
+step: Start: $d[1] = 0$, queue $(1)$. The number next to a vertex is $d$.
+seen 1
+note 1 0
+step: **Dequeue 1.** 2 and 4 get $d = 1$, father 1. Queue $(2, 4)$.
+done 1 1-2 1-4
+seen 2 4
+note 2 1
+note 4 1
+step: **Dequeue 2.** 3 and 5 get $d = 2$, father 2. Queue $(4, 3, 5)$.
+done 2 2-3 2-5
+seen 3 5
+note 3 2
+note 5 2
+step: **Dequeue 4.** Its only successor, 1, is already black. Queue $(3, 5)$.
+done 4
+step: **Dequeue 3.** 6 gets $d = 3$, father 3. Queue $(5, 6)$.
+done 3 3-6
+seen 6
+note 6 3
+step: **Dequeue 5, then 6.** Their successors 4 and 5 are already coloured. The queue is empty. Climb from 6: 3, 2, 1. The path $1 \to 2 \to 3 \to 6$ is in green.
+done 5 6
+dim 5-4 6-5
+good 1-2 2-3 3-6
+```
+<p class="caption">Blue arcs form the BFS tree. Between 1 and 4 there are two arcs: only 1 → 4 is in the tree, 4 → 1 finds 1 already black.</p>
 
 **Check the result.** The table is the one in the course correction. Each arc goes from level $k$ to a level at most $k + 1$, as it must in a BFS.
 
@@ -378,7 +485,23 @@ D - F
 E - G
 F - G
 F - H
+step: The graph of the exercise.
+step: The BFS tree from $A$ in blue, with $d$ next to each vertex. $C$–$D$ and $F$–$G$ found a vertex already grey.
+done A B C D E F G H A-B A-C B-D C-E D-F E-G F-H
+dim C-D
+note A 0
+note B 1
+note C 1
+note D 2
+note E 2
+note F 3
+note G 3
+note H 4
+step: Green: the shortest path $A \to B \to D \to F \to H$. Red: $F$–$G$ joins two vertices of level 3, so the graph is not bipartite.
+good A-B B-D D-F F-H
+bad F-G
 ```
+<p class="caption">Blue: the BFS tree. Green: the path to H. Red: the edge inside level 3.</p>
 
 **Step 1.** Start: $d[A] = 0$, $F = (A)$. Every other $d$ is $\infty$.
 
