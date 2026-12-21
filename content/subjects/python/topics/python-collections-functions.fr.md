@@ -29,6 +29,30 @@ z = x[:]      # une vraie copie (superficielle)
 z.append(5)   # x n'est pas modifié
 ```
 
+<figure class="fig">
+<svg viewBox="0 0 340 168" role="img" aria-label="x et y désignent la même liste ; z désigne sa propre copie">
+<rect class="f-box" x="6" y="14" width="32" height="28" rx="4"/>
+<text class="f-c" x="22" y="33">x</text>
+<rect class="f-box" x="6" y="74" width="32" height="28" rx="4"/>
+<text class="f-c" x="22" y="93">y</text>
+<rect class="f-box" x="6" y="128" width="32" height="28" rx="4"/>
+<text class="f-c" x="22" y="147">z</text>
+<rect class="f-a" x="84" y="44" width="130" height="28" rx="4"/>
+<text class="f-c" x="149" y="63">[3, 1, 2, 9]</text>
+<rect class="f-g" x="84" y="128" width="160" height="28" rx="4"/>
+<text class="f-c" x="164" y="147">[3, 1, 2, 9, 5]</text>
+<path class="f-line" d="M38,28 L76.9,48.3"/>
+<polygon class="f-head" points="84.0,52.0 71.5,52.2 77.0,41.6"/>
+<path class="f-line" d="M38,88 L76.9,67.7"/>
+<polygon class="f-head" points="84.0,64.0 77.0,74.4 71.5,63.8"/>
+<path class="f-line" d="M38,142 L76.0,142.0"/>
+<polygon class="f-head" points="84.0,142.0 73.0,148.0 73.0,136.0"/>
+<text class="f-xs f-l" x="222" y="63">une liste</text>
+<text class="f-xs f-l" x="252" y="147">sa copie</text>
+</svg>
+</figure>
+<p class="caption">Après le code ci-dessus : x et y sont deux noms pour une seule liste, donc le 9 apparaît dans les deux. Seul z, la copie, a reçu le 5.</p>
+
 ### Tuples et dictionnaires
 
 Un tuple est une liste figée : `t = (1, 2)`. On peut le dépaqueter : `a, b = t`. Un dictionnaire stocke des paires clé et valeur : `d = {"a": 1}`. Utilise `d.get("b", "none")` pour éviter une KeyError quand la clé manque.

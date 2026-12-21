@@ -46,6 +46,15 @@ else:
     print("child")
 ```
 
+```mermaid
+flowchart TD
+  A{"age >= 18 ?"} -- yes --> P1["print adult"]
+  A -- no --> B{"age > 12 ?"}
+  B -- yes --> P2["print teen"]
+  B -- no --> P3["print child"]
+```
+<p class="caption">Each indented print belongs to the test above it. Python runs exactly one of the three branches: the first whose test is true, or else.</p>
+
 ### Loops
 
 ```python
