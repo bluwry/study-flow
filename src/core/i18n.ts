@@ -159,6 +159,9 @@ const fr: Record<string, string> = {
   'Mono Ice': 'Mono Ice',
   Cahier: 'Cahier',
   Focus: 'Focus',
+  'Focus Night': 'Focus Nuit',
+  'Focus Night is Focus on a dark page, softer on the eyes for studying late.':
+    'Focus Nuit, c\'est Focus sur une page sombre, plus doux pour les yeux quand tu révises tard.',
   'Focus lights up what to do next and what is on the exam. Finished lessons and topics left out of the exam fade back.':
     "Focus éclaire ce qu'il faut faire ensuite et ce qui tombe à l'examen. Les leçons finies et les sujets hors examen passent au second plan.",
   special: 'spécial',

@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react';
 
 /** Look and feel choices, saved on this device and applied to the whole page. */
-export type Prefs = { theme: 'system' | 'light' | 'dark' | 'mono' | 'cahier' | 'focus'; font: 'readable' | 'system' | 'serif' | 'space'; size: 'small' | 'normal' | 'large' | 'xlarge'; lang: 'en' | 'fr';
+export type Prefs = { theme: 'system' | 'light' | 'dark' | 'mono' | 'cahier' | 'focus' | 'focus-night'; font: 'readable' | 'system' | 'serif' | 'space'; size: 'small' | 'normal' | 'large' | 'xlarge'; lang: 'en' | 'fr';
   /** Reading comfort: space between lines, how long a line of lesson text gets, contrast and motion. */
   leading: 'snug' | 'normal' | 'loose'; width: 'narrow' | 'normal' | 'wide'; contrast: 'normal' | 'high'; motion: 'system' | 'reduce';
 };
@@ -14,6 +14,7 @@ export const prefOptions = {
     { id: 'mono', label: 'Mono Ice', paper: '#000000', ink: '#E6EEF2', accent: '#5CC8FF', special: true },
     { id: 'cahier', label: 'Cahier', paper: '#FCFCFF', ink: '#1D4AAE', accent: '#E5484D', special: true, notebook: true },
     { id: 'focus', label: 'Focus', paper: '#E9ECF1', ink: '#1A2030', accent: '#F5B83D', special: true, lamp: true },
+    { id: 'focus-night', label: 'Focus Night', paper: '#15181E', ink: '#E4E7EC', accent: '#D9A24A', special: true, lamp: true },
   ],
   font: [
     { id: 'readable', label: 'Atkinson Hyperlegible', note: 'Default, easy to read', family: "'Atkinson Hyperlegible Next Variable', sans-serif" },
@@ -78,7 +79,10 @@ const listeners = new Set<() => void>();
 /** Puts the saved choices on the page. Called once at start and after each change. */
 export function applyPrefs() {
   const root = document.documentElement;
-  root.dataset.theme = current.theme;
+  // Focus Night is Focus with a dark palette, so it shares every Focus rule in index.css.
+  root.dataset.theme = current.theme === 'focus-night' ? 'focus' : current.theme;
+  if (current.theme === 'focus-night') root.dataset.shade = 'night';
+  else delete root.dataset.shade;
   root.lang = current.lang;
   root.dataset.font = current.font;
   root.style.fontSize = `${sizes[current.size]}px`;
@@ -87,8 +91,8 @@ export function applyPrefs() {
   root.dataset.width = current.width;
   root.dataset.contrast = current.contrast;
   root.dataset.motion = current.motion;
-  const dark = current.theme === 'dark' || current.theme === 'mono' || (current.theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
-  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', current.theme === 'mono' ? '#000000' : current.theme === 'cahier' ? '#FCFCFF' : current.theme === 'focus' ? '#E9ECF1' : dark ? '#1C1C1E' : '#F3F5F8'));
+  const dark = current.theme === 'dark' || current.theme === 'mono' || current.theme === 'focus-night' || (current.theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', current.theme === 'mono' ? '#000000' : current.theme === 'cahier' ? '#FCFCFF' : current.theme === 'focus' ? '#E9ECF1' : current.theme === 'focus-night' ? '#15181E' : dark ? '#1C1C1E' : '#F3F5F8'));
 }
 
 export function setPref<K extends keyof Prefs>(key: K, value: Prefs[K]) {

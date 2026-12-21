@@ -94,6 +94,7 @@ export function SettingsScreen() {
         ))}
       </div>
       {prefs.theme === 'focus' && <p className="settings-help theme-help">{t('Focus lights up what to do next and what is on the exam. Finished lessons and topics left out of the exam fade back.')}</p>}
+      {prefs.theme === 'focus-night' && <p className="settings-help theme-help">{t('Focus Night is Focus on a dark page, softer on the eyes for studying late.')}</p>}
       <h2 className="section-title">{t('Font')}</h2>
       <div className="pick-list">
         {prefOptions.font.map((o) => (
