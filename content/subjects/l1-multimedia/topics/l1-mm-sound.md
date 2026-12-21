@@ -24,7 +24,7 @@ Sound is a wave caused by the mechanical vibration of a medium, fluid or solid. 
 
 - Human hearing goes from **20 Hz to 20 kHz**. Below is infrasound, above is ultrasound.
 - A complex sound is a sum of sine waves. The **fundamental** is the main note; the other harmonics give the timbre.
-- The denser the medium, the faster sound travels.
+- The course says: the denser the medium, the faster sound travels. That holds for its examples (air, then water, then solids). In physics the stiffness of the medium matters most, so keep the rule for these examples only.
 
 ### Digitizing sound
 
@@ -33,6 +33,63 @@ A computer needs numbers. An analog-to-digital converter (CAN, *convertisseur an
 1. **Sampling** (échantillonnage): measure the signal at regular intervals. The sampling rate Fe sets the quality: higher Fe, better sound.
 2. **Quantization** (quantification): give each sample a binary code on n bits, so 2ⁿ possible levels between −Vm and +Vm. The quantization step sets the precision.
 3. **Coding** (codage): link the signal to its binary form. **PCM** codes each sample's real value; **delta** coding stores the differences between samples; there are also predictive and adaptive codings.
+
+<figure class="fig">
+<svg viewBox="0 0 340 206" role="img" aria-label="A sine wave sampled every Ts, each sample rounded to one of 8 levels coded on 3 bits">
+<path class="f-conn f-dash" d="M40,30 H328"/>
+<text class="f-xs f-e" x="34" y="34">111</text>
+<path class="f-conn f-dash" d="M40,50 H328"/>
+<text class="f-xs f-e" x="34" y="54">110</text>
+<path class="f-conn f-dash" d="M40,70 H328"/>
+<text class="f-xs f-e" x="34" y="74">101</text>
+<path class="f-conn f-dash" d="M40,90 H328"/>
+<text class="f-xs f-e" x="34" y="94">100</text>
+<path class="f-conn f-dash" d="M40,110 H328"/>
+<text class="f-xs f-e" x="34" y="114">011</text>
+<path class="f-conn f-dash" d="M40,130 H328"/>
+<text class="f-xs f-e" x="34" y="134">010</text>
+<path class="f-conn f-dash" d="M40,150 H328"/>
+<text class="f-xs f-e" x="34" y="154">001</text>
+<path class="f-conn f-dash" d="M40,170 H328"/>
+<text class="f-xs f-e" x="34" y="174">000</text>
+<path class="f-rule" d="M40,20 V180 M40,100 H330"/>
+<path class="f-line" d="M40,100.0 L42,96.5 L44,93.1 L46,89.7 L48,86.3 L50,82.9 L52,79.6 L54,76.3 L56,73.2 L58,70.0 L60,67.0 L62,64.1 L64,61.2 L66,58.5 L68,55.8 L70,53.3 L72,51.0 L74,48.7 L76,46.6 L78,44.6 L80,42.8 L82,41.2 L84,39.7 L86,38.4 L88,37.2 L90,36.2 L92,35.4 L94,34.8 L96,34.4 L98,34.1 L100,34.0 L102,34.1 L104,34.4 L106,34.8 L108,35.4 L110,36.2 L112,37.2 L114,38.4 L116,39.7 L118,41.2 L120,42.8 L122,44.6 L124,46.6 L126,48.7 L128,51.0 L130,53.3 L132,55.8 L134,58.5 L136,61.2 L138,64.1 L140,67.0 L142,70.0 L144,73.2 L146,76.3 L148,79.6 L150,82.9 L152,86.3 L154,89.7 L156,93.1 L158,96.5 L160,100.0 L162,103.5 L164,106.9 L166,110.3 L168,113.7 L170,117.1 L172,120.4 L174,123.7 L176,126.8 L178,130.0 L180,133.0 L182,135.9 L184,138.8 L186,141.5 L188,144.2 L190,146.7 L192,149.0 L194,151.3 L196,153.4 L198,155.4 L200,157.2 L202,158.8 L204,160.3 L206,161.6 L208,162.8 L210,163.8 L212,164.6 L214,165.2 L216,165.6 L218,165.9 L220,166.0 L222,165.9 L224,165.6 L226,165.2 L228,164.6 L230,163.8 L232,162.8 L234,161.6 L236,160.3 L238,158.8 L240,157.2 L242,155.4 L244,153.4 L246,151.3 L248,149.0 L250,146.7 L252,144.2 L254,141.5 L256,138.8 L258,135.9 L260,133.0 L262,130.0 L264,126.8 L266,123.7 L268,120.4 L270,117.1 L272,113.7 L274,110.3 L276,106.9 L278,103.5 L280,100.0 L282,96.5 L284,93.1 L286,89.7 L288,86.3 L290,82.9 L292,79.6 L294,76.3 L296,73.2 L298,70.0 L300,67.0 L302,64.1 L304,61.2 L306,58.5 L308,55.8 L310,53.3 L312,51.0 L314,48.7 L316,46.6 L318,44.6 L320,42.8"/>
+<path class="f-tree" d="M40,100 V90"/>
+<circle class="f-a" cx="40" cy="90" r="4.5"/>
+<path class="f-tree" d="M60,100 V70"/>
+<circle class="f-a" cx="60" cy="70" r="4.5"/>
+<path class="f-tree" d="M80,100 V50"/>
+<circle class="f-a" cx="80" cy="50" r="4.5"/>
+<path class="f-tree" d="M100,100 V30"/>
+<circle class="f-a" cx="100" cy="30" r="4.5"/>
+<path class="f-tree" d="M120,100 V50"/>
+<circle class="f-a" cx="120" cy="50" r="4.5"/>
+<path class="f-tree" d="M140,100 V70"/>
+<circle class="f-a" cx="140" cy="70" r="4.5"/>
+<path class="f-tree" d="M160,100 V90"/>
+<circle class="f-a" cx="160" cy="90" r="4.5"/>
+<path class="f-tree" d="M180,100 V130"/>
+<circle class="f-a" cx="180" cy="130" r="4.5"/>
+<path class="f-tree" d="M200,100 V150"/>
+<circle class="f-a" cx="200" cy="150" r="4.5"/>
+<path class="f-tree" d="M220,100 V170"/>
+<circle class="f-a" cx="220" cy="170" r="4.5"/>
+<path class="f-tree" d="M240,100 V150"/>
+<circle class="f-a" cx="240" cy="150" r="4.5"/>
+<path class="f-tree" d="M260,100 V130"/>
+<circle class="f-a" cx="260" cy="130" r="4.5"/>
+<path class="f-tree" d="M280,100 V110"/>
+<circle class="f-a" cx="280" cy="110" r="4.5"/>
+<path class="f-tree" d="M300,100 V70"/>
+<circle class="f-a" cx="300" cy="70" r="4.5"/>
+<path class="f-tree" d="M320,100 V50"/>
+<circle class="f-a" cx="320" cy="50" r="4.5"/>
+<path class="f-rule" d="M60,190 H80 M60,185 V195 M80,185 V195"/>
+<text class="f-xs" x="70" y="206">Ts</text>
+<text class="f-xs f-e" x="330" y="196">time →</text>
+</svg>
+</figure>
+<p class="caption">Sampling keeps one value every Ts (the stems). Quantization rounds each value to the nearest level: with n = 3 bits there are 2³ = 8 levels, so each dot is stored as a 3-bit code. More bits give finer levels.</p>
 
 ### Shannon's theorem
 
@@ -63,7 +120,7 @@ Compression makes a shorter file that sounds almost the same. It saves storage a
 | Text, executables, data | Images, sound, video |
 | RLE, LZW, FLAC, ALAC | MP3, AAC, ATRAC, PASC, Dolby AC-3 |
 
-**RLE** replaces a run by (count, character): AAAAAAAAZZZEEEE becomes 8A3Z4E.
+**RLE** replaces a run by (count, character): AAAAAAAAZZZEEEE becomes 8A3Z4E. The slide writes 7A3Z4E, but the run has eight A, so the count is 8.
 
 ### How MP3 works
 

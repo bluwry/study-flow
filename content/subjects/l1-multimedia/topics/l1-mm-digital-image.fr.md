@@ -18,6 +18,34 @@ Une image numérique peut être acquise (scanner, appareil photo), créée (sour
 - **8-voisinage** : les 8 pixels qui partagent une arête ou un coin.
 - **6-voisinage** : sur une grille hexagonale.
 
+<figure class="fig">
+<svg viewBox="0 0 340 150" role="img" aria-label="Les 4 voisins du pixel P partagent un côté ; les 8 voisins incluent aussi les coins">
+<rect class="f-box" x="25" y="10" width="34" height="34"/>
+<rect class="f-g" x="59" y="10" width="34" height="34"/>
+<rect class="f-box" x="93" y="10" width="34" height="34"/>
+<rect class="f-g" x="25" y="44" width="34" height="34"/>
+<rect class="f-a" x="59" y="44" width="34" height="34"/>
+<rect class="f-g" x="93" y="44" width="34" height="34"/>
+<rect class="f-box" x="25" y="78" width="34" height="34"/>
+<rect class="f-g" x="59" y="78" width="34" height="34"/>
+<rect class="f-box" x="93" y="78" width="34" height="34"/>
+<text class="f-b" x="76.0" y="67.0">P</text>
+<text class="f-s" x="76.0" y="138">4-voisinage</text>
+<rect class="f-g" x="201" y="10" width="34" height="34"/>
+<rect class="f-g" x="235" y="10" width="34" height="34"/>
+<rect class="f-g" x="269" y="10" width="34" height="34"/>
+<rect class="f-g" x="201" y="44" width="34" height="34"/>
+<rect class="f-a" x="235" y="44" width="34" height="34"/>
+<rect class="f-g" x="269" y="44" width="34" height="34"/>
+<rect class="f-g" x="201" y="78" width="34" height="34"/>
+<rect class="f-g" x="235" y="78" width="34" height="34"/>
+<rect class="f-g" x="269" y="78" width="34" height="34"/>
+<text class="f-b" x="252.0" y="67.0">P</text>
+<text class="f-s" x="252.0" y="138">8-voisinage</text>
+</svg>
+</figure>
+<p class="caption">Les cases vertes sont les voisins de P. Le 4-voisinage garde seulement les cases qui partagent un côté ; le 8-voisinage ajoute les quatre coins.</p>
+
 ### Caractéristiques d'une image
 
 - **Dimension** : la taille.

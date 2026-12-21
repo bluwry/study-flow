@@ -21,6 +21,34 @@ A digital image can be acquired (scanner, camera), created (mouse, graphics tabl
 - **8-neighbourhood**: the 8 pixels that share an edge or a corner.
 - **6-neighbourhood**: on a hexagonal grid.
 
+<figure class="fig">
+<svg viewBox="0 0 340 150" role="img" aria-label="The 4 neighbours of pixel P share an edge; the 8 neighbours also include the corners">
+<rect class="f-box" x="25" y="10" width="34" height="34"/>
+<rect class="f-g" x="59" y="10" width="34" height="34"/>
+<rect class="f-box" x="93" y="10" width="34" height="34"/>
+<rect class="f-g" x="25" y="44" width="34" height="34"/>
+<rect class="f-a" x="59" y="44" width="34" height="34"/>
+<rect class="f-g" x="93" y="44" width="34" height="34"/>
+<rect class="f-box" x="25" y="78" width="34" height="34"/>
+<rect class="f-g" x="59" y="78" width="34" height="34"/>
+<rect class="f-box" x="93" y="78" width="34" height="34"/>
+<text class="f-b" x="76.0" y="67.0">P</text>
+<text class="f-s" x="76.0" y="138">4-neighbourhood</text>
+<rect class="f-g" x="201" y="10" width="34" height="34"/>
+<rect class="f-g" x="235" y="10" width="34" height="34"/>
+<rect class="f-g" x="269" y="10" width="34" height="34"/>
+<rect class="f-g" x="201" y="44" width="34" height="34"/>
+<rect class="f-a" x="235" y="44" width="34" height="34"/>
+<rect class="f-g" x="269" y="44" width="34" height="34"/>
+<rect class="f-g" x="201" y="78" width="34" height="34"/>
+<rect class="f-g" x="235" y="78" width="34" height="34"/>
+<rect class="f-g" x="269" y="78" width="34" height="34"/>
+<text class="f-b" x="252.0" y="67.0">P</text>
+<text class="f-s" x="252.0" y="138">8-neighbourhood</text>
+</svg>
+</figure>
+<p class="caption">Green cells are the neighbours of P. The 4-neighbourhood keeps only the cells that share a side; the 8-neighbourhood adds the four corners.</p>
+
 ### Characteristics of an image
 
 - **Dimension**: the size.
