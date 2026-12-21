@@ -67,7 +67,9 @@ Criteria: durability (leading versus emerging systems), graphical interfaces, po
 
 SVN is one of the most used VCS and it is **centralised**. Windows users often use **TortoiseSVN**, which plugs into the file explorer. It is offered in forges and integrated in IDEs such as Eclipse.
 
-SVN works on **text files** (.txt, .java, .c) and not on binary files such as Word documents. Developers should not change the same part of the same file. SVN merges two changes if they touch different parts of a file, otherwise it detects a conflict that the developers settle together.
+SVN is made for **text files** (.txt, .java, .c): it merges them line by line. It stores binary files such as Word documents too, but cannot merge them. So only one person changes such a file at a time (SVN can lock it).
+
+Developers should not change the same part of the same file. SVN merges two changes if they touch different parts of a file, otherwise it detects a conflict that the developers settle together.
 
 ### The SVN directory structure
 
@@ -156,7 +158,7 @@ Q: In SVN, can you edit files in tags?
 A: No. A tag is a frozen version and must not be modified.
 
 Q: Which kind of files does SVN work with?
-A: Text and source files (.txt, .java, .c), not Word documents.
+A: Text and source files (.txt, .java, .c), which it merges line by line. It stores Word documents too, but cannot merge them.
 
 Q: What is the default port of the native SVN protocol?
 A: 3690.

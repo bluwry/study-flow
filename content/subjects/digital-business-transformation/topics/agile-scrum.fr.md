@@ -18,8 +18,7 @@ Le mot vient du rugby et veut dire une mêlée. Scrum est un processus agile **i
 
 L'histoire en bref :
 
-- 1995 : Jeff Sutherland et Ken Schwaber créent Scrum. Mike Beedle le renforce et le combine avec l'Extreme Programming.
-- 1996 : Scrum est présenté à la conférence OOPSLA.
+- 1995 : Jeff Sutherland et Ken Schwaber créent Scrum et le présentent à la conférence OOPSLA (la diapositive dit 1996, mais l'exposé à OOPSLA date de 1995). Mike Beedle le renforce et le combine avec l'Extreme Programming.
 - 2001 : le livre « Agile Software Development with Scrum » de Schwaber et Beedle.
 
 Caractéristiques : itératif, travail en équipe, grande capacité d'adaptation, contrôle du chaos, plus de communication et de coopération, protection de l'équipe, productivité plus élevée.
@@ -40,6 +39,21 @@ Exigences : une équipe responsable et auto-organisée, une progression par une 
 - **Rétrospective :** à la fin de chaque sprint, 15 à 30 minutes. Ce qui marche et ce qui ne marche pas. Un format courant est **Start / Stop / Continue** (commencer / arrêter / continuer).
 
 Le sprint lui-même dure environ 30 jours dans le schéma général. Dans le cas pratique du cours, il dure deux semaines.
+
+```mermaid
+flowchart TD
+  PB["Product backlog, classé par le Product Owner"] --> SP["Planification du sprint"]
+  SP --> SB["Sprint backlog"]
+  SB --> S["Sprint : 2 semaines à environ 30 jours"]
+  S -- chaque jour --> D["Daily scrum"]
+  D --> S
+  S --> I["Incrément : logiciel qui marche"]
+  I --> R["Revue de sprint : démo"]
+  R --> RE["Rétrospective : Start / Stop / Continue"]
+  R -- retours --> PB
+  RE -- sprint suivant --> SP
+```
+<p class="caption">Un sprint, du début à la fin. La revue alimente le product backlog, et la rétrospective améliore la façon de mener le sprint suivant.</p>
 
 ### Les artefacts
 
