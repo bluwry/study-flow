@@ -92,6 +92,39 @@ Because of rule 2, keywords must come before the general identifier rule:
 
 For the text `iffy`, the identifier rule wins by length (4 against 2). For `if`, both match 2 characters and the first rule wins.
 
+```graph
+q0 at 0 1
+q1 at 1.5 0
+q2 at 3 0
+q3 at 2.2 2
+start q0
+final q1 q2 q3
+q0 -> q1 i
+q1 -> q2 f
+q0 -> q3 letter ≠ i
+q1 -> q3 ≠ f
+q2 -> q3 letter, digit
+q3 -> q3 letter, digit
+note q1 IDENT
+note q2 IF
+note q3 IDENT
+step: Read `iffy`. Start in q0.
+focus q0
+step: `i` leads to q1. q1 is final: `i` alone would already be an IDENT.
+done q0 q0-q1
+focus q1
+step: `f` leads to q2, the final state of IF. Flex does not stop here: it keeps reading to find a longer match.
+done q1 q1-q2
+focus q2
+step: The second `f` leads to q3 (identifier). `y` keeps it in q3. The word ends in a final state after 4 characters, so the token is **IDENT** `iffy` (4 beats the 2 of IF).
+done q2 q2-q3
+good q3
+step: With the text `if` alone, the input ends in q2 after 2 characters. Both rules match 2 characters and `"if"` comes first, so the token is **IF**.
+plain q0 q1 q2 q3 q0-q1 q1-q2 q2-q3
+good q0 q1 q2 q0-q1 q1-q2
+```
+<p class="caption">The merged automaton of the two rules. Final states carry the token they return. Flex runs as far as it can, then returns the token of the last final state it passed.</p>
+
 ### Regular expression cheat sheet
 
 | Pattern | Meaning |

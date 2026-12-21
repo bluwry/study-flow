@@ -47,6 +47,23 @@ For `area = width * length / 2`:
 3. The semantic analysis checks that the three identifiers were declared and that their types allow `*` and `/`.
 4. The intermediate code is something like `t1 = width * length`, `t2 = t1 / 2`, `area = t2`.
 
+```graph
+eq as "=" at 1 0
+area at 0 1
+div as "/" at 2 1
+mul as "*" at 1.5 2
+two as "2" at 2.5 2
+width at 1 3
+length at 2 3
+eq - area
+eq - div
+div - mul
+div - two
+mul - width
+mul - length
+```
+<p class="caption">The syntax tree of area = width * length / 2. * sits below /, so it is computed first (t1), then / (t2), then the assignment at the root.</p>
+
 ## Learn (beginner)
 
 ### Translating a book

@@ -79,7 +79,7 @@ Par défaut, toutes les valeurs sont des `int`. Pour transporter d'autres types,
 %type <num> expr
 ```
 
-Dans le fichier Flex, on fixe la valeur avant de renvoyer le token, par exemple `{entier} { yylval = atoi(yytext); return NB; }`.
+Dans le fichier Flex, on fixe la valeur avant de renvoyer le token, par exemple `{entier} { yylval = atoi(yytext); return NB; }`. Avec le `%union` ci-dessus, on écrit `yylval.num` au lieu de `yylval`.
 
 ### Flex et Bison ensemble : exemple du TP6
 

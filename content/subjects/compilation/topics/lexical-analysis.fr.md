@@ -89,6 +89,39 @@ Noms prédéfinis utiles :
 
 Pour le texte `iffy`, la règle des identificateurs gagne par la longueur (4 contre 2). Pour `if`, les deux reconnaissent 2 caractères et la première règle gagne.
 
+```graph
+q0 at 0 1
+q1 at 1.5 0
+q2 at 3 0
+q3 at 2.2 2
+start q0
+final q1 q2 q3
+q0 -> q1 i
+q1 -> q2 f
+q0 -> q3 lettre ≠ i
+q1 -> q3 ≠ f
+q2 -> q3 lettre, chiffre
+q3 -> q3 lettre, chiffre
+note q1 IDENT
+note q2 IF
+note q3 IDENT
+step: On lit `iffy`. Départ en q0.
+focus q0
+step: `i` mène à q1. q1 est final : `i` seul serait déjà un IDENT.
+done q0 q0-q1
+focus q1
+step: `f` mène à q2, l'état final de IF. Flex ne s'arrête pas : il continue à lire pour trouver une correspondance plus longue.
+done q1 q1-q2
+focus q2
+step: Le deuxième `f` mène à q3 (identificateur). `y` reste en q3. Le mot finit dans un état final après 4 caractères, donc le token est **IDENT** `iffy` (4 bat les 2 de IF).
+done q2 q2-q3
+good q3
+step: Avec le texte `if` seul, l'entrée finit en q2 après 2 caractères. Les deux règles reconnaissent 2 caractères et `"if"` vient en premier, donc le token est **IF**.
+plain q0 q1 q2 q3 q0-q1 q1-q2 q2-q3
+good q0 q1 q2 q0-q1 q1-q2
+```
+<p class="caption">L'automate des deux règles réunies. Chaque état final porte le token qu'il renvoie. Flex avance le plus loin possible, puis renvoie le token du dernier état final traversé.</p>
+
 ### Aide-mémoire des expressions régulières
 
 | Motif | Signification |
