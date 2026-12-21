@@ -67,6 +67,12 @@ The **net book value** (VCN) = original value - cumulated depreciation.
 | 2029 | 10 800 | 72 000 | 0 |
 
 ```mermaid
+---
+config:
+  xyChart:
+    width: 340
+    height: 300
+---
 xychart-beta
   title "Truck VCN at 31 December"
   x-axis ["2024", "2025", "2026", "2027", "2028", "2029"]
