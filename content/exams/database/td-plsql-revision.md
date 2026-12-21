@@ -34,6 +34,60 @@ Soit la base de données relationnelle suivante :
 
 Hypothèse : une commande non expédiée possède une DATE_EXP égale à NULL.
 
+<figure class="fig">
+<svg viewBox="0 0 340 436" role="img" aria-label="COMMANDES points to EMPLOYES, EMPLOYES points to DEPARTEMENTS and to itself">
+<rect class="f-box" x="22" y="4" width="148" height="340" rx="6"/>
+<path class="f-tree" d="M22,36 H170"/>
+<text class="f-c f-b" x="96.0" y="25">EMPLOYES</text>
+<text class="f-c f-b" x="96.0" y="55">ID</text>
+<path class="f-rule" d="M87.0,59 H105.0"/>
+<text class="f-c" x="96.0" y="83">NOM</text>
+<text class="f-c" x="96.0" y="111">PRENOM</text>
+<text class="f-c" x="96.0" y="139">USERID</text>
+<text class="f-c" x="96.0" y="167">DATE_EMB</text>
+<text class="f-c" x="96.0" y="195">COMMENTAIRES</text>
+<rect class="f-a" x="23" y="204" width="146" height="28" rx="0"/>
+<text class="f-c" x="96.0" y="223">RESPONSABLE_ID#</text>
+<text class="f-c" x="96.0" y="251">POSTE</text>
+<rect class="f-a" x="23" y="260" width="146" height="28" rx="0"/>
+<text class="f-c" x="96.0" y="279">DEPT_ID#</text>
+<text class="f-c" x="96.0" y="307">SALAIRE</text>
+<text class="f-c" x="96.0" y="335">COMMISSION</text>
+<rect class="f-box" x="206" y="40" width="130" height="116" rx="6"/>
+<path class="f-tree" d="M206,72 H336"/>
+<text class="f-c f-b" x="271.0" y="61">DEPARTEMENTS</text>
+<text class="f-c f-b" x="271.0" y="91">ID</text>
+<path class="f-rule" d="M262.0,95 H280.0"/>
+<text class="f-c" x="271.0" y="119">NOM</text>
+<text class="f-c" x="271.0" y="147">REGION_ID</text>
+<rect class="f-box" x="206" y="176" width="130" height="256" rx="6"/>
+<path class="f-tree" d="M206,208 H336"/>
+<text class="f-c f-b" x="271.0" y="197">COMMANDES</text>
+<text class="f-c f-b" x="271.0" y="227">ID</text>
+<path class="f-rule" d="M262.0,231 H280.0"/>
+<text class="f-c" x="271.0" y="255">CLIENT_ID</text>
+<text class="f-c" x="271.0" y="283">DATE_COMM</text>
+<text class="f-c" x="271.0" y="311">DATE_EXP</text>
+<rect class="f-a" x="207" y="320" width="128" height="28" rx="0"/>
+<text class="f-c" x="271.0" y="339">VENDEUR_ID#</text>
+<text class="f-c" x="271.0" y="367">TOTAL</text>
+<text class="f-c" x="271.0" y="395">TYPE_PAIEMENT</text>
+<text class="f-c" x="271.0" y="423">COMM_REMPLIE</text>
+<path class="f-line" d="M170,274.0 H194 V86.0 H194"/>
+<polygon class="f-head" points="205,86.0 194,80.0 194,92.0"/>
+<circle class="f-ink" cx="170" cy="274.0" r="3"/>
+<path class="f-line" d="M206,334.0 H184 V50.0 H182"/>
+<polygon class="f-head" points="171,50.0 182,44.0 182,56.0"/>
+<circle class="f-ink" cx="206" cy="334.0" r="3"/>
+<path class="f-line" d="M22,218.0 H8 V50.0 H10"/>
+<polygon class="f-head" points="21,50.0 10,44.0 10,56.0"/>
+<circle class="f-ink" cx="22" cy="218.0" r="3"/>
+</svg>
+</figure>
+
+<p class="caption">The sheet marks no keys. Read ID as the key of each table and the _ID columns as links, as their names say. Questions 1, 4 and 7 use the link VENDEUR_ID: the orders of an employee are the rows of COMMANDES whose VENDEUR_ID is that employee's ID.</p>
+
+
 **Test data used for every run below** (made for this page, the sheet has none):
 
 | EMPLOYES.ID | NOM | PRENOM | SALAIRE |

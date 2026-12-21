@@ -41,6 +41,48 @@ WHERE  e.DEPTNO = d.DEPTNO;
 
 Après une jointure, on peut utiliser tout ce que la leçon précédente a montré : `WHERE`, `GROUP BY`, `HAVING`, `ORDER BY`. Le TP 4 utilise `AVION(idavion, type, marque, capacite)`, `PILOTE(idpilote, nom, ville)` et `VOL(idvol, idpilote, idavion, villedepart, villearrive)` ; ce sont les colonnes qu'utilise sa correction.
 
+<figure class="fig">
+<svg viewBox="0 0 340 408" role="img" aria-label="VOL pointe vers PILOTE et vers AVION">
+<rect class="f-box" x="18" y="4" width="140" height="116" rx="6"/>
+<path class="f-tree" d="M18,36 H158"/>
+<text class="f-c f-b" x="88.0" y="25">PILOTE</text>
+<text class="f-c f-b" x="88.0" y="55">idpilote</text>
+<path class="f-rule" d="M52.0,59 H124.0"/>
+<text class="f-c" x="88.0" y="83">nom</text>
+<text class="f-c" x="88.0" y="111">ville</text>
+<rect class="f-box" x="182" y="4" width="140" height="144" rx="6"/>
+<path class="f-tree" d="M182,36 H322"/>
+<text class="f-c f-b" x="252.0" y="25">AVION</text>
+<text class="f-c f-b" x="252.0" y="55">idavion</text>
+<path class="f-rule" d="M220.5,59 H283.5"/>
+<text class="f-c" x="252.0" y="83">type</text>
+<text class="f-c" x="252.0" y="111">capacite</text>
+<text class="f-c" x="252.0" y="139">marque</text>
+<rect class="f-box" x="85" y="176" width="170" height="228" rx="6"/>
+<path class="f-tree" d="M85,208 H255"/>
+<text class="f-c f-b" x="170.0" y="197">VOL</text>
+<text class="f-c f-b" x="170.0" y="227">idvol</text>
+<path class="f-rule" d="M147.5,231 H192.5"/>
+<rect class="f-a" x="86" y="236" width="168" height="28" rx="0"/>
+<text class="f-c" x="170.0" y="255">idavion#</text>
+<rect class="f-a" x="86" y="264" width="168" height="28" rx="0"/>
+<text class="f-c" x="170.0" y="283">idpilote#</text>
+<text class="f-c" x="170.0" y="311">villedepart</text>
+<text class="f-c" x="170.0" y="339">villearrive</text>
+<text class="f-c" x="170.0" y="367">heuredepart</text>
+<text class="f-c" x="170.0" y="395">heurearrive</text>
+<path class="f-line" d="M85,278.0 H6 V50.0 H6"/>
+<polygon class="f-head" points="17,50.0 6,44.0 6,56.0"/>
+<circle class="f-ink" cx="85" cy="278.0" r="3"/>
+<path class="f-line" d="M255,250.0 H334 V50.0 H334"/>
+<polygon class="f-head" points="323,50.0 334,44.0 334,56.0"/>
+<circle class="f-ink" cx="255" cy="250.0" r="3"/>
+</svg>
+</figure>
+
+<p class="caption">VOL contient les deux clés étrangères, donc il se place entre les deux autres tables. D'un pilote à un avion, une requête passe toujours par VOL : trois tables, deux conditions de jointure.</p>
+
+
 ```sql
 -- TP 4, Q10 : les pilotes qui ont volé au moins une fois sur un Boeing
 SELECT DISTINCT P.idpilote, P.nom
@@ -85,6 +127,69 @@ SELECT e.ENAME AS EMPLOYE, m.ENAME AS CHEF
 FROM   EMP e
 LEFT JOIN EMP m ON e.MGR = m.EMPNO;        -- 14 lignes : KING, NULL
 ```
+
+<figure class="fig">
+<svg viewBox="0 0 340 392" role="img" aria-label="Chaque employé est relié à la ligne du chef dont EMPNO vaut son MGR">
+<text class="f-c f-b f-l" x="6" y="18">EMP e</text>
+<rect class="f-box" x="6" y="26" width="150" height="140" rx="6"/>
+<rect class="f-r" x="7" y="138" width="148" height="28"/>
+<path class="f-tree" d="M6,54 H156"/>
+<path class="f-tree" d="M6,82 H156"/>
+<path class="f-tree" d="M6,110 H156"/>
+<path class="f-tree" d="M6,138 H156"/>
+<path class="f-tree" d="M81.0,26 V166"/>
+<text class="f-c f-s f-b" x="43.5" y="45">ENAME</text>
+<text class="f-c f-s f-b" x="118.5" y="45">MGR</text>
+<text class="f-c" x="43.5" y="73">SMITH</text>
+<text class="f-c" x="118.5" y="73">7902</text>
+<text class="f-c" x="43.5" y="101">JONES</text>
+<text class="f-c" x="118.5" y="101">7839</text>
+<text class="f-c" x="43.5" y="129">SCOTT</text>
+<text class="f-c" x="118.5" y="129">7566</text>
+<text class="f-c" x="43.5" y="157">KING</text>
+<text class="f-c" x="118.5" y="157"></text>
+<text class="f-c f-b f-l" x="184" y="18">EMP m</text>
+<rect class="f-box" x="184" y="26" width="150" height="112" rx="6"/>
+<path class="f-tree" d="M184,54 H334"/>
+<path class="f-tree" d="M184,82 H334"/>
+<path class="f-tree" d="M184,110 H334"/>
+<path class="f-tree" d="M259.0,26 V138"/>
+<text class="f-c f-s f-b" x="221.5" y="45">EMPNO</text>
+<text class="f-c f-s f-b" x="296.5" y="45">ENAME</text>
+<text class="f-c" x="221.5" y="73">7566</text>
+<text class="f-c" x="296.5" y="73">JONES</text>
+<text class="f-c" x="221.5" y="101">7839</text>
+<text class="f-c" x="296.5" y="101">KING</text>
+<text class="f-c" x="221.5" y="129">7902</text>
+<text class="f-c" x="296.5" y="129">FORD</text>
+<path class="f-line" d="M157,68 L183,124"/>
+<path class="f-line" d="M157,96 L183,96"/>
+<path class="f-line" d="M157,124 L183,68"/>
+<text class="f-xs f-l f-bad" x="166" y="157">aucun partenaire</text>
+<text class="f-b f-l" x="50" y="214">LEFT JOIN, 4 lignes sur 14</text>
+<rect class="f-box" x="50" y="222" width="240" height="140" rx="6"/>
+<rect class="f-y" x="51" y="334" width="238" height="28"/>
+<path class="f-tree" d="M50,250 H290"/>
+<path class="f-tree" d="M50,278 H290"/>
+<path class="f-tree" d="M50,306 H290"/>
+<path class="f-tree" d="M50,334 H290"/>
+<path class="f-tree" d="M170.0,222 V362"/>
+<text class="f-c f-s f-b" x="110.0" y="241">EMPLOYEE</text>
+<text class="f-c f-s f-b" x="230.0" y="241">MANAGER</text>
+<text class="f-c" x="110.0" y="269">SMITH</text>
+<text class="f-c" x="230.0" y="269">FORD</text>
+<text class="f-c" x="110.0" y="297">JONES</text>
+<text class="f-c" x="230.0" y="297">KING</text>
+<text class="f-c" x="110.0" y="325">SCOTT</text>
+<text class="f-c" x="230.0" y="325">JONES</text>
+<text class="f-c" x="110.0" y="353">KING</text>
+<text class="f-c f-s" x="230.0" y="353">NULL</text>
+<text class="f-xs" x="170" y="384">un JOIN simple supprime la ligne de KING</text>
+</svg>
+</figure>
+
+<p class="caption">Chaque ligne d'employé cherche la ligne de m dont EMPNO vaut son MGR. Le MGR de KING est vide, donc rien ne correspond : un JOIN simple supprime KING, et LEFT JOIN garde KING avec un chef vide.</p>
+
 
 ```sql
 SELECT d.DNAME, COUNT(e.EMPNO) AS NB
@@ -383,6 +488,69 @@ LEFT JOIN EMP m ON e.MGR = m.EMPNO;
 
 Maintenant il y a 14 lignes. La dernière est (KING, vide).
 
+<figure class="fig">
+<svg viewBox="0 0 340 392" role="img" aria-label="Chaque employé est relié à la ligne du chef dont EMPNO vaut son MGR">
+<text class="f-c f-b f-l" x="6" y="18">EMP e</text>
+<rect class="f-box" x="6" y="26" width="150" height="140" rx="6"/>
+<rect class="f-r" x="7" y="138" width="148" height="28"/>
+<path class="f-tree" d="M6,54 H156"/>
+<path class="f-tree" d="M6,82 H156"/>
+<path class="f-tree" d="M6,110 H156"/>
+<path class="f-tree" d="M6,138 H156"/>
+<path class="f-tree" d="M81.0,26 V166"/>
+<text class="f-c f-s f-b" x="43.5" y="45">ENAME</text>
+<text class="f-c f-s f-b" x="118.5" y="45">MGR</text>
+<text class="f-c" x="43.5" y="73">SMITH</text>
+<text class="f-c" x="118.5" y="73">7902</text>
+<text class="f-c" x="43.5" y="101">JONES</text>
+<text class="f-c" x="118.5" y="101">7839</text>
+<text class="f-c" x="43.5" y="129">SCOTT</text>
+<text class="f-c" x="118.5" y="129">7566</text>
+<text class="f-c" x="43.5" y="157">KING</text>
+<text class="f-c" x="118.5" y="157"></text>
+<text class="f-c f-b f-l" x="184" y="18">EMP m</text>
+<rect class="f-box" x="184" y="26" width="150" height="112" rx="6"/>
+<path class="f-tree" d="M184,54 H334"/>
+<path class="f-tree" d="M184,82 H334"/>
+<path class="f-tree" d="M184,110 H334"/>
+<path class="f-tree" d="M259.0,26 V138"/>
+<text class="f-c f-s f-b" x="221.5" y="45">EMPNO</text>
+<text class="f-c f-s f-b" x="296.5" y="45">ENAME</text>
+<text class="f-c" x="221.5" y="73">7566</text>
+<text class="f-c" x="296.5" y="73">JONES</text>
+<text class="f-c" x="221.5" y="101">7839</text>
+<text class="f-c" x="296.5" y="101">KING</text>
+<text class="f-c" x="221.5" y="129">7902</text>
+<text class="f-c" x="296.5" y="129">FORD</text>
+<path class="f-line" d="M157,68 L183,124"/>
+<path class="f-line" d="M157,96 L183,96"/>
+<path class="f-line" d="M157,124 L183,68"/>
+<text class="f-xs f-l f-bad" x="166" y="157">aucun partenaire</text>
+<text class="f-b f-l" x="50" y="214">LEFT JOIN, 4 lignes sur 14</text>
+<rect class="f-box" x="50" y="222" width="240" height="140" rx="6"/>
+<rect class="f-y" x="51" y="334" width="238" height="28"/>
+<path class="f-tree" d="M50,250 H290"/>
+<path class="f-tree" d="M50,278 H290"/>
+<path class="f-tree" d="M50,306 H290"/>
+<path class="f-tree" d="M50,334 H290"/>
+<path class="f-tree" d="M170.0,222 V362"/>
+<text class="f-c f-s f-b" x="110.0" y="241">EMPLOYEE</text>
+<text class="f-c f-s f-b" x="230.0" y="241">MANAGER</text>
+<text class="f-c" x="110.0" y="269">SMITH</text>
+<text class="f-c" x="230.0" y="269">FORD</text>
+<text class="f-c" x="110.0" y="297">JONES</text>
+<text class="f-c" x="230.0" y="297">KING</text>
+<text class="f-c" x="110.0" y="325">SCOTT</text>
+<text class="f-c" x="230.0" y="325">JONES</text>
+<text class="f-c" x="110.0" y="353">KING</text>
+<text class="f-c f-s" x="230.0" y="353">NULL</text>
+<text class="f-xs" x="170" y="384">un JOIN simple supprime la ligne de KING</text>
+</svg>
+</figure>
+
+<p class="caption">Chaque ligne d'employé cherche la ligne de m dont EMPNO vaut son MGR. Le MGR de KING est vide, donc rien ne correspond : un JOIN simple supprime KING, et LEFT JOIN garde KING avec un chef vide.</p>
+
+
 La même idée compte les employés de chaque département, même d'un département vide :
 
 ```sql
@@ -491,6 +659,48 @@ OPERATIONS.
 ### Étape 9 : deux pièges du TP 4
 
 Le TP 4 utilise trois tables : `AVION`, `PILOTE` et `VOL`. `VOL` contient `idpilote`, `idavion`, `villedepart` et `villearrive`.
+
+<figure class="fig">
+<svg viewBox="0 0 340 408" role="img" aria-label="VOL pointe vers PILOTE et vers AVION">
+<rect class="f-box" x="18" y="4" width="140" height="116" rx="6"/>
+<path class="f-tree" d="M18,36 H158"/>
+<text class="f-c f-b" x="88.0" y="25">PILOTE</text>
+<text class="f-c f-b" x="88.0" y="55">idpilote</text>
+<path class="f-rule" d="M52.0,59 H124.0"/>
+<text class="f-c" x="88.0" y="83">nom</text>
+<text class="f-c" x="88.0" y="111">ville</text>
+<rect class="f-box" x="182" y="4" width="140" height="144" rx="6"/>
+<path class="f-tree" d="M182,36 H322"/>
+<text class="f-c f-b" x="252.0" y="25">AVION</text>
+<text class="f-c f-b" x="252.0" y="55">idavion</text>
+<path class="f-rule" d="M220.5,59 H283.5"/>
+<text class="f-c" x="252.0" y="83">type</text>
+<text class="f-c" x="252.0" y="111">capacite</text>
+<text class="f-c" x="252.0" y="139">marque</text>
+<rect class="f-box" x="85" y="176" width="170" height="228" rx="6"/>
+<path class="f-tree" d="M85,208 H255"/>
+<text class="f-c f-b" x="170.0" y="197">VOL</text>
+<text class="f-c f-b" x="170.0" y="227">idvol</text>
+<path class="f-rule" d="M147.5,231 H192.5"/>
+<rect class="f-a" x="86" y="236" width="168" height="28" rx="0"/>
+<text class="f-c" x="170.0" y="255">idavion#</text>
+<rect class="f-a" x="86" y="264" width="168" height="28" rx="0"/>
+<text class="f-c" x="170.0" y="283">idpilote#</text>
+<text class="f-c" x="170.0" y="311">villedepart</text>
+<text class="f-c" x="170.0" y="339">villearrive</text>
+<text class="f-c" x="170.0" y="367">heuredepart</text>
+<text class="f-c" x="170.0" y="395">heurearrive</text>
+<path class="f-line" d="M85,278.0 H6 V50.0 H6"/>
+<polygon class="f-head" points="17,50.0 6,44.0 6,56.0"/>
+<circle class="f-ink" cx="85" cy="278.0" r="3"/>
+<path class="f-line" d="M255,250.0 H334 V50.0 H334"/>
+<polygon class="f-head" points="323,50.0 334,44.0 334,56.0"/>
+<circle class="f-ink" cx="255" cy="250.0" r="3"/>
+</svg>
+</figure>
+
+<p class="caption">VOL contient les deux clés étrangères, donc il se place entre les deux autres tables. D'un pilote à un avion, une requête passe toujours par VOL : trois tables, deux conditions de jointure.</p>
+
 
 **Piège 1 : « a volé vers Paris et vers Rome ».** Un même vol ne peut pas arriver à Paris **et** à Rome. Donc ceci ne trouve rien :
 

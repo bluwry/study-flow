@@ -216,6 +216,26 @@ DROP TABLE COMMANDE CASCADE CONSTRAINTS;
 
 La ligne 5 a besoin de `CASCADE` à cause des deux clés étrangères. Sans lui, Oracle répond `ORA-02273`. La ligne 8 n'a aucun effet sur `ARTICLE` et `SERVICES` : aucune table ne pointait vers `COMMANDE`.
 
+```graph
+ARTICLE at 0 0
+SERVICES at 2.8 0
+FACTURATION at 0 1.6
+COMMANDE at 1.9 1.6
+FACTURATION -> ARTICLE NOPA,NOPC
+COMMANDE -> ARTICLE NOP
+COMMANDE -> SERVICES NOS
+step: Avant la ligne 5. Chaque flèche est une clé étrangère et arrive sur une clé primaire : trois colonnes pointent vers NOP, la clé d'ARTICLE, et NOS pointe vers SERVICES.
+step: **Ligne 5.** `DROP PRIMARY KEY CASCADE` supprime la clé d'ARTICLE et, avec elle, toutes les clés étrangères qui arrivent dessus. Sans `CASCADE` : ORA-02273.
+bad FACTURATION-ARTICLE COMMANDE-ARTICLE
+step: **Ligne 7.** Rien ne pointe vers FACTURATION, donc un simple `DROP TABLE` suffit.
+dim FACTURATION FACTURATION-ARTICLE
+step: **Ligne 8.** COMMANDE part avec sa dernière clé étrangère, celle vers SERVICES. ARTICLE et SERVICES restent, sans aucune flèche.
+dim COMMANDE COMMANDE-ARTICLE COMMANDE-SERVICES
+```
+
+<p class="caption">CASCADE suit les flèches qui arrivent sur ce qu'on supprime. Une table qui ne reçoit aucune flèche se supprime sans lui.</p>
+
+
 <details><summary>Vérifie-toi : le TP 2 demande d'ajouter Etat à MACHINE avec 'VALIDE' par défaut, puis de n'autoriser que 'VALIDE' ou 'NONVALIDE'. Écris les deux commandes.</summary>
 
 ```sql

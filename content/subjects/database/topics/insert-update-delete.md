@@ -491,6 +491,20 @@ ORA-02292: integrity constraint (FK_EMP_MGR) violated - child record found
 
 `child record found`: someone still points to KING. Delete or move the children first.
 
+```graph
+KING at 1.3 0
+JONES at 0 1.4
+BLAKE at 1.3 1.4
+CLARK at 2.6 1.4
+JONES -> KING MGR
+BLAKE -> KING MGR
+CLARK -> KING MGR
+bad KING
+```
+
+<p class="caption">Three rows of EMP point to KING through MGR. As long as one arrow lands on KING, deleting KING is refused. Change their MGR first, and the DELETE works.</p>
+
+
 <details><summary>Try it: can you delete department 30 from DEPT while SALES employees exist?</summary>
 
 No. The employees of department 30 are its children. Oracle answers `ORA-02292`.

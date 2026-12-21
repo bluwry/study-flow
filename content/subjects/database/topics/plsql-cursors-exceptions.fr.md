@@ -17,6 +17,7 @@ Oracle en ouvre un tout seul pour chaque `INSERT`, `UPDATE`, `DELETE` et `SELECT
 | `SQL%ROWCOUNT` | nombre de lignes touchées |
 | `SQL%FOUND` | vrai si au moins une ligne a été touchée |
 | `SQL%NOTFOUND` | vrai si aucune ligne n'a été touchée |
+| `SQL%ISOPEN` | toujours faux : Oracle ferme `SQL` dès que la commande se termine |
 
 ```sql
 BEGIN
@@ -105,6 +106,18 @@ Les attributs d'un curseur explicite portent son nom :
 | `c_emp%ISOPEN` | le curseur est ouvert |
 
 **Teste `%NOTFOUND` juste après `FETCH`.** Quand il ne reste plus de ligne, `FETCH` ne change pas les variables, qui gardent donc la dernière ligne. Afficher avant le test afficherait MILLER deux fois.
+
+```mermaid
+flowchart TD
+  A["OPEN c_emp"] --> B["FETCH c_emp INTO ..."]
+  B --> C{"c_emp%NOTFOUND ?"}
+  C -- non --> D["utiliser la ligne : afficher, UPDATE ..."]
+  D --> B
+  C -- oui --> E["CLOSE c_emp"]
+```
+
+<p class="caption">Le test se place entre le FETCH et l'utilisation de la ligne. La boucle revient au FETCH, jamais à l'OPEN.</p>
+
 
 Tu peux aussi boucler avec `WHILE c_emp%FOUND`. Fais un `FETCH` avant la boucle, et un autre à la fin de chaque tour.
 
@@ -271,6 +284,7 @@ Cela affiche `6 lignes modifiees`, car le département 30 a 6 employés.
 | `SQL%ROWCOUNT` | combien de lignes ont été touchées |
 | `SQL%FOUND` | au moins une ligne a été touchée |
 | `SQL%NOTFOUND` | aucune ligne n'a été touchée |
+| `SQL%ISOPEN` | toujours faux, Oracle le ferme tout de suite |
 
 Un `UPDATE` qui ne touche personne (`WHERE DEPTNO = 40`) n'est pas une erreur. Il rend juste `SQL%NOTFOUND` vrai.
 
@@ -332,6 +346,39 @@ Le 4e `FETCH` ne trouve pas de ligne. Alors deux choses se passent :
 - Les boîtes ne sont **pas** changées : elles contiennent encore MILLER.
 
 C'est pour ça que `EXIT WHEN c_emp%NOTFOUND;` vient **juste après** le `FETCH`, avant d'utiliser les boîtes. Si tu affiches d'abord et testes ensuite, MILLER est affiché deux fois.
+
+Suis la boucle de l'étape 3, un `FETCH` à la fois :
+
+```steps
+step: `OPEN c_emp` exécute la requête. Le doigt attend au-dessus de CLARK, et rien n'est encore lu.
+
+| FETCH | v_name, v_sal | %NOTFOUND | Affiché |
+| --- | --- | --- | --- |
+
+step: Le FETCH 1 lit CLARK. `%NOTFOUND` est faux, donc la boucle continue et affiche.
+
+| FETCH | v_name, v_sal | %NOTFOUND | Affiché |
+| --- | --- | --- | --- |
+| 1 | <mark>CLARK, 2450</mark> | faux | CLARK : 2450 |
+
+step: Les FETCH 2 et 3 lisent KING, puis MILLER. À chaque fois, les boîtes sont écrasées.
+
+| FETCH | v_name, v_sal | %NOTFOUND | Affiché |
+| --- | --- | --- | --- |
+| 1 | CLARK, 2450 | faux | CLARK : 2450 |
+| 2 | KING, 5000 | faux | KING : 5000 |
+| 3 | <mark>MILLER, 1300</mark> | faux | MILLER : 1300 |
+
+step: Le FETCH 4 ne trouve pas de ligne. Les boîtes gardent MILLER, `%NOTFOUND` devient vrai, et `EXIT WHEN` sort avant l'affichage. Puis `CLOSE c_emp`.
+
+| FETCH | v_name, v_sal | %NOTFOUND | Affiché |
+| --- | --- | --- | --- |
+| 1 | CLARK, 2450 | faux | CLARK : 2450 |
+| 2 | KING, 5000 | faux | KING : 5000 |
+| 3 | MILLER, 1300 | faux | MILLER : 1300 |
+| 4 | <mark>MILLER, 1300 (inchangé)</mark> | <mark>vrai</mark> | rien : sortie |
+```
+
 
 <details><summary>Essaie : combien de fois le FETCH s'exécute-t-il pour le département 10 ?</summary>
 

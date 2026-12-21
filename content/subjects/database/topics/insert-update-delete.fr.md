@@ -485,6 +485,20 @@ ORA-02292: integrity constraint (FK_EMP_MGR) violated - child record found
 
 `child record found` : quelqu'un pointe encore vers KING. Supprime ou déplace d'abord les enfants.
 
+```graph
+KING at 1.3 0
+JONES at 0 1.4
+BLAKE at 1.3 1.4
+CLARK at 2.6 1.4
+JONES -> KING MGR
+BLAKE -> KING MGR
+CLARK -> KING MGR
+bad KING
+```
+
+<p class="caption">Trois lignes de EMP pointent vers KING par MGR. Tant qu'une flèche arrive sur KING, la suppression de KING est refusée. Change d'abord leur MGR, et le DELETE passe.</p>
+
+
 <details><summary>Essaie : peux-tu supprimer le département 30 de DEPT tant que des employés de SALES existent ?</summary>
 
 Non. Les employés du département 30 sont ses enfants. Oracle répond `ORA-02292`.

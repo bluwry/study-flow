@@ -20,6 +20,7 @@ Oracle opens one by itself for every `INSERT`, `UPDATE`, `DELETE` and `SELECT ..
 | `SQL%ROWCOUNT` | number of rows touched |
 | `SQL%FOUND` | true if at least one row was touched |
 | `SQL%NOTFOUND` | true if no row was touched |
+| `SQL%ISOPEN` | always false: Oracle closes `SQL` as soon as the command ends |
 
 ```sql
 BEGIN
@@ -108,6 +109,18 @@ The attributes of an explicit cursor carry its name:
 | `c_emp%ISOPEN` | the cursor is open |
 
 **Test `%NOTFOUND` right after `FETCH`.** When no row is left, `FETCH` does not change the variables, so they still hold the last row. Printing before the test would print MILLER twice.
+
+```mermaid
+flowchart TD
+  A["OPEN c_emp"] --> B["FETCH c_emp INTO ..."]
+  B --> C{"c_emp%NOTFOUND ?"}
+  C -- no --> D["use the row: print, UPDATE ..."]
+  D --> B
+  C -- yes --> E["CLOSE c_emp"]
+```
+
+<p class="caption">The test sits between the FETCH and the use of the row. The loop goes back to FETCH, never to OPEN.</p>
+
 
 You can also loop with `WHILE c_emp%FOUND`. Do one `FETCH` before the loop, and another at the end of each turn.
 
@@ -274,6 +287,7 @@ It prints `6 rows changed`, because department 30 has 6 employees.
 | `SQL%ROWCOUNT` | how many rows were touched |
 | `SQL%FOUND` | at least one row was touched |
 | `SQL%NOTFOUND` | no row was touched |
+| `SQL%ISOPEN` | always false, Oracle closes it right away |
 
 An `UPDATE` that touches nobody (`WHERE DEPTNO = 40`) is not an error. It just makes `SQL%NOTFOUND` true.
 
@@ -335,6 +349,39 @@ The 4th `FETCH` finds no row. Then two things happen:
 - The boxes are **not** changed: they still hold MILLER.
 
 That is why `EXIT WHEN c_emp%NOTFOUND;` comes **right after** the `FETCH`, before the boxes are used. If you print first and test after, MILLER is printed twice.
+
+Follow the loop of Step 3, one `FETCH` at a time:
+
+```steps
+step: `OPEN c_emp` runs the query. The finger waits above CLARK, and nothing is read yet.
+
+| FETCH | v_name, v_sal | %NOTFOUND | Printed |
+| --- | --- | --- | --- |
+
+step: FETCH 1 reads CLARK. `%NOTFOUND` is false, so the loop goes on and prints.
+
+| FETCH | v_name, v_sal | %NOTFOUND | Printed |
+| --- | --- | --- | --- |
+| 1 | <mark>CLARK, 2450</mark> | false | CLARK : 2450 |
+
+step: FETCH 2 and FETCH 3 read KING, then MILLER. Each time the boxes are overwritten.
+
+| FETCH | v_name, v_sal | %NOTFOUND | Printed |
+| --- | --- | --- | --- |
+| 1 | CLARK, 2450 | false | CLARK : 2450 |
+| 2 | KING, 5000 | false | KING : 5000 |
+| 3 | <mark>MILLER, 1300</mark> | false | MILLER : 1300 |
+
+step: FETCH 4 finds no row. The boxes keep MILLER, `%NOTFOUND` becomes true, and `EXIT WHEN` leaves before the print. Then `CLOSE c_emp`.
+
+| FETCH | v_name, v_sal | %NOTFOUND | Printed |
+| --- | --- | --- | --- |
+| 1 | CLARK, 2450 | false | CLARK : 2450 |
+| 2 | KING, 5000 | false | KING : 5000 |
+| 3 | MILLER, 1300 | false | MILLER : 1300 |
+| 4 | <mark>MILLER, 1300 (unchanged)</mark> | <mark>true</mark> | nothing: exit |
+```
+
 
 <details><summary>Try it: how many times does the FETCH run for department 10?</summary>
 
