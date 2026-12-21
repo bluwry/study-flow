@@ -442,6 +442,33 @@ ARTICLE et SERVICES d'abord (dans n'importe quel ordre), puis COMMANDE, car COMM
 
 **Décision 1 : l'ordre.** `CATEGORIE` et `EMPLOYE` ne pointent vers rien. `PRODUIT` pointe vers `CATEGORIE`. `ATELIER` pointe vers `EMPLOYE` (son responsable). `MACHINE` pointe vers `ATELIER`. `TACHE` pointe vers `EMPLOYE`, `MACHINE` et `PRODUIT`. Donc : CATEGORIE, EMPLOYE, PRODUIT, ATELIER, MACHINE, TACHE.
 
+```graph
+CATEGORIE at 0 0
+EMPLOYE at 2.2 0
+PRODUIT at 0 1.4
+ATELIER at 3.2 1.4
+MACHINE at 3.2 2.8
+TACHE at 1.5 2.8
+PRODUIT -> CATEGORIE
+ATELIER -> EMPLOYE
+MACHINE -> ATELIER
+TACHE -> PRODUIT
+TACHE -> EMPLOYE
+TACHE -> MACHINE
+step: Chaque flèche va d'une table vers la table visée par sa clé étrangère. On peut créer une table dès que toutes les flèches qui en partent arrivent sur des tables qui existent.
+step: **Tour 1.** Aucune flèche ne part de CATEGORIE ni de EMPLOYE : on les crée d'abord.
+done CATEGORIE EMPLOYE
+step: **Tour 2.** PRODUIT et ATELIER ne pointent que vers des tables du tour 1.
+done PRODUIT ATELIER PRODUIT-CATEGORIE ATELIER-EMPLOYE
+step: **Tour 3.** MACHINE pointe vers ATELIER, qui existe maintenant.
+done MACHINE MACHINE-ATELIER
+step: **Tour 4.** TACHE en dernier : ses trois flèches arrivent sur des tables existantes. Pour supprimer les tables, on suit l'ordre inverse.
+done TACHE TACHE-PRODUIT TACHE-EMPLOYE TACHE-MACHINE
+```
+
+<p class="caption">Suis les flèches à l'envers : une table vient après toutes les tables vers lesquelles elle pointe. CATEGORIE et EMPLOYE peuvent s'échanger, PRODUIT et ATELIER aussi.</p>
+
+
 **Décision 2 : les types.** Traduis chaque description du TP avec le tableau de l'étape 3.
 
 **Décision 3 : la clé de TACHE.** « Chaque jour, chaque employé est affecté à une machine » : une ligne par employé et par jour. La clé est `(CodEmp, DateJour)`.

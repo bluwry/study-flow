@@ -224,6 +224,26 @@ DROP TABLE COMMANDE CASCADE CONSTRAINTS;
 
 Line 5 needs `CASCADE` because of the two foreign keys. Without it, Oracle answers `ORA-02273`. Line 8 has no effect on `ARTICLE` and `SERVICES`: no table pointed to `COMMANDE`.
 
+```graph
+ARTICLE at 0 0
+SERVICES at 2.8 0
+FACTURATION at 0 1.6
+COMMANDE at 1.9 1.6
+FACTURATION -> ARTICLE NOPA,NOPC
+COMMANDE -> ARTICLE NOP
+COMMANDE -> SERVICES NOS
+step: Before line 5. Each arrow is a foreign key and lands on a primary key: three columns point to NOP, the key of ARTICLE, and NOS points to SERVICES.
+step: **Line 5.** `DROP PRIMARY KEY CASCADE` removes the key of ARTICLE and, with it, every foreign key that lands on it. Without `CASCADE`: ORA-02273.
+bad FACTURATION-ARTICLE COMMANDE-ARTICLE
+step: **Line 7.** Nothing points to FACTURATION, so a plain `DROP TABLE` works.
+dim FACTURATION FACTURATION-ARTICLE
+step: **Line 8.** COMMANDE goes with its last foreign key, the one to SERVICES. ARTICLE and SERVICES stay, without any arrow.
+dim COMMANDE COMMANDE-ARTICLE COMMANDE-SERVICES
+```
+
+<p class="caption">CASCADE follows the arrows that land on what you remove. A table that receives no arrow can be dropped without it.</p>
+
+
 <details><summary>Check yourself: TP 2 asks to add Etat to MACHINE with 'VALIDE' by default, then to allow only 'VALIDE' or 'NONVALIDE'. Write both commands.</summary>
 
 ```sql

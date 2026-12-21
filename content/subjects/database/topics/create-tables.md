@@ -450,6 +450,33 @@ ARTICLE and SERVICES first (in any order), then COMMANDE, because COMMANDE point
 
 **Decision 1: the order.** `CATEGORIE` and `EMPLOYE` point to nothing. `PRODUIT` points to `CATEGORIE`. `ATELIER` points to `EMPLOYE` (its manager). `MACHINE` points to `ATELIER`. `TACHE` points to `EMPLOYE`, `MACHINE` and `PRODUIT`. So: CATEGORIE, EMPLOYE, PRODUIT, ATELIER, MACHINE, TACHE.
 
+```graph
+CATEGORIE at 0 0
+EMPLOYE at 2.2 0
+PRODUIT at 0 1.4
+ATELIER at 3.2 1.4
+MACHINE at 3.2 2.8
+TACHE at 1.5 2.8
+PRODUIT -> CATEGORIE
+ATELIER -> EMPLOYE
+MACHINE -> ATELIER
+TACHE -> PRODUIT
+TACHE -> EMPLOYE
+TACHE -> MACHINE
+step: Each arrow goes from a table to the table its foreign key points to. A table can be created once every arrow leaving it lands on a table that exists.
+step: **Round 1.** No arrow leaves CATEGORIE or EMPLOYE: create them first.
+done CATEGORIE EMPLOYE
+step: **Round 2.** PRODUIT and ATELIER point only to tables of round 1.
+done PRODUIT ATELIER PRODUIT-CATEGORIE ATELIER-EMPLOYE
+step: **Round 3.** MACHINE points to ATELIER, which now exists.
+done MACHINE MACHINE-ATELIER
+step: **Round 4.** TACHE last: its three arrows all land on existing tables. To drop the tables, go in the opposite order.
+done TACHE TACHE-PRODUIT TACHE-EMPLOYE TACHE-MACHINE
+```
+
+<p class="caption">Follow the arrows backwards: a table comes after every table it points to. CATEGORIE and EMPLOYE can swap, and so can PRODUIT and ATELIER.</p>
+
+
 **Decision 2: the types.** Translate each TP description with the table of step 3.
 
 **Decision 3: the key of TACHE.** "Each day, each employee is assigned to a machine": one row per employee per day. The key is `(CodEmp, DateJour)`.
