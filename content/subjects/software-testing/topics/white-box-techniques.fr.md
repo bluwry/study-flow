@@ -47,7 +47,7 @@ Un **chemin** est une suite de nœuds du début à la fin. Les boucles peuvent c
 
 V = E - N + 2, ou V = nombre de décisions + 1
 
-C'est une borne inférieure du nombre de tests nécessaires pour une couverture complète des branches, et un indicateur de la complexité (et du risque) d'une fonction.
+C'est le nombre de tests qu'il faut pour couvrir un ensemble de chemins indépendants (test des chemins de base). Pour la couverture complète des branches, c'est une borne supérieure, pas inférieure : le tri à bulles plus bas a V = 4, mais 2 tests couvrent déjà toutes les branches. Il indique aussi la complexité (et le risque) d'une fonction.
 
 ### Exemple corrigé : le tri à bulles (examen 2022/2023)
 
