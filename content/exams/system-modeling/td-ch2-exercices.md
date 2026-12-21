@@ -94,13 +94,60 @@ Un agent, FIFO. A(1, 4), B(3, 2), C(4, 3) (arrivée, service). Les arrivées son
 
 <details><summary>Solution</summary>
 
-| After | Events handled | In service | Queue | Event list |
-| --- | --- | --- | --- | --- |
-| t = 1 | A arrives, agent free, A starts, FIN(A, 5) scheduled | A | empty | ARR(B,3) · ARR(C,4) · FIN(A,5) |
-| t = 3 | B arrives, agent busy, B joins the queue | A | B | ARR(C,4) · FIN(A,5) |
-| t = 4 | C arrives, behind B | A | B, C | FIN(A,5) |
-| t = 5 | A ends, B starts, FIN(B, 7) scheduled | B | C | FIN(B,7) |
-| t = 7 | B ends, C starts, FIN(C, 10) scheduled | C | empty | FIN(C,10) |
+```steps
+At the start the event list holds the three arrivals: ARR(A,1), ARR(B,3), ARR(C,4).
+
+step: **t = 1.** A arrives and the agent is free, so A starts. Its end is known only now: FIN(A, 1 + 4 = 5).
+
+| t | In service | Queue | Event list |
+| --- | --- | --- | --- |
+| 1 | A | empty | ARR(B,3), ARR(C,4), <mark>FIN(A,5)</mark> |
+
+step: **t = 3.** B arrives, the agent is busy, so B joins the queue. Nothing new is scheduled: B's start is unknown.
+
+| t | In service | Queue | Event list |
+| --- | --- | --- | --- |
+| 1 | A | empty | ARR(B,3), ARR(C,4), FIN(A,5) |
+| 3 | A | <mark>B</mark> | ARR(C,4), FIN(A,5) |
+
+step: **t = 4.** C arrives and joins behind B. The event list now holds only FIN(A,5).
+
+| t | In service | Queue | Event list |
+| --- | --- | --- | --- |
+| 1 | A | empty | ARR(B,3), ARR(C,4), FIN(A,5) |
+| 3 | A | B | ARR(C,4), FIN(A,5) |
+| 4 | A | B, <mark>C</mark> | FIN(A,5) |
+
+step: **t = 5.** A leaves and B, first in the queue, starts. FIN(B, 5 + 2 = 7) is scheduled.
+
+| t | In service | Queue | Event list |
+| --- | --- | --- | --- |
+| 1 | A | empty | ARR(B,3), ARR(C,4), FIN(A,5) |
+| 3 | A | B | ARR(C,4), FIN(A,5) |
+| 4 | A | B, C | FIN(A,5) |
+| 5 | <mark>B</mark> | C | <mark>FIN(B,7)</mark> |
+
+step: **t = 7.** B leaves and C starts. FIN(C, 7 + 3 = 10) is scheduled. The queue is empty, but C is still in service.
+
+| t | In service | Queue | Event list |
+| --- | --- | --- | --- |
+| 1 | A | empty | ARR(B,3), ARR(C,4), FIN(A,5) |
+| 3 | A | B | ARR(C,4), FIN(A,5) |
+| 4 | A | B, C | FIN(A,5) |
+| 5 | B | C | FIN(B,7) |
+| 7 | <mark>C</mark> | empty | <mark>FIN(C,10)</mark> |
+
+step: **t = 10.** C leaves. Queue, agent and event list are all empty: the run stops.
+
+| t | In service | Queue | Event list |
+| --- | --- | --- | --- |
+| 1 | A | empty | ARR(B,3), ARR(C,4), FIN(A,5) |
+| 3 | A | B | ARR(C,4), FIN(A,5) |
+| 4 | A | B, C | FIN(A,5) |
+| 5 | B | C | FIN(B,7) |
+| 7 | C | empty | FIN(C,10) |
+| 10 | <mark>none</mark> | empty | empty |
+```
 
 FIN(B, …) appears only at t = 5: end = start + duration, and while B waits its start is unknown.
 
@@ -148,6 +195,49 @@ Un agent, FIFO, vide à t = 0. A(0, 3), B(2, 2), C(6, 2). Observation sur [0, 8]
 | C | 6 | 2 | 6 | 8 | 0 | 2 |
 
 Log: ARR A (0) · ARR B (2) · FIN A (3) · FIN B (5) · ARR C (6) · FIN C (8).
+
+<figure class="fig">
+<svg viewBox="0 0 340 148" role="img" aria-label="Timeline of exercise 5">
+<text class="f-s f-b" x="23" y="22.5">A</text>
+<rect class="f-a" x="48" y="8" width="105.8" height="20" rx="3"/>
+<text class="f-xs" x="100.9" y="22.5">3</text>
+<path class="f-line" d="M48,7 V29"/>
+<text class="f-s f-b" x="23" y="46.5">B</text>
+<rect class="f-box f-dash" x="118.5" y="34" width="35.2" height="16"/>
+<rect class="f-a" x="153.8" y="32" width="70.5" height="20" rx="3"/>
+<text class="f-xs" x="189" y="46.5">2</text>
+<path class="f-line" d="M118.5,31 V53"/>
+<text class="f-s f-b" x="23" y="70.5">C</text>
+<rect class="f-a" x="259.5" y="56" width="70.5" height="20" rx="3"/>
+<text class="f-xs" x="294.8" y="70.5">2</text>
+<path class="f-line" d="M259.5,55 V77"/>
+<text class="f-s f-b" x="23" y="94.5">agent</text>
+<rect class="f-g" x="48" y="84" width="176.2" height="12"/>
+<rect class="f-r" x="224.2" y="84" width="35.2" height="12"/>
+<rect class="f-g" x="259.5" y="84" width="70.5" height="12"/>
+<path class="f-rule" d="M48,110 H330"/>
+<path class="f-rule" d="M48,110 v5"/>
+<text class="f-xs" x="48" y="129">0</text>
+<path class="f-rule" d="M83.2,110 v5"/>
+<text class="f-xs" x="83.2" y="129">1</text>
+<path class="f-rule" d="M118.5,110 v5"/>
+<text class="f-xs" x="118.5" y="129">2</text>
+<path class="f-rule" d="M153.8,110 v5"/>
+<text class="f-xs" x="153.8" y="129">3</text>
+<path class="f-rule" d="M189,110 v5"/>
+<text class="f-xs" x="189" y="129">4</text>
+<path class="f-rule" d="M224.2,110 v5"/>
+<text class="f-xs" x="224.2" y="129">5</text>
+<path class="f-rule" d="M259.5,110 v5"/>
+<text class="f-xs" x="259.5" y="129">6</text>
+<path class="f-rule" d="M294.8,110 v5"/>
+<text class="f-xs" x="294.8" y="129">7</text>
+<path class="f-rule" d="M330,110 v5"/>
+<text class="f-xs" x="330" y="129">8</text>
+<text class="f-xs f-e" x="330" y="143">time (min)</text>
+</svg>
+</figure>
+<p class="caption">B waits from 2 to 3 (dashed). The agent line turns red from 5 to 6: nobody is there.</p>
 
 3. No. At 5 the queue is empty and C arrives only at 6: the agent rests from 5 to 6.
 

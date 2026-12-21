@@ -6,6 +6,8 @@ lang: fr
 
 ## Learn
 
+Cette leçon vient du cours de l'an dernier. Cette année, le chapitre 1 couvre les mêmes idées dans la leçon sur l'étude par simulation. Lis celle-ci pour les examens 2025 et 2026.
+
 ### Systèmes et modèles
 
 Un **système** est un ensemble d'éléments qui travaillent ensemble vers un but. Il peut être **naturel** (une rivière, le climat), **conçu** par l'homme (une usine, un réseau) ou **social** (une ville, une école).

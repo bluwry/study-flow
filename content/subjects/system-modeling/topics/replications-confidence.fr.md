@@ -68,6 +68,48 @@ Le générateur ne donne que des nombres uniformes u entre 0 et 1. Pour un écar
 | --- | --- | --- | --- |
 | x = −4 ln(1 − u) (min) | 0,42 | 2,77 | 9,21 |
 
+<figure class="fig">
+<svg viewBox="0 0 340 212" role="img" aria-label="Fonction de répartition exponentielle de moyenne 4, u donne x">
+<path class="f-tree" d="M40,93 H322" stroke-dasharray="2 4"/>
+<path class="f-tree" d="M40,14 H322" stroke-dasharray="2 4"/>
+<text class="f-xs f-e" x="34" y="176.5">0</text>
+<text class="f-xs f-e" x="34" y="97.5">0,5</text>
+<text class="f-xs f-e" x="34" y="18.5">1</text>
+<path class="f-a" style="fill:none;stroke-width:3" d="M40,172 L42.4,168.1 L44.7,164.3 L47,160.6 L49.4,157 L51.8,153.4 L54.1,150 L56.5,146.6 L58.8,143.4 L61.2,140.2 L63.5,137.1 L65.9,134 L68.2,131 L70.5,128.2 L72.9,125.3 L75.2,122.6 L77.6,119.9 L79.9,117.3 L82.3,114.7 L84.7,112.3 L87,109.8 L89.3,107.5 L91.7,105.2 L94,102.9 L96.4,100.7 L98.8,98.6 L101.1,96.5 L103.5,94.4 L105.8,92.5 L108.1,90.5 L110.5,88.6 L112.9,86.8 L115.2,85 L117.5,83.2 L119.9,81.5 L122.2,79.9 L124.6,78.2 L127,76.7 L129.3,75.1 L131.6,73.6 L134,72.1 L136.3,70.7 L138.7,69.3 L141.1,67.9 L143.4,66.6 L145.8,65.3 L148.1,64 L150.4,62.8 L152.8,61.6 L155.2,60.4 L157.5,59.3 L159.8,58.2 L162.2,57.1 L164.6,56 L166.9,55 L169.2,53.9 L171.6,53 L174,52 L176.3,51.1 L178.7,50.1 L181,49.3 L183.3,48.4 L185.7,47.5 L188,46.7 L190.4,45.9 L192.8,45.1 L195.1,44.3 L197.5,43.6 L199.8,42.9 L202.2,42.2 L204.5,41.5 L206.8,40.8 L209.2,40.1 L211.5,39.5 L213.9,38.8 L216.2,38.2 L218.6,37.6 L221,37 L223.3,36.5 L225.7,35.9 L228,35.4 L230.3,34.9 L232.7,34.3 L235.1,33.8 L237.4,33.3 L239.8,32.9 L242.1,32.4 L244.4,32 L246.8,31.5 L249.2,31.1 L251.5,30.7 L253.8,30.2 L256.2,29.8 L258.6,29.4 L260.9,29.1 L263.2,28.7 L265.6,28.3 L267.9,28 L270.3,27.6 L272.6,27.3 L275,27 L277.4,26.6 L279.7,26.3 L282.1,26 L284.4,25.7 L286.8,25.4 L289.1,25.2 L291.4,24.9 L293.8,24.6 L296.2,24.4 L298.5,24.1 L300.8,23.9 L303.2,23.6 L305.6,23.4 L307.9,23.1 L310.2,22.9 L312.6,22.7 L314.9,22.5 L317.3,22.3 L319.7,22.1 L322,21.9"/>
+<path class="f-line-r f-dash" d="M40,93 H105.1 V172"/>
+<polygon class="f-head-r" points="105.1,172 100.1,163 110.1,163"/>
+<text class="f-xs f-l f-bad" x="44" y="88">u = 0,5</text>
+<text class="f-xs f-bad" x="105.1" y="206">x = 2,77</text>
+<path class="f-line-r f-dash" d="M40,29.8 H256.4 V172"/>
+<polygon class="f-head-r" points="256.4,172 251.4,163 261.4,163"/>
+<text class="f-xs f-l f-bad" x="44" y="24.8">u = 0,9</text>
+<text class="f-xs f-bad" x="256.4" y="206">x = 9,21</text>
+<path class="f-rule" d="M40,172 H322 M40,172 V8"/>
+<path class="f-rule" d="M40,172 v5"/>
+<text class="f-xs" x="40" y="190">0</text>
+<path class="f-rule" d="M63.5,172 v3"/>
+<path class="f-rule" d="M87,172 v5"/>
+<text class="f-xs" x="87" y="190">2</text>
+<path class="f-rule" d="M110.5,172 v3"/>
+<path class="f-rule" d="M134,172 v5"/>
+<text class="f-xs" x="134" y="190">4</text>
+<path class="f-rule" d="M157.5,172 v3"/>
+<path class="f-rule" d="M181,172 v5"/>
+<text class="f-xs" x="181" y="190">6</text>
+<path class="f-rule" d="M204.5,172 v3"/>
+<path class="f-rule" d="M228,172 v5"/>
+<text class="f-xs" x="228" y="190">8</text>
+<path class="f-rule" d="M251.5,172 v3"/>
+<path class="f-rule" d="M275,172 v5"/>
+<text class="f-xs" x="275" y="190">10</text>
+<path class="f-rule" d="M298.5,172 v3"/>
+<path class="f-rule" d="M322,172 v5"/>
+<text class="f-xs" x="322" y="190">12</text>
+<text class="f-xs f-l" x="44" y="12">F(x)</text>
+</svg>
+</figure>
+<p class="caption">Lis u sur l'axe vertical, va jusqu'à la courbe, puis descends : u = 0,5 donne 2,77 min et u = 0,9 donne 9,21 min. La courbe est plate en haut, donc seuls les rares u au-dessus de 0,9 donnent de longs écarts.</p>
+
 Avec la graine 1, le premier u vaut 0,134 et x = −4 ln(0,866) = 0,58 min : c'est le premier écart de la trace du chapitre 3. Seuls 10 % des tirages dépassent u = 0,9 : les longs écarts sont rares et les courts fréquents.
 
 <details><summary>Vérifie-toi (activité A, les dés)</summary>
@@ -175,6 +217,21 @@ Avec 100 réplications (graines 1, 3, …, 199) :
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Réplications | 38 | 27 | 9 | 3 | 11 | 6 | 2 | 1 | 1 | 2 |
 
+```mermaid
+---
+config:
+  xyChart:
+    width: 340
+    height: 300
+---
+xychart-beta
+  title "Attente moyenne de 100 réplications"
+  x-axis "attente moyenne (min)" ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9+"]
+  y-axis "Réplications" 0 --> 40
+  bar [38, 27, 9, 3, 11, 6, 2, 1, 1, 2]
+```
+<p class="caption">Chaque barre est une classe de 1 min (la barre 0 est [0 ; 1[). De hautes barres à gauche, une longue queue fine à droite : la plupart des matinées sont calmes, quelques-unes très chargées.</p>
+
 La plupart des matinées sont calmes : 65 sur 100 ont une attente moyenne inférieure à 2 min. Mais 12 sur 100 dépassent 5 min, et la plus mauvaise atteint 11,8 min. La forme est **étalée vers la droite** : quelques matinées très chargées tirent la moyenne vers le haut (2,20 min sur ces 100 réplications).
 
 Optionnel : la **médiane** (1,51 min) partage les résultats en deux moitiés et n'est pas tirée par les matinées extrêmes. Le **quantile à 90 %** (5,12 min) est la valeur sous laquelle se trouvent 90 % des résultats : un « mauvais cas raisonnable ».
@@ -226,6 +283,51 @@ Pour nos dix réplications : t = 2,26, demi-largeur = 2,26 × 2,47 / 3,16 ≈ **
 
 **Intervalle de confiance à 95 % de l'attente moyenne : 1,93 ± 1,77 min, soit de 0,16 à 3,70 min.**
 
+<figure class="fig">
+<svg viewBox="0 0 340 158" role="img" aria-label="Dix réplications et leur intervalle à 95 %">
+<text class="f-xs f-l" x="10" y="12">une réplication = un point</text>
+<circle class="f-a" cx="20" cy="48" r="5.5"/>
+<circle class="f-a" cx="26.3" cy="37" r="5.5"/>
+<circle class="f-a" cx="35.7" cy="37" r="5.5"/>
+<circle class="f-a" cx="37.3" cy="26" r="5.5"/>
+<circle class="f-a" cx="56.3" cy="48" r="5.5"/>
+<circle class="f-a" cx="69.7" cy="48" r="5.5"/>
+<circle class="f-a" cx="74.7" cy="37" r="5.5"/>
+<circle class="f-a" cx="75.3" cy="26" r="5.5"/>
+<circle class="f-a" cx="158" cy="48" r="5.5"/>
+<circle class="f-a" cx="290.3" cy="48" r="5.5"/>
+<rect class="f-g" x="25.3" y="66" width="118" height="18" rx="3"/>
+<path class="f-rule" d="M84.3,62 V88"/>
+<text class="f-xs f-l" x="149.3" y="79.5">IC 95 % : [0,16 ; 3,70]</text>
+<text class="f-xs" x="84.3" y="104">m = 1,93</text>
+<path class="f-line f-dash" d="M93,58 V92"/>
+<text class="f-xs f-l" x="176.7" y="104">- - 1 000 réplications : 2,19</text>
+<path class="f-rule" d="M20,118 H320"/>
+<path class="f-rule" d="M20,118 v5"/>
+<text class="f-xs" x="20" y="137">0</text>
+<path class="f-rule" d="M53.3,118 v5"/>
+<text class="f-xs" x="53.3" y="137">1</text>
+<path class="f-rule" d="M86.7,118 v5"/>
+<text class="f-xs" x="86.7" y="137">2</text>
+<path class="f-rule" d="M120,118 v5"/>
+<text class="f-xs" x="120" y="137">3</text>
+<path class="f-rule" d="M153.3,118 v5"/>
+<text class="f-xs" x="153.3" y="137">4</text>
+<path class="f-rule" d="M186.7,118 v5"/>
+<text class="f-xs" x="186.7" y="137">5</text>
+<path class="f-rule" d="M220,118 v5"/>
+<text class="f-xs" x="220" y="137">6</text>
+<path class="f-rule" d="M253.3,118 v5"/>
+<text class="f-xs" x="253.3" y="137">7</text>
+<path class="f-rule" d="M286.7,118 v5"/>
+<text class="f-xs" x="286.7" y="137">8</text>
+<path class="f-rule" d="M320,118 v5"/>
+<text class="f-xs" x="320" y="137">9</text>
+<text class="f-xs f-e" x="320" y="153">attente moyenne d’une matinée (min)</text>
+</svg>
+</figure>
+<p class="caption">Chaque point est une matinée. La bande verte est l'intervalle à 95 % de la moyenne, pas des matinées : la graine 7 (8,11) et la graine 13 (4,14) sont dehors, et c'est normal. La ligne en pointillé est la moyenne de 1 000 réplications.</p>
+
 ```python
 import statistics
 
@@ -237,6 +339,8 @@ print(round(m, 2), round(s, 2), round(demi, 2))   # 1.93 2.47 1.77
 ```
 
 Le coefficient t est écrit à la main : il faut le changer quand n change, et prendre 1,96 dès que n atteint 30.
+
+Le tableau du cours arrondit t à 1,96 dès n = 30. Les valeurs exactes sont un peu plus grandes : 2,05 pour n = 30, 2,02 pour n = 40, 1,98 pour n = 100. Avec 1,96, la demi-largeur sort donc trop étroite de 1 à 5 %, ce qui ne change aucune conclusion ici. À l'examen, utilise le tableau du cours, sauf si l'énoncé donne un autre t.
 
 ### Lire un intervalle
 
@@ -256,6 +360,45 @@ Les n premières graines de la liste 1, 3, 5, … :
 | 40 | 2,06 | 2,43 | 0,75 | [1,31 ; 2,81] |
 | 160 | 2,19 | 2,27 | 0,35 | [1,84 ; 2,54] |
 | 1 000 | 2,19 | 2,20 | 0,14 | [2,05 ; 2,33] |
+
+<figure class="fig">
+<svg viewBox="0 0 340 178" role="img" aria-label="Intervalles à 95 % pour 10, 40, 160 et 1 000 réplications">
+<path class="f-line f-dash" d="M216.5,6 V138"/>
+<text class="f-s f-e" x="74" y="27">n = 10</text>
+<path class="f-rule" d="M93.7,22 H307.9 M93.7,16 v12 M307.9,16 v12"/>
+<circle class="f-a" cx="200.8" cy="22" r="5"/>
+<text class="f-xs f-l" x="97.7" y="13">± 1,77</text>
+<text class="f-s f-e" x="74" y="59">n = 40</text>
+<path class="f-rule" d="M163.3,54 H254 M163.3,48 v12 M254,48 v12"/>
+<circle class="f-a" cx="208.6" cy="54" r="5"/>
+<text class="f-xs f-l" x="167.3" y="45">± 0,75</text>
+<text class="f-s f-e" x="74" y="91">n = 160</text>
+<path class="f-rule" d="M195.3,86 H237.7 M195.3,80 v12 M237.7,80 v12"/>
+<circle class="f-a" cx="216.5" cy="86" r="5"/>
+<text class="f-xs f-l" x="245.7" y="90.5">± 0,35</text>
+<text class="f-s f-e" x="74" y="123">n = 1 000</text>
+<path class="f-rule" d="M208,118 H225 M208,112 v12 M225,112 v12"/>
+<circle class="f-a" cx="216.5" cy="118" r="5"/>
+<text class="f-xs f-l" x="233" y="122.5">± 0,14</text>
+<path class="f-rule" d="M84,140 H326"/>
+<path class="f-rule" d="M84,140 v5"/>
+<text class="f-xs" x="84" y="159">0</text>
+<path class="f-rule" d="M114.2,140 v3"/>
+<path class="f-rule" d="M144.5,140 v5"/>
+<text class="f-xs" x="144.5" y="159">1</text>
+<path class="f-rule" d="M174.8,140 v3"/>
+<path class="f-rule" d="M205,140 v5"/>
+<text class="f-xs" x="205" y="159">2</text>
+<path class="f-rule" d="M235.2,140 v3"/>
+<path class="f-rule" d="M265.5,140 v5"/>
+<text class="f-xs" x="265.5" y="159">3</text>
+<path class="f-rule" d="M295.8,140 v3"/>
+<path class="f-rule" d="M326,140 v5"/>
+<text class="f-xs" x="326" y="159">4</text>
+<text class="f-xs f-e" x="326" y="174">attente moyenne du guichet (min)</text>
+</svg>
+</figure>
+<p class="caption">Le même guichet avec 10, 40, 160 et 1 000 réplications. Chaque fois que n est multiplié par 4, la barre est environ deux fois plus courte. La ligne en pointillé est à 2,19 min.</p>
 
 Quand n est multiplié par 4, la demi-largeur est à peu près divisée par 2 (1,77 → 0,75 → 0,35). Passer de 160 à 1 000 ne la réduit plus que de 0,35 à 0,14, pour un travail six fois plus grand.
 
@@ -298,9 +441,9 @@ Le plan du chapitre annonce deux autres parties : estimer une probabilité (l'ob
 | Deux agents | 0,00 | 0,29 | 0,00 | 0,63 | 0,09 | 0,00 | 0,47 | 0,00 | 0,00 | 0,00 |
 | Différence | 0,52 | 1,35 | 0,00 | 7,48 | 1,57 | 0,47 | 3,67 | 1,09 | 0,19 | 1,49 |
 
-Différence moyenne 1,79 min, écart-type 2,26, demi-largeur 2,26 × 2,26 / 3,16 ≈ 1,61, intervalle **[0,17 ; 3,40]**.
+Différence moyenne 17,83 / 10 ≈ 1,78 min, écart-type 2,26, demi-largeur 2,26 × 2,26 / 3,16 ≈ 1,61, intervalle 1,78 ± 1,61, soit **[0,17 ; 3,39]**.
 
-L'intervalle ne contient pas 0 : le deuxième agent réduit vraiment l'attente, de 0,17 à 3,40 min d'après ces dix matinées. Si l'intervalle contenait 0, on ne pourrait pas affirmer de différence. Utiliser les mêmes graines, c'est la comparaison équitable du chapitre 3 : les deux organisations reçoivent les mêmes matinées.
+L'intervalle ne contient pas 0 : le deuxième agent réduit vraiment l'attente, de 0,17 à 3,39 min d'après ces dix matinées. Si l'intervalle contenait 0, on ne pourrait pas affirmer de différence. Utiliser les mêmes graines, c'est la comparaison équitable du chapitre 3 : les deux organisations reçoivent les mêmes matinées.
 
 ### Exemple résolu : un intervalle à partir de dix réplications (activité D)
 
@@ -437,11 +580,56 @@ ES₁ = 3 / 5 = 0,6. ES₂ = 6 / 10 = 0,6. Rapport 1. Quatre fois plus de répli
 
 Pour le cours : 2,26 × 2,47 / 3,16 ≈ 1,77, donc 1,93 ± 1,77, **de 0,16 à 3,70 min**.
 
+<figure class="fig">
+<svg viewBox="0 0 340 158" role="img" aria-label="Dix réplications et leur intervalle à 95 %">
+<text class="f-xs f-l" x="10" y="12">une réplication = un point</text>
+<circle class="f-a" cx="20" cy="48" r="5.5"/>
+<circle class="f-a" cx="26.3" cy="37" r="5.5"/>
+<circle class="f-a" cx="35.7" cy="37" r="5.5"/>
+<circle class="f-a" cx="37.3" cy="26" r="5.5"/>
+<circle class="f-a" cx="56.3" cy="48" r="5.5"/>
+<circle class="f-a" cx="69.7" cy="48" r="5.5"/>
+<circle class="f-a" cx="74.7" cy="37" r="5.5"/>
+<circle class="f-a" cx="75.3" cy="26" r="5.5"/>
+<circle class="f-a" cx="158" cy="48" r="5.5"/>
+<circle class="f-a" cx="290.3" cy="48" r="5.5"/>
+<rect class="f-g" x="25.3" y="66" width="118" height="18" rx="3"/>
+<path class="f-rule" d="M84.3,62 V88"/>
+<text class="f-xs f-l" x="149.3" y="79.5">IC 95 % : [0,16 ; 3,70]</text>
+<text class="f-xs" x="84.3" y="104">m = 1,93</text>
+<path class="f-line f-dash" d="M93,58 V92"/>
+<text class="f-xs f-l" x="176.7" y="104">- - 1 000 réplications : 2,19</text>
+<path class="f-rule" d="M20,118 H320"/>
+<path class="f-rule" d="M20,118 v5"/>
+<text class="f-xs" x="20" y="137">0</text>
+<path class="f-rule" d="M53.3,118 v5"/>
+<text class="f-xs" x="53.3" y="137">1</text>
+<path class="f-rule" d="M86.7,118 v5"/>
+<text class="f-xs" x="86.7" y="137">2</text>
+<path class="f-rule" d="M120,118 v5"/>
+<text class="f-xs" x="120" y="137">3</text>
+<path class="f-rule" d="M153.3,118 v5"/>
+<text class="f-xs" x="153.3" y="137">4</text>
+<path class="f-rule" d="M186.7,118 v5"/>
+<text class="f-xs" x="186.7" y="137">5</text>
+<path class="f-rule" d="M220,118 v5"/>
+<text class="f-xs" x="220" y="137">6</text>
+<path class="f-rule" d="M253.3,118 v5"/>
+<text class="f-xs" x="253.3" y="137">7</text>
+<path class="f-rule" d="M286.7,118 v5"/>
+<text class="f-xs" x="286.7" y="137">8</text>
+<path class="f-rule" d="M320,118 v5"/>
+<text class="f-xs" x="320" y="137">9</text>
+<text class="f-xs f-e" x="320" y="153">attente moyenne d’une matinée (min)</text>
+</svg>
+</figure>
+<p class="caption">Chaque point est une matinée. La bande verte dit où se trouve plausiblement la vraie moyenne du guichet. Elle n'a pas à contenir les matinées.</p>
+
 Ce qu'il veut dire : la vraie attente moyenne du guichet se trouve plausiblement dedans. Il ne veut **pas** dire que 95 % des clients attendent aussi longtemps.
 
 <details><summary>Essaie : pourquoi le cours prend-il 2,26 et non 1,96 ici ?</summary>
 
-Parce que n = 10. Avec peu de réplications, s est incertain, et t est plus grand pour le couvrir. 1,96 est pour n égal à 30 ou plus.
+Parce que n = 10. Avec peu de réplications, s est incertain, et t est plus grand pour le couvrir. Le cours prend 1,96 pour n égal à 30 ou plus (le t exact vaut 2,05 à 30 et se rapproche de 1,96 quand n grandit).
 
 </details>
 
@@ -450,6 +638,45 @@ Parce que n = 10. Avec peu de réplications, s est incertain, et t est plus gran
 Pour une demi-largeur h : **n ≥ (1,96 × s / h)²**. Estime d'abord s avec une étude pilote de 30 à 40 réplications.
 
 Cours : s = 2,43, h = 0,5. 1,96 × 2,43 / 0,5 = 9,53, au carré ≈ 91. On lance donc environ 91 réplications (avec 100, la demi-largeur valait 0,44).
+
+<figure class="fig">
+<svg viewBox="0 0 340 178" role="img" aria-label="Intervalles à 95 % pour 10, 40, 160 et 1 000 réplications">
+<path class="f-line f-dash" d="M216.5,6 V138"/>
+<text class="f-s f-e" x="74" y="27">n = 10</text>
+<path class="f-rule" d="M93.7,22 H307.9 M93.7,16 v12 M307.9,16 v12"/>
+<circle class="f-a" cx="200.8" cy="22" r="5"/>
+<text class="f-xs f-l" x="97.7" y="13">± 1,77</text>
+<text class="f-s f-e" x="74" y="59">n = 40</text>
+<path class="f-rule" d="M163.3,54 H254 M163.3,48 v12 M254,48 v12"/>
+<circle class="f-a" cx="208.6" cy="54" r="5"/>
+<text class="f-xs f-l" x="167.3" y="45">± 0,75</text>
+<text class="f-s f-e" x="74" y="91">n = 160</text>
+<path class="f-rule" d="M195.3,86 H237.7 M195.3,80 v12 M237.7,80 v12"/>
+<circle class="f-a" cx="216.5" cy="86" r="5"/>
+<text class="f-xs f-l" x="245.7" y="90.5">± 0,35</text>
+<text class="f-s f-e" x="74" y="123">n = 1 000</text>
+<path class="f-rule" d="M208,118 H225 M208,112 v12 M225,112 v12"/>
+<circle class="f-a" cx="216.5" cy="118" r="5"/>
+<text class="f-xs f-l" x="233" y="122.5">± 0,14</text>
+<path class="f-rule" d="M84,140 H326"/>
+<path class="f-rule" d="M84,140 v5"/>
+<text class="f-xs" x="84" y="159">0</text>
+<path class="f-rule" d="M114.2,140 v3"/>
+<path class="f-rule" d="M144.5,140 v5"/>
+<text class="f-xs" x="144.5" y="159">1</text>
+<path class="f-rule" d="M174.8,140 v3"/>
+<path class="f-rule" d="M205,140 v5"/>
+<text class="f-xs" x="205" y="159">2</text>
+<path class="f-rule" d="M235.2,140 v3"/>
+<path class="f-rule" d="M265.5,140 v5"/>
+<text class="f-xs" x="265.5" y="159">3</text>
+<path class="f-rule" d="M295.8,140 v3"/>
+<path class="f-rule" d="M326,140 v5"/>
+<text class="f-xs" x="326" y="159">4</text>
+<text class="f-xs f-e" x="326" y="174">attente moyenne du guichet (min)</text>
+</svg>
+</figure>
+<p class="caption">Quatre fois plus de réplications, une barre environ deux fois plus courte.</p>
 
 <details><summary>Essaie : même s = 2,43, mais le responsable veut h = 0,25 min. Combien de réplications environ ?</summary>
 
@@ -634,10 +861,10 @@ A: x = −m ln(1 − u), avec u uniforme entre 0 et 1.
 
    </details>
 
-4. Un agent et deux agents sont simulés sur les mêmes graines 1, 3, …, 19. Les différences (un moins deux) ont une moyenne de 1,79 min et s = 2,26 min. Le deuxième agent est-il utile ? (Cette partie n'est pas dans les diapositives publiées.)
+4. Un agent et deux agents sont simulés sur les mêmes graines 1, 3, …, 19. Les différences (un moins deux) ont une moyenne de 1,78 min et s = 2,26 min. Le deuxième agent est-il utile ? (Cette partie n'est pas dans les diapositives publiées.)
    <details><summary>Solution</summary>
 
-   Demi-largeur = 2,26 × 2,26 / 3,16 ≈ 1,61. Intervalle [0,17 ; 3,40]. Il ne contient pas 0 : le deuxième agent réduit vraiment l'attente moyenne, de 0,17 à 3,40 min d'après ces dix matinées.
+   Demi-largeur = 2,26 × 2,26 / 3,16 ≈ 1,61. Intervalle 1,78 ± 1,61 = [0,17 ; 3,39]. Il ne contient pas 0 : le deuxième agent réduit vraiment l'attente moyenne, de 0,17 à 3,39 min d'après ces dix matinées.
 
    </details>
 

@@ -6,6 +6,8 @@ lang: fr
 
 ## Learn
 
+Cette leçon vient du cours de l'an dernier. Cette année, le chapitre 2 enseigne la même boucle d'événements sur un guichet FIFO. Les parties atelier de réparation et SimPy vont avec les examens 2025 et 2026.
+
 ### Deux façons de faire avancer le temps
 
 Une simulation dynamique doit faire passer le temps. Il y a deux grandes façons.

@@ -43,6 +43,17 @@ Grouping more mornings brings the observed mean gap close to the setting: 1.88 m
 2. **Simulate**: apply the FIFO recurrence (start, departure, wait).
 3. **Measure**: mean wait, utilisation, mean queue, always with the population and the window [0; H].
 
+```mermaid
+flowchart TD
+  G[Seed g] --> A[arr = Random g: gaps]
+  G --> S[srv = Random g + 1: services]
+  A --> D[Running sum of the gaps: dates kept while strictly before H]
+  D --> F[FIFO engine of chapter 2: start, departure, wait]
+  S --> F
+  F --> M[Measures, each with its population or window]
+```
+<p class="caption">Only the top half is new in chapter 3. Each source of randomness has its own generator, and the engine is unchanged.</p>
+
 ### Predict before computing
 
 Gaps of mean 4 min, services of mean 3 min, H = 30 min, one agent:
@@ -104,6 +115,21 @@ Same arrivals, services of mean 3 min, averaged over 5000 mornings:
 | Constant | 2.03 min |
 | Uniform [1; 5] | 2.19 min |
 | Exponential | 2.97 min |
+
+```mermaid
+---
+config:
+  xyChart:
+    width: 340
+    height: 300
+---
+xychart-beta
+  title "Mean wait, same mean service of 3 min"
+  x-axis ["Constant", "Uniform [1;5]", "Exponential"]
+  y-axis "min" 0 --> 3.5
+  bar [2.03, 2.19, 2.97]
+```
+<p class="caption">Same arrivals, same mean service, three laws. The more spread the services, the longer the wait.</p>
 
 Exponential services give about 46% more wait than constant ones, with the same mean. One very long service blocks the queue, and the short ones after it do not catch up.
 
@@ -205,6 +231,93 @@ srv = random.Random(graine + 1)   # services
 | 6 | 20.18 | 3.94 | 22.13 | 26.07 | 1.95 |
 | 7 | 24.40 | 3.68 | 26.07 | 29.75 | 1.67 |
 
+<figure class="fig">
+<svg viewBox="0 0 340 244" role="img" aria-label="Timeline of the seed 1 morning">
+<text class="f-s f-b" x="23" y="22.5">1</text>
+<rect class="f-a" x="53.5" y="8" width="45.3" height="20" rx="3"/>
+<text class="f-xs" x="76.1" y="22.5">4.82</text>
+<path class="f-line" d="M53.5,7 V29"/>
+<text class="f-s f-b" x="23" y="46.5">2</text>
+<rect class="f-a" x="124.1" y="32" width="45" height="20" rx="3"/>
+<text class="f-xs" x="146.7" y="46.5">4.79</text>
+<path class="f-line" d="M124.1,31 V53"/>
+<text class="f-s f-b" x="23" y="70.5">3</text>
+<rect class="f-a" x="178.4" y="56" width="11.6" height="20" rx="3"/>
+<text class="f-xs f-l" x="192.9" y="70.5">1.23</text>
+<path class="f-line" d="M178.4,55 V77"/>
+<text class="f-s f-b" x="23" y="94.5">4</text>
+<rect class="f-box f-dash" x="189.5" y="82" width="0.5" height="16"/>
+<rect class="f-a" x="189.9" y="80" width="12.6" height="20" rx="3"/>
+<text class="f-xs f-l" x="205.5" y="94.5">1.34</text>
+<path class="f-line" d="M189.5,79 V101"/>
+<text class="f-s f-b" x="23" y="118.5">5</text>
+<rect class="f-a" x="215.2" y="104" width="40.8" height="20" rx="3"/>
+<text class="f-xs" x="235.6" y="118.5">4.34</text>
+<path class="f-line" d="M215.2,103 V125"/>
+<text class="f-s f-b" x="23" y="142.5">6</text>
+<rect class="f-box f-dash" x="237.7" y="130" width="18.3" height="16"/>
+<rect class="f-a" x="256" y="128" width="37" height="20" rx="3"/>
+<text class="f-xs" x="274.5" y="142.5">3.94</text>
+<path class="f-line" d="M237.7,127 V149"/>
+<text class="f-s f-b" x="23" y="166.5">7</text>
+<rect class="f-box f-dash" x="277.4" y="154" width="15.7" height="16"/>
+<rect class="f-a" x="293.1" y="152" width="34.6" height="20" rx="3"/>
+<text class="f-xs" x="310.4" y="166.5">3.68</text>
+<path class="f-line" d="M277.4,151 V173"/>
+<text class="f-s f-b" x="23" y="190.5">agent</text>
+<rect class="f-r" x="48" y="180" width="5.5" height="12"/>
+<rect class="f-g" x="53.5" y="180" width="45.3" height="12"/>
+<rect class="f-r" x="98.8" y="180" width="25.4" height="12"/>
+<rect class="f-g" x="124.1" y="180" width="45" height="12"/>
+<rect class="f-r" x="169.2" y="180" width="9.2" height="12"/>
+<rect class="f-g" x="178.4" y="180" width="24.2" height="12"/>
+<rect class="f-r" x="202.5" y="180" width="12.7" height="12"/>
+<rect class="f-g" x="215.2" y="180" width="112.4" height="12"/>
+<rect class="f-r" x="327.7" y="180" width="2.4" height="12"/>
+<path class="f-rule" d="M48,206 H330"/>
+<path class="f-rule" d="M48,206 v5"/>
+<text class="f-xs" x="48" y="225">0</text>
+<path class="f-rule" d="M57.4,206 v3"/>
+<path class="f-rule" d="M66.8,206 v3"/>
+<path class="f-rule" d="M76.2,206 v3"/>
+<path class="f-rule" d="M85.6,206 v3"/>
+<path class="f-rule" d="M95,206 v5"/>
+<text class="f-xs" x="95" y="225">5</text>
+<path class="f-rule" d="M104.4,206 v3"/>
+<path class="f-rule" d="M113.8,206 v3"/>
+<path class="f-rule" d="M123.2,206 v3"/>
+<path class="f-rule" d="M132.6,206 v3"/>
+<path class="f-rule" d="M142,206 v5"/>
+<text class="f-xs" x="142" y="225">10</text>
+<path class="f-rule" d="M151.4,206 v3"/>
+<path class="f-rule" d="M160.8,206 v3"/>
+<path class="f-rule" d="M170.2,206 v3"/>
+<path class="f-rule" d="M179.6,206 v3"/>
+<path class="f-rule" d="M189,206 v5"/>
+<text class="f-xs" x="189" y="225">15</text>
+<path class="f-rule" d="M198.4,206 v3"/>
+<path class="f-rule" d="M207.8,206 v3"/>
+<path class="f-rule" d="M217.2,206 v3"/>
+<path class="f-rule" d="M226.6,206 v3"/>
+<path class="f-rule" d="M236,206 v5"/>
+<text class="f-xs" x="236" y="225">20</text>
+<path class="f-rule" d="M245.4,206 v3"/>
+<path class="f-rule" d="M254.8,206 v3"/>
+<path class="f-rule" d="M264.2,206 v3"/>
+<path class="f-rule" d="M273.6,206 v3"/>
+<path class="f-rule" d="M283,206 v5"/>
+<text class="f-xs" x="283" y="225">25</text>
+<path class="f-rule" d="M292.4,206 v3"/>
+<path class="f-rule" d="M301.8,206 v3"/>
+<path class="f-rule" d="M311.2,206 v3"/>
+<path class="f-rule" d="M320.6,206 v3"/>
+<path class="f-rule" d="M330,206 v5"/>
+<text class="f-xs" x="330" y="225">30</text>
+<text class="f-xs f-e" x="330" y="239">time (min)</text>
+</svg>
+</figure>
+<p class="caption">The same trace on a time axis, as in the slides. Only clients 4, 6 and 7 wait (dashed boxes), and the agent is idle from 5.40 to 8.10 (red).</p>
+
 | Measure | Calculation | Value | About |
 | --- | --- | --- | --- |
 | Mean wait | 3.67 / 7 | 0.52 min | the 7 admitted clients |
@@ -264,7 +377,7 @@ assert (dates1, serv1) != (dates2, serv2)     # other seed, other trace
 assert len(dates1) == 7                       # expected size
 ```
 
-Plausibility check: the mean of N drawn gaps should approach 4 (1.71 for N = 10, 3.98 for N = 10 000). A wrong rate gives about 0.25 whatever N.
+Plausibility check: the mean of N drawn gaps should approach 4. With a generator of seed 7 it is 1.71 for N = 10, 3.61 for N = 100, 3.87 for N = 1 000 and 3.98 for N = 10 000. A wrong rate gives about 0.25 whatever N.
 
 ### What to record
 
@@ -443,6 +556,14 @@ No. The two runs have different clients. Run both organisations with the same se
 1. **Generate**: dates from the gaps, then one service per admitted client.
 2. **Simulate**: the FIFO recurrence of chapter 2, unchanged.
 3. **Measure**: mean wait on the admitted clients, utilisation on [0; H].
+
+```mermaid
+flowchart LR
+  A[Seed] --> B[Generate: dates and services]
+  B --> C[Simulate: FIFO]
+  C --> D[Measure]
+```
+<p class="caption">Same seed, same three steps, same numbers. That is reproducibility.</p>
 
 Forecast first to catch mistakes: clients ≈ H / mean gap, utilisation ≈ clients × mean service / H.
 

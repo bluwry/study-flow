@@ -89,6 +89,18 @@ The slides also discuss Netflix's Chaos Monkey, a tool that causes breakdowns on
 
 The three questions are independent. "Discrete" does not mean "random", nor "whole-number dates". An event at 2.4 min is still a discrete event.
 
+```mermaid
+flowchart TD
+  Q1{Is there chance?} -- no --> DET[Deterministic]
+  Q1 -- yes --> STO[Stochastic]
+  Q2{Does time matter?} -- no --> STA[Static]
+  Q2 -- yes --> DYN[Dynamic]
+  DYN --> Q3{How does the state change?}
+  Q3 -- at every instant --> CON[Continuous]
+  Q3 -- at precise instants --> DIS[Discrete events]
+```
+<p class="caption">Ask the questions one by one and write one word for each. The desk of chapter 2 with random arrivals: stochastic, dynamic, discrete events.</p>
+
 A server under unpredictable load is **stochastic and dynamic**. It is often studied by running the model 100 000 times.
 
 ### The four families of models
@@ -148,6 +160,16 @@ Specification fixes three things: the **boundary** of the system (inside versus 
 4. **Justify the decision**: is the better service worth the cost of the second desk?
 
 The cycle is progressive and iterative: if results surprise you, go back to the hypotheses, the data and the validation.
+
+```mermaid
+flowchart TD
+  S[1. Specification: one numeric question, boundary, indicators] --> D[2. Design: state variables, events, laws of chance]
+  D --> T[3. Test: verify, calibrate, validate]
+  T --> E[4. Experiment and decide: compare scenarios]
+  T -- model not faithful --> D
+  E -- results surprise you --> S
+```
+<p class="caption">The study cycle. The back arrows are the point: a surprise sends you back to the hypotheses or the design.</p>
 
 Before coding, describe the same desk with growing precision:
 
@@ -265,6 +287,18 @@ Inputs: the requests. Resource: the server. Outputs: the answers and their respo
 
 The three answers do not depend on each other. Answer each one separately.
 
+```mermaid
+flowchart TD
+  Q1{Is there chance?} -- no --> DET[Deterministic]
+  Q1 -- yes --> STO[Stochastic]
+  Q2{Does time matter?} -- no --> STA[Static]
+  Q2 -- yes --> DYN[Dynamic]
+  DYN --> Q3{How does the state change?}
+  Q3 -- at every instant --> CON[Continuous]
+  Q3 -- at precise instants --> DIS[Discrete events]
+```
+<p class="caption">Ask the questions one by one and write one word for each. The desk of chapter 2 with random arrivals: stochastic, dynamic, discrete events.</p>
+
 <details><summary>Try it: a bathtub fills from a tap at a fixed rate, followed minute by minute.</summary>
 
 Dynamic (time matters), deterministic (no chance), continuous (the level changes all the time).
@@ -304,6 +338,16 @@ The first is a parameter: it is fixed before the run. The second is state: it ch
 2. **Design**: choose the state variables, the events and the laws of chance. Build the program (Python with SimPy, for example).
 3. **Test and validation**: check that the model is correct and faithful.
 4. **Experiment and decide**: compare scenarios (one desk or two) with the same load, several runs, then weigh the gain against the cost.
+
+```mermaid
+flowchart TD
+  S[1. Specification: one numeric question, boundary, indicators] --> D[2. Design: state variables, events, laws of chance]
+  D --> T[3. Test: verify, calibrate, validate]
+  T --> E[4. Experiment and decide: compare scenarios]
+  T -- model not faithful --> D
+  E -- results surprise you --> S
+```
+<p class="caption">The study cycle. The back arrows are the point: a surprise sends you back to the hypotheses or the design.</p>
 
 <details><summary>Try it: is "improve the library" a usable specification?</summary>
 

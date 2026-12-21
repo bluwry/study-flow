@@ -6,6 +6,8 @@ lang: fr
 
 ## Learn
 
+Ce TP vient du cours de l'an dernier. SimPy n'apparaît dans aucun TP de cette année, donc cette leçon n'est pas à l'examen de janvier 2027.
+
 Cette leçon suit le TP du cours (TP3). La partie 1 est une simulation à événements discrets. La partie 2 est une simulation de Monte-Carlo.
 
 ### Partie 1 : un centre d'appels avec 3 agents

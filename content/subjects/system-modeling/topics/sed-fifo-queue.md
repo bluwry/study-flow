@@ -93,18 +93,83 @@ The engine repeats five steps:
 
 The engine jumps from date to date, but the skipped time still counts in the measures.
 
+```mermaid
+flowchart TD
+  A[Take the earliest event in the event list] --> B[Move the clock to its date]
+  B --> C{Which event?}
+  C -- arrival --> D{Agent free?}
+  D -- yes --> E[Start the service and schedule END = now + service]
+  D -- no --> F[Add the client at the end of the queue]
+  C -- end of service --> G{Queue empty?}
+  G -- no --> H[The first in the queue starts, schedule its END]
+  G -- yes --> I[The agent becomes free]
+  E --> J{Event list empty?}
+  F --> J
+  H --> J
+  I --> J
+  J -- no --> A
+  J -- yes --> K[Stop and compute the measures]
+```
+<p class="caption">The event-scheduling loop. Only two kinds of events exist, and an END is written in the list only when a service starts.</p>
+
 ### The running example: A, B, C
 
 One agent, FIFO queue. Clients (arrival, service): A(1, 4), B(3, 2), C(4, 3).
 
-| After | Events handled | In service | Queue | Event list |
-| --- | --- | --- | --- | --- |
-| t = 1 | A arrives, agent free, A starts. FIN(A, 5) scheduled | A | empty | ARR(B,3), ARR(C,4), FIN(A,5) |
-| t = 3 | B arrives, agent busy, B joins the queue | A | B | ARR(C,4), FIN(A,5) |
-| t = 4 | C arrives, joins behind B | A | B, C | FIN(A,5) |
-| t = 5 | A leaves, B starts. FIN(B, 7) scheduled | B | C | FIN(B,7) |
-| t = 7 | B leaves, C starts. FIN(C, 10) scheduled | C | empty | FIN(C,10) |
-| t = 10 | C leaves | none | empty | empty |
+```steps
+At the start the event list holds the three arrivals: ARR(A,1), ARR(B,3), ARR(C,4).
+
+step: **t = 1.** A arrives and the agent is free, so A starts. Its end is known only now: FIN(A, 1 + 4 = 5).
+
+| t | In service | Queue | Event list |
+| --- | --- | --- | --- |
+| 1 | A | empty | ARR(B,3), ARR(C,4), <mark>FIN(A,5)</mark> |
+
+step: **t = 3.** B arrives, the agent is busy, so B joins the queue. Nothing new is scheduled: B's start is unknown.
+
+| t | In service | Queue | Event list |
+| --- | --- | --- | --- |
+| 1 | A | empty | ARR(B,3), ARR(C,4), FIN(A,5) |
+| 3 | A | <mark>B</mark> | ARR(C,4), FIN(A,5) |
+
+step: **t = 4.** C arrives and joins behind B. The event list now holds only FIN(A,5).
+
+| t | In service | Queue | Event list |
+| --- | --- | --- | --- |
+| 1 | A | empty | ARR(B,3), ARR(C,4), FIN(A,5) |
+| 3 | A | B | ARR(C,4), FIN(A,5) |
+| 4 | A | B, <mark>C</mark> | FIN(A,5) |
+
+step: **t = 5.** A leaves and B, first in the queue, starts. FIN(B, 5 + 2 = 7) is scheduled.
+
+| t | In service | Queue | Event list |
+| --- | --- | --- | --- |
+| 1 | A | empty | ARR(B,3), ARR(C,4), FIN(A,5) |
+| 3 | A | B | ARR(C,4), FIN(A,5) |
+| 4 | A | B, C | FIN(A,5) |
+| 5 | <mark>B</mark> | C | <mark>FIN(B,7)</mark> |
+
+step: **t = 7.** B leaves and C starts. FIN(C, 7 + 3 = 10) is scheduled. The queue is empty, but C is still in service.
+
+| t | In service | Queue | Event list |
+| --- | --- | --- | --- |
+| 1 | A | empty | ARR(B,3), ARR(C,4), FIN(A,5) |
+| 3 | A | B | ARR(C,4), FIN(A,5) |
+| 4 | A | B, C | FIN(A,5) |
+| 5 | B | C | FIN(B,7) |
+| 7 | <mark>C</mark> | empty | <mark>FIN(C,10)</mark> |
+
+step: **t = 10.** C leaves. Queue, agent and event list are all empty: the run stops.
+
+| t | In service | Queue | Event list |
+| --- | --- | --- | --- |
+| 1 | A | empty | ARR(B,3), ARR(C,4), FIN(A,5) |
+| 3 | A | B | ARR(C,4), FIN(A,5) |
+| 4 | A | B, C | FIN(A,5) |
+| 5 | B | C | FIN(B,7) |
+| 7 | C | empty | FIN(C,10) |
+| 10 | <mark>none</mark> | empty | empty |
+```
 
 At t = 7 the queue is empty, but the run cannot stop: C is in service and FIN(C, 10) is still pending. Without a horizon, stop when the queue, the agent and the event list are all empty.
 
@@ -124,6 +189,53 @@ For one agent, clients taken in arrival order:
 | C | 4 | 3 | 7 | 10 | 3 |
 
 Mean wait = (0 + 2 + 3) / 3 = 5/3 ≈ 1.67 min.
+
+<figure class="fig">
+<svg viewBox="0 0 340 148" role="img" aria-label="Timeline of A, B and C at one desk">
+<text class="f-s f-b" x="23" y="22.5">A</text>
+<rect class="f-a" x="76.2" y="8" width="112.8" height="20" rx="3"/>
+<text class="f-xs" x="132.6" y="22.5">4</text>
+<path class="f-line" d="M76.2,7 V29"/>
+<text class="f-s f-b" x="23" y="46.5">B</text>
+<rect class="f-box f-dash" x="132.6" y="34" width="56.4" height="16"/>
+<rect class="f-a" x="189" y="32" width="56.4" height="20" rx="3"/>
+<text class="f-xs" x="217.2" y="46.5">2</text>
+<path class="f-line" d="M132.6,31 V53"/>
+<text class="f-s f-b" x="23" y="70.5">C</text>
+<rect class="f-box f-dash" x="160.8" y="58" width="84.6" height="16"/>
+<rect class="f-a" x="245.4" y="56" width="84.6" height="20" rx="3"/>
+<text class="f-xs" x="287.7" y="70.5">3</text>
+<path class="f-line" d="M160.8,55 V77"/>
+<text class="f-s f-b" x="23" y="94.5">agent</text>
+<rect class="f-r" x="48" y="84" width="28.2" height="12"/>
+<rect class="f-g" x="76.2" y="84" width="253.8" height="12"/>
+<path class="f-rule" d="M48,110 H330"/>
+<path class="f-rule" d="M48,110 v5"/>
+<text class="f-xs" x="48" y="129">0</text>
+<path class="f-rule" d="M76.2,110 v5"/>
+<text class="f-xs" x="76.2" y="129">1</text>
+<path class="f-rule" d="M104.4,110 v5"/>
+<text class="f-xs" x="104.4" y="129">2</text>
+<path class="f-rule" d="M132.6,110 v5"/>
+<text class="f-xs" x="132.6" y="129">3</text>
+<path class="f-rule" d="M160.8,110 v5"/>
+<text class="f-xs" x="160.8" y="129">4</text>
+<path class="f-rule" d="M189,110 v5"/>
+<text class="f-xs" x="189" y="129">5</text>
+<path class="f-rule" d="M217.2,110 v5"/>
+<text class="f-xs" x="217.2" y="129">6</text>
+<path class="f-rule" d="M245.4,110 v5"/>
+<text class="f-xs" x="245.4" y="129">7</text>
+<path class="f-rule" d="M273.6,110 v5"/>
+<text class="f-xs" x="273.6" y="129">8</text>
+<path class="f-rule" d="M301.8,110 v5"/>
+<text class="f-xs" x="301.8" y="129">9</text>
+<path class="f-rule" d="M330,110 v5"/>
+<text class="f-xs" x="330" y="129">10</text>
+<text class="f-xs f-e" x="330" y="143">time (min)</text>
+</svg>
+</figure>
+<p class="caption">One line per client: the dashed box is the wait, the blue bar the service, the tick the arrival. The agent line is green when busy, red when idle.</p>
 
 A date reads "at minute …". A duration reads "for … minutes". The difference of two dates is a duration. "departure = arrival + service" is only right when the wait is zero.
 
@@ -261,6 +373,98 @@ No. B is a future event. B enters the queue only at t = 3, when its arrival is h
 - Throughput = 4 / 12 ≈ **0.33 client/min**.
 - Mean queue = 6 client-minutes / 12 = **0.5 client**. All waits fall inside the window, so the area equals the sum of the waits.
 
+<figure class="fig">
+<svg viewBox="0 0 340 172" role="img" aria-label="Timeline of the worked example">
+<text class="f-s f-b" x="23" y="22.5">A</text>
+<rect class="f-a" x="48" y="8" width="70.5" height="20" rx="3"/>
+<text class="f-xs" x="83.2" y="22.5">3</text>
+<path class="f-line" d="M48,7 V29"/>
+<text class="f-s f-b" x="23" y="46.5">B</text>
+<rect class="f-box f-dash" x="71.5" y="34" width="47" height="16"/>
+<rect class="f-a" x="118.5" y="32" width="47" height="20" rx="3"/>
+<text class="f-xs" x="142" y="46.5">2</text>
+<path class="f-line" d="M71.5,31 V53"/>
+<text class="f-s f-b" x="23" y="70.5">C</text>
+<rect class="f-box f-dash" x="95" y="58" width="70.5" height="16"/>
+<rect class="f-a" x="165.5" y="56" width="94" height="20" rx="3"/>
+<text class="f-xs" x="212.5" y="70.5">4</text>
+<path class="f-line" d="M95,55 V77"/>
+<text class="f-s f-b" x="23" y="94.5">D</text>
+<rect class="f-box f-dash" x="236" y="82" width="23.5" height="16"/>
+<rect class="f-a" x="259.5" y="80" width="23.5" height="20" rx="3"/>
+<text class="f-xs" x="271.2" y="94.5">1</text>
+<path class="f-line" d="M236,79 V101"/>
+<text class="f-s f-b" x="23" y="118.5">agent</text>
+<rect class="f-g" x="48" y="108" width="235" height="12"/>
+<rect class="f-r" x="283" y="108" width="47" height="12"/>
+<path class="f-rule" d="M48,134 H330"/>
+<path class="f-rule" d="M48,134 v5"/>
+<text class="f-xs" x="48" y="153">0</text>
+<path class="f-rule" d="M71.5,134 v3"/>
+<path class="f-rule" d="M95,134 v5"/>
+<text class="f-xs" x="95" y="153">2</text>
+<path class="f-rule" d="M118.5,134 v3"/>
+<path class="f-rule" d="M142,134 v5"/>
+<text class="f-xs" x="142" y="153">4</text>
+<path class="f-rule" d="M165.5,134 v3"/>
+<path class="f-rule" d="M189,134 v5"/>
+<text class="f-xs" x="189" y="153">6</text>
+<path class="f-rule" d="M212.5,134 v3"/>
+<path class="f-rule" d="M236,134 v5"/>
+<text class="f-xs" x="236" y="153">8</text>
+<path class="f-rule" d="M259.5,134 v3"/>
+<path class="f-rule" d="M283,134 v5"/>
+<text class="f-xs" x="283" y="153">10</text>
+<path class="f-rule" d="M306.5,134 v3"/>
+<path class="f-rule" d="M330,134 v5"/>
+<text class="f-xs" x="330" y="153">12</text>
+<text class="f-xs f-e" x="330" y="167">time (min)</text>
+</svg>
+</figure>
+
+<figure class="fig">
+<svg viewBox="0 0 340 142" role="img" aria-label="Queue length Q(t) of the worked example">
+<path class="f-tree" d="M30,64 H330" stroke-dasharray="2 4"/>
+<path class="f-tree" d="M30,30 H330" stroke-dasharray="2 4"/>
+<text class="f-xs f-e" x="24" y="102.5">0</text>
+<text class="f-xs f-e" x="24" y="68.5">1</text>
+<text class="f-xs f-e" x="24" y="34.5">2</text>
+<polygon class="f-a" style="stroke:none" points="30,98 30,98 55,98 55,64 80,64 80,30 105,30 105,64 155,64 155,98 230,98 230,64 255,64 255,98 330,98 330,98"/>
+<path class="f-line" d="M30,98 H55 V64 H80 V30 H105 V64 H155 V98 H230 V64 H255 V98 H330"/>
+<path class="f-rule" d="M30,98 H330 M30,98 V24"/>
+<path class="f-rule" d="M30,98 v5"/>
+<text class="f-xs" x="30" y="117">0</text>
+<path class="f-rule" d="M55,98 v5"/>
+<text class="f-xs" x="55" y="117">1</text>
+<path class="f-rule" d="M80,98 v5"/>
+<text class="f-xs" x="80" y="117">2</text>
+<path class="f-rule" d="M105,98 v5"/>
+<text class="f-xs" x="105" y="117">3</text>
+<path class="f-rule" d="M130,98 v5"/>
+<text class="f-xs" x="130" y="117">4</text>
+<path class="f-rule" d="M155,98 v5"/>
+<text class="f-xs" x="155" y="117">5</text>
+<path class="f-rule" d="M180,98 v5"/>
+<text class="f-xs" x="180" y="117">6</text>
+<path class="f-rule" d="M205,98 v5"/>
+<text class="f-xs" x="205" y="117">7</text>
+<path class="f-rule" d="M230,98 v5"/>
+<text class="f-xs" x="230" y="117">8</text>
+<path class="f-rule" d="M255,98 v5"/>
+<text class="f-xs" x="255" y="117">9</text>
+<path class="f-rule" d="M280,98 v5"/>
+<text class="f-xs" x="280" y="117">10</text>
+<path class="f-rule" d="M305,98 v5"/>
+<text class="f-xs" x="305" y="117">11</text>
+<path class="f-rule" d="M330,98 v5"/>
+<text class="f-xs" x="330" y="117">12</text>
+<text class="f-xs f-l" x="10" y="16">Q(t), clients in the queue</text>
+<text class="f-xs f-e" x="330" y="133">time (min)</text>
+<text class="f-s" x="192.5" y="53.8">area = 6</text>
+</svg>
+</figure>
+<p class="caption">Top: who waits and when. Bottom: Q(t) only changes at events, and its blue area (1 + 2 + 2 + 1 = 6) is the sum of the waits.</p>
+
 **Check the result.** Mean stay = mean wait + mean service = 1.5 + 10/4 = 4. It matches.
 
 ### Common mistakes
@@ -338,6 +542,21 @@ No. B is not there yet. B joins the queue only at t = 1, when its arrival is han
 3. Apply its rule. **Arrival**: if the agent is free, the client starts; if not, the client joins the end of the queue. **End of service**: the first client in the queue starts; if the queue is empty, the agent becomes free.
 4. Write any new event in the list (the end of a service that just started).
 5. Repeat until the list is empty, or until the horizon.
+
+```mermaid
+flowchart TD
+  A[Earliest event] --> B{Arrival or end?}
+  B -- arrival, agent free --> C[Start, write its END]
+  B -- arrival, agent busy --> D[Join the queue]
+  B -- end, queue not empty --> E[Next client starts, write its END]
+  B -- end, queue empty --> F[Agent free]
+  C --> G[Next event]
+  D --> G
+  E --> G
+  F --> G
+  G --> A
+```
+<p class="caption">Four cases, and only two of them write a new END in the event list.</p>
 
 <details><summary>Try it: A's service ends and B is first in the queue. What happens?</summary>
 
@@ -419,6 +638,57 @@ Services that run past the end of the window add minutes outside it. Busy time i
    | D | 9 | 2 | 9 | 11 | 0 | 2 |
 
    At t = 3, A's end and C's arrival share a date. With one agent the order changes nothing: B is first in the queue, so B starts.
+
+   <figure class="fig">
+   <svg viewBox="0 0 340 172" role="img" aria-label="Timeline of the exam-style exercise, one agent">
+   <text class="f-s f-b" x="23" y="22.5">A</text>
+   <rect class="f-a" x="48" y="8" width="70.5" height="20" rx="3"/>
+   <text class="f-xs" x="83.2" y="22.5">3</text>
+   <path class="f-line" d="M48,7 V29"/>
+   <text class="f-s f-b" x="23" y="46.5">B</text>
+   <rect class="f-box f-dash" x="95" y="34" width="23.5" height="16"/>
+   <rect class="f-a" x="118.5" y="32" width="94" height="20" rx="3"/>
+   <text class="f-xs" x="165.5" y="46.5">4</text>
+   <path class="f-line" d="M95,31 V53"/>
+   <text class="f-s f-b" x="23" y="70.5">C</text>
+   <rect class="f-box f-dash" x="118.5" y="58" width="94" height="16"/>
+   <rect class="f-a" x="212.5" y="56" width="23.5" height="20" rx="3"/>
+   <text class="f-xs" x="224.2" y="70.5">1</text>
+   <path class="f-line" d="M118.5,55 V77"/>
+   <text class="f-s f-b" x="23" y="94.5">D</text>
+   <rect class="f-a" x="259.5" y="80" width="47" height="20" rx="3"/>
+   <text class="f-xs" x="283" y="94.5">2</text>
+   <path class="f-line" d="M259.5,79 V101"/>
+   <text class="f-s f-b" x="23" y="118.5">agent</text>
+   <rect class="f-g" x="48" y="108" width="188" height="12"/>
+   <rect class="f-r" x="236" y="108" width="23.5" height="12"/>
+   <rect class="f-g" x="259.5" y="108" width="47" height="12"/>
+   <rect class="f-r" x="306.5" y="108" width="23.5" height="12"/>
+   <path class="f-rule" d="M48,134 H330"/>
+   <path class="f-rule" d="M48,134 v5"/>
+   <text class="f-xs" x="48" y="153">0</text>
+   <path class="f-rule" d="M71.5,134 v3"/>
+   <path class="f-rule" d="M95,134 v5"/>
+   <text class="f-xs" x="95" y="153">2</text>
+   <path class="f-rule" d="M118.5,134 v3"/>
+   <path class="f-rule" d="M142,134 v5"/>
+   <text class="f-xs" x="142" y="153">4</text>
+   <path class="f-rule" d="M165.5,134 v3"/>
+   <path class="f-rule" d="M189,134 v5"/>
+   <text class="f-xs" x="189" y="153">6</text>
+   <path class="f-rule" d="M212.5,134 v3"/>
+   <path class="f-rule" d="M236,134 v5"/>
+   <text class="f-xs" x="236" y="153">8</text>
+   <path class="f-rule" d="M259.5,134 v3"/>
+   <path class="f-rule" d="M283,134 v5"/>
+   <text class="f-xs" x="283" y="153">10</text>
+   <path class="f-rule" d="M306.5,134 v3"/>
+   <path class="f-rule" d="M330,134 v5"/>
+   <text class="f-xs" x="330" y="153">12</text>
+   <text class="f-xs f-e" x="330" y="167">time (min)</text>
+   </svg>
+   </figure>
+   <p class="caption">B waits 1 min (2 to 3), C waits 4 min (3 to 7). The agent rests from 8 to 9 and from 11 to 12.</p>
 
 2. **Measures on [0, 12].** Mean wait = 5/4 = **1.25 min**. Mean stay = 15/4 = **3.75 min**. Check: 1.25 + 10/4 = 3.75. Utilisation = 10/12 ≈ **83.3%** (idle from 8 to 9 and from 11 to 12). Throughput = 4/12 ≈ **0.33 client/min**. Mean queue = 5/12 ≈ **0.42 client**.
 3. **Two agents.** A takes agent 1 (0 → 3). B arrives at 2, agent 2 is free: 2 → 6. C arrives at 3, agent 1 is free again: 3 → 4. D takes agent 1 at 9: 9 → 11. Nobody waits: mean wait **0**, mean stay 10/4 = **2.5 min**. Utilisation = 10 / (2 × 12) ≈ **41.7%**. Throughput is still 4/12.

@@ -38,7 +38,9 @@ exam_scope:
     - "Chapitre 2 : simulation à événements discrets d'un guichet FIFO (échéancier, traces, mesures, deux agents, fenêtres)."
     - "Chapitre 3 : hasard, lois, graines, générer, simuler, mesurer."
     - "Chapitre 4 : Monte Carlo, réplications, écart-type, intervalle de confiance à 95 %, nombre de réplications."
-  note_en: "The review exercises posted on 18 December 2026 cover chapters 1 to 4. The posted chapter 4 file stops at part 4.4. The last five topics come from last year's course."
-  note_fr: "Les exercices de révision publiés le 18 décembre 2026 couvrent les chapitres 1 à 4. Le fichier du chapitre 4 publié s'arrête à la partie 4.4. Les cinq derniers sujets viennent du cours de l'an dernier."
+  note_en: "The review exercises posted on 18 December 2026 cover chapters 1 to 4. The posted chapter 4 file stops at part 4.4. The lessons under Also useful come from last year's course, taught by another teacher: they go with the 2025 and 2026 exams (generators and their tests, the inverse method, the repair shop). SimPy is only named as a tool in chapter 1 and is in none of this year's TPs, so its lab is under Not on this exam."
+  note_fr: "Les exercices de révision publiés le 18 décembre 2026 couvrent les chapitres 1 à 4. Le fichier du chapitre 4 publié s'arrête à la partie 4.4. Les leçons sous Utile aussi viennent du cours de l'an dernier, fait par un autre prof : elles vont avec les examens 2025 et 2026 (générateurs et leurs tests, méthode de l'inverse, atelier de réparation). SimPy n'est que cité comme outil au chapitre 1 et n'apparaît dans aucun TP de cette année, donc son TP est sous Pas à cet examen."
 background_from: modeling-basics   # topics from here on come from last year's course
+exam_focus: [sim-study-basics, sed-fifo-queue, randomness-seeds, replications-confidence]
+not_on_exam: [simpy-lab]
 topics: [sim-study-basics, sed-fifo-queue, randomness-seeds, replications-confidence, modeling-basics, random-numbers-monte-carlo, random-variates, discrete-event-simulation, simpy-lab]

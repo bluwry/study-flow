@@ -9,6 +9,8 @@ prereqs: [discrete-event-simulation, random-variates]
 
 ## Learn
 
+This lab comes from last year's course. SimPy is in none of this year's TPs, so this lesson is not on the January 2027 exam.
+
 This lesson follows the course lab (TP3). Part 1 is a discrete-event simulation. Part 2 is a Monte Carlo simulation.
 
 ### Part 1: a call center with 3 agents

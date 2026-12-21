@@ -8,6 +8,8 @@ tags: [simulation, modeling, validation]
 
 ## Learn
 
+This lesson comes from last year's course. This year's chapter 1 covers the same ideas in the lesson on simulation studies. Read this one for the 2025 and 2026 exams.
+
 ### Systems and models
 
 A **system** is a set of parts that work together toward a goal. It can be **natural** (a river, the climate), **designed** by people (a factory, a network) or **social** (a city, a school).
