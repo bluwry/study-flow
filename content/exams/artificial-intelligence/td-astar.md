@@ -44,6 +44,52 @@ Updates to notice: at step 3, D gets g = 7 (via B) instead of 9. At step 4, C ge
 
 **Shortest path: A, E, C, F, H with cost 3 + 1 + 4 + 2 = 10.**
 
+```graph
+A at 0 1.5
+B at 1 0
+C at 1.2 1.5
+E at 1 3
+D at 2.4 0
+F at 2.6 1.5
+G at 3.6 2.5
+H at 4.4 0.8
+I at 2.4 4
+J at 4.6 4
+A - B 2
+A - E 3
+A - C 5
+B - C 4
+B - D 5
+C - D 4
+C - E 1
+C - G 9
+C - F 4
+D - F 3
+E - G 12
+E - I 11
+F - G 8
+F - H 2
+G - H 2
+G - I 7
+G - J 6
+I - J 8
+J - H 9
+good A E C F H A-E E-C C-F F-H
+seen B D
+dim G I J
+note A h=9
+note B h=7
+note C h=3
+note D h=2
+note E h=6
+note F h=1
+note G h=2
+note H h=0
+note I h=4
+note J h=6
+```
+<p class="caption">The answer path A, E, C, F, H in green (cost 10). B and D were expanded but are not on it; G, I and J stayed in Open. Note the direct edge A–C costs 5, but going round through E costs only 3 + 1 = 4.</p>
+
 Remark: the heuristic is admissible (never above the real remaining cost), which is why the result is optimal. It is not consistent (edge E to C: h(E) = 6 > 1 + h(C) = 4), which is why C had to be reopened.
 
 </details>
