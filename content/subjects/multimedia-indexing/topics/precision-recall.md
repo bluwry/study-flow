@@ -30,6 +30,23 @@ French names in brackets. The four sets never overlap and together they cover th
 
 $$P = \frac{ca}{ca+fa} \qquad R = \frac{ca}{ca+fd}$$
 
+<figure class="fig">
+<svg viewBox="0 0 340 214" role="img" aria-label="Relevant and retrieved documents as two overlapping circles in the collection">
+<rect class="f-box" x="4" y="4" width="332" height="206" rx="8"/>
+<text class="f-xs f-l" x="14" y="24">Collection</text>
+<circle class="f-a" cx="130" cy="117" r="72"/>
+<circle class="f-g" cx="210" cy="117" r="72"/>
+<path class="f-p" d="M170,57.1 A72,72 0 0,1 170,176.9 A72,72 0 0,1 170,57.1 Z"/>
+<text class="f-b" x="104" y="92">Relevant</text>
+<text class="f-b" x="236" y="92">Retrieved</text>
+<text class="f-c" x="100" y="128">fd</text>
+<text class="f-c" x="170" y="128">ca</text>
+<text class="f-c" x="240" y="128">fa</text>
+<text class="f-c" x="312" y="196">cd</text>
+</svg>
+</figure>
+<p class="caption">Precision looks only inside the Retrieved circle: P = ca / (ca + fa). Recall looks only inside the Relevant circle: R = ca / (ca + fd). cd is in neither formula.</p>
+
 - **Precision:** among the documents returned, how many are relevant. Many false alarms mean low precision.
 - **Recall:** among all the relevant documents, how many were returned. Many false starts mean low recall.
 
