@@ -89,6 +89,22 @@ Soit $n \ge 2$. On considère le couple $(X, Y)$ uniformément distribué sur l'
 
 **Dessin.** Ce sont les points à coordonnées entières, $i \ge 1$, $j \ge 1$, sous la droite $i + j = n$. Pour $n = 4$ : $(1,1), (1,2), (1,3), (2,1), (2,2), (3,1)$, donc 6 points.
 
+<figure class="fig">
+<svg viewBox="0 0 340 230" role="img" aria-label="Grille 1 à 4 sur 1 à 4 : les 6 points avec i plus j au plus 4 sont pleins">
+<path class="f-line" d="M40,200 H305 M50,208 V15"/>
+<polygon class="f-head" points="313,200 302,195 302,205"/>
+<polygon class="f-head" points="50,7 45,18 55,18"/>
+<text class="f-s f-l" x="309" y="220">i</text>
+<text class="f-s f-l" x="58" y="15">j</text>
+<text class="f-s" x="105" y="220">1</text><text class="f-s f-e" x="42" y="165">1</text><text class="f-s" x="160" y="220">2</text><text class="f-s f-e" x="42" y="125">2</text><text class="f-s" x="215" y="220">3</text><text class="f-s f-e" x="42" y="85">3</text><text class="f-s" x="270" y="220">4</text><text class="f-s f-e" x="42" y="45">4</text>
+<path class="f-line-r f-dash" d="M77.5,60.0 L292.0,216.0"/>
+<circle class="f-a" cx="105" cy="160" r="9"/><circle class="f-ink" cx="105" cy="160" r="4"/><circle class="f-a" cx="105" cy="120" r="9"/><circle class="f-ink" cx="105" cy="120" r="4"/><circle class="f-a" cx="105" cy="80" r="9"/><circle class="f-ink" cx="105" cy="80" r="4"/><circle class="f-hol" cx="105" cy="40" r="4"/><circle class="f-a" cx="160" cy="160" r="9"/><circle class="f-ink" cx="160" cy="160" r="4"/><circle class="f-a" cx="160" cy="120" r="9"/><circle class="f-ink" cx="160" cy="120" r="4"/><circle class="f-hol" cx="160" cy="80" r="4"/><circle class="f-hol" cx="160" cy="40" r="4"/><circle class="f-a" cx="215" cy="160" r="9"/><circle class="f-ink" cx="215" cy="160" r="4"/><circle class="f-hol" cx="215" cy="120" r="4"/><circle class="f-hol" cx="215" cy="80" r="4"/><circle class="f-hol" cx="215" cy="40" r="4"/><circle class="f-hol" cx="270" cy="160" r="4"/><circle class="f-hol" cx="270" cy="120" r="4"/><circle class="f-hol" cx="270" cy="80" r="4"/><circle class="f-hol" cx="270" cy="40" r="4"/>
+<text class="f-xs f-l f-halo" x="228.75" y="138.0">i + j = 4</text>
+</svg>
+</figure>
+
+<p class="caption">Pour n = 4 : les 6 points pleins forment E. La ligne i contient n − i points (3, 2, 1). Le point creux (3, 3) est hors de E : c’est le contre-exemple de la question 3.</p>
+
 **1.** Tu comptes ligne par ligne. Pour un $i$ fixé, $j$ va de 1 à $n - i$ : ça fait $n - i$ points (et $i$ va de 1 à $n - 1$). Donc
 
 $$
@@ -139,6 +155,23 @@ Soit $(X, Y)$ de densité conjointe $f_{X,Y}(x, y) = c\,\mathbb{1}_{0 \le y \le 
 
 **Dessin.** Le domaine est le triangle de sommets $(0,0)$, $(1,0)$, $(1,1)$ : sous la droite $y = x$, au-dessus de $y = 0$, à gauche de $x = 1$.
 
+<figure class="fig">
+<svg viewBox="0 0 270 200" role="img" aria-label="Triangle 0 ≤ y ≤ x ≤ 1 avec une droite verticale en x fixé et une droite horizontale en y fixé">
+<polygon class="f-a" points="40,170 200,170 200,10"/>
+<path class="f-line" d="M30,170 H220 M40,180 V0"/>
+<path class="f-line-r" d="M140,170 V70"/>
+<path class="f-line-r f-dash" d="M120,90 H200"/>
+<text class="f-s" x="40" y="190">0</text>
+<text class="f-s" x="200" y="190">1</text>
+<text class="f-s" x="215" y="165">x</text>
+<text class="f-s" x="28" y="15">y</text>
+<text class="f-m f-halo" x="82" y="72">y = x</text>
+<text class="f-xs f-halo" x="140" y="190">x fixé</text>
+<text class="f-xs f-l" x="206" y="94">y fixé</text>
+</svg>
+</figure>
+<p class="caption">Ligne pleine, x fixé : y va de 0 à x (pour f_X). Ligne pointillée, y fixé : x va de y à 1 (pour f_Y).</p>
+
 **1.** La densité est constante, donc $c \times$ aire $= 1$. Aire $= \frac{1 \times 1}{2} = \frac{1}{2}$, donc $c = 2$. Avec les intégrales : $\int_0^1 \int_0^x c\,dy\,dx = \int_0^1 c\,x\,dx = \frac{c}{2} = 1$.
 
 **2.** Fixe $x \in [0, 1]$ : sur la verticale, $y$ va de 0 à $x$.
@@ -166,6 +199,23 @@ et 0 sinon.
 - $P(X \le \frac{1}{2}) = \int_0^{1/2} 2x\,dx = \left[x^2\right]_0^{1/2} = \frac{1}{4}$.
 - $P(Y \ge \frac{1}{2}) = \int_{1/2}^1 2(1 - y)\,dy = \left[2y - y^2\right]_{1/2}^1 = (2 - 1) - \left(1 - \frac{1}{4}\right) = \frac{1}{4}$.
 - $P(X + Y \le 1)$ : dans le triangle, sous la droite $x + y = 1$. C'est le petit triangle $(0,0)$, $(1,0)$, $(\frac{1}{2}, \frac{1}{2})$, d'aire $\frac{1 \times \frac{1}{2}}{2} = \frac{1}{4}$. Donc $P = 2 \times \frac{1}{4} = \frac{1}{2}$. Avec les intégrales : $y$ de 0 à $\frac{1}{2}$, $x$ de $y$ à $1 - y$ : $\int_0^{1/2} 2(1 - 2y)\,dy = \left[2y - 2y^2\right]_0^{1/2} = 1 - \frac{1}{2} = \frac{1}{2}$.
+
+<figure class="fig">
+<svg viewBox="0 0 240 200" role="img" aria-label="La partie du triangle sous la droite x plus y égale 1">
+<polygon class="f-a" points="40,170 200,170 200,10"/>
+<polygon class="f-y" points="40,170 200,170 120,90"/>
+<path class="f-line" d="M30,170 H220 M40,180 V0"/>
+<path class="f-line-r f-dash" d="M40,10 L200,170"/>
+<text class="f-s" x="40" y="190">0</text>
+<text class="f-s" x="200" y="190">1</text>
+<text class="f-s" x="120" y="190">1/2</text>
+<text class="f-s" x="215" y="165">x</text>
+<text class="f-s" x="28" y="15">y</text>
+<text class="f-xs f-halo" x="98" y="40">x + y = 1</text>
+<text class="f-xs f-yt" x="120" y="152">x + y ≤ 1</text>
+</svg>
+</figure>
+<p class="caption">La partie jaune est là où x + y ≤ 1 dans le triangle.</p>
 
 **4.** Le domaine est un triangle, pas un rectangle. Contre-exemple : en $(x, y) = (0.2, 0.5)$, $y > x$ donc $f_{X,Y}(0.2, 0.5) = 0$, mais $f_X(0.2) f_Y(0.5) = 0.4 \times 1 = 0.4 \ne 0$. **Pas indépendantes.** (Savoir que $X = x$ force $Y \le x$.)
 
@@ -325,6 +375,23 @@ Soient $X$ et $Y$ deux variables aléatoires indépendantes de loi uniforme sur 
 4. Domaine : $0 \le \frac{u+v}{2} \le 1$ et $0 \le \frac{u-v}{2} \le 1$, c'est-à-dire $|v| \le u$ et $|v| \le 2 - u$.
 
 Donc $(U, V)$ est uniforme sur le carré penché de sommets $(0,0)$, $(1,1)$, $(2,0)$, $(1,-1)$ : $f_{U,V}(u,v) = \frac{1}{2}\,\mathbb{1}_{|v| \le \min(u, 2-u)}$. Son aire vaut 2, ce qui colle avec la densité $\frac{1}{2}$.
+
+<figure class="fig">
+<svg viewBox="0 0 260 200" role="img" aria-label="Le carré penché de sommets (0,0), (1,1), (2,0) et (1,-1) dans le plan (u, v)">
+<polygon class="f-a" points="30,100 120,10 210,100 120,190"/>
+<path class="f-line" d="M20,100 H245 M30,195 V5"/>
+<path class="f-line-r f-dash" d="M75,55 V145"/>
+<text class="f-s" x="18" y="115">0</text>
+<text class="f-s" x="215" y="115">2</text>
+<text class="f-s" x="135" y="18">(1, 1)</text>
+<text class="f-s" x="140" y="190">(1, −1)</text>
+<text class="f-s" x="250" y="95">u</text>
+<text class="f-s" x="40" y="14">v</text>
+<text class="f-xs f-halo" x="120" y="105">densité 1/2</text>
+<text class="f-xs f-halo" x="58" y="166">u fixé</text>
+</svg>
+</figure>
+<p class="caption">(U, V) est uniforme sur ce carré penché. Son aire vaut 2, donc la densité vaut 1/2. Sur la ligne pointillée (u fixé), v va de −u à u.</p>
 
 **2.** Fixe $u$ : $v$ va de $-\min(u, 2-u)$ à $\min(u, 2-u)$.
 

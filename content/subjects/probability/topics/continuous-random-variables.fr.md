@@ -10,6 +10,8 @@ Certaines grandeurs prennent n'importe quelle valeur d'un intervalle : un temps 
 
 Cette leçon construit les outils, puis entraîne à ce que demandent le TD 5 et les examens. C'est-à-dire une densité avec un paramètre, une espérance par intégration par parties, la loi exponentielle, le minimum de deux durées de vie et la loi de $Y = g(X)$.
 
+Le « TD 5 » cité plus bas est la série de l'an dernier. Ses exercices 1, 2, 3, 5 et 6 sont les exercices 1 à 5 de la Série 3 de cette année. La page de la Série 3 les résout en entier.
+
 ### Variables continues
 
 $X$ est continue quand $X(\Omega)$ n'est pas dénombrable, comme $\mathbb{R}$ ou un intervalle. Sa fonction de répartition est toujours $F_X(t) = P(X \le t)$. Elle est croissante, **continue**, et va de 0 à 1. Pour $a \le b$ :
@@ -52,6 +54,27 @@ $$
 $$
 
 **Exemple (TD 5, exercice 1).** $f(x) = \frac{2x}{\theta^2}$ sur $[0, \theta]$. Ici rien ne manque, mais vérifie : $\int_0^\theta \frac{2x}{\theta^2}\,dx = \frac{\theta^2}{\theta^2} = 1$. Alors $P(X < \frac{\theta}{4}) = \frac{(\theta/4)^2}{\theta^2} = \frac{1}{16}$.
+
+<figure class="fig">
+<svg viewBox="0 0 340 200" role="img" aria-label="Densité 2x sur thêta carré entre 0 et thêta, aire jusqu’à thêta sur 4 coloriée">
+<path class="f-line" d="M30,170 H300 M40,178 V20"/>
+<polygon class="f-head" points="308,170 297,165 297,175"/>
+<polygon class="f-head" points="40,12 35,23 45,23"/>
+<text class="f-s f-l" x="304" y="190">x</text>
+<text class="f-s f-l" x="48" y="20">f(x)</text>
+<polygon class="f-y" points="40,170 100,135 100,170"/>
+<path class="f-rule" d="M40,170 L280,30"/>
+<path class="f-line f-dash" d="M280,30 V170 M40,30 H280"/>
+<path class="f-rule" d="M280,170 H304.0"/>
+<text class="f-s" x="40" y="190">0</text><text class="f-s" x="100.0" y="190">θ/4</text><text class="f-s" x="280" y="190">θ</text>
+<text class="f-s f-e" x="34" y="35">2/θ</text>
+<path class="f-line" d="M88.0,156.0 L119.2,150.4"/>
+<text class="f-m f-l f-halo" x="121.6" y="152.5">aire 1/16</text>
+<text class="f-xs f-halo" x="220.0" y="117.5">aire totale 1</text>
+</svg>
+</figure>
+
+<p class="caption">Le triangle jaune est P(X < θ/4). Sa base vaut θ/4 et sa hauteur f(θ/4) = 1/(2θ), donc son aire vaut (θ/4 × 1/(2θ)) / 2 = 1/16, comme l’intégrale.</p>
 
 Un paramètre peut aussi être fixé par un fait. Si la moyenne doit valoir 200, écris $E(X)$ avec le paramètre et résous $E(X) = 200$.
 
@@ -255,6 +278,25 @@ Deux règles font d'une courbe une densité. Elle n'est jamais sous 0, car les a
 
 Par exemple, un bus passe à un moment au hasard dans les 3 prochaines minutes. La densité est plate : hauteur $\frac{1}{3}$ sur $[0, 3]$. La chance d'attendre au plus 2 minutes est le rectangle $2 \times \frac{1}{3} = \frac{2}{3}$. Cette loi plate est la loi **uniforme** sur $[a, b]$, de hauteur $\frac{1}{b-a}$.
 
+<figure class="fig">
+<svg viewBox="0 0 340 200" role="img" aria-label="Densité plate 1/3 sur 0 à 3, rectangle de 0 à 2 colorié">
+<path class="f-line" d="M30,150 H300 M40,158 V20"/>
+<polygon class="f-head" points="308,150 297,145 297,155"/>
+<polygon class="f-head" points="40,12 35,23 45,23"/>
+<text class="f-s f-l" x="304" y="170">x</text>
+<text class="f-s f-l" x="48" y="20">f(x)</text>
+<rect class="f-y" x="40" y="60.0" width="160" height="90.0"/>
+<path class="f-rule" d="M16.0,150 H40 M40,60 H280 M280,150 H304.0"/>
+<path class="f-line f-dash" d="M280,60 V150"/>
+<text class="f-s" x="40" y="170">0</text><text class="f-s" x="120" y="170">1</text><text class="f-s" x="200" y="170">2</text><text class="f-s" x="280" y="170">3</text>
+<text class="f-s f-e" x="34" y="65">1/3</text>
+<text class="f-m f-halo" x="120" y="110">2/3</text>
+<text class="f-xs" x="168.0" y="192">P(X ≤ 2) = 2 × 1/3 = 2/3</text>
+</svg>
+</figure>
+
+<p class="caption">La probabilité est l’aire jaune : largeur 2 fois hauteur 1/3. Le rectangle entier, de 0 à 3, a une aire de 1.</p>
+
 <details><summary>Essaie : f(x) = 2 sur [0, 0.5] et 0 ailleurs. Est-ce une densité, même si 2 dépasse 1 ?</summary>
 
 Oui. Elle n'est jamais négative et son aire vaut $0.5 \times 2 = 1$. Une hauteur n'est pas une probabilité, seule une aire l'est.
@@ -280,6 +322,36 @@ $\int_0^2 c\,x\,dx = c \cdot \frac{4}{2} = 2c = 1$, donc $c = \frac{1}{2}$.
 La **fonction de répartition** $F(t) = P(X \le t)$ est l'aire à gauche de $t$. Dans l'autre sens, la densité est la pente de $F$ : $f = F'$.
 
 Pour $f(x) = \frac{x}{2}$ sur $[0, 2]$ : quand $0 \le t \le 2$, $F(t) = \int_0^t \frac{x}{2}\,dx = \frac{t^2}{4}$. Avant 0, $F(t) = 0$. Après 2, $F(t) = 1$.
+
+<figure class="fig">
+<svg viewBox="0 0 340 315" role="img" aria-label="En haut : densité x/2 sur 0 à 2, aire jusqu’à 1 coloriée. En bas : sa fonction de répartition t carré sur 4, avec F(1) = 1/4 marqué">
+<path class="f-line" d="M40,120 H300 M50,128 V15"/>
+<polygon class="f-head" points="308,120 297,115 297,125"/>
+<polygon class="f-head" points="50,7 45,18 55,18"/>
+<text class="f-s f-l" x="304" y="140">x</text>
+<text class="f-s f-l" x="58" y="15">f(x)</text>
+<polygon class="f-y" points="50,120 160,75 160,120"/>
+<path class="f-rule" d="M17.0,120 H50 L270,30 M270,120 H297.5"/>
+<path class="f-line f-dash" d="M270,30 V120"/>
+<text class="f-s" x="50" y="138">0</text><text class="f-s" x="160" y="138">1</text><text class="f-s" x="270" y="138">2</text>
+<text class="f-s f-e" x="44" y="35">1</text>
+<path class="f-line" d="M132.5,108.3 L171.0,102.0"/>
+<text class="f-m f-l f-halo" x="173.2" y="104.7">aire 1/4</text>
+<path class="f-line" d="M40,290 H300 M50,298 V165"/>
+<polygon class="f-head" points="308,290 297,285 297,295"/>
+<polygon class="f-head" points="50,157 45,168 55,168"/>
+<text class="f-s f-l" x="304" y="310">t</text>
+<text class="f-s f-l" x="58" y="165">F(t)</text>
+<polyline class="f-rule" points="17,290 50,290 50,290 55.5,289.9 61,289.7 66.5,289.4 72,288.9 77.5,288.3 83,287.5 88.5,286.6 94,285.6 99.5,284.4 105,283.1 110.5,281.7 116,280.1 121.5,278.4 127,276.5 132.5,274.5 138,272.4 143.5,270.1 149,267.7 154.5,265.2 160,262.5 165.5,259.7 171,256.7 176.5,253.6 182,250.4 187.5,247 193,243.5 198.5,239.9 204,236.1 209.5,232.2 215,228.1 220.5,223.9 226,219.6 231.5,215.1 237,210.5 242.5,205.8 248,200.9 253.5,195.9 259,190.7 264.5,185.4 270,180 297.5,180"/>
+<path class="f-line f-dash" d="M160,290 V262.5 H50 M50,180 H270"/>
+<circle class="f-y" cx="160" cy="262.5" r="6"/><circle class="f-ring" cx="160" cy="262.5" r="6"/>
+<text class="f-s" x="50" y="308">0</text><text class="f-s" x="160" y="308">1</text><text class="f-s" x="270" y="308">2</text>
+<text class="f-s f-e" x="44" y="267.5">1/4</text><text class="f-s f-e" x="44" y="185">1</text>
+<text class="f-xs f-l f-halo" x="170" y="266.5">F(1) = 1/4</text>
+</svg>
+</figure>
+
+<p class="caption">En haut : l’aire jaune à gauche de 1 vaut 1/4. En bas : F(1) est cette même aire. F monte de 0 à 1 et reste à 1 après x = 2, là où la densité s’arrête.</p>
 
 <details><summary>Essaie : avec cette F, que vaut P(X > 1) ?</summary>
 

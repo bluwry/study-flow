@@ -9,6 +9,8 @@ prereqs: [counting-arrangements]
 
 ## Learn
 
+**Not on this exam.** Counting (*dénombrement*) is left out of the January 2027 exam, according to a student's message, not the teacher. One piece stays useful: $\binom{n}{k}$ appears in the binomial law $\binom{n}{k}p^k(1-p)^{n-k}$, so know how to compute it.
+
 A combination is a choice where order does not matter. A podium is an arrangement, but a team is a combination. Most card, lottery and committee questions use combinations.
 
 ### The formula
@@ -80,6 +82,8 @@ By symmetry, $C_{20}^{18} = C_{20}^{2} = \frac{20 \times 19}{2} = 190$.
 - In the multinomial, dividing by $k!$ as well when the groups have names (like players). Only do that if the groups are identical.
 
 ## Learn (beginner)
+
+**Not on this exam.** Counting (*dénombrement*) is left out of the January 2027 exam, according to a student's message, not the teacher. One piece stays useful: $\binom{n}{k}$ appears in the binomial law $\binom{n}{k}p^k(1-p)^{n-k}$, so know how to compute it.
 
 ### Podium or team?
 

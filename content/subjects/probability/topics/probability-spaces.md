@@ -66,6 +66,21 @@ All of them come from the two rules.
 
 Property 5 removes $A \cap B$ once because $P(A) + P(B)$ counts it twice.
 
+<figure class="fig">
+<svg viewBox="0 0 340 190" role="img" aria-label="Two overlapping circles A and B inside Omega; the overlap A and B is highlighted">
+<rect class="f-box" x="10" y="10" width="320" height="170" rx="8"/>
+<circle class="f-a" cx="135" cy="95" r="65"/>
+<circle class="f-g" cx="205" cy="95" r="65"/>
+<path class="f-y" d="M170,40.3 A65,65 0 0,1 170,149.7 A65,65 0 0,1 170,40.3 Z"/>
+<circle class="f-ring" cx="135" cy="95" r="65"/><circle class="f-ring" cx="205" cy="95" r="65"/>
+<text class="f-m f-b" x="100" y="100">A</text><text class="f-m f-b" x="240" y="100">B</text>
+<text class="f-xs" x="170" y="100">A ∩ B</text>
+<text class="f-s f-l" x="20" y="32">Ω</text>
+</svg>
+</figure>
+
+<p class="caption">P(A) + P(B) covers the yellow overlap twice, so the formula takes P(A ∩ B) away once.</p>
+
 **Proof of 2.** $A$ and $\bar{A}$ are disjoint and $A \cup \bar{A} = \Omega$. So $P(A) + P(\bar{A}) = P(\Omega) = 1$.
 
 ### Equally likely results
@@ -161,6 +176,22 @@ P(A \cup B) = P(A) + P(B) - P(A \cap B) = \frac{3}{6} + \frac{3}{6} - \frac{2}{6
 $$
 
 Check it with the list: $A \cup B = \{2, 4, 5, 6\}$, which is 4 results out of 6. It matches.
+
+<figure class="fig">
+<svg viewBox="0 0 340 190" role="img" aria-label="Two overlapping circles A and B inside Omega; the overlap A and B is highlighted">
+<rect class="f-box" x="10" y="10" width="320" height="170" rx="8"/>
+<circle class="f-a" cx="135" cy="95" r="65"/>
+<circle class="f-g" cx="205" cy="95" r="65"/>
+<path class="f-y" d="M170,40.3 A65,65 0 0,1 170,149.7 A65,65 0 0,1 170,40.3 Z"/>
+<circle class="f-ring" cx="135" cy="95" r="65"/><circle class="f-ring" cx="205" cy="95" r="65"/>
+<text class="f-m f-b" x="105" y="80">A</text><text class="f-m f-b" x="235" y="80">B</text>
+<text class="f-m" x="125" y="125">2</text><text class="f-m" x="170" y="125">4  6</text><text class="f-m" x="215" y="125">5</text><text class="f-m" x="300" y="160">1  3</text>
+<text class="f-xs" x="170" y="80">A ∩ B</text>
+<text class="f-s f-l" x="20" y="32">Ω</text>
+</svg>
+</figure>
+
+<p class="caption">The die example: A = even, B = more than 3. The faces 4 and 6 sit in both circles, so adding P(A) and P(B) counts them twice. The faces 1 and 3 are in neither.</p>
 
 ### Mistakes students make
 

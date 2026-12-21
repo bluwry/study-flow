@@ -4,10 +4,10 @@ subject: probability
 type: past-exam
 kind: td
 year: 2025
-session: TD series 1
+session: TD series 1 (counting, not on this exam)
 duration_min: 90
 lang: fr
-source: ISIMM L2 Info, TD Série 1 "Analyse combinatoire" 2024/2025 (questions from the printed sheet, solutions written for this app)
+source: ISIMM L2 Info, TD Série 1 "Analyse combinatoire" 2024/2025 (questions from the printed sheet, solutions written for this app). Counting is not on the January 2027 exam (from a student's message), so only exercise 1, on sets, is exam practice.
 ---
 
 ## Terms

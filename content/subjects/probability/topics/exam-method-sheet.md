@@ -22,6 +22,10 @@ This is the one page to read the night before and the morning of the exam. Each 
 | $E(X)$, $V(X)$ | $E(X) = \int x f$, $E(X^2) = \int x^2 f$, $V = E(X^2) - E(X)^2$. |
 | $\int_0^\infty x^n e^{-x}\,dx$ | $n!$, or by parts with $u = x^n$. |
 | $P(A \mid B)$ | $\frac{P(A \cap B)}{P(B)}$; for "$Y < 4$ given $Y > 1$": $\frac{P(1 < Y < 4)}{P(Y > 1)}$. |
+| Total probability | Tree: causes $H_i$ on the first branches; $P(A) = \sum_i P(A \mid H_i)\,P(H_i)$. |
+| Bayes ("which cause, given $A$?") | $P(H_j \mid A) = \frac{P(A \mid H_j)\,P(H_j)}{P(A)}$: one path divided by all the paths of $A$. |
+| Discrete law, a chance | Name the law: count of successes $\mathcal{B}(n,p)$, first success $\mathcal{G}(p)$, rare events $\mathcal{P}(\lambda)$; "at least one" $= 1 - P(X = 0)$. |
+| Geometric tail | $P(X > n) = (1-p)^n$: the first $n$ tries all fail. |
 | Density of $Y = g(X)$ | Range of $Y$; $F_Y(y) = P(g(X) \le y)$ as an event on $X$; write with $F_X$; differentiate (chain rule). |
 | $Y = X^2$ | $F_Y(y) = F_X(\sqrt y) - F_X(-\sqrt y)$, $f_Y(y) = \frac{f_X(\sqrt y) + f_X(-\sqrt y)}{2\sqrt y}$, $y > 0$. |
 | $\min$ / $\max$ of independent | $P(\min > t) = \prod P(X_i > t)$; $P(\max \le t) = \prod F_i(t)$. |

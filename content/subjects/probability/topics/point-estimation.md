@@ -50,6 +50,28 @@ The MLE $\hat\theta_n$ is the $\theta$ that makes $L$ largest. Two cases:
 - **Smooth case** (Bernoulli, exponential): take $\ell = \ln L$, solve $\ell'(\theta) = 0$, check $\ell'' < 0$.
 - **Support depends on $\theta$** (density 0 outside $[0, \theta]$): $L(\theta) = 0$ when $\theta < \max x_i$, and $L$ decreases after. The maximum is at $\hat\theta_n = \max(X_1, \dots, X_n)$, where $\ell' = 0$ has no solution.
 
+<figure class="fig">
+<svg viewBox="0 0 340 210" role="img" aria-label="Likelihood of theta for the data 0.7, 2.1 and 3.4: zero before 3.4, highest at 3.4, then decreasing">
+<path class="f-line" d="M20,170 H305 M30,178 V25"/>
+<polygon class="f-head" points="313,170 302,165 302,175"/>
+<polygon class="f-head" points="30,17 25,28 35,28"/>
+<text class="f-s f-l" x="309" y="190">θ</text>
+<text class="f-s f-l" x="38" y="25">L(θ)</text>
+<path class="f-line-r" d="M30,170 H166.0"/>
+<polyline class="f-rule" points="166,40 168.6,50.8 171.3,60.5 173.9,69.2 176.6,77.1 179.2,84.3 181.8,90.8 184.5,96.7 187.1,102.1 189.8,107 192.4,111.5 195,115.6 197.7,119.3 200.3,122.8 203,125.9 205.6,128.8 208.2,131.5 210.9,134 213.5,136.2 216.2,138.3 218.8,140.3 221.4,142.1 224.1,143.8 226.7,145.3 229.4,146.7 232,148.1 234.6,149.3 237.3,150.5 239.9,151.6 242.6,152.6 245.2,153.5 247.8,154.4 250.5,155.2 253.1,156 255.8,156.7 258.4,157.4 261,158 263.7,158.6 266.3,159.2 269,159.7 271.6,160.2 274.2,160.7 276.9,161.1 279.5,161.5 282.2,161.9 284.8,162.3 287.4,162.6 290.1,163 292.7,163.3 295.4,163.6 298,163.9"/>
+<path class="f-line f-dash" d="M166.0,170 V40"/>
+<circle class="f-hol" cx="166.0" cy="170" r="4"/>
+<circle class="f-y" cx="166.0" cy="40" r="7"/><circle class="f-ring" cx="166.0" cy="40" r="7"/>
+<circle class="f-ink" cx="58" cy="184" r="3.5"/><circle class="f-ink" cx="114" cy="184" r="3.5"/><circle class="f-ink" cx="166" cy="184" r="3.5"/>
+<text class="f-xs" x="58" y="200">0.7</text><text class="f-xs" x="114" y="200">2.1</text><text class="f-xs f-b" x="166" y="200">3.4</text>
+<text class="f-xs f-l f-halo" x="34" y="160">L = 0: some xᵢ > θ</text>
+<text class="f-xs f-l f-halo" x="206.0" y="115.4">decreasing</text>
+<text class="f-m f-l f-halo" x="178.0" y="45">MLE = max xᵢ</text>
+</svg>
+</figure>
+
+<p class="caption">Data 0.7, 2.1 and 3.4. Left of 3.4 the likelihood is 0 (red), because 3.4 would be above θ. From 3.4 on it only goes down. So its top is at the largest data point.</p>
+
 ### Law of the maximum
 
 For $M = \max(X_1, \dots, X_n)$ of an i.i.d. sample with distribution function $F$:
@@ -269,6 +291,28 @@ Now read it like a graph:
 
 - For $\theta < \max x_i$: $L(\theta) = 0$. Impossible: some data point would be above $\theta$.
 - For $\theta \ge \max x_i$: $L(\theta)$ is a constant times $\theta^{-3n/2}$, which **decreases** as $\theta$ grows.
+
+<figure class="fig">
+<svg viewBox="0 0 340 210" role="img" aria-label="Likelihood of theta for the data 0.7, 2.1 and 3.4: zero before 3.4, highest at 3.4, then decreasing">
+<path class="f-line" d="M20,170 H305 M30,178 V25"/>
+<polygon class="f-head" points="313,170 302,165 302,175"/>
+<polygon class="f-head" points="30,17 25,28 35,28"/>
+<text class="f-s f-l" x="309" y="190">θ</text>
+<text class="f-s f-l" x="38" y="25">L(θ)</text>
+<path class="f-line-r" d="M30,170 H166.0"/>
+<polyline class="f-rule" points="166,40 168.6,50.8 171.3,60.5 173.9,69.2 176.6,77.1 179.2,84.3 181.8,90.8 184.5,96.7 187.1,102.1 189.8,107 192.4,111.5 195,115.6 197.7,119.3 200.3,122.8 203,125.9 205.6,128.8 208.2,131.5 210.9,134 213.5,136.2 216.2,138.3 218.8,140.3 221.4,142.1 224.1,143.8 226.7,145.3 229.4,146.7 232,148.1 234.6,149.3 237.3,150.5 239.9,151.6 242.6,152.6 245.2,153.5 247.8,154.4 250.5,155.2 253.1,156 255.8,156.7 258.4,157.4 261,158 263.7,158.6 266.3,159.2 269,159.7 271.6,160.2 274.2,160.7 276.9,161.1 279.5,161.5 282.2,161.9 284.8,162.3 287.4,162.6 290.1,163 292.7,163.3 295.4,163.6 298,163.9"/>
+<path class="f-line f-dash" d="M166.0,170 V40"/>
+<circle class="f-hol" cx="166.0" cy="170" r="4"/>
+<circle class="f-y" cx="166.0" cy="40" r="7"/><circle class="f-ring" cx="166.0" cy="40" r="7"/>
+<circle class="f-ink" cx="58" cy="184" r="3.5"/><circle class="f-ink" cx="114" cy="184" r="3.5"/><circle class="f-ink" cx="166" cy="184" r="3.5"/>
+<text class="f-xs" x="58" y="200">0.7</text><text class="f-xs" x="114" y="200">2.1</text><text class="f-xs f-b" x="166" y="200">3.4</text>
+<text class="f-xs f-l f-halo" x="34" y="160">L = 0: some xᵢ > θ</text>
+<text class="f-xs f-l f-halo" x="206.0" y="115.4">decreasing</text>
+<text class="f-m f-l f-halo" x="178.0" y="45">MLE = max xᵢ</text>
+</svg>
+</figure>
+
+<p class="caption">The likelihood for the data 0.7, 2.1 and 3.4: 0 before 3.4, then falling. The top is at the jump, at the largest data point.</p>
 
 So the largest value is right at the jump: $\hat\theta_n = \max(X_1, \dots, X_n)$. Solving $\ell'(\theta) = 0$ fails here: $-\frac{3n}{2\theta} = 0$ has no solution.
 

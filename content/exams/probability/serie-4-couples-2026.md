@@ -104,6 +104,22 @@ Soit $n \ge 2$. On considère le couple $(X, Y)$ uniformément distribué sur l'
 
 **Picture.** Points with whole coordinates, $i \ge 1$, $j \ge 1$, below the line $i + j = n$. For $n = 4$: $(1,1), (1,2), (1,3), (2,1), (2,2), (3,1)$, so 6 points.
 
+<figure class="fig">
+<svg viewBox="0 0 340 230" role="img" aria-label="Grid 1 to 4 by 1 to 4: the 6 points with i plus j at most 4 are filled">
+<path class="f-line" d="M40,200 H305 M50,208 V15"/>
+<polygon class="f-head" points="313,200 302,195 302,205"/>
+<polygon class="f-head" points="50,7 45,18 55,18"/>
+<text class="f-s f-l" x="309" y="220">i</text>
+<text class="f-s f-l" x="58" y="15">j</text>
+<text class="f-s" x="105" y="220">1</text><text class="f-s f-e" x="42" y="165">1</text><text class="f-s" x="160" y="220">2</text><text class="f-s f-e" x="42" y="125">2</text><text class="f-s" x="215" y="220">3</text><text class="f-s f-e" x="42" y="85">3</text><text class="f-s" x="270" y="220">4</text><text class="f-s f-e" x="42" y="45">4</text>
+<path class="f-line-r f-dash" d="M77.5,60.0 L292.0,216.0"/>
+<circle class="f-a" cx="105" cy="160" r="9"/><circle class="f-ink" cx="105" cy="160" r="4"/><circle class="f-a" cx="105" cy="120" r="9"/><circle class="f-ink" cx="105" cy="120" r="4"/><circle class="f-a" cx="105" cy="80" r="9"/><circle class="f-ink" cx="105" cy="80" r="4"/><circle class="f-hol" cx="105" cy="40" r="4"/><circle class="f-a" cx="160" cy="160" r="9"/><circle class="f-ink" cx="160" cy="160" r="4"/><circle class="f-a" cx="160" cy="120" r="9"/><circle class="f-ink" cx="160" cy="120" r="4"/><circle class="f-hol" cx="160" cy="80" r="4"/><circle class="f-hol" cx="160" cy="40" r="4"/><circle class="f-a" cx="215" cy="160" r="9"/><circle class="f-ink" cx="215" cy="160" r="4"/><circle class="f-hol" cx="215" cy="120" r="4"/><circle class="f-hol" cx="215" cy="80" r="4"/><circle class="f-hol" cx="215" cy="40" r="4"/><circle class="f-hol" cx="270" cy="160" r="4"/><circle class="f-hol" cx="270" cy="120" r="4"/><circle class="f-hol" cx="270" cy="80" r="4"/><circle class="f-hol" cx="270" cy="40" r="4"/>
+<text class="f-xs f-l f-halo" x="228.75" y="138.0">i + j = 4</text>
+</svg>
+</figure>
+
+<p class="caption">For n = 4: the 6 filled points are E. Row i holds n − i points (3, 2, 1). The hollow point (3, 3) is outside E, which is the counterexample of question 3.</p>
+
 **1.** Count row by row. For a fixed $i$, $j$ goes from 1 to $n - i$: that is $n - i$ points (and $i$ can go from 1 to $n - 1$). So
 
 $$
@@ -154,6 +170,23 @@ Soit $(X, Y)$ de densité conjointe $f_{X,Y}(x, y) = c\,\mathbb{1}_{0 \le y \le 
 
 **Picture.** The domain is the triangle with corners $(0,0)$, $(1,0)$, $(1,1)$: below the line $y = x$, above $y = 0$, left of $x = 1$.
 
+<figure class="fig">
+<svg viewBox="0 0 270 200" role="img" aria-label="Triangle 0 ≤ y ≤ x ≤ 1 with a vertical line at a fixed x and a horizontal line at a fixed y">
+<polygon class="f-a" points="40,170 200,170 200,10"/>
+<path class="f-line" d="M30,170 H220 M40,180 V0"/>
+<path class="f-line-r" d="M140,170 V70"/>
+<path class="f-line-r f-dash" d="M120,90 H200"/>
+<text class="f-s" x="40" y="190">0</text>
+<text class="f-s" x="200" y="190">1</text>
+<text class="f-s" x="215" y="165">x</text>
+<text class="f-s" x="28" y="15">y</text>
+<text class="f-m f-halo" x="82" y="72">y = x</text>
+<text class="f-xs f-halo" x="140" y="190">x fixed</text>
+<text class="f-xs f-l" x="206" y="94">y fixed</text>
+</svg>
+</figure>
+<p class="caption">Full line, x fixed: y goes from 0 to x (for f_X). Dashed line, y fixed: x goes from y to 1 (for f_Y).</p>
+
 **1.** The density is constant, so $c \times$ area $= 1$. Area $= \frac{1 \times 1}{2} = \frac{1}{2}$, so $c = 2$. With integrals: $\int_0^1 \int_0^x c\,dy\,dx = \int_0^1 c\,x\,dx = \frac{c}{2} = 1$.
 
 **2.** Fix $x \in [0, 1]$: on the vertical line, $y$ goes from 0 to $x$.
@@ -181,6 +214,23 @@ and 0 otherwise.
 - $P(X \le \frac{1}{2}) = \int_0^{1/2} 2x\,dx = \left[x^2\right]_0^{1/2} = \frac{1}{4}$.
 - $P(Y \ge \frac{1}{2}) = \int_{1/2}^1 2(1 - y)\,dy = \left[2y - y^2\right]_{1/2}^1 = (2 - 1) - \left(1 - \frac{1}{4}\right) = \frac{1}{4}$.
 - $P(X + Y \le 1)$: inside the triangle, below the line $x + y = 1$. That is the small triangle $(0,0)$, $(1,0)$, $(\frac{1}{2}, \frac{1}{2})$, of area $\frac{1 \times \frac{1}{2}}{2} = \frac{1}{4}$. So $P = 2 \times \frac{1}{4} = \frac{1}{2}$. With integrals: $y$ from 0 to $\frac{1}{2}$, $x$ from $y$ to $1 - y$: $\int_0^{1/2} 2(1 - 2y)\,dy = \left[2y - 2y^2\right]_0^{1/2} = 1 - \frac{1}{2} = \frac{1}{2}$.
+
+<figure class="fig">
+<svg viewBox="0 0 240 200" role="img" aria-label="The part of the triangle below the line x plus y equals 1">
+<polygon class="f-a" points="40,170 200,170 200,10"/>
+<polygon class="f-y" points="40,170 200,170 120,90"/>
+<path class="f-line" d="M30,170 H220 M40,180 V0"/>
+<path class="f-line-r f-dash" d="M40,10 L200,170"/>
+<text class="f-s" x="40" y="190">0</text>
+<text class="f-s" x="200" y="190">1</text>
+<text class="f-s" x="120" y="190">1/2</text>
+<text class="f-s" x="215" y="165">x</text>
+<text class="f-s" x="28" y="15">y</text>
+<text class="f-xs f-halo" x="98" y="40">x + y = 1</text>
+<text class="f-xs f-yt" x="120" y="152">x + y ≤ 1</text>
+</svg>
+</figure>
+<p class="caption">The yellow part is where x + y ≤ 1 inside the triangle.</p>
 
 **4.** The domain is a triangle, not a rectangle. Counterexample: at $(x, y) = (0.2, 0.5)$, $y > x$ so $f_{X,Y}(0.2, 0.5) = 0$, but $f_X(0.2) f_Y(0.5) = 0.4 \times 1 = 0.4 \ne 0$. **Not independent.** (Knowing $X = x$ forces $Y \le x$.)
 
@@ -340,6 +390,23 @@ Soient $X$ et $Y$ deux variables aléatoires indépendantes de loi uniforme sur 
 4. Domain: $0 \le \frac{u+v}{2} \le 1$ and $0 \le \frac{u-v}{2} \le 1$, that is $|v| \le u$ and $|v| \le 2 - u$.
 
 So $(U, V)$ is uniform on the tilted square with corners $(0,0)$, $(1,1)$, $(2,0)$, $(1,-1)$: $f_{U,V}(u,v) = \frac{1}{2}\,\mathbb{1}_{|v| \le \min(u, 2-u)}$. Its area is 2, consistent with the density $\frac{1}{2}$.
+
+<figure class="fig">
+<svg viewBox="0 0 260 200" role="img" aria-label="The tilted square with corners (0,0), (1,1), (2,0) and (1,-1) in the (u, v) plane">
+<polygon class="f-a" points="30,100 120,10 210,100 120,190"/>
+<path class="f-line" d="M20,100 H245 M30,195 V5"/>
+<path class="f-line-r f-dash" d="M75,55 V145"/>
+<text class="f-s" x="18" y="115">0</text>
+<text class="f-s" x="215" y="115">2</text>
+<text class="f-s" x="135" y="18">(1, 1)</text>
+<text class="f-s" x="140" y="190">(1, −1)</text>
+<text class="f-s" x="250" y="95">u</text>
+<text class="f-s" x="40" y="14">v</text>
+<text class="f-xs f-halo" x="120" y="105">density 1/2</text>
+<text class="f-xs f-halo" x="58" y="166">u fixed</text>
+</svg>
+</figure>
+<p class="caption">(U, V) is uniform on this tilted square. Its area is 2, so the density is 1/2. On the dashed line (u fixed), v goes from −u to u.</p>
 
 **2.** Fix $u$: $v$ goes from $-\min(u, 2-u)$ to $\min(u, 2-u)$.
 

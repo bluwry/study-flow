@@ -6,6 +6,8 @@ lang: fr
 
 ## Learn
 
+**Pas à cet examen.** Le dénombrement n'est pas au programme de l'examen de janvier 2027, d'après le message d'un étudiant, pas de l'enseignante. Garde cette leçon comme culture : les problèmes de l'examen ne te demandent pas de compter des arrangements.
+
 Beaucoup de questions de probabilité sont des questions de dénombrement déguisées. Quand toutes les issues sont équiprobables, une probabilité est simplement une fraction :
 
 $$
@@ -117,6 +119,8 @@ Pas de répétition, donc $A_{10}^4 = 10 \times 9 \times 8 \times 7 = 5040$.
 - Écrire $0! = 0$. On a $0! = 1$.
 
 ## Learn (beginner)
+
+**Pas à cet examen.** Le dénombrement n'est pas au programme de l'examen de janvier 2027, d'après le message d'un étudiant, pas de l'enseignante. Garde cette leçon comme culture : les problèmes de l'examen ne te demandent pas de compter des arrangements.
 
 ### Pourquoi on compte
 

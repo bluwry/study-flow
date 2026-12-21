@@ -59,6 +59,27 @@ P\left(X < \tfrac{\theta}{4}\right) &= \int_0^{\theta/4} \frac{2x}{\theta^2}\,dx
 \end{aligned}
 $$
 
+<figure class="fig">
+<svg viewBox="0 0 340 200" role="img" aria-label="Densité 2x sur thêta carré entre 0 et thêta, aire jusqu’à thêta sur 4 coloriée">
+<path class="f-line" d="M30,170 H300 M40,178 V20"/>
+<polygon class="f-head" points="308,170 297,165 297,175"/>
+<polygon class="f-head" points="40,12 35,23 45,23"/>
+<text class="f-s f-l" x="304" y="190">x</text>
+<text class="f-s f-l" x="48" y="20">f(x)</text>
+<polygon class="f-y" points="40,170 100,135 100,170"/>
+<path class="f-rule" d="M40,170 L280,30"/>
+<path class="f-line f-dash" d="M280,30 V170 M40,30 H280"/>
+<path class="f-rule" d="M280,170 H304.0"/>
+<text class="f-s" x="40" y="190">0</text><text class="f-s" x="100.0" y="190">θ/4</text><text class="f-s" x="280" y="190">θ</text>
+<text class="f-s f-e" x="34" y="35">2/θ</text>
+<path class="f-line" d="M88.0,156.0 L119.2,150.4"/>
+<text class="f-m f-l f-halo" x="121.6" y="152.5">aire 1/16</text>
+<text class="f-xs f-halo" x="220.0" y="117.5">aire totale 1</text>
+</svg>
+</figure>
+
+<p class="caption">La question 2 vue comme une aire : le triangle jaune a pour base θ/4 et pour hauteur 1/(2θ), donc son aire vaut 1/16.</p>
+
 **3.** $F(t) = P(X \le t)$, morceau par morceau :
 
 - $t < 0$ : pas encore d'aire, $F(t) = 0$.
@@ -350,6 +371,24 @@ $$
 
 ($\frac{2}{3} = 0.666\ldots$ s'arrondit à 0,67 dans la table ; avec la valeur exacte, tu trouves 0,2525.)
 
+<figure class="fig">
+<svg viewBox="0 0 340 195" role="img" aria-label="Cloche de N(13, 3 au carré), aire après 15 minutes coloriée ; sous l’échelle des x, l’échelle des z où 15 tombe à 0,67">
+<path class="f-line" d="M10,140 H330"/>
+<polygon class="f-y" points="203.3,140 203.3,51.9 206.4,55.6 209.4,59.4 212.5,63.3 215.5,67.3 218.5,71.3 221.6,75.4 224.6,79.4 227.7,83.4 230.7,87.4 233.8,91.2 236.8,94.9 239.8,98.5 242.9,102 245.9,105.3 249,108.4 252,111.3 255,114.1 258.1,116.7 261.1,119.1 264.2,121.3 267.2,123.4 270.2,125.3 273.3,127 276.3,128.5 279.4,129.9 282.4,131.2 285.5,132.4 288.5,133.4 291.5,134.3 294.6,135.1 297.6,135.8 300.7,136.4 303.7,136.9 306.8,137.4 309.8,137.8 312.8,138.1 315.9,138.4 318.9,138.7 322,138.9 325,139.1 325,140"/>
+<polyline class="f-rule" points="15,139.1 18.4,138.9 21.9,138.6 25.3,138.3 28.8,138 32.2,137.5 35.7,137 39.1,136.4 42.6,135.7 46,134.9 49.4,134 52.9,132.9 56.3,131.7 59.8,130.3 63.2,128.8 66.7,127 70.1,125 73.6,122.9 77,120.5 80.4,117.9 83.9,115 87.3,112 90.8,108.6 94.2,105.1 97.7,101.4 101.1,97.4 104.6,93.3 108,89 111.4,84.6 114.9,80.1 118.3,75.5 121.8,70.9 125.2,66.3 128.7,61.8 132.1,57.5 135.6,53.2 139,49.2 142.4,45.5 145.9,42.1 149.3,39 152.8,36.3 156.2,34.1 159.7,32.3 163.1,31 166.6,30.3 170,30 173.4,30.3 176.9,31 180.3,32.3 183.8,34.1 187.2,36.3 190.7,39 194.1,42.1 197.6,45.5 201,49.2 204.4,53.2 207.9,57.5 211.3,61.8 214.8,66.3 218.2,70.9 221.7,75.5 225.1,80.1 228.6,84.6 232,89 235.4,93.3 238.9,97.4 242.3,101.4 245.8,105.1 249.2,108.6 252.7,112 256.1,115 259.6,117.9 263,120.5 266.4,122.9 269.9,125 273.3,127 276.8,128.8 280.2,130.3 283.7,131.7 287.1,132.9 290.6,134 294,134.9 297.4,135.7 300.9,136.4 304.3,137 307.8,137.5 311.2,138 314.7,138.3 318.1,138.6 321.6,138.9 325,139.1"/>
+<path class="f-line f-dash" d="M170,140 V30"/>
+<path class="f-line-r" d="M203.3,144 V45.9"/>
+<text class="f-s" x="70" y="160">7</text><text class="f-s" x="120" y="160">10</text><text class="f-s" x="170" y="160">13</text><text class="f-s" x="270" y="160">19</text><text class="f-s f-b" x="203.3" y="160">15</text>
+<text class="f-acc f-m" x="70" y="182">−2</text><text class="f-acc f-m" x="120" y="182">−1</text><text class="f-acc f-m" x="170" y="182">0</text><text class="f-acc f-m" x="270" y="182">2</text><text class="f-acc f-m f-b" x="203.3" y="182">0,67</text>
+<text class="f-s f-l" x="4" y="160">x</text><text class="f-acc f-m f-l" x="4" y="182">z</text>
+<path class="f-line" d="M226.7,126.8 L241.7,82.8"/>
+<text class="f-m f-l f-halo" x="235" y="54.2">en retard</text>
+<text class="f-m f-l f-halo" x="235" y="72.2">1 − Φ(0,67)</text>
+</svg>
+</figure>
+
+<p class="caption">La question 1 sur la cloche : 15 minutes est à 0,67 écart-type au-dessus de la moyenne 13, et l’aire jaune après est la probabilité d’être en retard, 1 − Φ(0,67).</p>
+
 **2.** $T$ = durée du trajet en train, $T \sim \mathcal{N}(16, 2^2)$. $B$ = durée du trajet en bus, $B \sim \mathcal{N}(9, 1^2)$, indépendantes.
 
 Elle est à l'heure quand deux choses arrivent :
@@ -420,6 +459,24 @@ Donc $F(t) = 0$ pour $t < 0$, $F(t) = \frac{9t^2 - 2t^3}{27}$ pour $0 \le t \le 
 - $F(1) = \frac{9 - 2}{27} = \frac{7}{27}$, donc $P(X > 1) = 1 - \frac{7}{27} = \frac{20}{27} \approx 0.741$.
 - $F(\frac{3}{2}) = \frac{9 \cdot \frac{9}{4} - 2 \cdot \frac{27}{8}}{27} = \frac{\frac{81}{4} - \frac{27}{4}}{27} = \frac{54/4}{27} = \frac{1}{2}$ et $F(\frac{1}{2}) = \frac{\frac{9}{4} - \frac{2}{8}}{27} = \frac{2}{27}$.
 - $P(\frac{1}{2} < X < \frac{3}{2}) = \frac{1}{2} - \frac{2}{27} = \frac{27 - 4}{54} = \frac{23}{54} \approx 0.426$.
+
+<figure class="fig">
+<svg viewBox="0 0 340 200" role="img" aria-label="Densité parabole 2/27 fois (9x moins 3x carré) sur 0 à 3, aire entre 1/2 et 3/2 coloriée">
+<path class="f-line" d="M30,170 H300 M40,178 V20"/>
+<polygon class="f-head" points="308,170 297,165 297,175"/>
+<polygon class="f-head" points="40,12 35,23 45,23"/>
+<text class="f-s f-l" x="304" y="190">x</text>
+<text class="f-s f-l" x="48" y="20">f(x)</text>
+<polygon class="f-y" points="80,170 80,92.2 82.7,88.1 85.3,84.2 88,80.4 90.7,76.7 93.3,73.2 96,69.8 98.7,66.6 101.3,63.5 104,60.5 106.7,57.7 109.3,55 112,52.4 114.7,50 117.3,47.7 120,45.6 122.7,43.6 125.3,41.7 128,40 130.7,38.4 133.3,36.9 136,35.6 138.7,34.4 141.3,33.4 144,32.5 146.7,31.7 149.3,31.1 152,30.6 154.7,30.3 157.3,30.1 160,30 160,170"/>
+<polyline class="f-rule" points="16,170 40,170 44,160.8 48,152 52,143.4 56,135.2 60,127.2 64,119.6 68,112.3 72,105.3 76,98.6 80,92.2 84,86.2 88,80.4 92,75 96,69.8 100,65 104,60.5 108,56.3 112,52.4 116,48.8 120,45.6 124,42.6 128,40 132,37.6 136,35.6 140,33.9 144,32.5 148,31.4 152,30.6 156,30.2 160,30 164,30.2 168,30.6 172,31.4 176,32.5 180,33.9 184,35.6 188,37.6 192,40 196,42.6 200,45.6 204,48.8 208,52.4 212,56.3 216,60.5 220,65 224,69.8 228,75 232,80.4 236,86.2 240,92.2 244,98.6 248,105.3 252,112.3 256,119.6 260,127.2 264,135.2 268,143.4 272,152 276,160.8 280,170 304,170"/>
+<path class="f-line f-dash" d="M160.0,170 V30"/>
+<text class="f-s" x="40" y="190">0</text><text class="f-s" x="80" y="190">1/2</text><text class="f-s" x="160" y="190">3/2</text><text class="f-s" x="280" y="190">3</text>
+<text class="f-s f-e" x="34" y="105">0,25</text><path class="f-line" d="M37,100 H43"/>
+<text class="f-m f-halo" x="120" y="142">aire 23/54</text>
+</svg>
+</figure>
+
+<p class="caption">La densité est une colline, au plus haut en x = 3/2. L’aire jaune est P(1/2 < X < 3/2) = 23/54. La colline est symétrique autour de 3/2, d’où E(X) = 3/2 plus bas.</p>
 
 **4.** La courbe $3x(3-x)$ est symétrique autour de $x = \frac{3}{2}$, donc on s'attend à $E(X) = \frac{3}{2}$. Par l'intégrale :
 

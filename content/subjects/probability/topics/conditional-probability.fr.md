@@ -213,6 +213,46 @@ Raisonne avec 100 étudiants au lieu des formules :
 - 40 devinent. Un sur 4 devine juste, donc 10 répondent juste.
 - 70 ont donc répondu juste, et 60 d'entre eux savaient.
 
+Le même compte sous forme d'arbre. Multiplie le long de chaque chemin, puis additionne les chemins qui finissent sur « Juste » :
+
+<figure class="fig">
+<svg viewBox="0 0 340 292" role="img" aria-label="Arbre : sait 0,6 puis juste 1 ; devine 0,4 puis juste 1/4 ou faux 3/4">
+<circle class="f-p" cx="170" cy="30" r="28"/>
+<text class="f-s f-ink f-b" x="170" y="35">Départ</text>
+<rect class="f-a" x="20" y="100" width="120" height="30" rx="6"/>
+<text class="f-s f-ink" x="80" y="120">Sait</text>
+<rect class="f-a" x="200" y="100" width="120" height="30" rx="6"/>
+<text class="f-s f-ink" x="260" y="120">Devine</text>
+<path class="f-line" d="M150,50 L101.7,93.9"/>
+<polygon class="f-head" points="95,100 98,89.9 105.4,98"/>
+<text class="f-c f-acc f-halo" x="103" y="72">0,6</text>
+<path class="f-line" d="M190,50 L238.3,93.9"/>
+<polygon class="f-head" points="245,100 234.6,98 242,89.9"/>
+<text class="f-c f-acc f-halo" x="237" y="72">0,4</text>
+<rect class="f-g" x="20" y="215" width="100" height="48" rx="6"/>
+<text class="f-s f-ink" x="70" y="235">Juste</text>
+<text class="f-s f-ink" x="70" y="252">0,6 × 1</text>
+<rect class="f-g" x="130" y="215" width="100" height="48" rx="6"/>
+<text class="f-s f-ink" x="180" y="235">Juste</text>
+<text class="f-s f-ink" x="180" y="252">0,4 × 1/4</text>
+<rect class="f-box" x="240" y="215" width="96" height="48" rx="6"/>
+<text class="f-s f-ink" x="288" y="235">Faux</text>
+<text class="f-s f-ink" x="288" y="252">0,4 × 3/4</text>
+<path class="f-line" d="M80,130 L72.8,206"/>
+<polygon class="f-head" points="72,215 67.4,205.5 78.3,206.6"/>
+<text class="f-c f-acc f-halo" x="66" y="178">1</text>
+<path class="f-line" d="M240,130 L190.8,207.4"/>
+<polygon class="f-head" points="186,215 186.2,204.5 195.5,210.4"/>
+<text class="f-c f-acc f-halo" x="196" y="170">1/4</text>
+<path class="f-line" d="M275,130 L284.8,206.1"/>
+<polygon class="f-head" points="286,215 279.4,206.8 290.3,205.4"/>
+<text class="f-c f-acc f-halo" x="300" y="178">3/4</text>
+<text class="f-s" x="70" y="282">= 0,6</text><text class="f-s" x="180" y="282">= 0,1</text><text class="f-s" x="288" y="282">= 0,3</text>
+</svg>
+</figure>
+
+<p class="caption">Les deux feuilles vertes sont les bonnes réponses : 0,6 + 0,1 = 0,7. La feuille « sait et juste » en porte 0,6, donc P(savait | juste) = 0,6 / 0,7.</p>
+
 La réponse est $\frac{60}{70} \approx 86\,\%$. Joue avec ci-dessous.
 
 <visual name="guess-crowd"></visual>
@@ -236,6 +276,41 @@ P(A \cap B) = P(A) \times P(B)
 $$
 
 Cette égalité est le test d'indépendance. Si elle est vraie, les événements sont indépendants.
+
+### Méthode pour l'examen : probabilités totales et Bayes
+
+1. Nomme les causes : les événements du premier niveau de l'arbre ($H_1$, $H_2$, ...). Ils ne se chevauchent pas et couvrent tous les cas.
+2. Écris leurs probabilités sur les premières branches. Leur somme vaut 1.
+3. Écris les probabilités « sachant la cause » sur les deuxièmes branches : $P(A \mid H_i)$.
+4. Probabilités totales : multiplie le long de chaque chemin qui finit sur $A$, puis additionne : $P(A) = \sum_i P(A \mid H_i)\,P(H_i)$.
+5. Bayes (on demande une cause « sachant que » $A$ est arrivé) : prends le seul chemin voulu et divise par $P(A)$ : $P(H_j \mid A) = \frac{P(A \mid H_j)\,P(H_j)}{P(A)}$.
+6. Vérifie : le résultat est entre 0 et 1, et les chemins de $A$ et de « non $A$ » font 1 au total.
+
+### Exercice type examen, résolu lentement
+
+**Exercice.** Une usine a trois machines. La machine $A$ fabrique 50 % des pièces, $B$ en fabrique 30 % et $C$ 20 %. Une pièce de $A$ est défectueuse avec probabilité 0.02, de $B$ avec probabilité 0.03, de $C$ avec probabilité 0.05. (1) Quelle est la probabilité qu'une pièce soit défectueuse ? (2) Une pièce est défectueuse. Quelle est la probabilité qu'elle vienne de $C$ ?
+
+**Nomme les événements.** $A$, $B$, $C$ = « la pièce vient de cette machine ». $D$ = « la pièce est défectueuse ». $A$, $B$, $C$ ne se chevauchent pas et couvrent toutes les pièces : ce sont les causes de l'arbre.
+
+**Premières branches.** $P(A) = 0.5$, $P(B) = 0.3$, $P(C) = 0.2$. Vérifie : $0.5 + 0.3 + 0.2 = 1$.
+
+**Deuxièmes branches.** $P(D \mid A) = 0.02$, $P(D \mid B) = 0.03$, $P(D \mid C) = 0.05$.
+
+**Question 1.** Multiplie le long de chaque chemin qui finit sur « défectueuse » :
+
+- par $A$ : $0.5 \times 0.02 = 0.010$ ;
+- par $B$ : $0.3 \times 0.03 = 0.009$ ;
+- par $C$ : $0.2 \times 0.05 = 0.010$.
+
+Additionne : $P(D) = 0.010 + 0.009 + 0.010 = 0.029$. C'est la formule des probabilités totales.
+
+**Question 2.** On sait « défectueuse » et on veut la cause $C$ : c'est Bayes. Prends le chemin par $C$ et divise par tous les chemins « défectueuse » :
+
+$$
+P(C \mid D) = \frac{P(D \mid C)\,P(C)}{P(D)} = \frac{0.010}{0.029} = \frac{10}{29} \approx 0.345
+$$
+
+**Vérifie le résultat.** De la même façon, $P(A \mid D) = \frac{10}{29}$ et $P(B \mid D) = \frac{9}{29}$. Les trois font $\frac{29}{29} = 1$, comme il se doit. $C$ ne fabrique que 20 % des pièces, mais 34,5 % des pièces défectueuses, car c'est la pire machine.
 
 ### Erreurs des étudiants
 
