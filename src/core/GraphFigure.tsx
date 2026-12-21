@@ -356,7 +356,9 @@ function Picture({ spec, frame, before, label }: { spec: GraphSpec; frame: Frame
     <svg
       className="graph-svg"
       viewBox={`${minX} ${minY} ${width} ${maxY - minY}`}
-      style={{ maxWidth: Math.round(width * 1.25) }}
+      // On a narrow phone the drawing may not shrink below 60% of its size (as Mermaid diagrams do), so labels stay readable;
+      // the frame scrolls sideways instead.
+      style={{ maxWidth: 'none', width: `min(${Math.round(width * 1.25)}px, max(100%, ${Math.round(width * 0.6)}px))` }}
       role="img"
       aria-label={label}
     >
@@ -421,7 +423,9 @@ export function GraphFigure({ source, renderText }: { source: string; renderText
   if (spec.frames.length === 1) {
     return (
       <figure className="visual graph-still">
-        <Picture spec={spec} frame={spec.frames[0]} label={label} />
+        <div className="graph-scroll">
+          <Picture spec={spec} frame={spec.frames[0]} label={label} />
+        </div>
         {spec.frames[0].caption && <figcaption className="stepper-caption">{renderText(spec.frames[0].caption)}</figcaption>}
       </figure>
     );

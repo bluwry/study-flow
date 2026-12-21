@@ -285,6 +285,7 @@ code, pre { font-family: var(--font-code); }
 /* Drawn graphs and networks (```graph blocks) and the step-by-step frame around them */
 .graph-svg { display: block; width: 100%; height: auto; margin: 0 auto; overflow: visible; font-family: var(--font-ui); }
 .graph-svg text { font-variant-numeric: tabular-nums; }
+.graph-scroll { overflow-x: auto; }
 .g-line { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; opacity: 0.7; }
 .g-arrow { fill: var(--ink); opacity: 0.7; }
 .g-edge.t-done .g-line { stroke: var(--blue); stroke-width: 4.5; opacity: 1; }
