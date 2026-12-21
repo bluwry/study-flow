@@ -59,6 +59,18 @@ Data flows through three zones:
 
 Incoming flow: extract, transform, load. Outgoing flow: make data available to end users. Metadata (a repository) stores the rules.
 
+```mermaid
+flowchart TD
+  S["Sources: OLTP databases, files"] -->|extract| P["Staging area: clean, standardise"]
+  P -->|load| W["Warehouse"]
+  W --> M["Data marts: sales, HR..."]
+  W --> R["Presentation: queries, reports, data mining"]
+  M --> R
+  D[("Metadata: the rules")] -.- P
+  D -.- W
+```
+<p class="caption">Data only flows forward: sources, then staging (where the transform happens), then the warehouse and its marts, then the users. The metadata describes every step.</p>
+
 ### The ETL process
 
 The principle is to gather heterogeneous sources and make them homogeneous. An ETL system finds and extracts data from heterogeneous sources, cleans and standardises it by business rules, and loads it in the warehouse and data marts. Four stages:

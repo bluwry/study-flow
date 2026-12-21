@@ -50,6 +50,31 @@ Le **grain** (granularité) est le niveau auquel une dimension est sélectionné
 
 **Schéma en constellation.** Plusieurs étoiles (plusieurs tables de faits) qui **partagent des dimensions**, par exemple les achats et les ventes qui partagent Produit et Période. Il facilite les corrélations entre sujets et permet des dimensions partagées.
 
+<figure class="fig">
+<svg viewBox="0 0 340 236" role="img" aria-label="Constellation : les faits achats et ventes partagent Produit et Période">
+<path class="f-line" d="M78,60 V90 M262,60 V90 M78,146 V176 M262,146 V176 M130,146 L210,176 M210,146 L130,176"/>
+<rect class="f-a" x="6" y="4" width="144" height="56" rx="6"/>
+<text class="f-b" x="78" y="27">Fournisseur</text>
+<text class="f-xs f-ink" x="78" y="47">nom, pays</text>
+<rect class="f-a" x="190" y="4" width="144" height="56" rx="6"/>
+<text class="f-b" x="262" y="27">Client</text>
+<text class="f-xs f-ink" x="262" y="47">nom, ville</text>
+<rect class="f-g" x="6" y="90" width="144" height="56" rx="6"/>
+<text class="f-b" x="78" y="113">Achats</text>
+<text class="f-xs f-ink" x="78" y="133">quantite, cout</text>
+<rect class="f-g" x="190" y="90" width="144" height="56" rx="6"/>
+<text class="f-b" x="262" y="113">Ventes</text>
+<text class="f-xs f-ink" x="262" y="133">quantite, montant</text>
+<rect class="f-p" x="6" y="176" width="144" height="56" rx="6"/>
+<text class="f-b" x="78" y="199">Produit</text>
+<text class="f-xs f-ink" x="78" y="219">categorie, marque</text>
+<rect class="f-p" x="190" y="176" width="144" height="56" rx="6"/>
+<text class="f-b" x="262" y="199">Période</text>
+<text class="f-xs f-ink" x="262" y="219">mois, annee</text>
+</svg>
+</figure>
+<p class="caption">Deux tables de faits (rangée du milieu). Fournisseur ne sert qu'aux achats et Client qu'aux ventes. Les deux faits partagent Produit et Période (rangée du bas). Une seule requête compare donc ce qui a été acheté et vendu par produit et par mois.</p>
+
 ### Notation de Golfarelli
 
 Un formalisme graphique. Le fait est une boîte avec ses mesures et les dimensions y sont rattachées. Chaque hiérarchie est un chemin de paramètres qui se termine par All, et les attributs faibles sont dessinés à part.

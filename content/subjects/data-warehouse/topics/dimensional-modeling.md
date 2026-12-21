@@ -52,6 +52,31 @@ The **grain** (granularity) is the level at which a dimension is selected: day, 
 
 **Constellation schema.** Several stars (several fact tables) that **share dimensions**, for example purchases and sales sharing Product and Period. It makes correlations between subjects easy and allows shared dimensions.
 
+<figure class="fig">
+<svg viewBox="0 0 340 236" role="img" aria-label="Constellation: purchases and sales facts sharing Product and Period">
+<path class="f-line" d="M78,60 V90 M262,60 V90 M78,146 V176 M262,146 V176 M130,146 L210,176 M210,146 L130,176"/>
+<rect class="f-a" x="6" y="4" width="144" height="56" rx="6"/>
+<text class="f-b" x="78" y="27">Supplier</text>
+<text class="f-xs f-ink" x="78" y="47">name, country</text>
+<rect class="f-a" x="190" y="4" width="144" height="56" rx="6"/>
+<text class="f-b" x="262" y="27">Client</text>
+<text class="f-xs f-ink" x="262" y="47">name, city</text>
+<rect class="f-g" x="6" y="90" width="144" height="56" rx="6"/>
+<text class="f-b" x="78" y="113">Purchases</text>
+<text class="f-xs f-ink" x="78" y="133">quantity, cost</text>
+<rect class="f-g" x="190" y="90" width="144" height="56" rx="6"/>
+<text class="f-b" x="262" y="113">Sales</text>
+<text class="f-xs f-ink" x="262" y="133">quantity, amount</text>
+<rect class="f-p" x="6" y="176" width="144" height="56" rx="6"/>
+<text class="f-b" x="78" y="199">Product</text>
+<text class="f-xs f-ink" x="78" y="219">category, brand</text>
+<rect class="f-p" x="190" y="176" width="144" height="56" rx="6"/>
+<text class="f-b" x="262" y="199">Period</text>
+<text class="f-xs f-ink" x="262" y="219">month, year</text>
+</svg>
+</figure>
+<p class="caption">Two fact tables (middle row). Supplier belongs to purchases only and Client to sales only. Both facts share Product and Period (bottom row). So one query can compare what was bought and sold per product and month.</p>
+
 ### Golfarelli notation
 
 A graphical formalism. The fact is a box with its measures and the dimensions are attached to it. Each hierarchy is a path of parameters ending in All, and weak attributes are drawn separately.
