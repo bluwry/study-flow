@@ -24,14 +24,14 @@ Tunisian law (27/07/2004) protects data **before** a violation (a priori), throu
 Transparency lets the person accept, refuse or withdraw knowingly. In practice it is little respected, because it is heavy and costly. It is often done by a click on a box (cookies).
 
 2. **Right to object** (art. 42). After being informed, the person may accept or refuse the collection. It can be used at any time, before or during collection.
-3. **Right of access and communication** (art. 32). The person, their heirs or guardian can consult their data and obtain a copy, on a written request or any means leaving a written trace, **within one month**. It can be exercised with each controller or subcontractor. It does not apply when processing is for scientific purposes and affects privacy only in a limited way, or when the limit protects the person themself.
+3. **Right of access and communication** (art. 32). The person, their heirs or guardian can consult their data and obtain a copy, on a written request or any means leaving a written trace, **within one month** (art. 38). It can be exercised with each controller or subcontractor. It does not apply when processing is for scientific purposes and affects privacy only in a limited way, or when the limit protects the person themself.
 4. **Right of rectification** (art. 40). Correct, complete, modify, clarify, update or erase data (when inexact), or demand destruction if collection or use broke the law. The controller must answer.
 
 ### The duties of the controller
 
 **1. Loyalty** (arts. 9 and 11). Collection must be fair. Only the necessary data may be collected, never behind the person's back, and never for illegal purposes. The person must be told that data is collected. In practice online sellers often collect data without users noticing, through **cookies**.
 
-**2. Purpose (finalite).** The purpose must be **determined, explicit and legitimate** (art. 17): neither too broad nor ambiguous, and lawful. Misuse of purpose means using data for a purpose other than the declared one. The most common case is abusive mass mailing, **spamming**. Advertising use is forbidden without **express and prior consent**. This is **opt-in** (consent first), against **opt-out** (objection after use).
+**2. Purpose (finalite).** The purpose must be **lawful, determined and explicit** (art. 10): neither too broad nor ambiguous, and lawful. Misuse of purpose means using data for a purpose other than the declared one. The most common case is abusive mass mailing, **spamming**. Advertising use is forbidden without **express and prior consent**. This is **opt-in** (consent first), against **opt-out** (objection after use).
 
 **3. Security.** The controller takes all useful precautions to keep data confidential and to prevent distortion, damage or communication to unauthorised third parties. Examples: stop unauthorised people reaching the equipment, and stop data being read, copied, changed, erased or lost during communication or transport of media. The duty is **preventive**.
 
@@ -45,7 +45,7 @@ Transparency lets the person accept, refuse or withdraw knowingly. In practice i
 
 ### Prior formalities
 
-Under art. 7 every processing operation needs a **prior declaration** to the INPDP (nature of the data, recipients, controller, summary of security measures, storage duration). The INPDP grants **authorisations** and receives declarations (art. 17). This strong formalism protects the person.
+Under art. 7 every processing operation needs a **prior declaration** to the INPDP (nature of the data, recipients, controller, summary of security measures, storage duration). If the INPDP does not answer within one month, the declaration counts as accepted. The INPDP also grants **authorisations** and receives declarations (art. 76). This strong formalism protects the person.
 
 ## Learn (beginner)
 

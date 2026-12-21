@@ -22,14 +22,14 @@ La loi tunisienne (27/07/2004) protège les données **avant** une violation (a 
 La transparence permet à la personne d'accepter, de refuser ou de se retirer en connaissance de cause. En pratique, ce droit est peu respecté, car il est lourd et coûteux. Il se réduit souvent à un clic sur une case (cookies).
 
 2. **Droit d'opposition** (art. 42). Une fois informée, la personne peut accepter ou refuser la collecte. Il peut s'exercer à tout moment, avant ou pendant la collecte.
-3. **Droit d'accès et de communication** (art. 32). La personne, ses héritiers ou son tuteur peuvent consulter ses données et en obtenir une copie, sur demande écrite ou par tout moyen laissant une trace écrite, **dans un délai d'un mois**. Il peut s'exercer auprès de chaque responsable ou sous-traitant. Il ne s'applique pas quand le traitement a une finalité scientifique et ne touche la vie privée que de façon limitée, ou quand la limite protège la personne elle-même.
+3. **Droit d'accès et de communication** (art. 32). La personne, ses héritiers ou son tuteur peuvent consulter ses données et en obtenir une copie, sur demande écrite ou par tout moyen laissant une trace écrite, **dans un délai d'un mois** (art. 38). Il peut s'exercer auprès de chaque responsable ou sous-traitant. Il ne s'applique pas quand le traitement a une finalité scientifique et ne touche la vie privée que de façon limitée, ou quand la limite protège la personne elle-même.
 4. **Droit de rectification** (art. 40). Corriger, compléter, modifier, clarifier, mettre à jour ou effacer les données (quand elles sont inexactes), ou exiger leur destruction si la collecte ou l'utilisation a violé la loi. Le responsable doit répondre.
 
 ### Les obligations du responsable du traitement
 
 **1. Loyauté** (art. 9 et 11). La collecte doit être loyale. Seules les données nécessaires peuvent être collectées, jamais à l'insu de la personne, et jamais à des fins illicites. La personne doit savoir que des données sont collectées. En pratique, les vendeurs en ligne collectent souvent des données sans que les utilisateurs s'en aperçoivent, grâce aux **cookies**.
 
-**2. Finalité.** La finalité doit être **déterminée, explicite et légitime** (art. 17) : ni trop large ni ambiguë, et licite. Le détournement de finalité consiste à utiliser les données pour une autre finalité que celle déclarée. Le cas le plus courant est l'envoi massif abusif de messages, le **spamming**. L'usage publicitaire est interdit sans **consentement exprès et préalable**. C'est l'**opt-in** (consentement d'abord), par opposition à l'**opt-out** (opposition après usage).
+**2. Finalité.** La finalité doit être **licite, déterminée et explicite** (art. 10) : ni trop large ni ambiguë, et licite. Le détournement de finalité consiste à utiliser les données pour une autre finalité que celle déclarée. Le cas le plus courant est l'envoi massif abusif de messages, le **spamming**. L'usage publicitaire est interdit sans **consentement exprès et préalable**. C'est l'**opt-in** (consentement d'abord), par opposition à l'**opt-out** (opposition après usage).
 
 **3. Sécurité.** Le responsable prend toutes les précautions utiles pour préserver la confidentialité des données et empêcher qu'elles soient déformées, endommagées ou communiquées à des tiers non autorisés. Exemples : empêcher les personnes non autorisées d'accéder au matériel, et empêcher que les données soient lues, copiées, modifiées, effacées ou perdues pendant leur communication ou le transport des supports. L'obligation est **préventive**.
 
@@ -43,7 +43,7 @@ La transparence permet à la personne d'accepter, de refuser ou de se retirer en
 
 ### Les formalités préalables
 
-Selon l'art. 7, tout traitement nécessite une **déclaration préalable** auprès de l'INPDP (nature des données, destinataires, responsable, résumé des mesures de sécurité, durée de conservation). L'INPDP accorde des **autorisations** et reçoit les déclarations (art. 17). Ce formalisme fort protège la personne.
+Selon l'art. 7, tout traitement nécessite une **déclaration préalable** auprès de l'INPDP (nature des données, destinataires, responsable, résumé des mesures de sécurité, durée de conservation). Si l'INPDP ne répond pas dans un délai d'un mois, la déclaration vaut acceptation. L'INPDP accorde aussi des **autorisations** et reçoit les déclarations (art. 76). Ce formalisme fort protège la personne.
 
 ## Learn (beginner)
 

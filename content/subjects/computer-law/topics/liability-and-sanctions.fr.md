@@ -27,12 +27,17 @@ Ce sont les fondements de la **responsabilité délictuelle**. Trois conditions 
 
 ### La responsabilité pénale
 
-La loi de 2004 prévoit un système répressif sévère, avec des peines allant jusqu'à 5 ans de prison et des amendes jusqu'à 50 MD (50 000 dinars) :
+La loi de 2004 prévoit un système répressif sévère. Son chapitre sur les sanctions commence à l'art. 86. La peine la plus lourde est de 5 ans de prison et 50 MD d'amende (50 000 dinars ; MD veut dire « mille dinars »).
 
-- **Traitement illicite** (art. 86 et 87) : sans le consentement de la personne, sans déclaration ou sans autorisation de l'INPDP. Prison de 2 à 5 ans et amendes de 5 MD à 50 MD, selon la gravité.
-- **Transfert à l'étranger** sans autorisation préalable de l'INPDP : sévèrement puni.
-- **Consentement obtenu par fraude, violence ou menace** (art. 88) : un an de prison et une amende.
-- La **tentative** est aussi punissable.
+| Art. | Ce qui est puni | Peine |
+| --- | --- | --- |
+| 86 | Un transfert à l'étranger qui porte atteinte à la sécurité publique ou aux intérêts vitaux de la Tunisie (viole l'art. 50). La tentative est punissable aussi. | 2 à 5 ans, 5 à 50 MD |
+| 87 | Traiter sans consentement exprès et écrit (art. 27), traiter des données interdites ou sensibles (art. 13, 14), ne pas informer la personne (art. 31) | 2 ans, 10 MD |
+| 88 | Consentement obtenu par fraude, violence ou menace | 1 an, 10 MD |
+| 89 | Communiquer des données exprès, pour un profit ou pour nuire à la personne | 1 an, 5 MD |
+| 90 | Traiter sans la déclaration (art. 7) ou sans l'autorisation, transférer à l'étranger sans l'autorisation de l'INPDP, communiquer des données sans consentement | 1 an, 5 MD |
+
+Ces chiffres viennent du texte de la loi. Certains résumés regroupent les art. 86 et 87 en « traitement illicite, 2 à 5 ans ». La loi est plus précise : les 5 ans ne visent que le transfert interdit à l'étranger (art. 86). Traiter sans consentement donne 2 ans (art. 87), et oublier la déclaration donne 1 an (art. 90).
 
 Le **décret-loi 2022-54** sur la cybercriminalité ajoute de lourdes peines pour l'usage abusif des données personnelles. Son art. 24 punit la divulgation de données personnelles dans le but de diffamer ou de nuire à quelqu'un, jusqu'à 5 ans de prison (le texte de la diapositive est coupé après).
 
@@ -40,7 +45,7 @@ Le cours relève un changement de paradigme. La protection des données a commen
 
 ### La responsabilité administrative et l'INPDP
 
-Les articles 75 à 90 donnent ses pouvoirs à l'INPDP : contrôler les traitements, recevoir les plaintes, **ordonner la suspension** d'un traitement, et saisir les autorités judiciaires. Elle peut exiger la **mise en conformité** du traitement et la **suppression des données**.
+Les articles à partir du 75 (l'art. 75 crée l'INPDP, l'art. 76 liste ses pouvoirs, l'art. 77 ses investigations) donnent ses pouvoirs à l'INPDP : contrôler les traitements, recevoir les plaintes, **ordonner la suspension** d'un traitement, et saisir les autorités judiciaires. Elle peut exiger la **mise en conformité** du traitement et la **suppression des données**.
 
 Qui est responsable :
 
@@ -84,7 +89,7 @@ L'usage abusif de données personnelles peut entraîner des dommages et intérê
 
 - Civile : COC art. 82 et 83. Trois conditions : faute, dommage, lien de causalité.
 - Réparation : dommages et intérêts, arrêt et suppression.
-- Pénale : art. 86 et 87 (2 à 5 ans, 5 à 50 MD), art. 88 (un an).
+- Pénale : art. 86, transfert interdit à l'étranger (2 à 5 ans, 5 à 50 MD) ; art. 87, pas de consentement ou données sensibles (2 ans, 10 MD) ; art. 88 à 90 (1 an).
 - Décret-loi 2022-54, art. 24 sur la diffamation à l'aide de données personnelles.
 - INPDP : contrôle, plaintes, suspension, saisine de la justice.
 - Responsables : responsable du traitement, sous-traitant, employés.
@@ -107,13 +112,13 @@ Q: Quelles formes peut prendre la réparation ?
 A: Des dommages et intérêts, l'arrêt du traitement illicite et la suppression des données.
 
 Q: Quelle peine s'applique au traitement illicite selon les art. 86 et 87 ?
-A: 2 à 5 ans de prison et des amendes de 5 MD à 50 MD.
+A: Art. 86 (transfert à l'étranger qui porte atteinte à la sécurité publique ou aux intérêts vitaux de la Tunisie) : 2 à 5 ans et 5 à 50 MD. Art. 87 (par exemple traiter sans consentement) : 2 ans et 10 MD.
 
 Q: Que punit l'art. 88 ?
-A: L'obtention du consentement par fraude, violence ou menace : un an de prison et une amende.
+A: L'obtention du consentement par fraude, violence ou menace : un an de prison et une amende de 10 MD.
 
 Q: La tentative de violation de la loi est-elle punissable ?
-A: Oui.
+A: Oui, la loi le dit pour le transfert interdit à l'étranger (art. 86).
 
 Q: Qu'est-ce que le décret-loi 2022-54 ?
 A: Un décret-loi sur la cybercriminalité qui ajoute de lourdes peines, par exemple pour la divulgation de données personnelles dans le but de diffamer quelqu'un (art. 24).
@@ -152,13 +157,13 @@ A: Trois : civile, pénale et administrative.
 - [ ] 86 et 87
 - [x] 82 et 83
 - [ ] 24 et 30
-> Les articles 82 et 83. Les articles 86 et 87 sont les sanctions pénales du traitement illicite.
+> Les articles 82 et 83. Les articles 86 et 87 sont des sanctions pénales de la loi de 2004.
 
-### Quelle peine s'applique au traitement illicite selon les art. 86 et 87 ?
-- [x] 2 à 5 ans de prison et une amende
+### Quelle est la peine la plus lourde de la loi de 2004 (art. 86) ?
+- [x] 2 à 5 ans de prison et une amende de 5 à 50 MD
 - [ ] Un simple avertissement écrit
 - [ ] Un mois de prison
-> Le cours donne 2 à 5 ans et des amendes de 5 MD à 50 MD.
+> L'art. 86 punit un transfert à l'étranger qui viole l'art. 50. Traiter sans consentement (art. 87) donne 2 ans et 10 MD.
 
 ## Practice
 
@@ -169,6 +174,6 @@ A: Trois : civile, pénale et administrative.
 
    **2. Transfert à l'étranger.** Il n'est possible que si le responsable respecte ses obligations légales, surtout l'obligation d'information et l'explication des mesures de sécurité. L'entreprise doit ensuite demander l'accord de l'INPDP, qui autorise le transfert si le pays destinataire offre une protection équivalente (adéquate) (art. 51). Il est interdit s'il porte atteinte à la sécurité publique ou aux intérêts vitaux de la Tunisie (art. 50).
 
-   **3. Responsabilité.** Civile : une faute, un dommage (moral et matériel) et un lien, donc une responsabilité délictuelle avec des dommages et intérêts fixés par les juges. Pénale : la loi de 2004 punit le traitement illicite et le transfert non autorisé de prison et d'amendes. Administrative : l'INPDP peut ordonner la suspension et la suppression.
+   **3. Responsabilité.** Civile : une faute, un dommage (moral et matériel) et un lien, donc une responsabilité délictuelle avec des dommages et intérêts fixés par les juges. Pénale : traiter sans consentement est puni de 2 ans et 10 MD (art. 87), et transférer à l'étranger sans l'autorisation de l'INPDP de 1 an et 5 MD (art. 90). Administrative : l'INPDP peut ordonner la suspension et la suppression.
 
    </details>

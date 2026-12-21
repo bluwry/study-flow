@@ -29,12 +29,17 @@ These are the basis of **tort liability** (responsabilite delictuelle). Three co
 
 ### Penal liability
 
-The 2004 law has a strict repressive system, with penalties up to 5 years in prison and fines up to 50 MD (50,000 dinars):
+The 2004 law has a strict repressive system. Its chapter on sanctions starts at art. 86. The heaviest penalty is 5 years in prison and a fine of 50 MD (50,000 dinars; MD means "mille dinars").
 
-- **Illegal processing** (arts. 86 and 87): without the person's consent, without declaration or without INPDP authorisation. Prison of 2 to 5 years and fines of 5 MD to 50 MD, depending on the seriousness.
-- **Transfer abroad** without prior INPDP authorisation: severely punished.
-- **Consent obtained by fraud, violence or threat** (art. 88): one year in prison and a fine.
-- An **attempt** is also punishable.
+| Art. | What it punishes | Penalty |
+| --- | --- | --- |
+| 86 | A transfer abroad that harms public security or Tunisia's vital interests (breaks art. 50). The attempt is punishable too. | 2 to 5 years, 5 to 50 MD |
+| 87 | Processing without express written consent (art. 27), processing forbidden or sensitive data (arts. 13, 14), not informing the person (art. 31) | 2 years, 10 MD |
+| 88 | Consent obtained by fraud, violence or threat | 1 year, 10 MD |
+| 89 | Passing data on, on purpose, for profit or to harm the person | 1 year, 5 MD |
+| 90 | Processing without the declaration (art. 7) or the authorisation, a transfer abroad without INPDP authorisation, passing data on without consent | 1 year, 5 MD |
+
+These numbers come from the text of the law. Some summaries group arts. 86 and 87 as "illegal processing, 2 to 5 years". The law is more precise: the 5 years are only for the forbidden transfer abroad (art. 86). Processing without consent gives 2 years (art. 87), and forgetting the declaration gives 1 year (art. 90).
 
 The **decree-law 2022-54** on cybercrime adds heavy penalties for misuse of personal data. Its art. 24 punishes disclosing personal data in order to defame or harm someone, with up to 5 years in prison (the slide text is cut after that).
 
@@ -42,7 +47,7 @@ The course notes a change of paradigm. Data protection began as a way to protect
 
 ### Administrative liability and the INPDP
 
-Articles 75 to 90 give the INPDP its powers: control processing, receive complaints, **order suspension** of a processing, and refer to the judicial authorities. It can require **compliance** of the processing and **deletion of data**.
+The articles from 75 on (art. 75 creates the INPDP, art. 76 lists its powers, art. 77 its investigations) give the INPDP its powers: control processing, receive complaints, **order suspension** of a processing, and refer to the judicial authorities. It can require **compliance** of the processing and **deletion of data**.
 
 Who is liable:
 
@@ -86,7 +91,7 @@ Misusing personal data can bring civil damages, prison and fines, and administra
 
 - Civil: COC arts. 82 and 83. Three conditions: fault, damage, causal link.
 - Reparation: damages and interest, stop and delete.
-- Penal: arts. 86 and 87 (2 to 5 years, 5 to 50 MD), art. 88 (one year).
+- Penal: art. 86, forbidden transfer abroad (2 to 5 years, 5 to 50 MD); art. 87, no consent or sensitive data (2 years, 10 MD); arts. 88 to 90 (1 year).
 - Decree-law 2022-54, art. 24 on defamation with personal data.
 - INPDP: control, complaints, suspension, referral to court.
 - Liable: controller, subcontractor, employees.
@@ -109,13 +114,13 @@ Q: What forms can reparation take?
 A: Damages and interest, stopping the illegal processing and deleting the data.
 
 Q: What penalty applies to illegal processing under arts. 86 and 87?
-A: 2 to 5 years in prison and fines of 5 MD to 50 MD.
+A: Art. 86 (transfer abroad that harms public security or Tunisia's vital interests): 2 to 5 years and 5 to 50 MD. Art. 87 (for example processing without consent): 2 years and 10 MD.
 
 Q: What does art. 88 punish?
-A: Obtaining consent by fraud, violence or threat: one year in prison and a fine.
+A: Obtaining consent by fraud, violence or threat: one year in prison and a fine of 10 MD.
 
 Q: Is an attempt to violate the law punishable?
-A: Yes.
+A: Yes, the law says so for the forbidden transfer abroad (art. 86).
 
 Q: What is decree-law 2022-54?
 A: A cybercrime decree-law that adds heavy penalties, for example for disclosing personal data to defame someone (art. 24).
@@ -154,13 +159,13 @@ A: Three: civil, penal and administrative.
 - [ ] 86 and 87
 - [x] 82 and 83
 - [ ] 24 and 30
-> Articles 82 and 83. Articles 86 and 87 are the criminal penalties for illegal processing.
+> Articles 82 and 83. Articles 86 and 87 are criminal penalties of the 2004 law.
 
-### Which penalty applies to illegal processing under arts. 86 and 87?
-- [x] 2 to 5 years in prison and a fine
+### What is the heaviest penalty of the 2004 law (art. 86)?
+- [x] 2 to 5 years in prison and a fine of 5 to 50 MD
 - [ ] A written warning only
 - [ ] One month in prison
-> The course gives 2 to 5 years and fines of 5 MD to 50 MD.
+> Art. 86 punishes a transfer abroad that breaks art. 50. Processing without consent (art. 87) gives 2 years and 10 MD.
 
 ## Practice
 
@@ -171,6 +176,6 @@ A: Three: civil, penal and administrative.
 
    **2. Transfer abroad.** It is possible only if the controller respects the legal duties, mainly the information duty and an explanation of the security measures. The company must then ask the INPDP, which authorises the transfer if the receiving country offers an equivalent (adequate) protection (art. 51). It is forbidden if it harms public security or Tunisia's vital interests (art. 50).
 
-   **3. Liability.** Civil: a fault, damage (moral and material) and a link, so tort liability with damages decided by the judges. Penal: the 2004 law punishes illegal processing and unauthorised transfer with prison and fines. Administrative: the INPDP can order suspension and deletion.
+   **3. Liability.** Civil: a fault, damage (moral and material) and a link, so tort liability with damages decided by the judges. Penal: processing without consent is punished by 2 years and 10 MD (art. 87), and a transfer abroad without INPDP authorisation by 1 year and 5 MD (art. 90). Administrative: the INPDP can order suspension and deletion.
 
    </details>
