@@ -173,20 +173,29 @@ An association class allows only **one link per pair** of objects. A person has 
 
 When the same pair can be linked several times, use an **ordinary class** with two associations. A client can rent the same car many times, so `Rental` is a normal class linked to `Client` and to `Car`.
 
-```mermaid
-classDiagram
-  class Job {
-    position
-    salary
-    startDate
-    endDate
-  }
-  Person "0..*" -- "0..*" Company : employee / employer
-  Job .. Person
-  Job .. Company
-```
+<figure class="fig">
+<svg viewBox="0 0 340 228" role="img" aria-label="Association class Job on the link between Person and Company">
+<rect class="f-box" x="6" y="20" width="112" height="52" rx="3"/>
+<text class="f-m f-b" x="62" y="41">Person</text>
+<path class="f-rule" d="M6,50 H118"/>
+<rect class="f-box" x="222" y="20" width="112" height="52" rx="3"/>
+<text class="f-m f-b" x="278" y="41">Company</text>
+<path class="f-rule" d="M222,50 H334"/>
+<path class="f-line" d="M118,46 H222"/>
+<text class="f-c f-l" x="122" y="64">0..*</text>
+<text class="f-c f-e" x="218" y="64">0..*</text>
+<path class="f-line f-dash" d="M170,46 V112"/>
+<rect class="f-box" x="100" y="112" width="140" height="112" rx="3"/>
+<text class="f-m f-b" x="170" y="133">Job</text>
+<path class="f-rule" d="M100,142 H240"/>
+<text class="f-s f-l" x="110" y="162">position</text>
+<text class="f-s f-l" x="110" y="180">salary</text>
+<text class="f-s f-l" x="110" y="198">startDate</text>
+<text class="f-s f-l" x="110" y="216">endDate</text>
+</svg>
+</figure>
 
-<p class="caption">In UML the dashed line of an association class touches the middle of the association. Mermaid cannot draw that, so here it touches both classes.</p>
+<p class="caption">The dashed line leaves the middle of the association line. There is one Job for each (person, company) link.</p>
 
 Asked for the same model "without an association class"? Make `Job` an ordinary class with `Person "1" -- "0..*" Job` and `Company "1" -- "0..*" Job`. Then add the constraint `{unique (person, company)}` to keep one job per pair.
 
@@ -384,15 +393,24 @@ Some data belongs to neither class alone. A student's grade is for one subject. 
 
 The grade belongs to the pair. We draw an **association class**: a class joined by a dashed line to the association.
 
-```mermaid
-classDiagram
-  class Grade {
-    value
-  }
-  Student "0..*" -- "1..*" Subject : takes
-  Grade .. Student
-  Grade .. Subject
-```
+<figure class="fig">
+<svg viewBox="0 0 340 174" role="img" aria-label="Association class Grade on the link between Student and Subject">
+<rect class="f-box" x="6" y="20" width="112" height="52" rx="3"/>
+<text class="f-m f-b" x="62" y="41">Student</text>
+<path class="f-rule" d="M6,50 H118"/>
+<rect class="f-box" x="222" y="20" width="112" height="52" rx="3"/>
+<text class="f-m f-b" x="278" y="41">Subject</text>
+<path class="f-rule" d="M222,50 H334"/>
+<path class="f-line" d="M118,46 H222"/>
+<text class="f-c f-l" x="122" y="64">0..*</text>
+<text class="f-c f-e" x="218" y="64">1..*</text>
+<path class="f-line f-dash" d="M170,46 V112"/>
+<rect class="f-box" x="100" y="112" width="140" height="58" rx="3"/>
+<text class="f-m f-b" x="170" y="133">Grade</text>
+<path class="f-rule" d="M100,142 H240"/>
+<text class="f-s f-l" x="110" y="162">value</text>
+</svg>
+</figure>
 
 Line by line: students take subjects, many to many. `Grade` hangs on that link and holds the value. There is one grade per (student, subject) pair.
 

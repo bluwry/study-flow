@@ -6,6 +6,8 @@ minutes: 25
 tags: [uml, sequence, interaction]
 prereqs: [use-case-diagram]
 sources:
+  - title: Conception Orientée Objet, chapitre 4 (diagramme de séquence)
+    url: https://drive.google.com/file/d/1rp6lcM-SCqB8PI_0zTlzuvs1TI9Lc4Y0/view
   - title: TD 3 Diagramme de séquence
     url: https://drive.google.com/file/d/18hph5XfCbSXexNTJhhUjK5qggyHt6dgy/view
 ---
@@ -22,6 +24,7 @@ A **sequence diagram** shows **how** actors and parts of the system exchange mes
 - Each participant has a **lifeline**, a dashed vertical line going down. Time flows downwards.
 - Messages are horizontal arrows between lifelines.
 - A thin rectangle on a lifeline is an **activation**: the period when the object is working.
+- Chapter 4 adds **active** and **passive** objects. An active object starts and controls the flow, so its activation bar runs the whole length. A passive object waits for a message, so its bar appears only while one of its methods runs.
 
 ### Kinds of message
 
@@ -40,6 +43,7 @@ A fragment is a framed block with a keyword:
 - `opt`: runs only if a condition is true.
 - `alt`: if / else, with several parts.
 - `loop`: repeats while a condition holds.
+- `par`: two or more parts that run at the same time, separated by a dashed line (a microwave heats and turns the plate).
 - `break`: runs, then leaves the enclosing fragment.
 - `ref`: refers to another sequence diagram, like a function call.
 
@@ -204,6 +208,81 @@ sequenceDiagram
 - A new screen that opens (a home page after login) is **created**: its box starts at the arrow that makes it, lower down.
 - The CSI 2023 correction draws the same three objects with their UML symbols: a circle with a bar on its left for the interface (*boundary*), a circle with an arrow on top for the manager (*control*), a circle on a line for the data (*entity*). The course slides do not teach these symbols, so a box with the name is enough unless the statement asks for them.
 - The 2024 and 2025 corrections send the answer back through the manager and the interface. The 2023 one lets the database answer the actor directly once. Sending it back through the manager is the safer choice.
+
+### Reusing diagrams with ref: the cash machine (chapter 4)
+
+The chapter 4 exercise on a cash machine (DAB) shows `ref` in use. Two use cases, Identification and EditionTicket, already have their own sequence diagrams. The Withdraw diagram does not redraw them: it puts a `ref` frame where each one happens.
+
+```mermaid
+sequenceDiagram
+  actor C as : Customer
+  participant D as : ATM
+  actor S as : CentralSystem
+  C->>D: requestWithdrawal()
+  Note over C,D: ref Identification
+  D->>C: askAccount()
+  C-->>D: account
+  D->>C: askAmount()
+  C-->>D: amount
+  D->>S: checkBalance()
+  S-->>D: authorisation
+  D->>C: inform()
+  D->>C: askTicket()
+  C-->>D: ticket
+  alt authorised
+    D->>C: returnCard()
+    C-->>D: cardTaken
+    D->>C: releaseNotes()
+    C-->>D: notesTaken
+  end
+  opt ticket wanted
+    Note over C,D: ref EditionTicket
+  end
+```
+
+<p class="caption">Mermaid has no ref frame, so the two notes stand for the ref frames of the slide. The card is returned before the notes, as the text asks.</p>
+
+The slide writes the last frame as `alt [ticket]` with a single part. By the chapter's own rule, an `alt` with one part and no `else` is an `opt`, so both are accepted.
+
+### Communication diagram (chapter 4)
+
+A **communication diagram** shows the same messages as a sequence diagram, drawn on the links between objects instead of on a time axis. Time is given only by the **numbers** in front of the messages. Before UML 2 it was called a collaboration diagram.
+
+To turn a sequence diagram into a communication diagram, keep the objects. Draw one line for each pair of objects that talk. Write each message on its line, with its number and a small arrow. A message an object sends to itself sits on a loop.
+
+<figure class="fig">
+<svg viewBox="0 0 340 292" role="img" aria-label="Communication diagram: numbered messages on the links">
+<circle class="f-ring" cx="70" cy="14" r="7"/>
+<path class="f-rule" d="M70,21 V38 M58,28 H82 M60,52 L70,38 L80,52"/>
+<text class="f-s f-l" x="90" y="36">User</text>
+<rect class="f-a" x="20" y="120" width="100" height="36" rx="4"/>
+<text class="f-m f-b" x="70" y="143">: Lift</text>
+<rect class="f-a" x="236" y="120" width="100" height="36" rx="4"/>
+<text class="f-m f-b" x="286" y="143">: Light</text>
+<rect class="f-a" x="20" y="252" width="100" height="36" rx="4"/>
+<text class="f-m f-b" x="70" y="275">: Door</text>
+<path class="f-line" d="M70,58 V120 M120,138 H236 M70,156 V252"/>
+<path class="f-line" d="M96,120 C96,84 126,84 120,128"/>
+<text class="f-c f-m f-l" x="88" y="78">1: call()</text>
+<path class="f-line" d="M80,64 L80,96"/>
+<polygon class="f-head" points="80.0,98.0 75.0,87.0 85.0,87.0"/>
+<text class="f-c f-m f-l" x="132" y="104">4: move(floor)</text>
+<text class="f-c f-m" x="178" y="162">2: switchOn()</text>
+<path class="f-line" d="M160,174 L198,174"/>
+<polygon class="f-head" points="200.0,174.0 189.0,179.0 189.0,169.0"/>
+<text class="f-c f-m f-l" x="88" y="200">3: close()</text>
+<text class="f-c f-m f-l" x="88" y="218">5: open()</text>
+<path class="f-line" d="M80,186 L80,222"/>
+<polygon class="f-head" points="80.0,224.0 75.0,213.0 85.0,213.0"/>
+</svg>
+</figure>
+<p class="caption">The lift scenario of chapter 4, cut to five messages. Read the numbers in order to replay the sequence.</p>
+
+<details><summary>Check yourself: a sequence diagram has 18 messages between 4 objects. How many lines does the communication diagram need?</summary>
+
+One line per pair of objects that exchange at least one message, whatever the number of messages. In the lift example of the slides, 18 messages sit on 3 links plus one loop.
+
+</details>
 
 ### Worked example: booking cinema seats
 
@@ -413,6 +492,33 @@ It makes the diagram long, and any change must then be made in two places. `ref`
 
 </details>
 
+### Step 8: two more pictures from chapter 4
+
+**par** is a frame whose parts run at the same time. The parts are separated by a dashed line. A microwave heats the plate and turns it at once:
+
+```mermaid
+sequenceDiagram
+  actor A as Amin
+  participant M as m : Microwave
+  A->>M: heatDish()
+  par heat
+    M->>M: heat()
+  and turn
+    M->>M: turn()
+  end
+  M-->>A: dish heated
+```
+
+Line by line: Amin asks for the dish to be heated. Inside `par`, `heat()` and `turn()` happen together, not one after the other. Then the microwave answers.
+
+A **communication diagram** shows the same messages without a time axis. Each pair of objects that talk gets one line. Each message is written on its line with a number, `1: call()`, `2: switchOn()`, and the numbers give the order.
+
+<details><summary>Try it: in a communication diagram, how do you know which message comes first?</summary>
+
+By its number. There is no time going down the page, so message 1 comes first, then 2, and so on.
+
+</details>
+
 ### Exam recipe: system sequence diagram from numbered steps
 
 1. Draw the main actor on the left, `System` in the middle, secondary actors on the right.
@@ -481,13 +587,14 @@ sequenceDiagram
 - "if" gives `opt`, "if / otherwise" gives `alt`, "for each" or "n times" gives `loop`, "uses" gives `ref`.
 - Every fragment part has a guard in brackets.
 - At design level, a message to `b : B` is an operation of class `B`.
+- `par` means at the same time; a communication diagram gives the order by numbers.
 
 ## Key points
 
 - Participants have lifelines. Time goes down.
 - Synchronous messages wait for a return. Asynchronous ones do not.
 - Activation boxes show when an object is working.
-- Fragments: `opt`, `alt`, `loop`, `break`, `ref`.
+- Fragments: `opt`, `alt`, `loop`, `par`, `break`, `ref`.
 - Analysis level: actor and system only, informal messages named after the use case.
 - At design level a message to ClassB is an operation of ClassB.
 
@@ -534,6 +641,15 @@ A: At the create message, not at the top of the diagram.
 
 Q: Analysis level versus design level?
 A: Analysis: actor, system as a black box and secondary actors, plain messages. Design: objects of the class diagram, messages are their operations.
+
+Q: Which fragment shows parts that run at the same time?
+A: `par`, with one part per parallel flow, separated by dashed lines.
+
+Q: In a communication diagram, what gives the order of the messages?
+A: The number written in front of each message: there is no time axis.
+
+Q: Active object versus passive object?
+A: An active object starts and controls the flow; its activation runs the whole length. A passive object works only while one of its methods is called.
 
 ## Quiz
 
@@ -588,5 +704,12 @@ A: Analysis: actor, system as a black box and secondary actors, plain messages. 
    <details><summary>Solution</summary>
 
    `System -> l : Loan: setReturnDate(today)`; `System -> b : Book: setAvailable(true)`; `System -> m : Member: decrementBorrowed()`; then `System -> l : Loan: isLate()` with its return, and `opt [late]` around `System -> m : Member: setStatus(suspended)`. Each operation belongs to the receiver's class.
+
+   </details>
+
+5. Chapter 4 exercise, supermarket till, cash payment only. The customer brings the items. The cashier enters each item's number (and the quantity if more than 1); the till shows its price and label. The cashier signals the end of the sale; the till shows the total; the cashier tells the customer the amount. The customer pays cash; the cashier enters the amount given and the till shows the change. The till records the sale and prints the ticket, which the cashier hands over. Draw the sequence diagram.
+   <details><summary>Solution</summary>
+
+   Lifelines, as in the slide's solution: the actor `Cashier`, the object `: Till`, the actor `Customer`. Messages in order: `bringItems` (customer to cashier); then `loop [for each item]` around `enterItem(number, quantity)` (cashier to till) and `price and label` from the till to the cashier and the customer (the screen faces both); `endOfSale` to the till; `total` to both; `amountToPay` (cashier to customer); `cash` (customer to cashier); `enterAmount(given)` to the till; `change` to both; `giveChange` to the customer; `ticket` from the till to the cashier; `giveTicket` to the customer. The slide shows the loop with a note "for each item"; a `loop` frame says the same. Cheque and card are left out, as the text asks.
 
    </details>

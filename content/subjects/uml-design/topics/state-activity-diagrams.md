@@ -1,13 +1,20 @@
 ---
 id: state-activity-diagrams
-title: State and activity diagrams
+title: Activity and state diagrams
 lang: en
 minutes: 35
 tags: [uml, state-diagram, activity-diagram]
 prereqs: [class-diagram]
+sources:
+  - title: Conception Orientée Objet, chapitre 5 (diagramme d'activité)
+    url: https://drive.google.com/file/d/1SwDgn9qvY6s5MaIZbQTyWSgf0T3Ogv1M/view
+  - title: TD 5 Diagramme d'activité, correction
+    url: https://drive.google.com/file/d/1etELCG8_yJmFLDYOJFu4_qco_Rm8BmlP/view
 ---
 
 ## Learn
+
+**Exam scope.** Activity diagrams (chapter 5) are one of the four exam chapters. State diagrams are not: the teacher's list of 10 December names use case, class, sequence and activity diagrams only. Read the state sections as background, and start with Activity diagram if time is short.
 
 ### State-transition diagram
 
@@ -227,6 +234,8 @@ An activity diagram reads like a flowchart, with these nodes:
 
 A **loop** is just an arrow back to an earlier action. "If there are errors, go back to (a)" is a decision whose "yes" arrow returns to the editing step.
 
+Chapter 5 draws an **iteration** in two ways. The first is that arrow back up, through a decision such as `[items left]` / `[no more items]`. The second is a pair of thick bars around the repeated actions, with `* for each item` written next to the top bar.
+
 ### From a text to an activity diagram
 
 1. Each verb of the process becomes an action, in the text's order.
@@ -313,7 +322,7 @@ flowchart TD
 
 **Check the result.** Each action sits in the lane of the actor who does it. Only one branch of the decision runs. The join waits for both parallel actions.
 
-### Worked example: a repair sheet (exam 2025)
+### Worked example: a repair sheet (chapter 5, exam 2025)
 
 **Task.** To create a repair sheet, the workshop manager enters search criteria. The software lists the matching cars. If the car exists, the manager selects it and the software shows its details. If the car is under guarantee, the manager enters the date of the repair request. If the car does not exist, the manager enters the new car's details. In all cases, the manager enters the reception and return dates. If the insurance pays for the damage, the software lists the insurers and the manager selects one. Finally, the software saves the repair sheet. Draw the activity diagram.
 
@@ -411,6 +420,82 @@ flowchart TD
 
 **Check the result.** Every "if" has a diamond with two guards. Every branch comes back through a merge. One start, one end.
 
+The chapter 5 slides solve this same exercise with two swimlanes: the workshop manager does the entering and selecting, the software lists, shows and saves. The slide also lets the branches enter "Enter reception and return dates" directly, with no merge diamond. Both drawings are accepted; the merge diamond is the stricter form.
+
+### Worked example: the whole repair, with three swimlanes (chapter 5)
+
+**Task.** Draw the activity diagram for the whole treatment of a repair. The workshop manager creates the repair sheet. Then, at the same time, the manager enters the work done by the employees and the storekeeper enters the spare parts handed out. The manager tries the car: if it is not right, more work is entered. When the repair is fine and the parts are entered, the manager closes the sheet. The accountant exports the closed sheet to the accounting software.
+
+**Step 1: the lanes.** Three people act: workshop manager, storekeeper, accountant. One swimlane each.
+
+**Step 2: the parallel part.** The work and the parts are entered at the same time by two people. That is a **fork** (synchronisation disjonctive): one thick bar, one arrow in, two arrows out.
+
+**Step 3: the loop.** "If it is not right, more work is entered" is a decision after "Enter the employees' work", whose `[no]` arrow goes back up to it.
+
+**Step 4: waiting for both.** The sheet can be closed only when the repair is OK **and** the parts are entered. That is a **join** (synchronisation conjonctive): a second bar, two arrows in, one out.
+
+**Step 5: the hand-over.** "Close the sheet" is the manager's; "Export to accounting" is in the accountant's lane, then the end.
+
+<figure class="fig">
+<svg viewBox="0 0 340 460" role="img" aria-label="Activity diagram with three swimlanes: the whole repair">
+<rect class="f-box" x="2" y="2" width="134" height="456" rx="6"/>
+<text class="f-xs f-b" x="69" y="22.9">Manager</text>
+<rect class="f-box" x="138" y="2" width="100" height="456" rx="6"/>
+<text class="f-xs f-b" x="188" y="22.9">Storekeeper</text>
+<rect class="f-box" x="240" y="2" width="98" height="456" rx="6"/>
+<text class="f-xs f-b" x="289" y="22.9">Accountant</text>
+<circle class="f-ink" cx="68" cy="48" r="8"/>
+<path class="f-line" d="M68,56 V66"/>
+<polygon class="f-head" points="68,70 62,59 74,59"/>
+<rect class="f-a" x="8" y="70" width="120" height="46" rx="14"/>
+<text class="f-m" x="68" y="89.9">Create the</text>
+<text class="f-m" x="68" y="107.9">repair sheet</text>
+<path class="f-line" d="M68,116 V136"/>
+<polygon class="f-head" points="68,140 62,129 74,129"/>
+<rect class="f-ink" x="26" y="140" width="184" height="6"/>
+<path class="f-line" d="M68,146 V172"/>
+<polygon class="f-head" points="68,176 62,165 74,165"/>
+<rect class="f-a" x="8" y="176" width="120" height="46" rx="14"/>
+<text class="f-m" x="68" y="195.9">Enter the</text>
+<text class="f-m" x="68" y="213.9">employees' work</text>
+<path class="f-line" d="M188,146 V172"/>
+<polygon class="f-head" points="188,176 182,165 194,165"/>
+<rect class="f-a" x="143" y="176" width="90" height="46" rx="14"/>
+<text class="f-m" x="188" y="195.9">Enter spare</text>
+<text class="f-m" x="188" y="213.9">parts used</text>
+<path class="f-line" d="M68,222 V242"/>
+<polygon class="f-head" points="68,246 62,235 74,235"/>
+<polygon class="f-hol" points="68,246 84,262 68,278 52,262"/>
+<text class="f-xs f-l f-halo" x="88" y="258">Repair</text>
+<text class="f-xs f-l f-halo" x="88" y="274">OK?</text>
+<path class="f-line" d="M52,262 H5 V199 H5"/>
+<polygon class="f-head" points="8,199 1,194 1,204"/>
+<text class="f-c f-l" x="10" y="254">[no]</text>
+<path class="f-line" d="M68,278 V312"/>
+<polygon class="f-head" points="68,316 62,305 74,305"/>
+<text class="f-c f-l" x="74" y="302">[yes]</text>
+<path class="f-line" d="M188,222 V312"/>
+<polygon class="f-head" points="188,316 182,305 194,305"/>
+<rect class="f-ink" x="26" y="316" width="184" height="6"/>
+<path class="f-line" d="M68,322 V346"/>
+<polygon class="f-head" points="68,350 62,339 74,339"/>
+<rect class="f-a" x="8" y="350" width="120" height="46" rx="14"/>
+<text class="f-m" x="68" y="369.9">Close the</text>
+<text class="f-m" x="68" y="387.9">repair sheet</text>
+<path class="f-line" d="M128,373 H240"/>
+<polygon class="f-head" points="244,373 233,367 233,379"/>
+<rect class="f-a" x="242" y="350" width="94" height="46" rx="14"/>
+<text class="f-m" x="289" y="369.9">Export to</text>
+<text class="f-m" x="289" y="387.9">accounting</text>
+<path class="f-line" d="M289,396 V424"/>
+<polygon class="f-head" points="289,428 283,417 295,417"/>
+<circle class="f-ring" cx="289" cy="440" r="11"/><circle class="f-ink" cx="289" cy="440" r="6"/>
+</svg>
+</figure>
+<p class="caption">The fork bar starts two flows at once; the join bar waits for both. The loop stays inside the manager's flow, before the join.</p>
+
+**Check the result.** Every arrow out of the fork reaches the join. Each action is in the lane of the person who does it. This is the solution drawn in the chapter 5 slides.
+
 ### Worked example: compile, link, test (exam 2026)
 
 **Task.** Developing a component: (a) edit the source code; (b) compile; (c) if there are errors, go back to (a); (d) otherwise link; (e) if there are errors, go back to (a); (f) otherwise build the component; (g) run the unit tests; (h) write a test report; (i) if the tests fail, go back to (a); (j) otherwise the process ends. A developer and a tester share the work. Draw the activity diagram with their swimlanes.
@@ -507,6 +592,8 @@ flowchart TD
 A state diagram follows one object through `event [guard] / action` arrows; an activity diagram follows a process through decisions, merges, forks and swimlanes.
 
 ## Learn (beginner)
+
+**Exam scope.** On this exam, activity diagrams count and state diagrams do not (teacher's list of 10 December). Steps 5 to 7 are the activity part.
 
 ### What you will be able to do
 
@@ -620,6 +707,8 @@ flowchart TD
 
 Line by line: after compiling, test for errors. If there are some, edit the code and compile again. If not, go on to linking.
 
+Chapter 5 also allows a second way to repeat: two thick bars around the repeated actions, with `* for each item` written next to the top bar. Either way is accepted.
+
 <details><summary>Try it: what does "in all cases, enter the dates" tell you to draw?</summary>
 
 A merge: the branches of the previous decision meet in one diamond, then "Enter the dates" follows once.
@@ -631,6 +720,68 @@ A merge: the branches of the previous decision meet in one diamond, then "Enter 
 A **fork** is a thick bar that starts several actions at the same time. A **join** is a thick bar that waits until all of them are finished. A **swimlane** is a column for one actor; each action goes in the lane of who does it.
 
 Example: after "Accept order", a fork starts "Pack items" (warehouse lane) and "Send invoice" (accounting lane). A join waits for both before "Ship order".
+
+Here is the chapter 5 drawing of a whole car repair, with all three ideas at once.
+
+<figure class="fig">
+<svg viewBox="0 0 340 460" role="img" aria-label="Activity diagram with three swimlanes: the whole repair">
+<rect class="f-box" x="2" y="2" width="134" height="456" rx="6"/>
+<text class="f-xs f-b" x="69" y="22.9">Manager</text>
+<rect class="f-box" x="138" y="2" width="100" height="456" rx="6"/>
+<text class="f-xs f-b" x="188" y="22.9">Storekeeper</text>
+<rect class="f-box" x="240" y="2" width="98" height="456" rx="6"/>
+<text class="f-xs f-b" x="289" y="22.9">Accountant</text>
+<circle class="f-ink" cx="68" cy="48" r="8"/>
+<path class="f-line" d="M68,56 V66"/>
+<polygon class="f-head" points="68,70 62,59 74,59"/>
+<rect class="f-a" x="8" y="70" width="120" height="46" rx="14"/>
+<text class="f-m" x="68" y="89.9">Create the</text>
+<text class="f-m" x="68" y="107.9">repair sheet</text>
+<path class="f-line" d="M68,116 V136"/>
+<polygon class="f-head" points="68,140 62,129 74,129"/>
+<rect class="f-ink" x="26" y="140" width="184" height="6"/>
+<path class="f-line" d="M68,146 V172"/>
+<polygon class="f-head" points="68,176 62,165 74,165"/>
+<rect class="f-a" x="8" y="176" width="120" height="46" rx="14"/>
+<text class="f-m" x="68" y="195.9">Enter the</text>
+<text class="f-m" x="68" y="213.9">employees' work</text>
+<path class="f-line" d="M188,146 V172"/>
+<polygon class="f-head" points="188,176 182,165 194,165"/>
+<rect class="f-a" x="143" y="176" width="90" height="46" rx="14"/>
+<text class="f-m" x="188" y="195.9">Enter spare</text>
+<text class="f-m" x="188" y="213.9">parts used</text>
+<path class="f-line" d="M68,222 V242"/>
+<polygon class="f-head" points="68,246 62,235 74,235"/>
+<polygon class="f-hol" points="68,246 84,262 68,278 52,262"/>
+<text class="f-xs f-l f-halo" x="88" y="258">Repair</text>
+<text class="f-xs f-l f-halo" x="88" y="274">OK?</text>
+<path class="f-line" d="M52,262 H5 V199 H5"/>
+<polygon class="f-head" points="8,199 1,194 1,204"/>
+<text class="f-c f-l" x="10" y="254">[no]</text>
+<path class="f-line" d="M68,278 V312"/>
+<polygon class="f-head" points="68,316 62,305 74,305"/>
+<text class="f-c f-l" x="74" y="302">[yes]</text>
+<path class="f-line" d="M188,222 V312"/>
+<polygon class="f-head" points="188,316 182,305 194,305"/>
+<rect class="f-ink" x="26" y="316" width="184" height="6"/>
+<path class="f-line" d="M68,322 V346"/>
+<polygon class="f-head" points="68,350 62,339 74,339"/>
+<rect class="f-a" x="8" y="350" width="120" height="46" rx="14"/>
+<text class="f-m" x="68" y="369.9">Close the</text>
+<text class="f-m" x="68" y="387.9">repair sheet</text>
+<path class="f-line" d="M128,373 H240"/>
+<polygon class="f-head" points="244,373 233,367 233,379"/>
+<rect class="f-a" x="242" y="350" width="94" height="46" rx="14"/>
+<text class="f-m" x="289" y="369.9">Export to</text>
+<text class="f-m" x="289" y="387.9">accounting</text>
+<path class="f-line" d="M289,396 V424"/>
+<polygon class="f-head" points="289,428 283,417 295,417"/>
+<circle class="f-ring" cx="289" cy="440" r="11"/><circle class="f-ink" cx="289" cy="440" r="6"/>
+</svg>
+</figure>
+<p class="caption">Two thick bars: the fork starts two flows, the join waits for both.</p>
+
+Line by line: the manager creates the sheet. The fork starts two flows: the manager enters the work, the storekeeper enters the parts. If the repair is not OK, the manager goes back and enters more work. The join waits until the repair is OK and the parts are entered. The manager closes the sheet, and the accountant exports it.
 
 <details><summary>Try it: "the tester runs the unit tests". Which lane does the action go in?</summary>
 
@@ -753,6 +904,12 @@ A: A fork starts several actions at the same time. A join waits until all of the
 
 Q: How do you draw "if there are errors, go back to editing" in an activity diagram?
 A: A decision after the step, with the `[errors]` arrow going back up to the editing action.
+
+Q: Which two ways does chapter 5 give to draw an iteration?
+A: An arrow back up through a decision (`[items left]` / `[no more items]`), or two thick bars around the repeated actions with `* for each item`.
+
+Q: Which of the two diagrams in this lesson is on the exam?
+A: The activity diagram. State diagrams are not in the teacher's list of exam chapters.
 
 ## Quiz
 

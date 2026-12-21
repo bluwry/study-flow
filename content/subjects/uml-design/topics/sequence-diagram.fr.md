@@ -16,6 +16,7 @@ Un **diagramme de séquence** montre **comment** les acteurs et les parties du s
 - Chaque participant a une **ligne de vie**, une ligne verticale pointillée qui descend. Le temps s'écoule vers le bas.
 - Les messages sont des flèches horizontales entre les lignes de vie.
 - Un rectangle fin sur une ligne de vie est une **activation** : la période où l'objet travaille.
+- Le chapitre 4 ajoute les objets **actifs** et **passifs**. Un objet actif lance et contrôle le flot, donc sa barre d'activation occupe toute la ligne. Un objet passif attend un message, donc sa barre n'apparaît que pendant l'exécution d'une de ses méthodes.
 
 ### Types de message
 
@@ -34,6 +35,7 @@ Un fragment est un bloc encadré avec un mot-clé :
 - `opt` : s'exécute seulement si une condition est vraie.
 - `alt` : si / sinon, avec plusieurs parties.
 - `loop` : se répète tant qu'une condition est vraie.
+- `par` : deux parties ou plus qui s'exécutent en même temps, séparées par un trait pointillé (un micro-ondes chauffe et fait tourner le plat).
 - `break` : s'exécute, puis quitte le fragment englobant.
 - `ref` : renvoie à un autre diagramme de séquence, comme un appel de fonction.
 
@@ -198,6 +200,81 @@ sequenceDiagram
 - Un nouvel écran qui s'ouvre (la page d'accueil après la connexion) est **créé** : sa boîte commence à la flèche qui le crée, plus bas.
 - La correction de CSI 2023 dessine ces trois objets avec leurs symboles UML : un cercle avec une barre à gauche pour l'interface (*boundary*), un cercle avec une flèche en haut pour le gestionnaire (*control*), un cercle posé sur un trait pour les données (*entity*). Les diapos du cours n'enseignent pas ces symboles, donc une boîte avec le nom suffit, sauf si l'énoncé les demande.
 - Les corrections de 2024 et 2025 renvoient la réponse par le gestionnaire et l'interface. Celle de 2023 laisse une fois la base répondre directement à l'acteur. Repasser par le gestionnaire est le choix le plus sûr.
+
+### Réutiliser des diagrammes avec ref : le DAB (chapitre 4)
+
+L'exercice du chapitre 4 sur le distributeur (DAB) montre `ref` en action. Deux cas d'utilisation, Identification et EditionTicket, ont déjà leur propre diagramme de séquence. Le diagramme Retrait ne les redessine pas : il met un cadre `ref` à l'endroit où chacun a lieu.
+
+```mermaid
+sequenceDiagram
+  actor C as : Client
+  participant D as : DAB
+  actor S as : SystemeCentral
+  C->>D: demanderRetrait()
+  Note over C,D: ref Identification
+  D->>C: demanderCompte()
+  C-->>D: compte
+  D->>C: demanderMontant()
+  C-->>D: montant
+  D->>S: verifierSolde()
+  S-->>D: autorisation
+  D->>C: information()
+  D->>C: demanderSiTicket()
+  C-->>D: ticket
+  alt autorisation
+    D->>C: restitutionCarte()
+    C-->>D: cartePrise
+    D->>C: miseDispoBillets()
+    C-->>D: billetsPris
+  end
+  opt ticket
+    Note over C,D: ref EditionTicket
+  end
+```
+
+<p class="caption">Mermaid n'a pas de cadre ref : les deux notes remplacent les cadres ref de la diapo. La carte est rendue avant les billets, comme le demande le texte.</p>
+
+La diapo écrit le dernier cadre `alt [ticket]` avec une seule partie. D'après la règle du chapitre, un `alt` à une seule partie et sans `else` est un `opt`, donc les deux sont acceptés.
+
+### Diagramme de communication (chapitre 4)
+
+Un **diagramme de communication** montre les mêmes messages qu'un diagramme de séquence, mais dessinés sur les liens entre objets au lieu d'un axe du temps. Le temps n'est donné que par les **numéros** devant les messages. Avant UML 2, on l'appelait diagramme de collaboration.
+
+Pour passer d'un diagramme de séquence à un diagramme de communication, garde les objets. Trace un lien pour chaque paire d'objets qui se parlent. Écris chaque message sur son lien, avec son numéro et une petite flèche. Un message qu'un objet s'envoie à lui-même se met sur une boucle.
+
+<figure class="fig">
+<svg viewBox="0 0 340 292" role="img" aria-label="Diagramme de communication : messages numérotés sur les liens">
+<circle class="f-ring" cx="70" cy="14" r="7"/>
+<path class="f-rule" d="M70,21 V38 M58,28 H82 M60,52 L70,38 L80,52"/>
+<text class="f-s f-l" x="90" y="36">Usager</text>
+<rect class="f-a" x="20" y="120" width="100" height="36" rx="4"/>
+<text class="f-m f-b" x="70" y="143">: Ascenseur</text>
+<rect class="f-a" x="236" y="120" width="100" height="36" rx="4"/>
+<text class="f-m f-b" x="286" y="143">: Voyant</text>
+<rect class="f-a" x="20" y="252" width="100" height="36" rx="4"/>
+<text class="f-m f-b" x="70" y="275">: Porte</text>
+<path class="f-line" d="M70,58 V120 M120,138 H236 M70,156 V252"/>
+<path class="f-line" d="M96,120 C96,84 126,84 120,128"/>
+<text class="f-c f-m f-l" x="88" y="78">1: appel()</text>
+<path class="f-line" d="M80,64 L80,96"/>
+<polygon class="f-head" points="80.0,98.0 75.0,87.0 85.0,87.0"/>
+<text class="f-c f-m f-l" x="132" y="104">4: deplacer(etage)</text>
+<text class="f-c f-m" x="178" y="162">2: allumer()</text>
+<path class="f-line" d="M160,174 L198,174"/>
+<polygon class="f-head" points="200.0,174.0 189.0,179.0 189.0,169.0"/>
+<text class="f-c f-m f-l" x="88" y="200">3: fermer()</text>
+<text class="f-c f-m f-l" x="88" y="218">5: ouvrir()</text>
+<path class="f-line" d="M80,186 L80,222"/>
+<polygon class="f-head" points="80.0,224.0 75.0,213.0 85.0,213.0"/>
+</svg>
+</figure>
+<p class="caption">Le scénario de l'ascenseur du chapitre 4, réduit à cinq messages. Lis les numéros dans l'ordre pour rejouer la séquence.</p>
+
+<details><summary>Vérifie-toi : un diagramme de séquence a 18 messages entre 4 objets. Combien de liens faut-il dans le diagramme de communication ?</summary>
+
+Un lien par paire d'objets qui échangent au moins un message, quel que soit le nombre de messages. Dans l'exemple de l'ascenseur des diapos, 18 messages tiennent sur 3 liens plus une boucle.
+
+</details>
 
 ### Exemple résolu : réserver des places de cinéma
 
@@ -407,6 +484,33 @@ Le diagramme devient long, et chaque changement doit alors se faire à deux endr
 
 </details>
 
+### Étape 8 : deux autres dessins du chapitre 4
+
+**par** est un cadre dont les parties s'exécutent en même temps. Les parties sont séparées par un trait pointillé. Un micro-ondes chauffe le plat et le fait tourner à la fois :
+
+```mermaid
+sequenceDiagram
+  actor A as Amin
+  participant M as m : MicroOndes
+  A->>M: rechaufferPlat()
+  par chauffer
+    M->>M: chauffer()
+  and tourner
+    M->>M: tourner()
+  end
+  M-->>A: plat réchauffé
+```
+
+Ligne par ligne : Amin demande de réchauffer le plat. Dans `par`, `chauffer()` et `tourner()` se font ensemble, pas l'un après l'autre. Puis le micro-ondes répond.
+
+Un **diagramme de communication** montre les mêmes messages sans axe du temps. Chaque paire d'objets qui se parlent a un lien. Chaque message est écrit sur son lien avec un numéro, `1: appel()`, `2: allumer()`, et les numéros donnent l'ordre.
+
+<details><summary>Essaie : dans un diagramme de communication, comment sais-tu quel message vient en premier ?</summary>
+
+Par son numéro. Il n'y a pas de temps qui descend sur la page, donc le message 1 vient en premier, puis le 2, et ainsi de suite.
+
+</details>
+
 ### Méthode pour l'examen : diagramme de séquence système à partir d'étapes numérotées
 
 1. Dessine l'acteur principal à gauche, `Systeme` au milieu, les acteurs secondaires à droite.
@@ -475,13 +579,14 @@ sequenceDiagram
 - « si » donne `opt`, « si / sinon » donne `alt`, « pour chaque » ou « n fois » donne `loop`, « utilise » donne `ref`.
 - Chaque partie de fragment a une garde entre crochets.
 - Au niveau conception, un message vers `b : B` est une opération de la classe `B`.
+- `par` veut dire en même temps ; un diagramme de communication donne l'ordre par des numéros.
 
 ## Key points
 
 - Les participants ont des lignes de vie. Le temps descend.
 - Les messages synchrones attendent un retour. Les asynchrones non.
 - Les boîtes d'activation montrent quand un objet travaille.
-- Fragments : `opt`, `alt`, `loop`, `break`, `ref`.
+- Fragments : `opt`, `alt`, `loop`, `par`, `break`, `ref`.
 - Niveau analyse : seulement l'acteur et le système, messages informels nommés d'après le cas d'utilisation.
 - Au niveau conception, un message vers ClasseB est une opération de ClasseB.
 
@@ -528,6 +633,15 @@ A: Au message de création, pas en haut du diagramme.
 
 Q: Niveau analyse ou niveau conception ?
 A: Analyse : acteur, système en boîte noire et acteurs secondaires, messages simples. Conception : objets du diagramme de classes, les messages sont leurs opérations.
+
+Q: Quel fragment montre des parties qui s'exécutent en même temps ?
+A: `par`, une partie par flot parallèle, séparées par des traits pointillés.
+
+Q: Dans un diagramme de communication, qu'est-ce qui donne l'ordre des messages ?
+A: Le numéro écrit devant chaque message : il n'y a pas d'axe du temps.
+
+Q: Objet actif ou objet passif ?
+A: Un objet actif lance et contrôle le flot ; son activation occupe toute la ligne. Un objet passif ne travaille que pendant l'appel d'une de ses méthodes.
 
 ## Quiz
 
@@ -582,5 +696,12 @@ A: Analyse : acteur, système en boîte noire et acteurs secondaires, messages s
    <details><summary>Solution</summary>
 
    `Systeme -> p : Pret : setDateRetour(aujourdhui)` ; `Systeme -> l : Livre : setDisponible(vrai)` ; `Systeme -> a : Adherent : decrementerEmprunts()` ; puis `Systeme -> p : Pret : estEnRetard()` avec son retour, et `opt [en retard]` autour de `Systeme -> a : Adherent : setStatut(suspendu)`. Chaque opération appartient à la classe du receveur.
+
+   </details>
+
+5. Exercice du chapitre 4, caisse de supermarché, paiement en liquide seulement. Le client arrive avec ses articles. Le caissier saisit le numéro de chaque article (et la quantité si elle dépasse 1) ; la caisse affiche son prix et son libellé. Le caissier signale la fin de la vente ; la caisse affiche le total ; le caissier annonce le montant au client. Le client paie en liquide ; le caissier saisit le montant reçu et la caisse indique la monnaie à rendre. La caisse enregistre la vente et imprime le ticket, que le caissier donne au client. Dessine le diagramme de séquence.
+   <details><summary>Solution</summary>
+
+   Lignes de vie, comme dans la solution de la diapo : l'acteur `Caissier`, l'objet `: Caisse`, l'acteur `Client`. Messages dans l'ordre : `depotArticles` (client vers caissier) ; puis `loop [pour chaque article]` autour de `saisirArticle(numero, quantite)` (caissier vers caisse) et `prix et libellé` de la caisse vers le caissier et le client (l'écran est visible des deux) ; `finDeVente` vers la caisse ; `total` vers les deux ; `totalAPayer` (caissier vers client) ; `liquide` (client vers caissier) ; `saisirMontant(recu)` vers la caisse ; `aRendre` vers les deux ; `monnaie` vers le client ; `ticket` de la caisse vers le caissier ; `donnerTicket` au client. La diapo montre la boucle avec une note « pour chaque article » ; un cadre `loop` dit la même chose. Le chèque et la carte sont laissés de côté, comme le demande le texte.
 
    </details>

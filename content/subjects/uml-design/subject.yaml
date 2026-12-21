@@ -5,7 +5,7 @@ kind: course
 lang: en
 semester: L2 S1
 exam_date: 2027-01-04   # official timetable, Mon 4 Jan, 10:30 to 12:00
-source: ISIMM L2 Info course "Conception des Systèmes d'Information" 2026/2027. Use case, class and object diagrams checked against this year's chapters; sequence follows TD 3; state and activity diagrams come from last year's notes.
+source: ISIMM L2 Info course "Conception des Systèmes d'Information" 2026/2027, chapters 1 to 5, the TDs and the teacher's past exams. Use case, class, object, sequence and activity diagrams follow this year's chapters and corrections. State diagrams come from last year's notes and past exams.
 sources:
   - title: Chapitre 1, introduction
     url: https://drive.google.com/file/d/1-zT_ETy13nqBIhvOoqVYWH3-TTGmOlU-/view
@@ -17,8 +17,18 @@ sources:
     url: https://drive.google.com/file/d/1QsznQkvAjS1tfeUbg1qnXiq1ffsY1SIU/view
   - title: TD 2 Diagramme de classes, correction
     url: https://drive.google.com/file/d/1fOxuWBtNLDUNN327FUNVwxMHOABkwn-M/view
+  - title: Chapitre 4, diagramme de séquence
+    url: https://drive.google.com/file/d/1rp6lcM-SCqB8PI_0zTlzuvs1TI9Lc4Y0/view
+  - title: Chapitre 5, diagramme d'activité
+    url: https://drive.google.com/file/d/1SwDgn9qvY6s5MaIZbQTyWSgf0T3Ogv1M/view
   - title: TD 3 Diagramme de séquence
     url: https://drive.google.com/file/d/18hph5XfCbSXexNTJhhUjK5qggyHt6dgy/view
+  - title: TD 3 Diagramme de séquence, correction
+    url: https://drive.google.com/file/d/1owmi3Pe7Q8-ZwGz2hLsBQga0kaR99vMq/view
+  - title: TD 5 Diagramme d'activité
+    url: https://drive.google.com/file/d/1bg4HBO13ZXIMuUUYEEyPHysTEGHf90c2/view
+  - title: TD 5 Diagramme d'activité, correction
+    url: https://drive.google.com/file/d/1etELCG8_yJmFLDYOJFu4_qco_Rm8BmlP/view
   - title: DS UML 2026 (même enseignant)
     url: https://drive.google.com/file/d/1b4iR-c3-RwBaZefxICR2rNPyCIVbtdBW/view
   - title: TD 1, Conception de SI (autre groupe)
@@ -29,4 +39,18 @@ sources:
     url: https://drive.google.com/file/d/1-Vchve30bOVymvSX45dpAeTXFdvwxcDF/view
   - title: Correction TD 4 (autre groupe)
     url: https://drive.google.com/file/d/1QUzLm38E79JxfZA_sa-yyF1oKuvhfq6i/view
+exam_scope:
+  date: "2026-12-10"
+  en:
+    - "Four chapters: use case diagrams (chapter 2), class diagrams (chapter 3), sequence diagrams (chapter 4) and activity diagrams (chapter 5)."
+    - "Object diagrams and state diagrams are not among the exam chapters."
+    - "Practise with the TDs and the teacher's past exams and DS, shared with their corrections on 10 December."
+  fr:
+    - "Quatre chapitres : diagramme de cas d'utilisation (chapitre 2), diagramme de classes (chapitre 3), diagramme de séquence (chapitre 4) et diagramme d'activités (chapitre 5)."
+    - "Les diagrammes d'objets et d'états-transitions ne font pas partie des chapitres de l'examen."
+    - "Entraîne-toi avec les TD et les examens et DS passés du prof, partagés avec leurs corrections le 10 décembre."
+  note_en: "The activity lesson also covers state diagrams; read those parts as background. Some older exams gave a few points to an object or state diagram (4 points for an object diagram in the March 2026 DS), so a quick look costs little."
+  note_fr: "La leçon sur les activités parle aussi des diagrammes d'états ; lis ces parties comme du complément. Certains anciens examens donnaient quelques points à un diagramme d'objets ou d'états (4 points pour un diagramme d'objets au DS de mars 2026), donc un coup d'œil ne coûte pas cher."
+exam_focus: [use-case-diagram, class-diagram, sequence-diagram, state-activity-diagrams]
+not_on_exam: [object-diagram]
 topics: [use-case-diagram, class-diagram, object-diagram, sequence-diagram, state-activity-diagrams]
