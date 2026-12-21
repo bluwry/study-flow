@@ -24,8 +24,10 @@ export function Diagram({ code }: { code: string }) {
     let cancelled = false;
     (async () => {
       const { default: mermaid } = await import('mermaid');
-      const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
       const css = getComputedStyle(document.documentElement);
+      // A theme that is always dark (Dark, Mono Ice, Focus Night) says so in color-scheme; "Match my phone" follows the phone.
+      const scheme = css.colorScheme;
+      const dark = scheme === 'dark' || (scheme.includes('dark') && window.matchMedia('(prefers-color-scheme: dark)').matches);
       // High contrast mixes some colours with color-mix(), which mermaid cannot read, so turn every
       // colour into plain #rrggbb by painting it on a 1-pixel canvas first.
       const pen = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
