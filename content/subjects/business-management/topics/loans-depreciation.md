@@ -66,6 +66,21 @@ The **net book value** (VCN) = original value - cumulated depreciation.
 | 2028 | 14 400 | 61 200 | 10 800 |
 | 2029 | 10 800 | 72 000 | 0 |
 
+```mermaid
+---
+config:
+  xyChart:
+    width: 340
+    height: 300
+---
+xychart-beta
+  title "Truck VCN at 31 December"
+  x-axis ["2024", "2025", "2026", "2027", "2028", "2029"]
+  y-axis "VCN (D)" 0 --> 72000
+  bar [68400, 54000, 39600, 25200, 10800, 0]
+```
+<p class="caption">The VCN drops by the same 14 400 D every full year. The first and last steps are smaller because 2024 and 2029 hold only part of a year (3 + 9 = 12 months).</p>
+
 The depreciation base is the **HT value**, because the company recovers the VAT. A second class example: V0 = 50 000 HT bought on 1/10/2024. Then 2024 gives 2 500, each full year gives 10 000, and 2029 gives 7 500.
 
 <details><summary>Check yourself: a machine worth 20 000 D HT is bought on 1 July and depreciated over 5 years. First-year depreciation?</summary>

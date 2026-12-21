@@ -265,6 +265,24 @@ int main(void) {
 
 **Étape 3 : le second `fork()` ne tourne que dans O.** O crée le fils C2. Dans O il renvoie un PID (vrai), donc le test est vrai et O affiche `P`. Dans C2 il renvoie 0 (faux), donc C2 affiche `C`.
 
+```graph
+O at 1 0
+C1 at 0 1.4
+C2 at 2 1.4
+O -> C1 1er fork
+O -> C2 2e fork
+step: **Premier fork.** O crée C1. C1 reçoit 0 (faux), donc son `&&` s'arrête tout de suite et il affiche `C`.
+dim C2 O-C2
+focus O C1 O-C1
+note C1 0, affiche C
+step: **Deuxième fork, seulement dans O.** O crée C2. O a reçu deux PID (vrai et vrai), donc il affiche `P`. C2 a reçu 0, donc il affiche `C`.
+plain C2 O-C2 O C1 O-C1
+good O
+note O affiche P
+note C2 0, affiche C
+```
+<p class="caption">Trois processus, trois lignes. Le deuxième fork ne pend que sous O, car le `&&` de C1 s'est arrêté avant.</p>
+
 **Vérifie le résultat.** Trois processus en tout, donc trois lignes : un `P` et deux `C`. Une vraie exécution a affiché :
 
 ```text
@@ -621,6 +639,32 @@ int main(void) {
 3. **A et le `||`.** Le côté gauche est faux, donc A exécute le second `fork()` et crée C. Dans A il renvoie un PID (vrai). Dans C il renvoie 0 (faux).
 4. **Qui entre dans le `if` ?** Le test de A est vrai, donc A fait encore un fork et crée D. Le test de C est faux, donc C le saute.
 5. **Compter.** O, A, B, C et D : 5 processus atteignent `printf`.
+
+```graph
+O at 1.5 0
+A at 0.5 1.4
+B at 2.5 1.4
+C at 0 2.8
+D at 1.5 2.8
+O -> A 1er fork
+O -> B fork du if
+A -> C 2e fork
+A -> D fork du if
+step: **Premier fork.** O crée A. O reçoit un PID (vrai), A reçoit 0 (faux).
+dim B C D O-B A-C A-D
+focus O A O-A
+step: **O.** Son côté gauche est vrai, donc `||` s'arrête. O entre dans le `if` et crée B.
+plain B O-B A O-A
+focus O O-B
+step: **A.** Son côté gauche est faux, donc A lance le deuxième fork et crée C. A reçoit un PID (vrai), C reçoit 0 (faux).
+plain O O-B C A-C
+focus A A-C
+note C saute le if
+step: **A entre dans le `if`** et crée D. Cinq processus atteignent `printf` : `x` est affiché 5 fois.
+plain D A-D A A-C
+good O A B C D
+```
+<p class="caption">Chaque flèche est un fork. Compte les cercles à la fin : chaque processus affiche un x.</p>
 
 **Réponse :** `x` est affiché 5 fois. Une vraie exécution a affiché 5 lignes.
 

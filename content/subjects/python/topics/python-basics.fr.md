@@ -44,6 +44,15 @@ else:
     print("child")
 ```
 
+```mermaid
+flowchart TD
+  A{"age >= 18 ?"} -- oui --> P1["print adult"]
+  A -- non --> B{"age > 12 ?"}
+  B -- oui --> P2["print teen"]
+  B -- non --> P3["print child"]
+```
+<p class="caption">Chaque print indenté appartient au test au-dessus de lui. Python exécute une seule des trois branches : la première dont le test est vrai, sinon le else.</p>
+
 ### Les boucles
 
 ```python

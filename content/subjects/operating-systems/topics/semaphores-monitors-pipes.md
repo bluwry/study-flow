@@ -124,6 +124,32 @@ void consommateur() {
 }
 ```
 
+<figure class="fig">
+<svg viewBox="0 0 340 150" role="img" aria-label="A buffer of 4 places between the producer and the consumer, with 2 free places and 2 items">
+<rect class="f-a" x="2" y="30" width="92" height="38" rx="4"/>
+<text class="f-m f-b" x="48" y="54">Producer</text>
+<rect class="f-a" x="246" y="30" width="92" height="38" rx="4"/>
+<text class="f-m f-b" x="292" y="54">Consumer</text>
+<rect class="f-box" x="116" y="30" width="27" height="38"/>
+<rect class="f-box" x="143" y="30" width="27" height="38"/>
+<rect class="f-g" x="170" y="30" width="27" height="38"/>
+<circle class="f-ink" cx="183.5" cy="49" r="5"/>
+<rect class="f-g" x="197" y="30" width="27" height="38"/>
+<circle class="f-ink" cx="210.5" cy="49" r="5"/>
+<path class="f-line" d="M94,49 L108.0,49.0"/>
+<polygon class="f-head" points="116.0,49.0 105.0,55.0 105.0,43.0"/>
+<path class="f-line" d="M224,49 L238.0,49.0"/>
+<polygon class="f-head" points="246.0,49.0 235.0,55.0 235.0,43.0"/>
+<text class="f-xs" x="48" y="20">waits if full</text>
+<text class="f-xs" x="292" y="20">waits if empty</text>
+<path class="f-rule" d="M117,76 V82 H169 V76 M171,76 V82 H223 V76"/>
+<text class="f-c" x="143" y="102">vide = 2</text>
+<text class="f-c" x="197" y="122">plein = 2</text>
+<text class="f-xs" x="170" y="146">mutex = 1: one of them at a time</text>
+</svg>
+</figure>
+<p class="caption">Buffer of N = 4 with 2 items: vide = 2 and plein = 2. vide + plein = N whenever nobody is inside the buffer. The producer blocks on P(vide) when vide is 0, the consumer on P(plein) when plein is 0.</p>
+
 <details><summary>Check yourself: what if the producer did P(mutex) before P(vide)?</summary>
 
 With a full buffer, the producer would take `mutex` and then block on `vide`. The consumer then blocks on `mutex` and can never free a place. Both wait forever. So the counting semaphore always comes first, the mutex second.

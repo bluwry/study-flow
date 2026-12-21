@@ -41,6 +41,50 @@ while b != 0:
 print(a)
 ```
 
+```steps
+step: Départ : a = 38, b = 64. b n'est pas 0, donc la boucle tourne : a prend b, b prend a % b.
+
+| tour | a | b | a % b (prochain b) |
+| --- | --- | --- | --- |
+| 1 | <mark>38</mark> | <mark>64</mark> | <mark>38</mark> |
+
+step: Deuxième tour : 64 % 38 vaut 26.
+
+| tour | a | b | a % b (prochain b) |
+| --- | --- | --- | --- |
+| 1 | 38 | 64 | 38 |
+| 2 | <mark>64</mark> | <mark>38</mark> | <mark>26</mark> |
+
+step: Troisième tour : 38 % 26 vaut 12.
+
+| tour | a | b | a % b (prochain b) |
+| --- | --- | --- | --- |
+| 1 | 38 | 64 | 38 |
+| 2 | 64 | 38 | 26 |
+| 3 | <mark>38</mark> | <mark>26</mark> | <mark>12</mark> |
+
+step: Quatrième tour : 26 % 12 vaut 2.
+
+| tour | a | b | a % b (prochain b) |
+| --- | --- | --- | --- |
+| 1 | 38 | 64 | 38 |
+| 2 | 64 | 38 | 26 |
+| 3 | 38 | 26 | 12 |
+| 4 | <mark>26</mark> | <mark>12</mark> | <mark>2</mark> |
+
+step: Cinquième tour : 12 % 2 vaut 0. Maintenant b vaut 0, la boucle s'arrête et `print(a)` affiche **2**.
+
+| tour | a | b | a % b (prochain b) |
+| --- | --- | --- | --- |
+| 1 | 38 | 64 | 38 |
+| 2 | 64 | 38 | 26 |
+| 3 | 38 | 26 | 12 |
+| 4 | 26 | 12 | 2 |
+| 5 | <mark>12</mark> | <mark>2</mark> | <mark>0</mark> |
+| end | <mark>2</mark> | <mark>0</mark> | |
+
+```
+
 Le cours calcule aussi le PGCD par différences : tant que `a != b`, remplace le plus grand par la différence. Pour 27 et 15 cela donne 3.
 
 ### break, continue, pass

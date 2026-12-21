@@ -118,6 +118,32 @@ void consommateur() {
 }
 ```
 
+<figure class="fig">
+<svg viewBox="0 0 340 150" role="img" aria-label="Un tampon de 4 places entre le producteur et le consommateur, avec 2 places libres et 2 objets">
+<rect class="f-a" x="2" y="30" width="92" height="38" rx="4"/>
+<text class="f-m f-b" x="48" y="54">Producteur</text>
+<rect class="f-a" x="246" y="30" width="92" height="38" rx="4"/>
+<text class="f-m f-b" x="292" y="54">Consommateur</text>
+<rect class="f-box" x="116" y="30" width="27" height="38"/>
+<rect class="f-box" x="143" y="30" width="27" height="38"/>
+<rect class="f-g" x="170" y="30" width="27" height="38"/>
+<circle class="f-ink" cx="183.5" cy="49" r="5"/>
+<rect class="f-g" x="197" y="30" width="27" height="38"/>
+<circle class="f-ink" cx="210.5" cy="49" r="5"/>
+<path class="f-line" d="M94,49 L108.0,49.0"/>
+<polygon class="f-head" points="116.0,49.0 105.0,55.0 105.0,43.0"/>
+<path class="f-line" d="M224,49 L238.0,49.0"/>
+<polygon class="f-head" points="246.0,49.0 235.0,55.0 235.0,43.0"/>
+<text class="f-xs" x="48" y="20">attend si plein</text>
+<text class="f-xs" x="292" y="20">attend si vide</text>
+<path class="f-rule" d="M117,76 V82 H169 V76 M171,76 V82 H223 V76"/>
+<text class="f-c" x="143" y="102">vide = 2</text>
+<text class="f-c" x="197" y="122">plein = 2</text>
+<text class="f-xs" x="170" y="146">mutex = 1 : un seul à la fois</text>
+</svg>
+</figure>
+<p class="caption">Tampon de N = 4 avec 2 objets : vide = 2 et plein = 2. vide + plein = N dès que personne n'est dans le tampon. Le producteur bloque sur P(vide) quand vide vaut 0, le consommateur sur P(plein) quand plein vaut 0.</p>
+
 <details><summary>Vérifie-toi : et si le producteur faisait P(mutex) avant P(vide) ?</summary>
 
 Avec un tampon plein, le producteur prendrait `mutex` puis se bloquerait sur `vide`. Le consommateur se bloque alors sur `mutex` et ne peut jamais libérer de place. Les deux attendent pour toujours. Le sémaphore compteur passe donc toujours en premier, le mutex en second.

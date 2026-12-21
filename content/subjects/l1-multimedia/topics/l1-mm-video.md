@@ -36,6 +36,40 @@ Digital video is a sequence of frames, each a rectangular matrix of pixels. Inte
   - **I images** (intra-coded): full images coded in JPEG, the key images.
   - **P images** (predictive): only the pixels that changed since the previous image.
 
+<figure class="fig">
+<svg viewBox="0 0 340 124" role="img" aria-label="A row of video frames: I frames are full images, each P frame stores only the changes since the frame before">
+<rect class="f-a" x="13" y="36" width="44" height="40" rx="3"/>
+<text class="f-b" x="35.0" y="62">I</text>
+<rect class="f-box" x="67" y="36" width="44" height="40" rx="3"/>
+<rect class="f-y" x="91" y="44" width="13" height="11" rx="2"/>
+<text class="f-b" x="79" y="62">P</text>
+<rect class="f-box" x="121" y="36" width="44" height="40" rx="3"/>
+<rect class="f-y" x="145" y="44" width="13" height="11" rx="2"/>
+<text class="f-b" x="133" y="62">P</text>
+<rect class="f-box" x="175" y="36" width="44" height="40" rx="3"/>
+<rect class="f-y" x="199" y="44" width="13" height="11" rx="2"/>
+<text class="f-b" x="187" y="62">P</text>
+<rect class="f-a" x="229" y="36" width="44" height="40" rx="3"/>
+<text class="f-b" x="251.0" y="62">I</text>
+<rect class="f-box" x="283" y="36" width="44" height="40" rx="3"/>
+<rect class="f-y" x="307" y="44" width="13" height="11" rx="2"/>
+<text class="f-b" x="295" y="62">P</text>
+<path class="f-line" d="M35.0,34 Q60.0,10 83.0,30"/>
+<polygon class="f-head" points="85.0,35.0 74.0,31.8 81.8,24.0"/>
+<path class="f-line" d="M89.0,34 Q114.0,10 137.0,30"/>
+<polygon class="f-head" points="139.0,35.0 128.0,31.8 135.8,24.0"/>
+<path class="f-line" d="M143.0,34 Q168.0,10 191.0,30"/>
+<polygon class="f-head" points="193.0,35.0 182.0,31.8 189.8,24.0"/>
+<path class="f-line" d="M251.0,34 Q276.0,10 299.0,30"/>
+<polygon class="f-head" points="301.0,35.0 290.0,31.8 297.8,24.0"/>
+<rect class="f-a" x="13" y="92" width="16" height="12" rx="2"/>
+<text class="f-xs f-l" x="36" y="103">I: a full image, coded alone in JPEG</text>
+<rect class="f-y" x="13" y="110" width="16" height="12" rx="2"/>
+<text class="f-xs f-l" x="36" y="121">P: only the changes</text>
+</svg>
+</figure>
+<p class="caption">Each arrow means "built from": a P image keeps only its small changed area and borrows the rest from the image before. A new I image starts a fresh chain.</p>
+
 ### Formats
 
 | Format | Notes |
