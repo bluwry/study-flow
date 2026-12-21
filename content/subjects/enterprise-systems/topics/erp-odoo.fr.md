@@ -17,6 +17,38 @@ Il gère tous les processus opérationnels d'une entreprise en intégrant plusie
 1. Construire des **modules indépendants mais parfaitement compatibles** sur **une base de données unique et partagée**.
 2. Utiliser un **moteur de workflow** : quand une donnée est enregistrée, elle est propagée automatiquement aux modules qui en ont besoin, selon des règles prédéfinies.
 
+<figure class="fig">
+<svg viewBox="0 0 340 282" role="img" aria-label="Les modules d'un ERP autour d'une base unique">
+<path class="f-conn" d="M170,136 L170.0,32.0"/>
+<path class="f-conn" d="M170,136 L270.1,71.2"/>
+<path class="f-conn" d="M170,136 L294.8,159.1"/>
+<path class="f-conn" d="M170,136 L225.5,229.7"/>
+<path class="f-conn" d="M170,136 L114.5,229.7"/>
+<path class="f-conn" d="M170,136 L45.2,159.1"/>
+<path class="f-conn" d="M170,136 L69.9,71.2"/>
+<rect class="f-a" x="130" y="15" width="80" height="34" rx="8"/>
+<text class="f-m" x="170" y="38">Vente</text>
+<rect class="f-a" x="230" y="54" width="80" height="34" rx="8"/>
+<text class="f-m" x="270" y="77">Achat</text>
+<rect class="f-a" x="255" y="142" width="80" height="34" rx="8"/>
+<text class="f-m" x="295" y="165">Finance</text>
+<rect class="f-a" x="186" y="213" width="80" height="34" rx="8"/>
+<text class="f-m" x="226" y="236">CRM</text>
+<rect class="f-a" x="74" y="213" width="80" height="34" rx="8"/>
+<text class="f-m" x="114" y="236">Projets</text>
+<rect class="f-a" x="5" y="142" width="80" height="34" rx="8"/>
+<text class="f-m" x="45" y="165">Analyse</text>
+<rect class="f-a" x="30" y="54" width="80" height="34" rx="8"/>
+<text class="f-m" x="70" y="77">Mails</text>
+<path class="f-g" d="M108,110 L108,162 A62,12 0 0 0 232,162 L232,110"/>
+<ellipse class="f-g" cx="170" cy="110" rx="62" ry="12"/>
+<text class="f-b f-xs f-ink" x="170" y="140">Base de</text>
+<text class="f-b f-xs f-ink" x="170" y="155">données unique</text>
+<text class="f-xs" x="170" y="276">le moteur de workflow propage chaque saisie</text>
+</svg>
+</figure>
+<p class="caption">L'image de l'ERP dans le chapitre : chaque module est branché sur la même base. Une donnée saisie dans un module est vue par tous les autres.</p>
+
 ### Architecture trois tiers
 
 L'ERP est client-serveur sur trois niveaux :
@@ -26,6 +58,29 @@ L'ERP est client-serveur sur trois niveaux :
 | **Présentation** | L'interface utilisateur. Dépend du système d'exploitation de l'utilisateur |
 | **Applications** | Les fonctions de traitement de l'information |
 | **Base de données** | Gère les grands volumes de données que l'entreprise conserve |
+
+<figure class="fig">
+<svg viewBox="0 0 340 196" role="img" aria-label="Architecture client-serveur à trois niveaux">
+<rect class="f-box" x="30" y="4" width="280" height="50" rx="8"/>
+<text class="f-b" x="170" y="26">Présentation</text>
+<text class="f-xs" x="170" y="45">interface, dépend de l'OS</text>
+<path class="f-line" d="M150,54 L150.0,60.0"/>
+<polygon class="f-head" points="150,70 144.5,60.0 155.5,60.0"/>
+<path class="f-line" d="M190,70 L190.0,64.0"/>
+<polygon class="f-head" points="190,54 195.5,64.0 184.5,64.0"/>
+<rect class="f-a" x="30" y="70" width="280" height="50" rx="8"/>
+<text class="f-b" x="170" y="92">Applications</text>
+<text class="f-xs" x="170" y="111">traitement de l'information</text>
+<path class="f-line" d="M150,120 L150.0,126.0"/>
+<polygon class="f-head" points="150,136 144.5,126.0 155.5,126.0"/>
+<path class="f-line" d="M190,136 L190.0,130.0"/>
+<polygon class="f-head" points="190,120 195.5,130.0 184.5,130.0"/>
+<rect class="f-g" x="30" y="136" width="280" height="50" rx="8"/>
+<text class="f-b" x="170" y="158">Base de données</text>
+<text class="f-xs" x="170" y="177">les grands volumes de données</text>
+</svg>
+</figure>
+<p class="caption">L'utilisateur ne touche que le niveau présentation. Les données vivent à un seul endroit, en bas.</p>
 
 ### Ce qui distingue un ERP
 
@@ -99,48 +154,104 @@ Son architecture technique a trois composants :
 
 Un **module** est un dossier à structure prédéfinie. Il contient du **code Python** (objets métier, l'ORM, workflows, assistants, rapports) et des **fichiers XML** (vues, menus, actions, données, démo). Les vues peuvent être formulaire, arbre (liste), graphe, calendrier, Gantt ou diagramme.
 
+<figure class="fig">
+<svg viewBox="0 0 340 222" role="img" aria-label="Structure d'un module Odoo">
+<path class="f-hol" d="M4,26 L4,218 L336,218 L336,26 L196,26 L182,8 L18,8 L4,26 Z"/>
+<text class="f-b f-xs" x="98" y="22">Module = un dossier</text>
+<rect class="f-a" x="16" y="40" width="146" height="166" rx="8"/>
+<text class="f-b f-m" x="89" y="62">Code Python</text>
+<text class="f-xs" x="89" y="88">objets métier</text>
+<text class="f-xs" x="89" y="108">ORM, workflows</text>
+<text class="f-xs" x="89" y="128">assistants</text>
+<text class="f-xs" x="89" y="148">rapports</text>
+<rect class="f-p" x="178" y="40" width="146" height="166" rx="8"/>
+<text class="f-b f-m" x="251" y="62">Fichiers XML</text>
+<text class="f-xs" x="251" y="88">vues : form, tree,</text>
+<text class="f-xs" x="251" y="108">graph, calendar,</text>
+<text class="f-xs" x="251" y="128">Gantt, diagram</text>
+<text class="f-xs" x="251" y="148">menus, actions</text>
+<text class="f-xs" x="251" y="168">données, démo</text>
+</svg>
+</figure>
+<p class="caption">Le Python porte la logique, le XML porte ce que l'utilisateur voit. Tous les modules Odoo ont cette même structure.</p>
+
 ### Utiliser Odoo
 
 - Créer un compte sur odoo.com, puis créer une base de données et ouvrir les applications.
 - **Installer une application** : menu principal, Applications, choisir l'application, Installer, puis Confirmer.
 - **Importer** : dans l'application, Favoris, puis Importer des enregistrements. **Exporter** : vue liste, sélectionner, Tout exporter.
-- **Contacts** : Créer, choisir Individu ou Société, remplir, Enregistrer.
+- **Contacts** : Créer, choisir Particulier ou Société, remplir tous les champs, Sauvegarder.
 
 Le **CRM** (Customer Relationship Management, GRC en français) centralise toutes les interactions avec les clients : les **pistes**, les **prospects** (pistes qualifiées) et les clients existants. Son **pipeline** fait passer chaque opportunité par des étapes (Nouveau, Qualifié, Proposition…) jusqu'à ce qu'elle soit gagnée.
 
 ### Les flux de vente et d'achat
 
 <figure class="fig">
-<svg viewBox="0 0 340 433" role="img" aria-label="De l'opportunité à l'écriture comptable dans Odoo">
-<rect class="f-a" x="50" y="4" width="240" height="35" rx="6"/>
-<text class="" x="170" y="27.1">CRM opportunité</text>
-<path class="f-line" d="M170.0,39.0 L170.0,60.0"/>
-<polygon class="f-head" points="170.0,69.0 164.0,58.0 176.0,58.0"/>
-<rect class="f-a" x="50" y="69" width="240" height="35" rx="6"/>
-<text class="" x="170" y="92.1">Devis</text>
-<path class="f-line" d="M170.0,104.0 L170.0,125.0"/>
-<polygon class="f-head" points="170.0,134.0 164.0,123.0 176.0,123.0"/>
-<rect class="f-a" x="50" y="134" width="240" height="35" rx="6"/>
-<text class="" x="170" y="157.1">Bon de commande</text>
-<path class="f-line" d="M170.0,169.0 L170.0,190.0"/>
-<polygon class="f-head" points="170.0,199.0 164.0,188.0 176.0,188.0"/>
-<rect class="f-a" x="50" y="199" width="240" height="35" rx="6"/>
-<text class="" x="170" y="222.1">Bon de livraison</text>
-<path class="f-line" d="M170.0,234.0 L170.0,255.0"/>
-<polygon class="f-head" points="170.0,264.0 164.0,253.0 176.0,253.0"/>
-<rect class="f-a" x="50" y="264" width="240" height="35" rx="6"/>
-<text class="" x="170" y="287.1">Facture</text>
-<path class="f-line" d="M170.0,299.0 L170.0,320.0"/>
-<polygon class="f-head" points="170.0,329.0 164.0,318.0 176.0,318.0"/>
-<rect class="f-a" x="50" y="329" width="240" height="35" rx="6"/>
-<text class="" x="170" y="352.1">Paiement</text>
-<path class="f-line" d="M170.0,364.0 L170.0,385.0"/>
-<polygon class="f-head" points="170.0,394.0 164.0,383.0 176.0,383.0"/>
-<rect class="f-a" x="50" y="394" width="240" height="35" rx="6"/>
-<text class="" x="170" y="417.1">Écriture comptable</text>
+<svg viewBox="0 0 340 378" role="img" aria-label="Les flux de vente et d’achat dans Odoo">
+<text class="f-b" x="144" y="18">Ventes</text>
+<text class="f-b" x="274" y="18">Achats</text>
+<text class="f-xs f-l" x="2" y="47.5">CRM</text>
+<text class="f-xs f-l" x="2" y="62.5">Achats</text>
+<rect class="f-a" x="82" y="28" width="124" height="44" rx="8"/>
+<text class="f-xs f-ink" x="144" y="55">Opportunité</text>
+<path class="f-line" d="M144,72 L144.0,76.0"/>
+<polygon class="f-head" points="144,86 138.5,76.0 149.5,76.0"/>
+<rect class="f-p" x="212" y="28" width="124" height="44" rx="8"/>
+<text class="f-xs f-ink" x="274" y="47">Demande</text>
+<text class="f-xs" x="274" y="64">de prix</text>
+<path class="f-line" d="M274,72 L274.0,76.0"/>
+<polygon class="f-head" points="274,86 268.5,76.0 279.5,76.0"/>
+<text class="f-xs f-l" x="2" y="105.5">Ventes</text>
+<text class="f-xs f-l" x="2" y="120.5">Achats</text>
+<rect class="f-a" x="82" y="86" width="124" height="44" rx="8"/>
+<text class="f-xs f-ink" x="144" y="105">Devis →</text>
+<text class="f-xs" x="144" y="122">bon de commande</text>
+<path class="f-line" d="M144,130 L144.0,134.0"/>
+<polygon class="f-head" points="144,144 138.5,134.0 149.5,134.0"/>
+<rect class="f-p" x="212" y="86" width="124" height="44" rx="8"/>
+<text class="f-xs f-ink" x="274" y="113">Bon de commande</text>
+<path class="f-line" d="M274,130 L274.0,134.0"/>
+<polygon class="f-head" points="274,144 268.5,134.0 279.5,134.0"/>
+<text class="f-xs f-l" x="2" y="171.0">Stock</text>
+<rect class="f-a" x="82" y="144" width="124" height="44" rx="8"/>
+<text class="f-xs f-ink" x="144" y="171">Bon de livraison</text>
+<path class="f-line" d="M144,188 L144.0,192.0"/>
+<polygon class="f-head" points="144,202 138.5,192.0 149.5,192.0"/>
+<rect class="f-p" x="212" y="144" width="124" height="44" rx="8"/>
+<text class="f-xs f-ink" x="274" y="171">Bon de réception</text>
+<path class="f-line" d="M274,188 L274.0,192.0"/>
+<polygon class="f-head" points="274,202 268.5,192.0 279.5,192.0"/>
+<text class="f-xs f-l" x="2" y="221.5">Factu-</text>
+<text class="f-xs f-l" x="2" y="236.5">ration</text>
+<rect class="f-a" x="82" y="202" width="124" height="44" rx="8"/>
+<text class="f-xs f-ink" x="144" y="221">Facture</text>
+<text class="f-xs" x="144" y="238">brouillon, validée</text>
+<path class="f-line" d="M144,246 L144.0,250.0"/>
+<polygon class="f-head" points="144,260 138.5,250.0 149.5,250.0"/>
+<rect class="f-p" x="212" y="202" width="124" height="44" rx="8"/>
+<text class="f-xs f-ink" x="274" y="221">Facture du</text>
+<text class="f-xs" x="274" y="238">fournisseur</text>
+<path class="f-line" d="M274,246 L274.0,250.0"/>
+<polygon class="f-head" points="274,260 268.5,250.0 279.5,250.0"/>
+<text class="f-xs f-l" x="2" y="279.5">Factu-</text>
+<text class="f-xs f-l" x="2" y="294.5">ration</text>
+<rect class="f-a" x="82" y="260" width="124" height="44" rx="8"/>
+<text class="f-xs f-ink" x="144" y="287">Paiement</text>
+<path class="f-line" d="M144,304 L144.0,308.0"/>
+<polygon class="f-head" points="144,318 138.5,308.0 149.5,308.0"/>
+<rect class="f-p" x="212" y="260" width="124" height="44" rx="8"/>
+<text class="f-xs f-ink" x="274" y="287">Paiement</text>
+<path class="f-line" d="M274,304 L274.0,308.0"/>
+<polygon class="f-head" points="274,318 268.5,308.0 279.5,308.0"/>
+<text class="f-xs f-l" x="2" y="337.5">Compta-</text>
+<text class="f-xs f-l" x="2" y="352.5">bilité</text>
+<rect class="f-g" x="82" y="318" width="124" height="44" rx="8"/>
+<text class="f-xs f-ink" x="144" y="345">Écriture comptable</text>
+<rect class="f-g" x="212" y="318" width="124" height="44" rx="8"/>
+<text class="f-xs f-ink" x="274" y="345">Écriture comptable</text>
 </svg>
 </figure>
-<p class="caption">Ventes : de l'opportunité CRM à l'écriture comptable.</p>
+<p class="caption">Lis chaque colonne de haut en bas. Les deux flux sont en miroir : livraison côté ventes, réception côté achats, et les deux finissent par un paiement et une écriture comptable.</p>
 
 - Un **devis** est établi quand une proposition commerciale est acceptée. Il est envoyé par e-mail au client, puis confirmé en bon de commande, ce qui permet la livraison.
 - La **facture** est créée une fois le devis confirmé. Elle est validée et comptabilisée après la livraison et le paiement. L'opportunité est alors payée et gagnée.
@@ -153,6 +264,38 @@ Les achats suivent le chemin miroir : demande de prix → bon de commande fourni
 Pourquoi la base de données unique compte-t-elle plus que le nombre de modules ?
 
 Parce que c'est elle qui permet de saisir les données une seule fois et de les partager partout en temps réel, sans redondance ni incohérence.
+
+</details>
+
+### Dans les TP : les mêmes flux, clic par clic
+
+Les TP 1 et 2 te font dérouler ces flux toi-même. Le TP appelle tout client, fournisseur ou employé un **partenaire** : un tiers en relation avec l'entreprise.
+
+| Tâche | Chemin dans le TP |
+| --- | --- |
+| Créer un client | Vente > Commandes > Clients > Créer |
+| Créer un fournisseur | Achat > Commandes > Fournisseurs > Créer, ou Comptabilité > Fournisseurs > Créer |
+| Créer un article | Achat, Vente ou Stock > Articles > Créer |
+| Demande de prix | Achats > Commandes > Demande de prix > Créer, puis Envoyer par email |
+| Bon de commande d'achat | Achats > Commandes > Bons de commande > Créer > Confirmer la commande |
+| Réceptionner | Stock > Réceptions à traiter > choisir la référence > saisir la quantité dans Fait > Valider |
+| Facture fournisseur | Achats > Commandes > Bons de commande > choisir le bon > Créer une facture > Confirmer |
+| Payer le fournisseur | Comptabilité > Factures fournisseur > la facture > Enregistrer un paiement > Créer un paiement |
+| Devis de vente | Ventes > Commandes > Devis > Créer > Sauvegarder, puis Envoyer par email |
+| Bon de commande client | Confirmer le devis (ou Ventes > Commandes > Commandes > Créer) |
+| Livrer | Stock > Livraisons à traiter > choisir le bon de livraison > Valider |
+| Facture client | Ventes > Commandes > choisir le bon > Créer une facture > Confirmer |
+| Encaisser le client | Comptabilité > Clients > Factures clients > la facture > Enregistrer un paiement > Créer un paiement |
+
+Trois détails sur lesquels les TP insistent :
+
+- Un article a un **type** : consommable, stockable ou service. La fiche dit aussi s'il peut être vendu et acheté, son prix de vente, son coût, son fournisseur et son stock minimum.
+- Si on reçoit moins que la quantité commandée, Odoo propose de créer un **reliquat** pour le reste. C'est pareil pour une livraison partielle.
+- Une facture est créée en **brouillon**. Elle ne compte qu'une fois **confirmée** (validée), et elle est payée quand on enregistre un paiement.
+
+<details><summary>Vérifie-toi : dans le TP 2, tu vends 20 chaises à 100,00 l'une, avec une TVA de 20 %. Que montre le devis ?</summary>
+
+Montant HT 20 × 100 = 2 000,00. TVA 20 % de 2 000 = 400,00. Total TTC 2 400,00.
 
 </details>
 
@@ -291,7 +434,7 @@ PostgreSQL.
 
 - **Installer une application** : menu principal, Applications, choisir l'application, Installer, Confirmer.
 - **Importer** : dans l'application, Favoris, Importer des enregistrements. **Exporter** : vue liste, sélectionner, Tout exporter.
-- **Ajouter un contact** : Créer, choisir Individu ou Société, remplir, Enregistrer.
+- **Ajouter un contact** : Créer, choisir Particulier ou Société, remplir tous les champs, Sauvegarder.
 
 Le **CRM** garde chaque échange avec les clients. Une **piste** devient un **prospect** (piste qualifiée), puis passe par les étapes du **pipeline** jusqu'à être gagnée.
 
@@ -307,11 +450,94 @@ Un prospect.
 
 **Achats**, en miroir : demande de prix → bon de commande fournisseur → réception → facture → paiement → écriture comptable.
 
+<figure class="fig">
+<svg viewBox="0 0 340 378" role="img" aria-label="Les flux de vente et d’achat dans Odoo">
+<text class="f-b" x="144" y="18">Ventes</text>
+<text class="f-b" x="274" y="18">Achats</text>
+<text class="f-xs f-l" x="2" y="47.5">CRM</text>
+<text class="f-xs f-l" x="2" y="62.5">Achats</text>
+<rect class="f-a" x="82" y="28" width="124" height="44" rx="8"/>
+<text class="f-xs f-ink" x="144" y="55">Opportunité</text>
+<path class="f-line" d="M144,72 L144.0,76.0"/>
+<polygon class="f-head" points="144,86 138.5,76.0 149.5,76.0"/>
+<rect class="f-p" x="212" y="28" width="124" height="44" rx="8"/>
+<text class="f-xs f-ink" x="274" y="47">Demande</text>
+<text class="f-xs" x="274" y="64">de prix</text>
+<path class="f-line" d="M274,72 L274.0,76.0"/>
+<polygon class="f-head" points="274,86 268.5,76.0 279.5,76.0"/>
+<text class="f-xs f-l" x="2" y="105.5">Ventes</text>
+<text class="f-xs f-l" x="2" y="120.5">Achats</text>
+<rect class="f-a" x="82" y="86" width="124" height="44" rx="8"/>
+<text class="f-xs f-ink" x="144" y="105">Devis →</text>
+<text class="f-xs" x="144" y="122">bon de commande</text>
+<path class="f-line" d="M144,130 L144.0,134.0"/>
+<polygon class="f-head" points="144,144 138.5,134.0 149.5,134.0"/>
+<rect class="f-p" x="212" y="86" width="124" height="44" rx="8"/>
+<text class="f-xs f-ink" x="274" y="113">Bon de commande</text>
+<path class="f-line" d="M274,130 L274.0,134.0"/>
+<polygon class="f-head" points="274,144 268.5,134.0 279.5,134.0"/>
+<text class="f-xs f-l" x="2" y="171.0">Stock</text>
+<rect class="f-a" x="82" y="144" width="124" height="44" rx="8"/>
+<text class="f-xs f-ink" x="144" y="171">Bon de livraison</text>
+<path class="f-line" d="M144,188 L144.0,192.0"/>
+<polygon class="f-head" points="144,202 138.5,192.0 149.5,192.0"/>
+<rect class="f-p" x="212" y="144" width="124" height="44" rx="8"/>
+<text class="f-xs f-ink" x="274" y="171">Bon de réception</text>
+<path class="f-line" d="M274,188 L274.0,192.0"/>
+<polygon class="f-head" points="274,202 268.5,192.0 279.5,192.0"/>
+<text class="f-xs f-l" x="2" y="221.5">Factu-</text>
+<text class="f-xs f-l" x="2" y="236.5">ration</text>
+<rect class="f-a" x="82" y="202" width="124" height="44" rx="8"/>
+<text class="f-xs f-ink" x="144" y="221">Facture</text>
+<text class="f-xs" x="144" y="238">brouillon, validée</text>
+<path class="f-line" d="M144,246 L144.0,250.0"/>
+<polygon class="f-head" points="144,260 138.5,250.0 149.5,250.0"/>
+<rect class="f-p" x="212" y="202" width="124" height="44" rx="8"/>
+<text class="f-xs f-ink" x="274" y="221">Facture du</text>
+<text class="f-xs" x="274" y="238">fournisseur</text>
+<path class="f-line" d="M274,246 L274.0,250.0"/>
+<polygon class="f-head" points="274,260 268.5,250.0 279.5,250.0"/>
+<text class="f-xs f-l" x="2" y="279.5">Factu-</text>
+<text class="f-xs f-l" x="2" y="294.5">ration</text>
+<rect class="f-a" x="82" y="260" width="124" height="44" rx="8"/>
+<text class="f-xs f-ink" x="144" y="287">Paiement</text>
+<path class="f-line" d="M144,304 L144.0,308.0"/>
+<polygon class="f-head" points="144,318 138.5,308.0 149.5,308.0"/>
+<rect class="f-p" x="212" y="260" width="124" height="44" rx="8"/>
+<text class="f-xs f-ink" x="274" y="287">Paiement</text>
+<path class="f-line" d="M274,304 L274.0,308.0"/>
+<polygon class="f-head" points="274,318 268.5,308.0 279.5,308.0"/>
+<text class="f-xs f-l" x="2" y="337.5">Compta-</text>
+<text class="f-xs f-l" x="2" y="352.5">bilité</text>
+<rect class="f-g" x="82" y="318" width="124" height="44" rx="8"/>
+<text class="f-xs f-ink" x="144" y="345">Écriture comptable</text>
+<rect class="f-g" x="212" y="318" width="124" height="44" rx="8"/>
+<text class="f-xs f-ink" x="274" y="345">Écriture comptable</text>
+</svg>
+</figure>
+<p class="caption">Colonne de gauche pour les ventes, de droite pour les achats, avec le module Odoo de chaque étape tout à gauche.</p>
+
 Un **acompte** peut être facturé à partir du devis confirmé, en pourcentage ou en montant fixe, avant la facture finale.
 
 <details><summary>Essaie : qu'est-ce qui vient juste après un devis confirmé dans le flux de vente ?</summary>
 
 Le bon de commande, qui permet la livraison.
+
+</details>
+
+### Étape 9 : les clics des TP
+
+Dans les TP, chaque document a un chemin de menu. Pas besoin de tout retenir, mais retiens la logique : le document vit dans le module de son étape.
+
+- Les clients se créent dans **Vente**, les fournisseurs dans **Achat** (ou Comptabilité), les articles dans Achat, Vente ou Stock.
+- Les réceptions et les livraisons se valident dans **Stock** : saisir la quantité faite, puis Valider.
+- Les factures se créent depuis le bon de commande (**Créer une facture**), puis se confirment. Les paiements s'enregistrent dans **Comptabilité**.
+- Un article est **consommable**, **stockable** ou **service**.
+- S'il manque une partie de la marchandise, Odoo crée un **reliquat** pour le reste.
+
+<details><summary>Essaie : tu as commandé 10 cartons et seulement 7 arrivent. Que saisis-tu, et que propose Odoo ?</summary>
+
+Saisis 7 dans la colonne Fait de la réception et valide. Odoo propose un reliquat pour les 3 cartons manquants.
 
 </details>
 
@@ -408,6 +634,21 @@ A: Opportunité, devis, bon de commande, livraison, facture, paiement, écriture
 
 Q: Qu'est-ce qu'une facture d'acompte ?
 A: Une facture pour une partie du montant (pourcentage ou montant fixe) établie à partir d'un devis confirmé, avant la facture finale.
+
+Q: Dans les TP Odoo, qu'est-ce qu'un partenaire ?
+A: Tout tiers en relation avec l'entreprise : un client, un fournisseur, un employé.
+
+Q: Les trois types d'article dans Odoo (TP 1) ?
+A: Consommable, stockable et service.
+
+Q: Que propose Odoo quand on reçoit moins que la quantité commandée ?
+A: De créer un reliquat pour la quantité manquante.
+
+Q: Chemin du TP pour réceptionner la marchandise d'un fournisseur ?
+A: Stock > Réceptions à traiter > choisir la référence > saisir la quantité dans Fait > Valider.
+
+Q: Chemin du TP pour facturer un bon de commande livré ?
+A: Ventes > Commandes > choisir le bon > Créer une facture > Confirmer.
 
 ## Quiz
 

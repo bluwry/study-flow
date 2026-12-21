@@ -64,7 +64,74 @@ A project has three zones of intervention:
 
 The simple view "need → project → product" hides a path: idea, then a **filter**, then the pre-project, then the project, then the **deliverable**.
 
-A project has **means** (human, material, services, financial) and **constraints** (quality, cost, time). It is planned, executed and steered.
+<figure class="fig">
+<svg viewBox="0 0 340 330" role="img" aria-label="The rocket principle">
+<rect class="f-box" x="40" y="262" width="130" height="40" rx="8"/>
+<text x="105" y="288">Idea</text>
+<text class="f-s f-l" x="186" y="288">many ideas</text>
+<path class="f-line" d="M105,262 L105.0,252.0"/>
+<polygon class="f-head" points="105,242 110.5,252.0 99.5,252.0"/>
+<rect class="f-y" x="40" y="202" width="130" height="40" rx="8"/>
+<text class="f-b f-yt" x="105" y="228">Filter</text>
+<text class="f-s f-l" x="186" y="228">keep or drop</text>
+<path class="f-line" d="M105,202 L105.0,192.0"/>
+<polygon class="f-head" points="105,182 110.5,192.0 99.5,192.0"/>
+<rect class="f-a" x="40" y="142" width="130" height="40" rx="8"/>
+<text x="105" y="168">Pre-project</text>
+<text class="f-s f-l" x="186" y="168">framing, budget</text>
+<path class="f-line" d="M105,142 L105.0,132.0"/>
+<polygon class="f-head" points="105,122 110.5,132.0 99.5,132.0"/>
+<rect class="f-a" x="40" y="82" width="130" height="40" rx="8"/>
+<text x="105" y="108">Project</text>
+<text class="f-s f-l" x="186" y="108">carried out</text>
+<path class="f-line" d="M105,82 L105.0,72.0"/>
+<polygon class="f-head" points="105,62 110.5,72.0 99.5,72.0"/>
+<rect class="f-g" x="40" y="22" width="130" height="40" rx="8"/>
+<text class="f-b" x="105" y="48">Deliverable</text>
+<text class="f-s f-l" x="186" y="48">what users get</text>
+<text class="f-xs" x="170" y="324">Simplistic view: need → project → product</text>
+</svg>
+</figure>
+<p class="caption">Read it from the bottom. The filter keeps only the ideas worth a pre-project.</p>
+
+### The components of a project
+
+A project starts from the **sponsor's need** and ends when that need is **satisfied**. In between, it is planned, executed and steered.
+
+- Its **means** are human, material and services.
+- Its **constraints** are quality, financial (the cost) and time.
+
+<figure class="fig">
+<svg viewBox="0 0 340 318" role="img" aria-label="The components of a project">
+<rect class="f-g" x="50" y="4" width="240" height="40" rx="20"/>
+<text class="f-b f-m" x="170" y="29">Sponsor's need</text>
+<path class="f-line" d="M170,44 L170.0,94.0"/>
+<polygon class="f-head" points="170,104 164.5,94.0 175.5,94.0"/>
+<rect class="f-a" x="118" y="104" width="104" height="92" rx="8"/>
+<text class="f-b" x="170" y="132">Plan</text>
+<text class="f-b" x="170" y="152">execute</text>
+<text class="f-b" x="170" y="172">steer</text>
+<path class="f-line" d="M170,196 L170.0,256.0"/>
+<polygon class="f-head" points="170,266 164.5,256.0 175.5,256.0"/>
+<rect class="f-g" x="50" y="266" width="240" height="40" rx="20"/>
+<text class="f-b f-m" x="170" y="291">Need satisfied</text>
+<rect class="f-p" x="4" y="96" width="100" height="108" rx="8"/>
+<text class="f-b f-m" x="54" y="120">Means</text>
+<text class="f-m" x="54" y="145">human</text>
+<text class="f-m" x="54" y="164">material</text>
+<text class="f-m" x="54" y="183">services</text>
+<path class="f-line" d="M104,150 L106.0,150.0"/>
+<polygon class="f-head" points="116,150 106.0,155.5 106.0,144.5"/>
+<rect class="f-r" x="236" y="96" width="100" height="108" rx="8"/>
+<text class="f-b f-m" x="286" y="120">Constraints</text>
+<text class="f-m" x="286" y="145">quality</text>
+<text class="f-m" x="286" y="164">financial</text>
+<text class="f-m" x="286" y="183">time</text>
+<path class="f-line" d="M236,150 L234.0,150.0"/>
+<polygon class="f-head" points="224,150 234.0,144.5 234.0,155.5"/>
+</svg>
+</figure>
+<p class="caption">Means feed the project, constraints limit it. Money is a constraint on the slide, not a means.</p>
 
 ### The actors
 
@@ -101,32 +168,45 @@ A **project team** is built **specifically** for the project and led by the proj
 The slide numbers six steps, with pre-project and programming in one box. The teacher's question-and-answer summary splits that box and lists seven steps. Both come from the teacher, so either count is accepted.
 
 <figure class="fig">
-<svg viewBox="0 0 340 368" role="img" aria-label="The phases of a project">
-<rect class="f-a" x="50" y="4" width="240" height="35" rx="6"/>
-<text class="" x="170" y="27.1">Pre-project programming</text>
-<path class="f-line" d="M170.0,39.0 L170.0,60.0"/>
-<polygon class="f-head" points="170.0,69.0 164.0,58.0 176.0,58.0"/>
-<rect class="f-a" x="50" y="69" width="240" height="35" rx="6"/>
-<text class="" x="170" y="92.1">Launch</text>
-<path class="f-line" d="M170.0,104.0 L170.0,125.0"/>
-<polygon class="f-head" points="170.0,134.0 164.0,123.0 176.0,123.0"/>
-<rect class="f-a" x="50" y="134" width="240" height="35" rx="6"/>
-<text class="" x="170" y="157.1">Realisation</text>
-<path class="f-line" d="M170.0,169.0 L170.0,190.0"/>
-<polygon class="f-head" points="170.0,199.0 164.0,188.0 176.0,188.0"/>
-<rect class="f-a" x="50" y="199" width="240" height="35" rx="6"/>
-<text class="" x="170" y="222.1">Implementation</text>
-<path class="f-line" d="M170.0,234.0 L170.0,255.0"/>
-<polygon class="f-head" points="170.0,264.0 164.0,253.0 176.0,253.0"/>
-<rect class="f-a" x="50" y="264" width="240" height="35" rx="6"/>
-<text class="" x="170" y="287.1">Support handover</text>
-<path class="f-line" d="M170.0,299.0 L170.0,320.0"/>
-<polygon class="f-head" points="170.0,329.0 164.0,318.0 176.0,318.0"/>
-<rect class="f-a" x="50" y="329" width="240" height="35" rx="6"/>
-<text class="" x="170" y="352.1">Review</text>
+<svg viewBox="0 0 340 328" role="img" aria-label="The six steps of a project">
+<rect class="f-a" x="44" y="4" width="292" height="46" rx="8"/>
+<circle class="f-a" cx="20" cy="27" r="15"/>
+<text class="f-b" x="20" y="33">1</text>
+<text class="f-b f-l" x="56" y="24">Pre-project, programming</text>
+<text class="f-xs f-l" x="56" y="42">request, framing note, budget, specs</text>
+<path class="f-conn" d="M20,42 L20,66"/>
+<rect class="f-a" x="44" y="58" width="292" height="46" rx="8"/>
+<circle class="f-a" cx="20" cy="81" r="15"/>
+<text class="f-b" x="20" y="87">2</text>
+<text class="f-b f-l" x="56" y="78">Launch</text>
+<text class="f-xs f-l" x="56" y="96">committee, team, plan, retro-planning</text>
+<path class="f-conn" d="M20,96 L20,120"/>
+<rect class="f-box" x="44" y="112" width="292" height="46" rx="8"/>
+<circle class="f-a" cx="20" cy="135" r="15"/>
+<text class="f-b" x="20" y="141">3</text>
+<text class="f-b f-l" x="56" y="132">Realisation</text>
+<text class="f-xs f-l" x="56" y="150">the planned actions are carried out</text>
+<path class="f-conn" d="M20,150 L20,174"/>
+<rect class="f-box" x="44" y="166" width="292" height="46" rx="8"/>
+<circle class="f-a" cx="20" cy="189" r="15"/>
+<text class="f-b" x="20" y="195">4</text>
+<text class="f-b f-l" x="56" y="186">Implementation</text>
+<text class="f-xs f-l" x="56" y="204">the chosen solutions go into use</text>
+<path class="f-conn" d="M20,204 L20,228"/>
+<rect class="f-box" x="44" y="220" width="292" height="46" rx="8"/>
+<circle class="f-a" cx="20" cy="243" r="15"/>
+<text class="f-b" x="20" y="249">5</text>
+<text class="f-b f-l" x="56" y="240">Support and handover</text>
+<text class="f-xs f-l" x="56" y="258">users are helped, result handed over</text>
+<path class="f-conn" d="M20,258 L20,282"/>
+<rect class="f-box" x="44" y="274" width="292" height="46" rx="8"/>
+<circle class="f-a" cx="20" cy="297" r="15"/>
+<text class="f-b" x="20" y="303">6</text>
+<text class="f-b f-l" x="56" y="294">Review</text>
+<text class="f-xs f-l" x="56" y="312">final evaluation of the project</text>
 </svg>
 </figure>
-<p class="caption">The chronology of a project, from the request to the final review.</p>
+<p class="caption">The six steps of the slide. Steps 1 and 2 are the ones the slide details, so learn what each one produces.</p>
 
 <details><summary>Check yourself</summary>
 
@@ -161,6 +241,7 @@ The sponsor (commanditaire), who initiates and decides.
 
 ### Common mistakes
 
+- **Putting money under the means.** The slide lists the means as human, material and services. Financial is a constraint, next to quality and time.
 - **Mixing up maître d'ouvrage and maître d'œuvre.** The maître d'ouvrage is the steering committee, which validates. The maître d'œuvre is the project manager, who leads.
 - **Giving the budget to the steering committee.** The sponsor holds the budget.
 - **Letting the project manager hold a second role.** Any role can be shared, except project manager.
@@ -248,7 +329,37 @@ Picture a rocket with three zones:
 - **Realisation**: the project is carried out.
 - **Destination**: why it exists, for whom.
 
-The path is not just "need, project, product". It is: an idea, a **filter**, the pre-project, the project, then the **deliverable**. On the way, the project uses **means** (people, equipment, services, money) and respects **constraints** (quality, cost, time).
+The path is not just "need, project, product". It is: an idea, a **filter**, the pre-project, the project, then the **deliverable**. On the way, the project uses **means** (people, equipment, services) and respects **constraints** (quality, money, time).
+
+<figure class="fig">
+<svg viewBox="0 0 340 330" role="img" aria-label="The rocket principle">
+<rect class="f-box" x="40" y="262" width="130" height="40" rx="8"/>
+<text x="105" y="288">Idea</text>
+<text class="f-s f-l" x="186" y="288">many ideas</text>
+<path class="f-line" d="M105,262 L105.0,252.0"/>
+<polygon class="f-head" points="105,242 110.5,252.0 99.5,252.0"/>
+<rect class="f-y" x="40" y="202" width="130" height="40" rx="8"/>
+<text class="f-b f-yt" x="105" y="228">Filter</text>
+<text class="f-s f-l" x="186" y="228">keep or drop</text>
+<path class="f-line" d="M105,202 L105.0,192.0"/>
+<polygon class="f-head" points="105,182 110.5,192.0 99.5,192.0"/>
+<rect class="f-a" x="40" y="142" width="130" height="40" rx="8"/>
+<text x="105" y="168">Pre-project</text>
+<text class="f-s f-l" x="186" y="168">framing, budget</text>
+<path class="f-line" d="M105,142 L105.0,132.0"/>
+<polygon class="f-head" points="105,122 110.5,132.0 99.5,132.0"/>
+<rect class="f-a" x="40" y="82" width="130" height="40" rx="8"/>
+<text x="105" y="108">Project</text>
+<text class="f-s f-l" x="186" y="108">carried out</text>
+<path class="f-line" d="M105,82 L105.0,72.0"/>
+<polygon class="f-head" points="105,62 110.5,72.0 99.5,72.0"/>
+<rect class="f-g" x="40" y="22" width="130" height="40" rx="8"/>
+<text class="f-b" x="105" y="48">Deliverable</text>
+<text class="f-s f-l" x="186" y="48">what users get</text>
+<text class="f-xs" x="170" y="324">Simplistic view: need → project → product</text>
+</svg>
+</figure>
+<p class="caption">From the bottom: many ideas, a filter, then the pre-project, the project and the deliverable.</p>
 
 <details><summary>Try it: which rocket zone answers "for whom?"</summary>
 
@@ -299,6 +410,47 @@ Make known (faire savoir).
 6. **Review**: the final evaluation.
 
 A memory line: think first, organise, build, install, hand over, look back.
+
+<figure class="fig">
+<svg viewBox="0 0 340 328" role="img" aria-label="The six steps of a project">
+<rect class="f-a" x="44" y="4" width="292" height="46" rx="8"/>
+<circle class="f-a" cx="20" cy="27" r="15"/>
+<text class="f-b" x="20" y="33">1</text>
+<text class="f-b f-l" x="56" y="24">Pre-project, programming</text>
+<text class="f-xs f-l" x="56" y="42">request, framing note, budget, specs</text>
+<path class="f-conn" d="M20,42 L20,66"/>
+<rect class="f-a" x="44" y="58" width="292" height="46" rx="8"/>
+<circle class="f-a" cx="20" cy="81" r="15"/>
+<text class="f-b" x="20" y="87">2</text>
+<text class="f-b f-l" x="56" y="78">Launch</text>
+<text class="f-xs f-l" x="56" y="96">committee, team, plan, retro-planning</text>
+<path class="f-conn" d="M20,96 L20,120"/>
+<rect class="f-box" x="44" y="112" width="292" height="46" rx="8"/>
+<circle class="f-a" cx="20" cy="135" r="15"/>
+<text class="f-b" x="20" y="141">3</text>
+<text class="f-b f-l" x="56" y="132">Realisation</text>
+<text class="f-xs f-l" x="56" y="150">the planned actions are carried out</text>
+<path class="f-conn" d="M20,150 L20,174"/>
+<rect class="f-box" x="44" y="166" width="292" height="46" rx="8"/>
+<circle class="f-a" cx="20" cy="189" r="15"/>
+<text class="f-b" x="20" y="195">4</text>
+<text class="f-b f-l" x="56" y="186">Implementation</text>
+<text class="f-xs f-l" x="56" y="204">the chosen solutions go into use</text>
+<path class="f-conn" d="M20,204 L20,228"/>
+<rect class="f-box" x="44" y="220" width="292" height="46" rx="8"/>
+<circle class="f-a" cx="20" cy="243" r="15"/>
+<text class="f-b" x="20" y="249">5</text>
+<text class="f-b f-l" x="56" y="240">Support and handover</text>
+<text class="f-xs f-l" x="56" y="258">users are helped, result handed over</text>
+<path class="f-conn" d="M20,258 L20,282"/>
+<rect class="f-box" x="44" y="274" width="292" height="46" rx="8"/>
+<circle class="f-a" cx="20" cy="297" r="15"/>
+<text class="f-b" x="20" y="303">6</text>
+<text class="f-b f-l" x="56" y="294">Review</text>
+<text class="f-xs f-l" x="56" y="312">final evaluation of the project</text>
+</svg>
+</figure>
+<p class="caption">Steps 1 and 2 hold most of the documents: framing note, budget and specifications, then the committee, team and retro-planning.</p>
 
 <details><summary>Try it: in which step is the retro-planning made?</summary>
 
@@ -393,6 +545,12 @@ A: Communication: documentation, disclosure strategy, archiving, internal market
 
 Q: What is set up at the launch step?
 A: The steering committee, the project team, the action plan, the retro-planning and the communication strategy.
+
+Q: Means and constraints of a project, as on the slide?
+A: Means: human, material, services. Constraints: quality, financial, time.
+
+Q: The five stages of the rocket, from the bottom?
+A: Idea, filter, pre-project, project, deliverable.
 
 ## Quiz
 

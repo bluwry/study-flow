@@ -12,6 +12,25 @@ L'implémentation d'un ERP touche **10 à 20 % du personnel**. Ses problèmes so
 
 Les besoins de l'organisation et les fonctions de l'ERP ne se **recouvrent** que partiellement.
 
+<figure class="fig">
+<svg viewBox="0 0 340 238" role="img" aria-label="Les besoins et l'ERP ne se recouvrent qu'en partie">
+<circle class="f-a" cx="120" cy="110" r="90"/>
+<circle class="f-p" cx="220" cy="110" r="90"/>
+<path class="f-y" d="M170,35.2 A90,90 0 0 1 170,184.8 A90,90 0 0 1 170,35.2 Z"/>
+<text class="f-b" x="92" y="42">Besoins</text>
+<text class="f-b" x="248" y="42">ERP</text>
+<path class="f-conn" d="M170,170 L170,214"/>
+<text class="f-b f-xs f-ink" x="170" y="230">recouvrement</text>
+<text class="f-xs" x="86" y="100">besoins que</text>
+<text class="f-xs" x="86" y="115">l'ERP ne</text>
+<text class="f-xs" x="86" y="130">couvre pas</text>
+<text class="f-xs" x="254" y="100">fonctions</text>
+<text class="f-xs" x="254" y="115">inutiles pour</text>
+<text class="f-xs" x="254" y="130">l'entreprise</text>
+</svg>
+</figure>
+<p class="caption">La diapo dessine deux cercles, besoins et SAP, et marque leur recouvrement. Le projet travaille sur les deux parties hors du recouvrement.</p>
+
 ### Quatre problèmes d'ingénierie
 
 1. Appréhender le **décalage conceptuel** entre les niveaux.
@@ -29,6 +48,30 @@ Les besoins de l'organisation et les fonctions de l'ERP ne se **recouvrent** que
 | Voulu par | Tous les acteurs métier | L'éditeur et les intégrateurs |
 | Résultat | Un système qui correspond exactement aux besoins | Les fonctions standard de l'ERP |
 | Comment | Approche classique | Simple **paramétrage et configuration**, en évitant de nouveaux développements pour les spécificités de l'organisation |
+
+<figure class="fig">
+<svg viewBox="0 0 340 290" role="img" aria-label="Approche guidée par les besoins ou par le PGI">
+<rect class="f-a" x="70" y="4" width="200" height="92" rx="8"/>
+<text class="f-b f-m" x="170" y="26">Organisation : besoins</text>
+<text class="f-xs" x="170" y="50">haut niveau</text>
+<text class="f-xs" x="170" y="67">objectifs et stratégie</text>
+<text class="f-xs" x="170" y="84">vision globale</text>
+<rect class="f-p" x="70" y="192" width="200" height="92" rx="8"/>
+<text class="f-b f-m" x="170" y="214">PGI : descriptions</text>
+<text class="f-xs" x="170" y="238">bas niveau</text>
+<text class="f-xs" x="170" y="255">orienté fonction</text>
+<text class="f-xs" x="170" y="272">vision locale</text>
+<path class="f-line" d="M130,96 L130.0,182.0"/>
+<polygon class="f-head" points="130,192 124.5,182.0 135.5,182.0"/>
+<path class="f-line" d="M210,192 L210.0,106.0"/>
+<polygon class="f-head" points="210,96 215.5,106.0 204.5,106.0"/>
+<text class="f-xs f-e f-halo" x="122" y="140">guidée par</text>
+<text class="f-xs f-e f-halo" x="122" y="155">les besoins</text>
+<text class="f-xs f-l f-halo" x="218" y="140">guidée</text>
+<text class="f-xs f-l f-halo" x="218" y="155">par le PGI</text>
+</svg>
+</figure>
+<p class="caption">Les deux mêmes niveaux, vus des deux bouts : l'approche guidée par les besoins part du haut, l'approche guidée par le PGI part du bas.</p>
 
 ### Autres difficultés
 
@@ -50,29 +93,44 @@ Stratégies classiques : **big bang** (tout d'un coup), **incrémentale** (« pa
 ASAP s'inscrit dans un cycle de vie d'analyse, d'implémentation et d'amélioration continue.
 
 <figure class="fig">
-<svg viewBox="0 0 340 322" role="img" aria-label="Les cinq phases ASAP">
-<rect class="f-a" x="50" y="4" width="240" height="35" rx="6"/>
-<text class="" x="170" y="27.1">1. Préparation du projet</text>
-<path class="f-line" d="M170.0,39.0 L170.0,60.0"/>
-<polygon class="f-head" points="170.0,69.0 164.0,58.0 176.0,58.0"/>
-<rect class="f-a" x="50" y="69" width="240" height="35" rx="6"/>
-<text class="" x="170" y="92.1">2. Conception générale</text>
-<path class="f-line" d="M170.0,104.0 L170.0,125.0"/>
-<polygon class="f-head" points="170.0,134.0 164.0,123.0 176.0,123.0"/>
-<rect class="f-a" x="50" y="134" width="240" height="35" rx="6"/>
-<text class="" x="170" y="157.1">3. Réalisation</text>
-<path class="f-line" d="M170.0,169.0 L170.0,190.0"/>
-<polygon class="f-head" points="170.0,199.0 164.0,188.0 176.0,188.0"/>
-<rect class="f-a" x="50" y="199" width="240" height="54" rx="6"/>
-<text class="" x="170" y="222.1">4. Préparation du</text>
-<text class="" x="170" y="241.1">démarrage</text>
-<path class="f-line" d="M170.0,253.0 L170.0,274.0"/>
-<polygon class="f-head" points="170.0,283.0 164.0,272.0 176.0,272.0"/>
-<rect class="f-a" x="50" y="283" width="240" height="35" rx="6"/>
-<text class="" x="170" y="306.1">5. Démarrage et support</text>
+<svg viewBox="0 0 340 350" role="img" aria-label="La feuille de route ASAP et ses livrables">
+<path class="f-tree" d="M20,24 L20,78"/>
+<circle class="f-a" cx="20" cy="22" r="15"/>
+<text class="f-b" x="20" y="28">1</text>
+<text class="f-b f-l" x="46" y="27">Construction du projet</text>
+<rect class="f-g" x="46" y="35" width="290" height="32" rx="6"/>
+<text class="f-xs f-l" x="56" y="49">charte projet</text>
+<text class="f-xs f-l" x="56" y="63">charte de conduite du changement</text>
+<path class="f-tree" d="M20,94 L20,148"/>
+<circle class="f-a" cx="20" cy="92" r="15"/>
+<text class="f-b" x="20" y="98">2</text>
+<text class="f-b f-l" x="46" y="97">Conception générale</text>
+<rect class="f-box" x="46" y="105" width="290" height="32" rx="6"/>
+<text class="f-xs f-l" x="56" y="119">blueprint</text>
+<text class="f-xs f-l" x="56" y="133">OSL, BPML, DL, AL · outil : ARICE</text>
+<path class="f-tree" d="M20,164 L20,218"/>
+<circle class="f-a" cx="20" cy="162" r="15"/>
+<text class="f-b" x="20" y="168">3</text>
+<text class="f-b f-l" x="46" y="167">Réalisation</text>
+<rect class="f-box" x="46" y="175" width="290" height="32" rx="6"/>
+<text class="f-xs f-l" x="56" y="189">plan de paramétrage et de test</text>
+<text class="f-xs f-l" x="56" y="203">MOT, supports de formation</text>
+<path class="f-tree" d="M20,234 L20,288"/>
+<circle class="f-a" cx="20" cy="232" r="15"/>
+<text class="f-b" x="20" y="238">4</text>
+<text class="f-b f-l" x="46" y="237">Préparation du démarrage</text>
+<rect class="f-box" x="46" y="245" width="290" height="32" rx="6"/>
+<text class="f-xs f-l" x="56" y="259">tests de montée en charge</text>
+<text class="f-xs f-l" x="56" y="273">plan de basculement, manuel</text>
+<circle class="f-a" cx="20" cy="302" r="15"/>
+<text class="f-b" x="20" y="308">5</text>
+<text class="f-b f-l" x="46" y="307">Mise en production</text>
+<rect class="f-g" x="46" y="315" width="290" height="32" rx="6"/>
+<text class="f-xs f-l" x="56" y="329">rapport de performance</text>
+<text class="f-xs f-l" x="56" y="343">du système en production</text>
 </svg>
 </figure>
-<p class="caption">Les cinq phases ASAP dans l'ordre.</p>
+<p class="caption">Les cinq phases avec leurs livrables clés. Le vert marque le début et la fin : les deux chartes de la phase 1 et l'unique rapport de la phase 5.</p>
 
 | Phase | Travail principal | Livrables |
 | --- | --- | --- |
@@ -153,6 +211,25 @@ Un projet ERP réduit l'écart entre besoins et fonctions standard, et ASAP l'or
 Un projet ERP touche **10 à 20 % du personnel**. Les gens changent leurs habitudes, les utilisateurs occasionnels doivent suivre, les transactions augmentent, et il faut de nouvelles interfaces.
 
 Le plus gros problème est l'**adéquation**. Imagine deux cercles : ce dont l'entreprise a besoin, et ce que l'ERP offre. Ils ne se **recouvrent que partiellement**. Le projet, c'est le travail pour réduire cet écart.
+
+<figure class="fig">
+<svg viewBox="0 0 340 238" role="img" aria-label="Les besoins et l'ERP ne se recouvrent qu'en partie">
+<circle class="f-a" cx="120" cy="110" r="90"/>
+<circle class="f-p" cx="220" cy="110" r="90"/>
+<path class="f-y" d="M170,35.2 A90,90 0 0 1 170,184.8 A90,90 0 0 1 170,35.2 Z"/>
+<text class="f-b" x="92" y="42">Besoins</text>
+<text class="f-b" x="248" y="42">ERP</text>
+<path class="f-conn" d="M170,170 L170,214"/>
+<text class="f-b f-xs f-ink" x="170" y="230">recouvrement</text>
+<text class="f-xs" x="86" y="100">besoins que</text>
+<text class="f-xs" x="86" y="115">l'ERP ne</text>
+<text class="f-xs" x="86" y="130">couvre pas</text>
+<text class="f-xs" x="254" y="100">fonctions</text>
+<text class="f-xs" x="254" y="115">inutiles pour</text>
+<text class="f-xs" x="254" y="130">l'entreprise</text>
+</svg>
+</figure>
+<p class="caption">La partie jaune est ce que l'ERP couvre tel quel. Tout le reste est l'écart.</p>
 
 <details><summary>Essaie : quelle part du personnel un projet ERP touche-t-il ?</summary>
 
@@ -235,6 +312,46 @@ Pense à un déménagement : planifier, dessiner le nouvel aménagement, install
 Phase 1, préparation du projet.
 
 </details>
+
+<figure class="fig">
+<svg viewBox="0 0 340 350" role="img" aria-label="La feuille de route ASAP et ses livrables">
+<path class="f-tree" d="M20,24 L20,78"/>
+<circle class="f-a" cx="20" cy="22" r="15"/>
+<text class="f-b" x="20" y="28">1</text>
+<text class="f-b f-l" x="46" y="27">Construction du projet</text>
+<rect class="f-g" x="46" y="35" width="290" height="32" rx="6"/>
+<text class="f-xs f-l" x="56" y="49">charte projet</text>
+<text class="f-xs f-l" x="56" y="63">charte de conduite du changement</text>
+<path class="f-tree" d="M20,94 L20,148"/>
+<circle class="f-a" cx="20" cy="92" r="15"/>
+<text class="f-b" x="20" y="98">2</text>
+<text class="f-b f-l" x="46" y="97">Conception générale</text>
+<rect class="f-box" x="46" y="105" width="290" height="32" rx="6"/>
+<text class="f-xs f-l" x="56" y="119">blueprint</text>
+<text class="f-xs f-l" x="56" y="133">OSL, BPML, DL, AL · outil : ARICE</text>
+<path class="f-tree" d="M20,164 L20,218"/>
+<circle class="f-a" cx="20" cy="162" r="15"/>
+<text class="f-b" x="20" y="168">3</text>
+<text class="f-b f-l" x="46" y="167">Réalisation</text>
+<rect class="f-box" x="46" y="175" width="290" height="32" rx="6"/>
+<text class="f-xs f-l" x="56" y="189">plan de paramétrage et de test</text>
+<text class="f-xs f-l" x="56" y="203">MOT, supports de formation</text>
+<path class="f-tree" d="M20,234 L20,288"/>
+<circle class="f-a" cx="20" cy="232" r="15"/>
+<text class="f-b" x="20" y="238">4</text>
+<text class="f-b f-l" x="46" y="237">Préparation du démarrage</text>
+<rect class="f-box" x="46" y="245" width="290" height="32" rx="6"/>
+<text class="f-xs f-l" x="56" y="259">tests de montée en charge</text>
+<text class="f-xs f-l" x="56" y="273">plan de basculement, manuel</text>
+<circle class="f-a" cx="20" cy="302" r="15"/>
+<text class="f-b" x="20" y="308">5</text>
+<text class="f-b f-l" x="46" y="307">Mise en production</text>
+<rect class="f-g" x="46" y="315" width="290" height="32" rx="6"/>
+<text class="f-xs f-l" x="56" y="329">rapport de performance</text>
+<text class="f-xs f-l" x="56" y="343">du système en production</text>
+</svg>
+</figure>
+<p class="caption">Apprends les cinq noms dans l'ordre, puis un ou deux livrables sous chacun.</p>
 
 ### Étape 7 : les sigles
 
