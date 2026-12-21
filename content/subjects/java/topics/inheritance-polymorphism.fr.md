@@ -166,6 +166,9 @@ Ne confonds pas ces deux mots proches :
 | Où | dans une sous-classe | dans la même classe (ou une sous-classe) |
 | Signature | la même | même nom, paramètres différents |
 | Choisie | à l'exécution, selon le type réel de l'objet | à la compilation, selon les arguments |
+| Type de retour | le même, ou une sous-classe de celui-ci | libre |
+
+Une slide dit qu'une surcharge dans une sous-classe garde le même type de retour. Java ne l'exige pas : avec des paramètres différents, `String f(String s)` dans `B` et `int f(int x)` dans `A` compilent tous les deux. Seule une redéfinition doit le garder, ou le restreindre à une sous-classe.
 
 **Les attributs masqués.** Une sous-classe peut aussi déclarer un attribut du même nom qu'un attribut de sa superclasse. Celui de la superclasse est alors masqué, et `super.x` l'atteint. `super.super.x` est une erreur de syntaxe : `super` ne remonte que d'un niveau. Le cast `((A) this).x` atteint un attribut plus haut. Un cast ne change jamais la méthode exécutée : `((B) this).m()` exécute toujours le `m()` de l'objet. Les attributs suivent le type déclaré ; les méthodes suivent le type réel.
 
@@ -1034,6 +1037,7 @@ Ne confonds pas redéfinition et **surcharge** :
 | Où | dans une classe fille | en général dans la même classe |
 | Paramètres | les **mêmes** | **différents** |
 | Exemple | `parler()` dans `Animal` et dans `Chien` | `afficher()` et `afficher(int n)` |
+| Type de retour | le même | peut changer |
 
 <details><summary>Essaie : Animal a void parler(). Chien écrit void parler(String mot). Est-ce une redéfinition ?</summary>
 

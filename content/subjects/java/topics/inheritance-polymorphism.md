@@ -186,6 +186,9 @@ Do not mix up the two similar words:
 | Where | in a subclass | in the same class (or a subclass) |
 | Signature | the same | same name, different parameters |
 | Chosen | at run time, by the object's real type | at compile time, by the arguments |
+| Return type | the same, or a subclass of it | free |
+
+One slide says an overload in a subclass keeps the same return type. Java does not require it: with different parameters, `String f(String s)` in `B` and `int f(int x)` in `A` both compile. Only an override must keep it, or narrow it to a subclass.
 
 **Hidden fields.** A subclass may also declare a field with the same name as a superclass field. The superclass field is then hidden, and `super.x` reaches it. `super.super.x` is a syntax error: `super` goes up one level only. Casting `((A) this).x` reaches a field higher up. Casting never changes which method runs: `((B) this).m()` still runs the object's own `m()`. Fields follow the declared type; methods follow the real type.
 
@@ -1053,6 +1056,7 @@ Do not confuse overriding with **overloading**:
 | Where | in a child class | usually in the same class |
 | Parameters | the **same** | **different** |
 | Example | `parler()` in `Animal` and in `Chien` | `afficher()` and `afficher(int n)` |
+| Return type | the same | may differ |
 
 <details><summary>Try it: Animal has void parler(). Chien writes void parler(String mot). Is it overriding?</summary>
 
