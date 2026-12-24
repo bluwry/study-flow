@@ -25,7 +25,7 @@ Try it at **[bluwry.github.io/study-flow](https://bluwry.github.io/study-flow/)*
 
 **Search** looks through lessons, flashcards, exam exercises and the French glossary, and ignores accents, so `systeme` finds `système`.
 
-Settings has exam dates, new cards per day, a progress backup file, the app language (English or French), font and text size, and five themes: light, dark, match my phone, Mono Ice (black and ice blue) and Cahier (a French school notebook).
+Settings has exam dates, new cards per day, a progress backup file, the app language (English or French), font and text size, line spacing, contrast, and seven themes: light, dark, match my phone, Mono Ice (black and ice blue), Cahier (a French school notebook), Focus (calm grey, with one warm colour on what to do next) and Focus Night (the same on a dark page).
 
 <p align="center">
   <img src="docs/screenshots/courses-dark.png" alt="The Courses screen in the dark theme, with this year's courses grouped by semester" width="80%">
@@ -62,6 +62,8 @@ The exam dates in each `subject.yaml` are only defaults. You can change them in 
 
 ## How it's put together
 
+This is the short version. [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) has the full one: commands, the code map, the content rules, saved progress and themes.
+
 All the study material is plain Markdown and YAML under `content/`. The app is React and TypeScript on Vite, and no course is hard-coded: a build script reads `content/`, checks it and packs it into the JSON the app loads.
 
 ```
@@ -97,7 +99,7 @@ A lesson file has a YAML header and a few sections. Only `## Learn` is required.
 
 `content/subjects/algorithms/topics/big-o.md` uses all of them.
 
-In this repo, courses, languages and paths are written in English, and French only appears in `content/exams/`. There the questions stay as they were on the paper, and each file lists its French terms under `## Terms` (`pire cas :: worst case`) for the glossary. If your exams are in English, leave `## Terms` out.
+In this repo, every course lesson is in English with a French version next to it (`<id>.fr.md`), and paths are in English only. In `content/exams/` the questions stay as they were on the paper, and each file lists its French terms under `## Terms` (`pire cas :: worst case`) for the glossary. If your exams are in English, leave `## Terms` out.
 
 `npm run content` stops with the file and the reason when something is wrong: a duplicate id, a quiz question with no correct answer, a lesson that points at a topic that doesn't exist, two identical checks in one roadmap. It also points out paragraphs and sentences that run long.
 
